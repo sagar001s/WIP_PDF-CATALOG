@@ -1,4 +1,7 @@
-# Python
+# Environment variables
+.env
+
+# Python cache files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,18 +24,27 @@ wheels/
 .installed.cfg
 *.egg
 
-# Virtual Environment
+# Virtual environment
 venv/
+env/
 ENV/
 
-# IDE
-.idea/
+# Authentication tokens
+token_cache.json
+
+# IDE specific files
 .vscode/
+.idea/
 *.swp
 *.swo
 
-# Project specific
-token_cache.json
-.env
+# Generated files
 *.pptx
-temp/ 
+*.ppt
+
+# Logs
+*.log
+
+# Local development files
+test*.py 
+Marketing Calendar - Women's Day.pptx
