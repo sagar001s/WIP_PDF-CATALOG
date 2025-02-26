@@ -1,0 +1,17 @@
+# Microsoft Graph and Authentication
+msal==1.25.0
+python-dotenv==1.0.1
+
+# PowerPoint Generation
+python-pptx==0.6.23
+
+# HTTP Requests
+requests==2.31.0
+
+# Image Processing
+Pillow==10.2.0
+
+# Optional Development Tools
+bandit==1.7.7
+pylint==3.0.3
+black==24.2.0 

@@ -21,11 +21,7 @@ This application automatically generates PowerPoint presentations from product d
 
 2. Install required packages:
    ```bash
-   pip install python-pptx
-   pip install msal
-   pip install python-dotenv
-   pip install requests
-   pip install Pillow
+   pip install -r requirements.txt
    ```
 
 3. Configure environment variables:
