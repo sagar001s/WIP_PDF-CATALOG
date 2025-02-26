@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # PowerPoint Product Catalog Generator
 
 This application automatically generates PowerPoint presentations from product data, with support for SharePoint integration.
