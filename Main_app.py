@@ -5,8 +5,27 @@ from pptx import Presentation
 from pptx.util import Pt, Inches
 from Base import fetch_product_data  # Importing from Base.py
 import re
-from pptx.dml.color import RGBColor
 from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN
+import xml.etree.ElementTree as ET
+from pptx.util import Pt
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+
+import xml.etree.ElementTree as ET
+
+def create_custom_table_style(table_shape):
+    """Apply custom XML styling to the PowerPoint table to prevent SharePoint formatting changes."""
+    table_element = table_shape._element  #  Access the shape element instead of table directly
+    nsmap = {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'}
+
+    # Find and modify table properties
+    tbl_pr = table_element.find(".//a:tblPr", nsmap)
+    if tbl_pr is None:
+        tbl_pr = ET.SubElement(table_element, "{http://schemas.openxmlformats.org/drawingml/2006/main}tblPr")
+
+    # Apply a custom table style ID
+    tbl_pr.set("styleId", "CustomTableStyle")
+
+
 
 def fix_image_url(image_url):
     """Fix image URL by appending base URL if missing scheme."""
@@ -71,57 +90,44 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     
     # Pricing Table
     pricing_data = product_data.get("Prices", []) or product_data.get("Variants", [{}])[0].get("Prices", [])
-    if pricing_data:
-        rows, cols = len(pricing_data) + 1, 3
-        table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.8), Inches(2.5), Inches(1.2))
-        table = table_shape.table
-        
-        # Set table style properties
-        table.first_row = True  # Enable header row formatting
-        
-        # Apply the Medium Style 2 - Accent 1 table style
-        table.style = "Medium Style 2 - Accent 1"
-        
-        # Header Row
-        headers = ["Quantity", "Price", "Cost"]
-        for col_idx, header in enumerate(headers):
-            cell = table.cell(0, col_idx)
-            cell.text = header
-            # Set header formatting (without bold)
+    if not pricing_data:
+        return
+
+    rows, cols = len(pricing_data) + 1, 3
+    table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.8), Inches(2.5), Inches(1.2))
+    table = table_shape.table
+
+    # Apply custom table styling
+    create_custom_table_style(table_shape)
+
+    # Header row
+    headers = ["Quantity", "Price", "Cost"]
+    for col_idx, header in enumerate(headers):
+        cell = table.cell(0, col_idx)
+        cell.text = header
+        paragraph = cell.text_frame.paragraphs[0]
+        paragraph.font.size = Pt(8)
+        paragraph.font.bold = True
+        paragraph.alignment = PP_ALIGN.CENTER
+        cell.text_frame.auto_size = False
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+    # Data rows
+    for row_idx, price_data in enumerate(pricing_data, start=1):
+        row_data = [
+            str(price_data['Quantity']['From']),
+            f"{price_data['Price']:.2f}",
+            f"{price_data['Cost']:.2f}"
+        ]
+        for col_idx, value in enumerate(row_data):
+            cell = table.cell(row_idx, col_idx)
+            cell.text = value
             paragraph = cell.text_frame.paragraphs[0]
-            paragraph.font.size = Pt(8)  # Keep original size
-            paragraph.font.bold = False  # Remove bold formatting
+            paragraph.font.size = Pt(8)
             paragraph.alignment = PP_ALIGN.CENTER
-            # Set cell margins to prevent auto-scaling
-            cell.margin_left = cell.margin_right = cell.margin_top = cell.margin_bottom = Inches(0.03)
-            # Disable text autofit
-            cell.text_frame.auto_size = MSO_AUTO_SIZE.NONE
-            # Set vertical alignment to middle
+            cell.text_frame.auto_size = False
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-        
-        # Data Rows
-        for row_idx, price_data in enumerate(pricing_data, start=1):
-            # Format and add data
-            row_data = [
-                str(price_data['Quantity']['From']),
-                f"{price_data['Price']:.2f}",
-                f"{price_data['Cost']:.2f}"
-            ]
-            
-            for col_idx, value in enumerate(row_data):
-                cell = table.cell(row_idx, col_idx)
-                cell.text = value
-                # Ensure consistent text properties
-                paragraph = cell.text_frame.paragraphs[0]
-                paragraph.font.size = Pt(7)  # Keep original size
-                paragraph.alignment = PP_ALIGN.CENTER
-                # Set cell margins to prevent auto-scaling
-                cell.margin_left = cell.margin_right = cell.margin_top = cell.margin_bottom = Inches(0.03)
-                # Disable text autofit
-                cell.text_frame.auto_size = MSO_AUTO_SIZE.NONE
-                # Set vertical alignment to middle
-                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-    
+
     # Product Link (moved up slightly)
     product_id = product_data.get("Id", "")
     product_link = f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={product_id}&autoLaunchVS=0&tab=TopSellerlist"

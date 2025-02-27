@@ -194,6 +194,16 @@ class GraphPowerPointHandler:
             try:
                 prs = Presentation(BytesIO(file_content))
                 
+                # Store default font sizes from the template/theme
+                default_font_sizes = {}
+                if prs.slides:
+                    for shape in prs.slides[0].shapes:
+                        if hasattr(shape, 'text_frame'):
+                            for paragraph in shape.text_frame.paragraphs:
+                                for run in paragraph.runs:
+                                    if run.font.size:
+                                        default_font_sizes[shape.name] = run.font.size
+                
                 # Add products to slides
                 max_products_per_slide = 4
                 positions = [(Inches(0.5) + Inches(i * 3.3), Inches(1.5)) for i in range(max_products_per_slide)]
@@ -281,6 +291,7 @@ class GraphPowerPointHandler:
 def main():
     # Initialize handler
     handler = GraphPowerPointHandler()
+    print(handler.auth.access_token)
     
     # Ensure authentication
     if not handler.ensure_authenticated():

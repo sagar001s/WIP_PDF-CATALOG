@@ -251,6 +251,34 @@ class GraphAuthenticator:
 
         return shared_folders
 
+    def get_token_from_code(self, auth_code):
+        """
+        Get token from authorization code
+        """
+        try:
+            result = self.app.acquire_token_by_authorization_code(
+                auth_code,
+                scopes=self.scopes,
+                redirect_uri=self.redirect_uri
+            )
+            
+            if 'access_token' in result:
+                # Save token for future use
+                self.save_token(result)
+                return True
+            return False
+            
+        except Exception as e:
+            print(f"Error acquiring token: {str(e)}")
+            return False
+
+    def save_token(self, token_response):
+        """
+        Save token to cache file
+        """
+        with open('token_cache.json', 'w') as f:
+            json.dump(token_response, f)
+
 def main():
     # Load credentials from environment variables
     load_dotenv()
@@ -259,7 +287,7 @@ def main():
     auth = GraphAuthenticator()
 
     # Authenticate
-    if not auth.authenticate():
+    if not auth.authenticate(force_refresh=True):
         print("Authentication failed")
         exit(1)
 

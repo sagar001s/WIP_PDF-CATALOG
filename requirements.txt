@@ -14,4 +14,8 @@ Pillow==10.2.0
 # Optional Development Tools
 bandit==1.7.7
 pylint==3.0.3
-black==24.2.0 
+black==24.2.0
+
+# Flask and related packages
+Flask==2.3.3
+Werkzeug==2.3.7 

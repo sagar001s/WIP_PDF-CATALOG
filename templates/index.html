@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Y-Not PowerPoint Generator</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="https://commonmedia.asicentral.com/8300000/8303692/y-not_favicon.ico">
+    <style>
+        :root {
+            --primary-color: #0066CC;     /* Y-Not blue */
+            --secondary-color: #FF6B00;   /* Y-Not orange */
+            --text-color: #333333;
+            --background-light: #F5F5F5;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: var(--text-color);
+        }
+        
+        /* Navigation bar styles */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .navbar-logo {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .navbar a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar a.active {
+            color: var(--primary-color);
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"], 
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, 
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+
+        .main-content {
+            margin-top: 80px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .flash {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .success {
+            background-color: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #2e7d32;
+        }
+
+        .error {
+            background-color: #ffebee;
+            border: 1px solid #ffcdd2;
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="navbar-container">
+            <img src="{{ url_for('static', filename='images/y-not-logo.png') }}" alt="Y-Not Logo" class="navbar-logo">
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="active">Home</a>
+                <a href="#">Products</a>
+                <a href="#">Templates</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>PowerPoint Generator</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form action="{{ url_for('generate_presentation') }}" method="post">
+            <div class="form-group">
+                <label for="shared_link">SharePoint Shared Link:</label>
+                <input type="url" id="shared_link" name="shared_link" required 
+                       placeholder="https://company.sharepoint.com/sites/...">
+            </div>
+            
+            <div class="form-group">
+                <label for="presentation_title">Presentation Title:</label>
+                <input type="text" id="presentation_title" name="presentation_title" required 
+                       placeholder="Enter presentation title">
+            </div>
+            
+            <div class="form-group">
+                <label for="product_urls">Product URLs:</label>
+                <textarea id="product_urls" name="product_urls" rows="5" required 
+                          placeholder="Paste product URLs here, one per line"
+                          style="width: 100%; padding: 8px;"></textarea>
+            </div>
+            
+            <button type="submit">Generate Presentation</button>
+        </form>
+    </div>
+</body>
+</html> 
