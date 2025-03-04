@@ -19,3 +19,4 @@ black==24.2.0
 # Flask and related packages
 Flask==2.3.3
 Werkzeug==2.3.7 
+gunicorn==23.0.0
