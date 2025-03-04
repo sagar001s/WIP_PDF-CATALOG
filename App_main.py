@@ -33,8 +33,8 @@ def login():
         return render_template('login.html', auth_url=auth_url)
     return redirect(url_for('index'))
 
-@app.route('/callback')
-def callback():
+@app.route('/auth')
+def auth():
     code = request.args.get('code')
     if code:
         if auth.get_token_from_code(code):
