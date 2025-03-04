@@ -10,7 +10,7 @@ app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.secret_key = os.urandom(24)  # For session management
 
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
+auth = GraphAuthenticator(redirect_uri="https://power-automate.onrender.com/auth")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
