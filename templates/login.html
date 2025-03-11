@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6 text-center">
-        <h2 class="mb-4">Login with Microsoft</h2>
-        <a href="{{ auth_url }}" class="btn btn-primary">
-            Sign in with Microsoft
-        </a>
-    </div>
+<div class="login-page">
+  <div class="login-container">
+    <h2>Login with Microsoft</h2>
+    <a href="{{ auth_url }}" class="btn-microsoft">Sign in with Microsoft</a>
+  </div>
 </div>
-{% endblock %} 
+{% endblock %}

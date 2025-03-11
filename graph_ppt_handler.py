@@ -279,7 +279,6 @@ class GraphPowerPointHandler:
                 )
                 response.raise_for_status()
             
-            print(f"File successfully uploaded back to shared location")
             return True
             
         except requests.exceptions.RequestException as e:
@@ -287,6 +286,46 @@ class GraphPowerPointHandler:
             if hasattr(e.response, 'text'):
                 print(f"Response details: {e.response.text}")
             return False
+    
+    def upload_file_to_onedrive(self, local_file_path: str, folder_link: str) -> bool:
+        """Upload a file to OneDrive using the Graph API."""
+        if not self.ensure_authenticated():
+            return False
+            
+        try:
+            encoded_url = self.encode_sharing_url(folder_link)
+            # Get the drive item info for the folder
+            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
+            response = requests.get(share_api_url, headers=self.auth.headers)
+            response.raise_for_status()
+            drive_item = response.json()
+            
+            # Get item ID and drive ID
+            item_id = drive_item.get('id')
+            drive_id = drive_item.get('parentReference', {}).get('driveId')
+            
+            if not drive_id or not item_id:
+                print("Could not determine drive ID or item ID")
+                return False
+            
+            # Upload content to the specified folder
+            upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}:/{os.path.basename(local_file_path)}:/content"
+            
+            with open(local_file_path, 'rb') as file_content:
+                response = requests.put(
+                    upload_url,
+                    headers=self.auth.headers,
+                    data=file_content
+                )
+                response.raise_for_status()
+            return True
+            
+        except requests.exceptions.RequestException as e:
+            print(f"Error uploading file: {str(e)}")
+            if hasattr(e.response, 'text'):
+                print(f"Response details: {e.response.text}")
+            return False
+    
 
 def main():
     # Initialize handler

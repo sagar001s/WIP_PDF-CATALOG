@@ -1,16 +1,19 @@
-import time
-from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory
+import json
+from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory,jsonify,current_app
 from Main_app import extract_product_ids
 from oauth_login import GraphAuthenticator
 from graph_ppt_handler import GraphPowerPointHandler
 import os
 from functools import wraps
+import threading
+from scrapper_3 import run_scraper, SCRAPE_STATUS
+from flask_cors import CORS
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.secret_key = os.urandom(24)  # For session management
-
+CORS(app)
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="https://power-automate.onrender.com/callback")
+auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
@@ -104,5 +107,56 @@ def favicon():
 def static_files(filename):
     return send_from_directory('static', filename)
 
+scrape_thread = None  # We'll store the background thread here
+
+@app.route('/sync', methods=['POST'])
+def start_sync():
+    global scrape_thread
+    # Check if there's a job already running
+    if scrape_thread and scrape_thread.is_alive():
+        return jsonify({
+            "status": "error",
+            "message": "Scrape already in progress."
+        }), 400
+
+    # Reset status to idle before we begin
+    SCRAPE_STATUS["status"] = "idle"
+    SCRAPE_STATUS["progress"] = 0
+    SCRAPE_STATUS["total"] = 0
+    SCRAPE_STATUS["message"] = ""
+
+    # Start the scraping in a background thread
+    scrape_thread = threading.Thread(target=run_scraper)
+    scrape_thread.start()
+
+    return jsonify({
+        "status": "started", 
+        "message": "Scraping started in background."
+    }), 200
+
+@app.route('/sync-status', methods=['GET'])
+def get_sync_status():
+    # Return the status from SCRAPE_STATUS
+    return jsonify({
+        "status": SCRAPE_STATUS["status"],
+        "progress": SCRAPE_STATUS["progress"],
+        "total": SCRAPE_STATUS["total"],
+        "message": SCRAPE_STATUS["message"]
+    }), 200
+
+# Register the products blueprint
+@app.route('/products', methods=['GET'])
+@login_required
+def show_products():
+    filter = request.args.get('filter')  # Get the filter from query parameters
+    file_path = os.path.join(current_app.root_path, "static", "images", "combined_products.json")
+    
+    with open(file_path) as f:
+        products_data = json.load(f)
+
+    return render_template('products.html', products=products_data, filter=filter)
+
+# Register the blueprint only once
+
 if __name__ == '__main__':
-    app.run(debug=False, port=5000) 
+    app.run(debug=True, port=5000) 

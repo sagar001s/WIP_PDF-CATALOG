@@ -1,0 +1,51 @@
+    <!-- templates/products/product_gallery.html -->
+{% extends "index.html" %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <div class="container" >
+        <div class="sidebar">
+            <h2>Store Filters</h2> 
+            <button id="show-all-button">Show All Products</button> <!-- Added button here -->
+            <a href="#" class="{{ 'active' if filter == 'y-not-premiumbrands' else '' }}">Premium Collection</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-apparel-accessories-jewelry' else '' }}">Drinkware & Accessories</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-bags' else '' }}">Bags</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-gift-sets' else '' }}">Gift Sets & Kits</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-apparels' else '' }}">Apparels</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-stationary' else '' }}">Stationary, Photo Related & Technology Accessories</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-wellness' else '' }}">Wellness, Safety, Sports & Games</a>    
+            <a href="#" class="{{ 'active' if filter == 'y-not-outdoor' else '' }}">Outdoor, Travel Related & Auto Accessories</a>
+            <a href="#" class="{{ 'active' if filter == 'eco_friendly' else '' }}">Eco-Friendly</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-houseware' else '' }}">Houseware, Kitchenware & Food Gifts</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-branded' else '' }}">Branded Accessories, Collectibles, Recognition Awards & Trophies</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-seasonal' else '' }}">Seasonal</a>
+            <a href="#" class="{{ 'active' if filter == 'y-not-create-your-own-kit' else '' }}">Create Your Own Kit</a>
+        </div>
+        <div class="gallery">
+            <div class="header">
+                <h1>Product Gallery</h1>
+                  <!-- Added product count display -->
+                <span id="product-count">Total: 0</span>
+                   
+                <input type="text" class="search-bar" placeholder="Search products...">
+                <!-- Sync button --><div>
+                    <span id="sync-button-container">
+                <button id="sync-button">Sync</button>
+                
+                <!-- Progress status text and bar -->
+                        <p id="sync-status-text"></p>
+                <div id="progress-container">
+                  <div id="sync-progress-bar"></div>
+                </div>
+                
+                        <p id="last-synced">Last synced: Never</p>
+                
+            </span>
+                </div>
+            </div>
+            
+            <div class="product-grid" id="product-container"></div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

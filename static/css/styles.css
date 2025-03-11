@@ -1,0 +1,307 @@
+/* RESET / BASE */
+* {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+  }
+  
+  /* HEADER */
+  .header {
+    position: fixed;
+    top: 60px;
+    left: 300px;
+    width: calc(100% - 300px);
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    box-sizing: border-box;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 1.5em;
+  }
+  
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;        /* pinned on large screens */
+    top: 60px;              /* below the header (height = 60px) */
+    left: 0;
+    width: 300px;           /* sidebar width */
+    height: calc(100vh - 60px);  /* fill rest of viewport */
+    overflow-y: auto;
+    background: #007bff;
+    color: #fff;
+    padding: 15px;
+  }
+  .sidebar h2 {
+    margin-top: 0;
+  }
+  .sidebar a {
+    display: block;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    margin-bottom: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+  }
+  .sidebar a:hover {
+    background: #fff;
+    color: #007bff;
+  }
+  /* Add this to your CSS file */
+.sidebar a.active {
+  background: #fff;
+    color: #007bff; /* Change text color for better visibility */
+}
+  /* MAIN CONTAINER (for gallery, etc.) */
+  .container {
+    /* leave space for pinned header */
+    padding-top: 150px!important;  
+    /* push content right to accommodate sidebar */
+    margin-left: 300px; 
+    padding: 20px;
+  }
+  
+  /* PRODUCT GALLERY */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  .product-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+  .product-card p {
+    font-size: 16px;
+    color: #007bff;
+    font-weight: bold;
+  }
+  .product-card button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .product-card button:hover {
+    background: #0056b3;
+  }
+  .product-card .product-checkbox {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+  
+  /* MEDIA QUERY FOR SMALLER SCREENS */
+  @media (max-width: 768px) {
+    /* HEADER: keep pinned if you like, or reduce padding */
+    .header {
+      height: 50px;
+      padding: 0 10px;
+    }
+  
+    /* SIDEBAR: unpin it, go full-width on top */
+    .sidebar {
+      position: static;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      top: 0;
+      margin-bottom: 20px; /* spacing below the sidebar */
+    }
+  
+    /* CONTAINER: remove left margin */
+    .container {
+      margin-left: 0;
+      padding-top: 50px; /* adjust for smaller header height */
+    }
+  
+    /* PRODUCT GRID: slightly smaller min-width */
+    .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+  }
+  
+  /* EXTRAS (buttons, modals, etc.) */
+  /* Show All Button */
+  #show-all-button {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    width: 100%;
+    cursor: pointer;
+  }
+  #show-all-button:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Modal styling, etc. */
+  .selected-products {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.selected-product-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.selected-product-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+  .modal {
+    display: none; 
+    position: fixed;
+    z-index: 999; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 40%; 
+    border-radius: 10px;
+    box-shadow: 10px 10px 10px rgba(0,0,0,0.3);
+  }
+  .close-modal {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  /* ...and so on for your copy-urls-button, etc. */
+  
+#copy-urls-button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#copy-urls-button:hover {
+    background-color: #0056b3;
+}
+.selected-product-item {
+  position: relative; 
+  padding: 10px 0; /* Optional, spacing between items */
+}
+
+/* The remove icon (“X”) */
+.remove-selected {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 20px;
+  color: red;        /* Or any color you like */
+  cursor: pointer;
+  opacity: 0;        /* Hidden by default */
+  transition: opacity 0.3s ease;
+}
+
+/* Show “X” only when hovering */
+.selected-product-item:hover .remove-selected {
+  opacity: 1;
+}
+/* SYNC PROGRESS UI */
+#progress-container {
+    width: 50%;
+    height: 20px;
+    background-color: #f3f3f3;
+    border-radius: 5px;
+    border: 2px solid #007bff;
+    margin: 20px 0;
+    overflow: hidden;
+    display: none;
+}
+#sync-progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #007bff;
+    transition: width 0.5s ease;
+}
+#sync-button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#sync-button:hover {
+    background-color: #218838;
+}
+#sync-status-text {
+  margin: 10px 5px;
+  padding: 10px 5px;
+  font-size: 12px;
+  color: #444;
+}
+
+#last-synced {
+  margin: 10px 5px;
+  padding: 10px 5px;
+  font-size: 12px;
+  color: #444;
+}
+#sync-button-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
