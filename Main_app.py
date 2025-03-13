@@ -79,7 +79,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     details_text += f"Material: {truncate_attributes(attributes.get('Materials', {}).get('Values', []))}\n"
     details_text += f"Color: {truncate_attributes(attributes.get('Colors', {}).get('Values', []))}"
     
-    details_box = slide.shapes.add_textbox(left, top + Inches(3.2), Inches(2.5), Inches(1.5))
+    details_box = slide.shapes.add_textbox(left, top + Inches(3.2), Inches(2.5), Inches(1.2))
     details_frame = details_box.text_frame
     details_frame.word_wrap = True
     details_frame.text = details_text.strip()
@@ -94,7 +94,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
         return
 
     rows, cols = len(pricing_data) + 1, 3
-    table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.8), Inches(2.5), Inches(1.2))
+    table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.3), Inches(2.5), Inches(1.2))
     table = table_shape.table
 
     # Apply custom table styling
@@ -131,13 +131,13 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     # Product Link (moved up slightly)
     product_id = product_data.get("Id", "")
     product_link = f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={product_id}&autoLaunchVS=0&tab=TopSellerlist"
-    link_box = slide.shapes.add_textbox(left, top + Inches(6.0), Inches(2.5), Inches(0.4))  # Moved up from 6.2
+    link_box = slide.shapes.add_textbox(left, top + Inches(5.8),Inches(2.5), Inches(0.4))  # Moved up from 6.2
     link_frame = link_box.text_frame
     link_frame.word_wrap = True
     link_run = link_frame.paragraphs[0].add_run()
-    link_run.text = "Click here to view product"
+    link_run.text = f"{product_link}"
     link_run.hyperlink.address = product_link
-    link_frame.paragraphs[0].font.size = Pt(8)
+    link_frame.paragraphs[0].font.size = Pt(6)
 
 def create_presentation(product_ids, output_path, sharepoint_url=None, existing_prs=None):
     """Creates a PowerPoint presentation and fills it with product data from the API.

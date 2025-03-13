@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 async function loadProducts() {
   try {
-    const response = await fetch('/static/images/combined_products.json'); 
+    const response = await fetch('/products?format=json'); 
       // or an API endpoint that returns JSON
     const data = await response.json();
     products = Object.values(data);

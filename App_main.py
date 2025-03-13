@@ -89,6 +89,7 @@ def generate_presentation():
     except Exception as e:
         flash(f'Error generating presentation: {str(e)}', 'error')
         return redirect(url_for('index'))
+    
 
 @app.route('/logout')
 def logout():
@@ -148,13 +149,21 @@ def get_sync_status():
 @app.route('/products', methods=['GET'])
 @login_required
 def show_products():
-    filter = request.args.get('filter')  # Get the filter from query parameters
-    file_path = os.path.join(current_app.root_path, "static", "images", "combined_products.json")
-    
-    with open(file_path) as f:
+    """
+    If ?format=json is present in the query string, return raw JSON data.
+    Otherwise, render the template as before.
+    """
+    file_path = os.path.join(current_app.root_path, "Test", "all_products.json")
+    with open(file_path, encoding='utf-8') as f:
         products_data = json.load(f)
 
-    return render_template('products.html', products=products_data, filter=filter)
+    # Check if the user wants JSON (e.g., /products?format=json)
+    if request.args.get('format') == 'json':
+        return jsonify(products_data)  # <--- Return JSON directly
+
+    # Otherwise, do the normal HTML template render
+    return render_template('products.html', products=products_data)
+
 
 # Register the blueprint only once
 

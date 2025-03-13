@@ -338,6 +338,7 @@ def main():
         return
     
     try:
+        
         # Get sharing URL
         print("\nEnter the sharing URL for the PowerPoint file:")
         sharing_url = input("Sharing URL: ")
@@ -359,6 +360,7 @@ def main():
         slide_title = input("\nEnter a title for the new slides (leave empty for no title): ")
         
         # Append slides directly to the shared presentation
+       
         if handler.append_product_data_to_ppt(sharing_url, product_ids, slide_title):
             print("Successfully updated the shared presentation")
         else:

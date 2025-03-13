@@ -269,7 +269,7 @@ def run_scraper():
 
         # Save all product details to JSON
         current_time = datetime.now().strftime("%H%M")
-        OUTPUT_FILE = f"Test/all_products_{current_time}.json"
+        OUTPUT_FILE = f"Test/all_products.json"
         os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
         save_to_json(all_product_details, OUTPUT_FILE)
         logger.info(f"Saved to {OUTPUT_FILE}")
