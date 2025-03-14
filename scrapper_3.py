@@ -11,6 +11,10 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from webdriver_manager.chrome import ChromeDriverManager
 
+# Import your MSAL-based authenticator + PPT handler
+from oauth_login import GraphAuthenticator
+from graph_ppt_handler import GraphPowerPointHandler
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
@@ -44,6 +48,19 @@ category_url_mapping = {
     "Seasonal": "y-not-seasonal",
     "Create Your Own Kit": "y-not-createyourownkit"
 }
+
+##############################################################################
+# 1. Create a global GraphAuthenticator + GraphPowerPointHandler
+#    that loads the same token_cache.json used by App_main.py.
+##############################################################################
+# Ensure authentication loads from token_cache.json
+# Ensure authentication loads from token_cache.json
+auth = GraphAuthenticator()
+if not auth.ensure_valid_token():
+    logger.info("Authentication failed.Run App_Main.py to authenticate")
+    exit(1)
+
+ppt_handler = GraphPowerPointHandler(auth)
 
 def get_category_name(url):
     """Map URL to category name based on the slug found in the URL."""
@@ -99,7 +116,6 @@ def extract_product_details(page_source, category, site_product_details):
         )
 
         if product_id_tag and name_tag and price_tag and image_tag:
-            # raw "value" from input
             raw_id = product_id_tag.get("value")
             product_name = name_tag.text.strip() if name_tag else "Unknown"
             product_price = price_tag.text.strip() if price_tag else "N/A"
@@ -110,44 +126,39 @@ def extract_product_details(page_source, category, site_product_details):
                 image_tag.get("data-fail")
             ]
 
-            if product_image_url:
-                # Build the product URL as you normally do
-                product_url = (
-                    "https://espweb.asicentral.com/Default.aspx?appCode=WESP"
-                    "&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults"
-                    "&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic"
-                    f"&PCUrl=1&productID={raw_id}&autoLaunchVS=0&tab=TopSellerlist"
-                )
+            # Filter out None values
+            product_image_url = [x for x in product_image_url if x]
 
-                # Convert that to a universal ID (the numeric portion after productID=)
-                universal_id = extract_universal_id(product_url)
+            product_url = (
+                "https://espweb.asicentral.com/Default.aspx?appCode=WESP"
+                "&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults"
+                "&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic"
+                f"&PCUrl=1&productID={raw_id}&autoLaunchVS=0&tab=TopSellerlist"
+            )
 
-                # If product doesn't exist for this site yet, add it
-                if universal_id not in site_product_details:
-                    site_product_details[universal_id] = {
-                        "image_url": [x for x in product_image_url if x],
-                        "name": product_name,
-                        "price": product_price,
-                        "stores": [category],
-                        "URL": product_url
-                    }
-                else:
-                    # If it does exist, update store info and possibly name/price
-                    existing_product = site_product_details[universal_id]
-                    if existing_product["name"] != product_name:
-                        existing_product["name"] = product_name
-                    if existing_product["price"] != product_price:
-                        existing_product["price"] = product_price
-                    # Merge categories
-                    if category not in existing_product["stores"]:
-                        existing_product["stores"].append(category)
-                    # Merge images
-                    for img in product_image_url:
-                        if img and img not in existing_product["image_url"]:
-                            existing_product["image_url"].append(img)
-                    # Also ensure URL is present
-                    if existing_product.get("URL") != product_url:
-                        existing_product["URL"] = product_url
+            universal_id = extract_universal_id(product_url)
+
+            if universal_id not in site_product_details:
+                site_product_details[universal_id] = {
+                    "image_url": product_image_url,
+                    "name": product_name,
+                    "price": product_price,
+                    "stores": [category],
+                    "URL": product_url
+                }
+            else:
+                existing_product = site_product_details[universal_id]
+                if existing_product["name"] != product_name:
+                    existing_product["name"] = product_name
+                if existing_product["price"] != product_price:
+                    existing_product["price"] = product_price
+                if category not in existing_product["stores"]:
+                    existing_product["stores"].append(category)
+                for img in product_image_url:
+                    if img and img not in existing_product["image_url"]:
+                        existing_product["image_url"].append(img)
+                if existing_product.get("URL") != product_url:
+                    existing_product["URL"] = product_url
 
 def read_urls():
     """
@@ -155,8 +166,19 @@ def read_urls():
     Each URL leads to a distinct category site.
     """
     data = '''
-https://y-not-apparel-accessories-jewelry.logoshop.com/ProductResults/?SearchTerms=Patagonia+Women%27s+Better+Sweater+1%2f4-Zip&referrerPage=Home&refPgId=531639733&referrerModule=QKSCHB
-https://y-not-premiumbrands.logoshop.com/ProductResults/?SearchTerms=Patagonia+Women%27s+Better+Sweater+1%2f4-Zip&referrerPage=ProductResults&refPgId=531642003&referrerModule=QKSCHB
+https://y-not-premiumbrands.logoshop.com/ProductResults/
+https://y-not-drinkware.logoshop.com/ProductResults/
+https://y-not-bags.logoshop.com/ProductResults/
+https://y-not-giftsets.logoshop.com/ProductResults/
+https://y-not-apparel-accessories-jewelry.logoshop.com/ProductResults/
+https://y-not-stationary-photo-tech.logoshop.com/ProductResults/
+https://y-not-wellness-sports-games.logoshop.com/ProductResults/
+https://y-not-outdoor-travel-auto.logoshop.com/ProductResults/
+https://y-not-eco-friendly.logoshop.com/ProductResults/
+https://y-not-houseware-kitchenware.logoshop.com/ProductResults/
+https://y-not-brandedaccessories-collectibles-awards.logoshop.com/ProductResults/
+https://y-not-seasonal.logoshop.com/ProductResults/
+https://y-not-createyourownkit.logoshop.com/ProductResults/
 '''
     urls = [line.strip() for line in data.split('\n') if line.strip()]
     return urls
@@ -177,7 +199,6 @@ def scrape_single_site(url, driver):
         logger.info(f"Scraping page {page_number} of category '{category}'")
         page_source = driver.page_source
         
-        # Extract product details into 'site_product_details'
         extract_product_details(page_source, category, site_product_details)
 
         # Check if there's a next page
@@ -199,39 +220,30 @@ def scrape_single_site(url, driver):
 def merge_into_global_dict(site_dict, global_dict):
     """
     Merge all items from 'site_dict' into the 'global_dict'.
-    If the product ID already exists in 'global_dict', 
-    update stores (categories), name, and price as needed.
     """
     for prod_id, details in site_dict.items():
         if prod_id not in global_dict:
-            # new product, add it directly
             global_dict[prod_id] = details
         else:
-            # product ID already in global dict: update
             existing = global_dict[prod_id]
-            # Merge categories
             for cat in details["stores"]:
                 if cat not in existing["stores"]:
                     existing["stores"].append(cat)
-            # If name changed, update
             if existing["name"] != details["name"]:
                 existing["name"] = details["name"]
-            # If price changed, update
             if existing["price"] != details["price"]:
                 existing["price"] = details["price"]
-            # Also unify image URLs
             if "image_url" in details:
                 for img_url in details["image_url"]:
                     if img_url and img_url not in existing["image_url"]:
                         existing["image_url"].append(img_url)
-            # Also ensure URL is present (last one might override the first)
             if "URL" in details and existing.get("URL") != details["URL"]:
                 existing["URL"] = details["URL"]
 
 def run_scraper():
     """
-    Main scraping logic in a function so we can call it from a background thread.
-    Updates SCRAPE_STATUS as it goes.
+    Main scraping logic in a function so we can call it from a background thread
+    or directly. Reuses global 'auth' and 'ppt_handler' to use the same token cache.
     """
     global SCRAPE_STATUS, all_product_details
     SCRAPE_STATUS["status"] = "running"
@@ -240,6 +252,9 @@ def run_scraper():
 
     driver = setup_driver()
     try:
+        # Attempt to ensure we have valid Graph auth. This will load from token_cache.json
+
+
         urls = read_urls()
         SCRAPE_STATUS["total"] = len(urls)
         logger.info(f"Found {len(urls)} URLs to process.")
@@ -268,11 +283,25 @@ def run_scraper():
         SCRAPE_STATUS["status"] = "done"
 
         # Save all product details to JSON
-        current_time = datetime.now().strftime("%H%M")
-        OUTPUT_FILE = f"Test/all_products.json"
-        os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+        os.makedirs("Test", exist_ok=True)
+        OUTPUT_FILE = "Test/all_products.json"
         save_to_json(all_product_details, OUTPUT_FILE)
         logger.info(f"Saved to {OUTPUT_FILE}")
+
+        # Create a timestamped backup
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M")
+        backup_file = f"Test/all_products_{timestamp}.json"
+        save_to_json(all_product_details, backup_file)
+        logger.info(f"Saved backup file: {backup_file}")
+
+        # If ONEDRIVE_BACKUP_FOLDER is set, upload to OneDrive
+        onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
+        if onedrive_folder_link:
+            success = ppt_handler.upload_file_to_onedrive(backup_file, onedrive_folder_link)
+            if success:
+                logger.info(f"Uploaded {backup_file} to OneDrive")
+            else:
+                logger.warning("Failed to upload backup file to OneDrive")
 
     except Exception as e:
         logger.error(f"Error in run_scraper: {str(e)}")
