@@ -399,3 +399,50 @@ async function checkSyncStatus() {
     }
   }
 }
+// Inside the modal
+const selectedModal = document.getElementById('selected-modal');
+const selectedContainer = document.getElementById('selected-products');
+
+// Add a "Go to Main Page" button
+const goToMainPageBtn = document.createElement('button');
+goToMainPageBtn.innerText = "Go to Main Page with URLs";
+goToMainPageBtn.id = "go-to-main";
+goToMainPageBtn.style.marginTop = "10px";
+goToMainPageBtn.style.background = "#007bff";
+goToMainPageBtn.style.color = "white";
+goToMainPageBtn.style.padding = "10px 15px";
+goToMainPageBtn.style.border = "none";
+goToMainPageBtn.style.borderRadius = "5px";
+goToMainPageBtn.style.cursor = "pointer";
+goToMainPageBtn.style.display = "block";
+goToMainPageBtn.style.width = "100%";
+
+// Append the button to the modal
+selectedModal.querySelector('.modal-content').appendChild(goToMainPageBtn);
+
+// Handle the redirect on button click
+goToMainPageBtn.addEventListener('click', () => {
+    const checkedBoxes = document.querySelectorAll('.product-checkbox:checked');
+
+    if (!checkedBoxes.length) {
+        alert("No products selected!");
+        return;
+    }
+
+    // Collect product URLs
+    const selectedUrls = Array.from(checkedBoxes).map(box => box.getAttribute('data-url'));
+
+    // Redirect to main page with form data
+    const form = document.createElement('form');
+    form.method = "POST";
+    form.action = "/"; // Main page route
+    form.style.display = "none";
+
+    const inputField = document.createElement('textarea');
+    inputField.name = "product_urls";
+    inputField.value = selectedUrls.join("\n"); // Each URL on a new line
+    form.appendChild(inputField);
+
+    document.body.appendChild(form);
+    form.submit();
+});

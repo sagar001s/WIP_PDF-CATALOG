@@ -32,10 +32,12 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 @login_required
 def index():
-    return render_template('index.html')
+    product_urls = request.form.get("product_urls", "").strip()  # Get product URLs if sent via POST
+    return render_template('index.html', product_urls=product_urls)
+
 
 @app.route('/login')
 def login():
