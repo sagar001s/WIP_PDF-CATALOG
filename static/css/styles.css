@@ -304,4 +304,157 @@
     justify-content: space-between;
     padding: 10px;
 }
+/* ===============================
+   HISTORY MODAL STYLING
+================================== */
+
+/* Ensure the modal itself is centered and well-styled */
+#historyModal .modal-content {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  transition: transform 0.3s ease-in-out !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* --------------------------
+   MODAL HEADER (TITLE + CLOSE BUTTON)
+---------------------------- */
+#historyModal .modal-header {
+  background: #007bff !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 15px 20px !important;
+  border-bottom: none !important;
+}
+
+/* Bootstrap close button inside modal */
+#historyModal .btn-close {
+  filter: invert(1) !important; /* Make close button white */
+  opacity: 0.8 !important;
+  font-size: 16px !important;
+  transition: opacity 0.2s ease-in-out !important;
+  position: relative;
+  left: 170px;
+
+}
+
+/* Close button hover effect */
+#historyModal .btn-close:hover {
+  opacity: 1 !important;
+}
+
+/* --------------------------
+   MODAL BODY (DROPDOWN + PREVIEW)
+---------------------------- */
+#historyModal .modal-body {
+  padding: 20px !important;
+  background-color: #f9f9f9 !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+/* Flex container for the dropdown and button (single row) */
+#historyModal .d-flex {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: start !important;
+  margin: 15px;
+}
+
+/* Dropdown select field */
+#historyModal #versionSelect {
+  border: 2px solid #007bff !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  width: auto !important;
+  min-width: 150px !important;
+}
+
+/* Preview button (inline with dropdown) */
+#historyModal #previewVersionBtn {
+  background-color: #17a2b8 !important;
+  border-color: #17a2b8 !important;
+  color: white !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease-in-out !important;
+
+}
+
+/* Hover effect for the preview button */
+#historyModal #previewVersionBtn:hover {
+  background-color: #138496 !important;
+  transform: scale(1.05) !important;
+}
+
+/* --------------------------
+   PREVIEW CONTAINER (STYLED BOX)
+---------------------------- */
+#historyModal #versionPreview {
+  background-color: #f8f9fa !important;
+  border: 1px solid #ddd !important;
+  min-height: 120px !important;
+  border-radius: 8px !important;
+  padding: 15px !important;
+  font-size: 14px !important;
+  color: #666 !important;
+}
+
+/* Center text in preview when empty */
+#historyModal #versionPreview p {
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+/* --------------------------
+   "VIEW FULL PAGE" / "ROLLBACK" BUTTON
+---------------------------- */
+#historyModal #gotoVersionBtn {
+  background-color: #007bff !important;
+  border-color: #007bff !important;
+  color: white !important;
+  padding: 10px 16px !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+/* Hover effect for "Rollback" button */
+#historyModal #gotoVersionBtn:hover {
+  background-color: #0056b3 !important;
+  transform: scale(1.05) !important;
+}
+
+/* --------------------------
+   MODAL FOOTER (HIDE IT)
+---------------------------- */
+#historyModal .modal-footer {
+  display: none !important; /* No need for a separate footer */
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================== */
+@media (max-width: 768px) {
+  #historyModal .modal-dialog {
+    max-width: 95% !important; /* Make modal responsive */
+  }
+
+  #historyModal .d-flex {
+    flex-direction: column !important; /* Stack elements on small screens */
+    align-items: stretch !important;
+  }
+
+  #historyModal #versionSelect {
+    width: 100% !important; /* Make dropdown full-width on mobile */
+  }
+
+  #historyModal #previewVersionBtn {
+    width: 100% !important; /* Make button full-width on mobile */
+  }
+}
 

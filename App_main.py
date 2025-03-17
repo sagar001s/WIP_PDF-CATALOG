@@ -14,7 +14,7 @@ from scrapper_3 import SCRAPE_STATUS, run_scraper
 
 # NEW imports for the “deleted products” feature
 from check_deleted_products import check_products_in_files
-from fetch_deleted_products import fetch_deleted_products,save_deleted_products_to_file
+from fetch_deleted_products import fetch_deleted_products, save_deleted_products_to_file
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.secret_key = os.urandom(24)  # For session management
@@ -98,10 +98,6 @@ def generate_presentation():
         flash(f'Error generating presentation: {str(e)}', 'error')
         return redirect(url_for('index'))
     
-    
-
-
-
 @app.route('/logout')
 def logout():
     session.clear()
@@ -181,6 +177,7 @@ def show_products():
     # If the requested file doesn't exist, fall back to all_products.json
     if not os.path.exists(file_path):
         file_path = os.path.join(current_app.root_path, "Test", "all_products.json")
+        version=None
 
     with open(file_path, encoding='utf-8') as f:
         products_data = json.load(f)
@@ -190,7 +187,7 @@ def show_products():
         return jsonify(products_data)
     
     # Otherwise, render the template
-    return render_template('products.html', products=products_data)
+    return render_template('products.html', products=products_data,version=version)
 
 # NEW: Route to list all available product history
 @app.route('/products/history', methods=['GET'])
@@ -198,8 +195,8 @@ def show_products():
 def products_history():
     """
     Lists all timestamped all_products_YYYYMMDD_HHMM.json files
-    so users can pick which version to view. Could return JSON
-    or render a small HTML page with links. 
+    so users can pick which version to view.
+    Returns a JSON response with {"history_files": [...]}
     """
     directory = os.path.join(current_app.root_path, "Test")
     files = os.listdir(directory)
@@ -209,11 +206,29 @@ def products_history():
         if f.startswith("all_products_") and f.endswith(".json") and f != "all_products.json":
             history_files.append(f)
 
-    # Return a simple JSON list
     return jsonify({"history_files": history_files})
 
-# NEW: Route to show and back up "deleted products"
+# NEW: Route to load a specific history file for preview or full load
+@app.route('/products/load-history', methods=['GET'])
+@login_required
+def load_history_file():
+    file_name = request.args.get('file')
+    if not file_name:
+        return jsonify({"error": "File name is required"}), 400
 
+    directory = os.path.join(current_app.root_path, "Test")
+    file_path = os.path.join(directory, file_name)
+
+    if not os.path.exists(file_path):
+        return jsonify({"error": "File not found"}), 404
+
+    with open(file_path, encoding='utf-8') as fp:
+        data = json.load(fp)
+
+    # Return full data as JSON
+    return jsonify(data)
+
+# NEW: Route to show and back up "deleted products"
 @app.route('/deleted_products', methods=['GET'])
 @login_required
 def show_deleted_products():
@@ -250,18 +265,15 @@ def show_deleted_products():
     # Extract deleted product IDs
     deleted_ids = {str(item['Id']) for item in deleted_data}
 
-    # Load full product details
- 
-
     # Compare deleted IDs with existing products
     directory_to_check = os.path.join(current_app.root_path, "Test")
     report = check_products_in_files(directory_to_check, deleted_ids)
 
     def load_data(file_name):
-        file_path = os.path.join(current_app.root_path,"Test",file_name)
-        with open(file_path,"r") as f:
+        file_path = os.path.join(current_app.root_path, "Test", file_name)
+        with open(file_path, "r") as f:
             product_data = json.load(f)
-            return  product_data
+            return product_data
 
     # Build the structured response (filename as key, product details as values)
     final_deleted_data = {}
@@ -270,7 +282,7 @@ def show_deleted_products():
             final_deleted_data[filename] = []
             all_products = load_data(filename)
             for did in deleted_in_file:
-                product_details = all_products.get(str(did), None)  # Ensure we get full product details
+                product_details = all_products.get(str(did), None)
                 if product_details:
                     final_deleted_data[filename].append(product_details)
                 else:
@@ -284,7 +296,6 @@ def show_deleted_products():
                         "URL": "Not Available"
                     })
 
-    # Ensure a response is always returned
     if not final_deleted_data:
         return jsonify({"message": "No deleted products were found in the given timeframe"}), 200
 
@@ -304,7 +315,5 @@ def show_deleted_products():
     # Return the structured JSON response
     return jsonify(final_deleted_data), 200
 
-    # 5) Return JSON of the final deleted products    return jsonify({"deleted_products": final_deleted_data})
-
 if __name__ == '__main__':
-    app.run(debug=False, port=5000)
+    app.run(debug=True, port=5000)
