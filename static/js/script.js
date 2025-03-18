@@ -192,6 +192,8 @@ modal.innerHTML = `
     <h3>Selected Products</h3>
     <div id="selected-products"></div>
     <button id="copy-urls-button">Copy URLs</button>
+    <button id="go-to-main">Go to Main Page with URLs</button>
+
   </div>
 `;
 document.body.appendChild(modal);
@@ -246,18 +248,26 @@ document.querySelector(".close-modal").addEventListener("click", () => {
 // ==================
 document.addEventListener('DOMContentLoaded', () => {
   const copyButton = document.getElementById('copy-urls-button');
+
   copyButton.addEventListener('click', async () => {
     // All checked checkboxes
-    const checkedBoxes = document.querySelectorAll('.product-checkbox:checked');
+    const selectedUrls=[]
+    const checkedBoxes = Array.from(selectedProductsSet);
     if (!checkedBoxes.length) {
       alert("No products selected!");
       return;
-    }
-
+    } 
+  
+  // Build modal items by finding each product by name in `products`
+   checkedBoxes.forEach(productName => {
+    const productObj = products.find(p => p.name === productName);
+   selectedUrls.push(productObj.URL);
+   
+    if (!productObj) return;})
+  
     // Extract the URLs
-    const selectedUrls = Array.from(checkedBoxes).map(box => box.getAttribute('data-url'));
-    const urlsToCopy = selectedUrls.join("\n");
-
+    
+  const urlsToCopy = selectedUrls.join("\n");
     // Copy to clipboard
     try {
       await navigator.clipboard.writeText(urlsToCopy);
@@ -268,7 +278,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+// Add a "Go to Main Page" button
+goToMainPageBtn =document.getElementById("go-to-main")
+goToMainPageBtn.style.marginTop = "10px";
+goToMainPageBtn.style.background = "#007bff";
+goToMainPageBtn.style.color = "white";
+goToMainPageBtn.style.padding = "10px 15px";
+goToMainPageBtn.style.border = "none";
+goToMainPageBtn.style.borderRadius = "5px";
+goToMainPageBtn.style.cursor = "pointer";
+goToMainPageBtn.style.display = "block";
+goToMainPageBtn.style.width = "40%";
 
+
+// Handle the redirect on button click
+document.addEventListener('DOMContentLoaded', () => {
+  goToMainPageBtn.addEventListener('click', async () => {
+    // All checked checkboxes
+    const selectedUrls=[]
+    const checkedBoxes = Array.from(selectedProductsSet);
+    if (!checkedBoxes.length) {
+      alert("No products selected!");
+      return;
+    } 
+  // Build modal items by finding each product by name in `products`
+   checkedBoxes.forEach(productName => {
+    
+    const productObj = products.find(p => p.name === productName);
+   selectedUrls.push(productObj.URL);
+   
+    if (!productObj) return;})
+  
+  const urlsToCopy = selectedUrls.join("\n");
+
+    // Redirect to main page with form data
+    const form = document.createElement('form');
+    form.method = "POST";
+    form.action = "/"; // Main page route
+    form.style.display = "none";
+    const inputField = document.createElement('textarea');
+    inputField.name = "product_urls";
+    inputField.value = urlsToCopy// Each URL on a new line
+    form.appendChild(inputField);
+
+    document.body.appendChild(form);
+    form.submit();
+});
+});
 // ==================
 // LOAD PRODUCTS FROM ENDPOINT
 // ==================
@@ -400,49 +456,4 @@ async function checkSyncStatus() {
   }
 }
 // Inside the modal
-const selectedModal = document.getElementById('selected-modal');
-const selectedContainer = document.getElementById('selected-products');
 
-// Add a "Go to Main Page" button
-const goToMainPageBtn = document.createElement('button');
-goToMainPageBtn.innerText = "Go to Main Page with URLs";
-goToMainPageBtn.id = "go-to-main";
-goToMainPageBtn.style.marginTop = "10px";
-goToMainPageBtn.style.background = "#007bff";
-goToMainPageBtn.style.color = "white";
-goToMainPageBtn.style.padding = "10px 15px";
-goToMainPageBtn.style.border = "none";
-goToMainPageBtn.style.borderRadius = "5px";
-goToMainPageBtn.style.cursor = "pointer";
-goToMainPageBtn.style.display = "block";
-goToMainPageBtn.style.width = "100%";
-
-// Append the button to the modal
-selectedModal.querySelector('.modal-content').appendChild(goToMainPageBtn);
-
-// Handle the redirect on button click
-goToMainPageBtn.addEventListener('click', () => {
-    const checkedBoxes = document.querySelectorAll('.product-checkbox:checked');
-
-    if (!checkedBoxes.length) {
-        alert("No products selected!");
-        return;
-    }
-
-    // Collect product URLs
-    const selectedUrls = Array.from(checkedBoxes).map(box => box.getAttribute('data-url'));
-
-    // Redirect to main page with form data
-    const form = document.createElement('form');
-    form.method = "POST";
-    form.action = "/"; // Main page route
-    form.style.display = "none";
-
-    const inputField = document.createElement('textarea');
-    inputField.name = "product_urls";
-    inputField.value = selectedUrls.join("\n"); // Each URL on a new line
-    form.appendChild(inputField);
-
-    document.body.appendChild(form);
-    form.submit();
-});
