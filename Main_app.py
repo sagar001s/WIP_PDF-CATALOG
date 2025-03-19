@@ -90,43 +90,75 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     
     # Pricing Table
     pricing_data = product_data.get("Prices", []) or product_data.get("Variants", [{}])[0].get("Prices", [])
-    if not pricing_data:
-        return
+    if not pricing_data[0]["IsQUR"]:
+        rows, cols = len(pricing_data) + 1, 3
+        table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.3), Inches(2.5), Inches(1.2))
+        table = table_shape.table
 
-    rows, cols = len(pricing_data) + 1, 3
-    table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.3), Inches(2.5), Inches(1.2))
-    table = table_shape.table
+        # Apply custom table styling
+        create_custom_table_style(table_shape)
 
-    # Apply custom table styling
-    create_custom_table_style(table_shape)
-
-    # Header row
-    headers = ["Quantity", "Price", "Cost"]
-    for col_idx, header in enumerate(headers):
-        cell = table.cell(0, col_idx)
-        cell.text = header
-        paragraph = cell.text_frame.paragraphs[0]
-        paragraph.font.size = Pt(8)
-        paragraph.font.bold = True
-        paragraph.alignment = PP_ALIGN.CENTER
-        cell.text_frame.auto_size = False
-        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-
-    # Data rows
-    for row_idx, price_data in enumerate(pricing_data, start=1):
-        row_data = [
-            str(price_data['Quantity']['From']),
-            f"{price_data['Price']:.2f}",
-            f"{price_data['Cost']:.2f}"
-        ]
-        for col_idx, value in enumerate(row_data):
-            cell = table.cell(row_idx, col_idx)
-            cell.text = value
+        # Header row
+        headers = ["Quantity", "Price", "Cost"]
+        for col_idx, header in enumerate(headers):
+            cell = table.cell(0, col_idx)
+            cell.text = header
             paragraph = cell.text_frame.paragraphs[0]
             paragraph.font.size = Pt(8)
+            paragraph.font.bold = True
             paragraph.alignment = PP_ALIGN.CENTER
             cell.text_frame.auto_size = False
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+        # Data rows
+        for row_idx, price_data in enumerate(pricing_data, start=1):
+            row_data = [
+                str(price_data['Quantity']['From']),
+                f"{price_data['Price']:.2f}",
+                f"{price_data['Cost']:.2f}"
+            ]
+            for col_idx, value in enumerate(row_data):
+                cell = table.cell(row_idx, col_idx)
+                cell.text = value
+                paragraph = cell.text_frame.paragraphs[0]
+                paragraph.font.size = Pt(8)
+                paragraph.alignment = PP_ALIGN.CENTER
+                cell.text_frame.auto_size = False
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+    else: 
+        rows, cols = len(pricing_data) + 1, 1
+        table_shape = slide.shapes.add_table(rows, cols, left, top + Inches(4.3), Inches(2.5), Inches(1.2))
+        table = table_shape.table
+
+        # Apply custom table styling
+        create_custom_table_style(table_shape)
+
+        # Header row
+        headers = ["Quantity"]
+        for col_idx, header in enumerate(headers):
+            cell = table.cell(0, col_idx)
+            cell.text = header
+            paragraph = cell.text_frame.paragraphs[0]
+            paragraph.font.size = Pt(8)
+            paragraph.font.bold = True
+            paragraph.alignment = PP_ALIGN.CENTER
+            cell.text_frame.auto_size = False
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+        # Data rows
+        for row_idx, price_data in enumerate(pricing_data, start=1):
+            row_data = [
+                str(price_data['Quantity']['From']),
+
+            ]
+            for col_idx, value in enumerate(row_data):
+                cell = table.cell(row_idx, col_idx)
+                cell.text = value
+                paragraph = cell.text_frame.paragraphs[0]
+                paragraph.font.size = Pt(8)
+                paragraph.alignment = PP_ALIGN.CENTER
+                cell.text_frame.auto_size = False
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
 
     # Product Link (moved up slightly)
     product_id = product_data.get("Id", "")
