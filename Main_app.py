@@ -169,7 +169,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     link_run = link_frame.paragraphs[0].add_run()
     link_run.text = f"{product_link}"
     link_run.hyperlink.address = product_link
-    link_frame.paragraphs[0].font.size = Pt(6)
+    link_frame.paragraphs[0].font.size = Pt(5)
 
 def create_presentation(product_ids, output_path, sharepoint_url=None, existing_prs=None):
     """Creates a PowerPoint presentation and fills it with product data from the API.
