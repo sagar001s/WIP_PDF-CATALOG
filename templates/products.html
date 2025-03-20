@@ -179,7 +179,7 @@ versionSelect.appendChild(opt);
   // 2️⃣ Fetch and Preview Selected Version
   previewVersionBtn.addEventListener('click', async () => {
     const version = versionSelect.value;
-    let url = version ? `/products?version=${version}&format=json` : '/products?format=json';
+    let url = version ? `/products/load-history?file=all_products_${version}.json` : '/products?format=json';
 
     try {
       const resp = await fetch(url);

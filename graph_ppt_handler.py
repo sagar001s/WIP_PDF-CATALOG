@@ -325,6 +325,120 @@ class GraphPowerPointHandler:
             if hasattr(e.response, 'text'):
                 print(f"Response details: {e.response.text}")
             return False
+    def List_files_in_onedrive(self, folder_link: str) -> list:
+        """ List filenames from a OneDrive shared folder sorted by modification date (oldest to newest). """
+        
+        if not self.ensure_authenticated():
+            print("Authentication failed.")
+            return []
+
+        try:
+            encoded_url = self.encode_sharing_url(folder_link)
+
+            # Get the folder's drive item info
+            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
+            response = requests.get(share_api_url, headers=self.auth.headers)
+            response.raise_for_status()
+            drive_item = response.json()
+
+            # Extract drive ID and folder ID
+            item_id = drive_item.get('id')
+            drive_id = drive_item.get('parentReference', {}).get('driveId')
+
+            if not drive_id or not item_id:
+                print("Could not determine drive ID or item ID.")
+                return []
+
+            # API request to get all files inside the folder, sorted by last modified date
+            files_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/children?$orderby=lastModifiedDateTime asc"
+            response = requests.get(files_url, headers=self.auth.headers)
+            response.raise_for_status()
+            files_data = response.json()
+
+            # Extract and return filenames in sorted order
+            files_list = [
+                {
+                    "name": file["name"], 
+                    "modified_time": file["lastModifiedDateTime"]
+                } 
+                for file in files_data.get("value", [])
+            ]
+
+            if not files_list:
+                print("No files found in the folder.")
+                return []
+
+            # Sort files by modified time (oldest to newest)
+            files_list.sort(key=lambda x: x["modified_time"])
+
+            # Return only filenames in order
+            return [file["name"] for file in files_list]
+
+        except requests.exceptions.RequestException as e:
+            print(f"Error fetching folder contents: {str(e)}")
+            return []
+    def get_file_content_from_onedrive(self, folder_link: str, file_name: str) -> dict:
+        """
+        Retrieve JSON data from a file stored in a OneDrive shared folder.
+        Args:
+            folder_link (str): The shared OneDrive folder link.
+            file_name (str): The name of the file to fetch.
+        Returns:
+            dict: JSON data parsed from the file content or None if an error occurs.
+        """
+
+        if not self.ensure_authenticated():
+            print("Authentication failed.")
+            return None
+
+        try:
+            # Encode the folder link for Microsoft Graph API
+            encoded_url = self.encode_sharing_url(folder_link)
+
+            # Step 1: Get folder metadata (drive ID & folder ID)
+            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
+            response = requests.get(share_api_url, headers=self.auth.headers)
+            response.raise_for_status()
+            drive_item = response.json()
+
+            # Extract drive ID and folder ID
+            folder_id = drive_item.get('id')
+            drive_id = drive_item.get('parentReference', {}).get('driveId')
+
+            if not drive_id or not folder_id:
+                print("Could not determine drive ID or folder ID.")
+                return None
+
+            # Step 2: Find the file inside the folder
+            files_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{folder_id}/children"
+            response = requests.get(files_url, headers=self.auth.headers)
+            response.raise_for_status()
+            files_data = response.json()
+
+            file_id = None
+            for file in files_data.get("value", []):
+                if file["name"] == file_name:
+                    file_id = file["id"]
+                    break
+
+            if not file_id:
+                print(f"File '{file_name}' not found in the folder.")
+                return None
+
+            # Step 3: Fetch file content
+            content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{file_id}/content"
+            response = requests.get(content_url, headers=self.auth.headers)
+            response.raise_for_status()
+
+            # Step 4: Parse and return JSON
+            return response.json()
+
+        except requests.exceptions.RequestException as e:
+            print(f"Error fetching file content: {str(e)}")
+            return None
+
+
+
     
 
 def main():
@@ -360,7 +474,7 @@ def main():
         slide_title = input("\nEnter a title for the new slides (leave empty for no title): ")
         
         # Append slides directly to the shared presentation
-       
+ 
         if handler.append_product_data_to_ppt(sharing_url, product_ids, slide_title):
             print("Successfully updated the shared presentation")
         else:

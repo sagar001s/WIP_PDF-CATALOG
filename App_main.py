@@ -62,23 +62,22 @@ def callback():
 @login_required
 def generate_presentation():
     try:
-        shared_link = request.form.get('shared_link')
-        presentation_title = request.form.get('presentation_title')
+        shared_link = request.form.get('shared_link', '').strip()
+        presentation_title = request.form.get('presentation_title', '').strip()
         product_urls = request.form.get('product_urls', '').strip()
-        
         if not shared_link or not presentation_title or not product_urls:
-            flash('Please provide shared link, title and product URLs', 'error')
-            return redirect(url_for('index'))
+            flash('Please provide shared link, title, and product URLs', 'error')
+            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
         
         if not ppt_handler.ensure_authenticated():
             flash('Authentication failed!', 'error')
-            return redirect(url_for('login'))
+            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
             
         # Extract product IDs from URLs
         product_ids = extract_product_ids(product_urls)
         if not product_ids:
             flash('No valid product IDs found in URLs', 'error')
-            return redirect(url_for('index'))
+            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
             
         # Append product data to the shared presentation
         try:
@@ -88,17 +87,19 @@ def generate_presentation():
                 slide_title=presentation_title
             ):
                 flash('Presentation updated successfully!', 'success')
+                return redirect(url_for('index'))  # Only redirect on success
             else:
                 flash('Failed to update presentation', 'error')
+                return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
         except Exception as e:
             print(f"Error in presentation generation: {str(e)}")
             flash('Error while updating presentation', 'error')
-            
-        return redirect(url_for('index'))
+            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
         
     except Exception as e:
         flash(f'Error generating presentation: {str(e)}', 'error')
-        return redirect(url_for('index'))
+        return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
+
     
 @app.route('/logout')
 def logout():
@@ -200,13 +201,9 @@ def products_history():
     so users can pick which version to view.
     Returns a JSON response with {"history_files": [...]}
     """
-    directory = os.path.join(current_app.root_path, "Test")
-    files = os.listdir(directory)
+    onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
     # Grab files that match the pattern all_products_YYYYmmdd_HHMM.json
-    history_files = []
-    for f in files:
-        if f.startswith("all_products_") and f.endswith(".json") and f != "all_products.json":
-            history_files.append(f)
+    history_files = ppt_handler.List_files_in_onedrive(onedrive_folder_link)
 
     return jsonify({"history_files": history_files})
 
@@ -215,20 +212,16 @@ def products_history():
 @login_required
 def load_history_file():
     file_name = request.args.get('file')
-    if not file_name:
-        return jsonify({"error": "File name is required"}), 400
+    onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
 
-    directory = os.path.join(current_app.root_path, "Test")
-    file_path = os.path.join(directory, file_name)
-
-    if not os.path.exists(file_path):
-        return jsonify({"error": "File not found"}), 404
-
-    with open(file_path, encoding='utf-8') as fp:
-        data = json.load(fp)
+    data = ppt_handler.get_file_content_from_onedrive(onedrive_folder_link,file_name)
 
     # Return full data as JSON
     return jsonify(data)
+@app.route('/catalogs')
+@login_required
+def catalogs():
+    return render_template('catalogs.html')
 
 # NEW: Route to show and back up "deleted products"
 @app.route('/deleted_products', methods=['GET'])

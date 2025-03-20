@@ -204,6 +204,7 @@
       <div class="nav-links">
         <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">Home</a>
         <a href="{{ url_for('show_products') }}" class="{{ 'active' if request.endpoint == 'show_products' else '' }}">Products</a>
+        <a href="{{ url_for('catalogs') }}" class="{{ 'active' if request.endpoint == 'catalogs' else '' }}">Catalogs</a>
         <a href="{{ url_for('logout') }}" class="{{ 'active' if request.endpoint == 'logout' else '' }}">Logout</a>
       </div>
     </div>
