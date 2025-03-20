@@ -21,7 +21,7 @@ app.secret_key = os.urandom(24)  # For session management
 CORS(app)
 
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
+auth = GraphAuthenticator(redirect_uri="https://power-automate.onrender.com/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
