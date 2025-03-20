@@ -163,7 +163,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
     # Product Link (moved up slightly)
     product_id = product_data.get("Id", "")
     product_link = f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={product_id}&autoLaunchVS=0&tab=TopSellerlist"
-    link_box = slide.shapes.add_textbox(left, top + Inches(5.8), Inches(2.5), Inches(0.4))  # Moved up from 6.2
+    link_box = slide.shapes.add_textbox(left, top + Inches(5.8),Inches(2.5), Inches(0.4))  # Moved up from 6.2
     link_frame = link_box.text_frame
     link_frame.word_wrap = True
     link_run = link_frame.paragraphs[0].add_run()

@@ -1,35 +1,229 @@
+<!-- templates/base.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PowerPoint Generator Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Y-Not PowerPoint Generator</title>
+
+  <!-- (Optional) Favicon references -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+  <link rel="shortcut icon" type="image/x-icon" href="https://commonmedia.asicentral.com/8300000/8303692/y-not_favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+
+
+  <!-- Example inline styles (or move to a separate CSS file) -->
+  <style>
+    /* ---------------------------
+       Color variables & base setup
+       --------------------------- */
+    :root {
+      --primary-color: #0066CC;     /* Y-Not blue */
+      --secondary-color: #FF6B00;   /* Y-Not orange */
+      --text-color: #333333;
+      --background-light: #F5F5F5;
+      --white: #FFFFFF;
+    }
+  
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      margin: 0 auto;
+      color: var(--text-color);
+    }
+  
+    /* ---------------------------
+       Navbar styles
+       --------------------------- */
+    .navbar {
+      background-color: var(--white);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      left: 0;
+      z-index: 1000;
+    }
+    .navbar-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      /* Removed max-width so it can go full width if desired */
+    }
+    .navbar-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+    .navbar a {
+      color: var(--text-color);
+      text-decoration: none;
+      padding: 10px 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .navbar a:hover {
+      color: var(--primary-color);
+    }
+    .navbar a.active {
+      color: var(--primary-color);
+    }
+  
+    /* ---------------------------
+       Main content area
+       --------------------------- */
+    .main-content {
+      margin-top: 20px;  /* So content isn't under fixed navbar */
+      margin-left: auto;
+      margin-right: auto;
+      padding: 40px ;
+      background: var(--white);
+      border-radius: 8px;
+     
+    }
+  
+    /* ---------------------------
+       Form-related styles
+       --------------------------- */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    input[type="text"], 
+    input[type="url"],
+    textarea {
+      width: 97%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    input:focus, 
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    button {
+      background-color: var(--primary-color);
+      color: var(--white);
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+      display: block;
+      margin: 0 auto;
+    }
+    button:hover {
+      background-color: #0052a3;
+    }
+  
+    /* ---------------------------
+       Flash messages
+       --------------------------- */
+    .flash {
+      padding: 10px;
+      max-width: 800px;
+      margin: 30px auto;
+      border-radius: 6px;
+    }
+    .success {
+      background-color: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+    }
+    .error {
+      background-color: #ffebee;
+      border: 1px solid #ffcdd2;
+      color: #c62828;
+    }
+  
+    /* ===========================
+       Login page-specific styling
+       =========================== */
+    /* If you want a fully centered login box, 
+       you can use something like: */
+    .login-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px); /* 80px offset for navbar */
+      margin-top: 80px; /* So it's below the navbar */
+    }
+    .login-container {
+        position:relative;
+        top: -150px;
+    
+
+      background: var(--white);
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 400px; /* or whatever width you prefer */
+    }
+    .login-container h2 {
+        font-size: 2em;
+      margin-bottom: 20px;
+    }
+    /* Example for a "Sign in with Microsoft" link as a button: */
+    .login-container .btn-microsoft {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: var(--primary-color);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    .login-container .btn-microsoft:hover {
+      background-color: #0052a3;
+    }
+  </style>
+  
+  
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="{{ url_for('index') }}">PPT Generator</a>
-            {% if session.authenticated %}
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
-            </div>
-            {% endif %}
-        </div>
-    </nav>
-
-    <div class="container mt-4">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }}">{{ message }}</div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-        
-        {% block content %}{% endblock %}
+  <!-- UNIVERSAL NAV BAR FOR ALL PAGES -->
+  <div class="navbar">
+    <div class="navbar-container">
+      <img src="{{ url_for('static', filename='images/y-not-logo.png') }}" alt="Y-Not Logo" class="navbar-logo">
+      <div class="nav-links">
+        <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">Home</a>
+        <a href="{{ url_for('show_products') }}" class="{{ 'active' if request.endpoint == 'show_products' else '' }}">Products</a>
+        <a href="{{ url_for('catalogs') }}" class="{{ 'active' if request.endpoint == 'catalogs' else '' }}">Catalogs</a>
+        <a href="{{ url_for('logout') }}" class="{{ 'active' if request.endpoint == 'logout' else '' }}">Logout</a>
+      </div>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- FLASH MESSAGES, ETC. -->
+  <div class="main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Optionally, Bootstrap JS or any scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-</html> 
+</html>

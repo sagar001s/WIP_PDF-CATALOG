@@ -128,7 +128,7 @@ class GraphAuthenticator:
 
     def ensure_valid_token(self) -> bool:
         """Ensure we have a valid token, refresh if necessary."""
-        print(f"Checking token validity. Token exists: {bool(self.access_token)}")  # Debug print
+        #print(f"Checking token validity. Token exists: {bool(self.access_token)}")  # Debug print
         if not self.access_token or self.is_token_expired():
             print("Token is missing or expired, attempting refresh...")  # Debug print
             if not self.refresh_token():

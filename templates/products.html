@@ -1,0 +1,226 @@
+<!-- templates/products/product_gallery.html -->
+{% extends "index.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
+<div class="container">
+    <div class="sidebar">
+        <h2>Store Filters</h2>
+        <button id="show-all-button">Show All Products</button> <!-- Existing button -->
+        <a href="#" class="{{ 'active' if filter == 'y-not-premiumbrands' else '' }}">Premium Collection</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-apparel-accessories-jewelry' else '' }}">Drinkware & Accessories</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-bags' else '' }}">Bags</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-gift-sets' else '' }}">Gift Sets & Kits</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-apparels' else '' }}">Apparels</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-stationary' else '' }}">Stationary, Photo Related & Technology Accessories</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-wellness' else '' }}">Wellness, Safety, Sports & Games</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-outdoor' else '' }}">Outdoor, Travel Related & Auto Accessories</a>
+        <a href="#" class="{{ 'active' if filter == 'eco_friendly' else '' }}">Eco-Friendly</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-houseware' else '' }}">Houseware, Kitchenware & Food Gifts</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-branded' else '' }}">Branded Accessories, Collectibles, Recognition Awards & Trophies</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-seasonal' else '' }}">Seasonal</a>
+        <a href="#" class="{{ 'active' if filter == 'y-not-create-your-own-kit' else '' }}">Create Your Own Kit</a>
+    </div>
+
+    <div class="gallery">
+        <div class="header">
+            <h1>Product Gallery</h1>
+            <!-- Existing product count display -->
+            <span id="product-count">Total: 0</span>
+
+            <input type="text" class="search-bar" placeholder="Search products...">
+            <div>
+                <span id="sync-button-container">
+                    <button id="sync-button">Sync</button>
+
+                    <!-- Progress status text and bar -->
+                    <p id="sync-status-text"></p>
+                    <div id="progress-container">
+                        <div id="sync-progress-bar"></div>
+                    </div>
+                    <p id="last-synced">Last synced: Never</p>
+                </span>
+            </div>
+
+            <!-- NEW ICON BUTTON FOR HISTORY -->
+            <!-- Uses Font Awesome 'fa-history' icon, with a tooltip "View History" -->
+            <button id="viewHistoryBtn" class="btn btn-secondary" style="margin-left: 15px;" title="View History">
+                <i class="fa fa-history"></i>
+            </button>
+        </div>
+
+        <div class="product-grid" id="product-container"></div>
+    </div>
+</div>
+
+<!-- HISTORY MODAL (Bootstrap 5) -->
+<div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content border-0 shadow-lg">
+
+      <!-- Modal Header with Title & 'X' Close Button -->
+<!-- In the modal header, rely on the class, not inline -->
+<div class="modal-header">
+  <h3 class="modal-title" id="historyModalLabel">Product History</h3>
+  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close">x</button>
+</div>
+
+
+      <!-- Modal Body -->
+      <div class="modal-body" style="padding: 20px;">
+        
+        <!-- Row with SELECT + PREVIEW in one line -->
+        <div class="d-flex align-items-center mb-3 gap-2">
+          <!-- Resized select (inline styling or .w-auto class) -->
+          <select id="versionSelect" class="form-select w-auto" style="min-width: 120px; border: 2px solid #007bff;">
+            <!-- Dynamically populated -->
+          </select>
+
+          <!-- Preview button on the same line -->
+          <button id="previewVersionBtn" class="btn btn-info btn-sm px-3 py-2" style="border-radius: 8px; font-weight: 600;">
+            Preview
+          </button>
+        </div>
+
+        <!-- Preview container -->
+        <div id="versionPreview" class="bg-light border rounded mb-3 p-3" style="min-height: 100px;">
+          <p class="text-muted text-center m-0">Product preview will appear here...</p>
+        </div>
+
+        <hr class="my-4" />
+
+        <!-- "View Full Page" button centered -->
+        <div class="text-center">
+          <button id="gotoVersionBtn" class="btn btn-primary btn-sm px-4 py-2" style="border-radius: 8px; font-weight: 600;">
+            Rollback
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer: no separate Close button here -->
+      <div class="modal-footer justify-content-center border-top-0">
+        <!-- If you do NOT want any footer buttons at all, remove this entire div -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Existing script reference -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- NEW JavaScript logic for the History Modal -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const viewHistoryBtn     = document.getElementById('viewHistoryBtn');
+  const versionSelect      = document.getElementById('versionSelect');
+  const previewVersionBtn  = document.getElementById('previewVersionBtn');
+  const versionPreview     = document.getElementById('versionPreview');
+  const gotoVersionBtn     = document.getElementById('gotoVersionBtn');
+
+  // Initialize Bootstrap 5 Modal
+  const historyModalElem = document.getElementById('historyModal');
+  let historyModal = new bootstrap.Modal(historyModalElem);
+
+  // 1️⃣ Fetch and Load History Files into Select Dropdown
+  viewHistoryBtn.addEventListener('click', async () => {
+    try {
+      const response = await fetch('/products/history');
+      if (!response.ok) {
+        alert(' Error loading history files');
+        return;
+      }
+
+      const data = await response.json();
+      const historyFiles = data.history_files || [];
+
+      // Clear old options
+      versionSelect.innerHTML = '';
+
+      // Default Option (Current Version)
+      const currentOption = document.createElement('option');
+      currentOption.value = ''; 
+      currentOption.textContent = 'Current Version';
+      versionSelect.appendChild(currentOption);
+
+      // Add Versioned Files
+      historyFiles.forEach(fileName => {
+        
+        const rawVersion = fileName.replace('all_products_', '').replace('.json', '');
+
+// Extract date and time
+const year = rawVersion.substring(0, 4);
+const month = rawVersion.substring(4, 6);
+const day = rawVersion.substring(6, 8);
+const hour = rawVersion.substring(9, 11);
+const minute = rawVersion.substring(11, 13);
+
+// Convert to desired format: "23:13, 13-03-25"
+const formattedVersion = `${day}-${month}-${year.slice(2)}, ${hour}:${minute}`;
+
+const opt = document.createElement('option');
+opt.value = rawVersion; // Keep raw value
+opt.textContent = formattedVersion; // Display formatted date
+versionSelect.appendChild(opt);
+
+      });
+
+      // Show the modal
+      historyModal.show();
+    } catch (err) {
+      alert('Error fetching history: ' + err);
+    }
+  });
+
+  // 2️⃣ Fetch and Preview Selected Version
+  previewVersionBtn.addEventListener('click', async () => {
+    const version = versionSelect.value;
+    let url = version ? `/products/load-history?file=all_products_${version}.json` : '/products?format=json';
+
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) {
+        versionPreview.innerHTML = `<p class="text-danger">Error: ${resp.statusText}</p>`;
+        return;
+      }
+      const productsData = await resp.json();
+
+      // Show only 5 products for a quick preview
+      const productEntries = Object.entries(productsData);
+      const previewCount = Math.min(5, productEntries.length);
+
+      let html = `<p class="text-muted">Showing ${previewCount} of ${productEntries.length} products:</p>`;
+      html += '<ul class="list-group">';
+      for (let i = 0; i < previewCount; i++) {
+        const [prodId, prodInfo] = productEntries[i];
+        html += `<li class="list-group-item"><strong>ID:</strong> ${prodId}, <strong>Name:</strong> ${prodInfo.name}</li>`;
+      }
+      html += '</ul>';
+
+      versionPreview.innerHTML = html;
+    } catch (error) {
+      versionPreview.innerHTML = `<p class="text-danger">Error: ${error}</p>`;
+    }
+  });
+
+  // 3️⃣ Navigate to Full Version
+  gotoVersionBtn.addEventListener('click', () => {
+    const version = versionSelect.value;
+    const url = new URL(window.location.origin + "/products");
+
+    if (version) {
+        url.searchParams.set('version', version);
+    }
+
+    window.location.href = url.toString();
+});
+
+
+});
+
+</script>
+{% endblock %}

@@ -50,7 +50,10 @@ test*.py
 Marketing Calendar - Women's Day.pptx
 
 # Ignore the fetch_deleted_products script
-fetch_deleted_products.py
+
 
 # Ignore the deleted products JSON file
 deleted_products_since_02-01-2025.json
+
+deleted_products*.json
+all_products*.json
