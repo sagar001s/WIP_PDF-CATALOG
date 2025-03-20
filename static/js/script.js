@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 syncButton.addEventListener('click', async () => {
   // Start new scraping job
   try {
-    const response = await fetch('http://127.0.0.1:5000/sync', {
+    const response = await fetch('https://power-automate.onrender.com/sync', {
       method: 'POST'
     });
     const result = await response.json();
@@ -393,7 +393,7 @@ syncButton.addEventListener('click', async () => {
 
 async function checkSyncStatus() {
   try {
-    const response = await fetch('http://127.0.0.1:5000/sync-status');
+    const response = await fetch('https://power-automate.onrender.com/sync-status');
     const data = await response.json();
 
     if (!response.ok) {
