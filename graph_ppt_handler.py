@@ -10,6 +10,7 @@ from io import BytesIO
 from dotenv import load_dotenv
 import time
 from requests.exceptions import HTTPError
+import traceback
 
 class GraphPowerPointHandler:
     def __init__(self, auth: GraphAuthenticator = None):
@@ -240,6 +241,7 @@ class GraphPowerPointHandler:
                 
             except Exception as e:
                 print(f"Error processing presentation: {str(e)}")
+                traceback.print_exc()
                 return False
             
         except Exception as e:
