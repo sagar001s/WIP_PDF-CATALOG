@@ -10,8 +10,15 @@ from io import BytesIO
 from dotenv import load_dotenv
 import time
 from requests.exceptions import HTTPError
-import traceback
-
+from typing import Tuple, Optional
+import json
+def extract_error_message(response_text):
+    try:
+        error_data = json.loads(response_text)  # Convert string to dictionary
+        return error_data.get("error", {}).get("message", "Unknown error occurred")
+    except json.JSONDecodeError:
+        return "Unknown error occurred"
+        
 class GraphPowerPointHandler:
     def __init__(self, auth: GraphAuthenticator = None):
         """Initialize with GraphAuthenticator instance."""
@@ -64,28 +71,24 @@ class GraphPowerPointHandler:
             print(f"Error downloading file: {str(e)}")
             return None
     
-    def append_product_data_to_ppt(self, sharing_url: str, product_ids: list, slide_title: str = None) -> bool:
+
+    def append_product_data_to_ppt(self, sharing_url: str, product_ids: list, slide_title: str = None) -> Tuple[bool, Optional[str]]:
         """Append product data directly to a shared PowerPoint file."""
         max_retries = 3
         retry_delay = 2  # seconds
-        
+
         def refresh_auth():
-            """Refresh authentication and return True if successful"""
             try:
                 return self.auth.authenticate()
-            except Exception as e:
-                print(f"Authentication failed: {str(e)}")
+            except Exception:
                 return False
-        
-        # Initial authentication check
+
         if not self.ensure_authenticated():
-            print("Initial authentication failed")
-            return False
-        
+            return False, "Initial authentication failed"
+
         try:
             encoded_url = self.encode_sharing_url(sharing_url)
-            
-            # Get the drive item info with retry and auth refresh
+
             def get_drive_item():
                 for attempt in range(max_retries):
                     try:
@@ -95,28 +98,23 @@ class GraphPowerPointHandler:
                         return response.json()
                     except requests.exceptions.HTTPError as e:
                         if "InvalidAuthenticationToken" in str(e.response.text):
-                            print(f"Token expired on attempt {attempt + 1}, refreshing...")
                             if not refresh_auth():
                                 return None
                             continue
                         raise
                 return None
-            
+
             drive_item = get_drive_item()
             if not drive_item:
-                print("Failed to get drive item after retries")
-                return False
-            
-            # Get item ID and drive ID
+                return False, "Failed to get drive item after retries"
+
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
-            
+
             if not drive_id or not item_id:
-                print("Could not determine drive ID or item ID")
-                return False
-            
+                return False, "Could not determine drive ID or item ID"
+
             def get_fresh_etag():
-                """Get a fresh ETag for the file with auth refresh"""
                 for attempt in range(max_retries):
                     try:
                         content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}"
@@ -125,51 +123,46 @@ class GraphPowerPointHandler:
                         return response.json().get('eTag', '')
                     except requests.exceptions.HTTPError as e:
                         if "InvalidAuthenticationToken" in str(e.response.text):
-                            print(f"Token expired while getting ETag, refreshing...")
                             if not refresh_auth():
                                 return None
                             continue
                         raise
                 return None
-            
+
             def upload_with_retry(pptx_bytes, attempt=1):
-                """Try to upload the file with retry logic and auth refresh"""
                 try:
-                    # Get a fresh ETag before each upload attempt
                     etag = get_fresh_etag()
                     if not etag:
-                        print("Failed to get fresh ETag")
-                        return False
-                    
+                        return False, "Failed to get fresh ETag"
+
                     headers = self.auth.headers.copy()
                     headers.update({
                         "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
                         "If-Match": etag
                     })
-                    
+
                     upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
                     response = requests.put(upload_url, headers=headers, data=pptx_bytes)
                     response.raise_for_status()
-                    return True
-                    
+                    return True, None
+
                 except requests.exceptions.HTTPError as e:
                     if "InvalidAuthenticationToken" in str(e.response.text):
                         if refresh_auth():
                             return upload_with_retry(pptx_bytes, attempt)
-                        return False
-                        
+                        return False, "Authentication token expired and refresh failed"
+
                     if attempt < max_retries:
                         if "ETag" in str(e.response.text):
-                            print(f"ETag mismatch on attempt {attempt}, retrying in {retry_delay} seconds...")
                             time.sleep(retry_delay)
                             return upload_with_retry(pptx_bytes, attempt + 1)
                         elif "locked" in str(e.response.text).lower():
-                            print(f"File is locked on attempt {attempt}, retrying in {retry_delay} seconds...")
                             time.sleep(retry_delay)
                             return upload_with_retry(pptx_bytes, attempt + 1)
-                    raise
             
-            # Get the file content with auth refresh
+
+                    return False,  f"Upload failed: {extract_error_message(e.response.text)}"
+
             def get_file_content():
                 for attempt in range(max_retries):
                     try:
@@ -179,74 +172,51 @@ class GraphPowerPointHandler:
                         return response.content
                     except requests.exceptions.HTTPError as e:
                         if "InvalidAuthenticationToken" in str(e.response.text):
-                            print(f"Token expired while getting file content, refreshing...")
                             if not refresh_auth():
                                 return None
                             continue
                         raise
                 return None
-            
+
             file_content = get_file_content()
             if not file_content:
-                print("Failed to get file content")
-                return False
-            
-            # Process the presentation
-            try:
-                prs = Presentation(BytesIO(file_content))
-                
-                # Store default font sizes from the template/theme
-                default_font_sizes = {}
-                if prs.slides:
-                    for shape in prs.slides[0].shapes:
-                        if hasattr(shape, 'text_frame'):
-                            for paragraph in shape.text_frame.paragraphs:
-                                for run in paragraph.runs:
-                                    if run.font.size:
-                                        default_font_sizes[shape.name] = run.font.size
-                
-                # Add products to slides
-                max_products_per_slide = 4
-                positions = [(Inches(0.5) + Inches(i * 3.3), Inches(1.5)) for i in range(max_products_per_slide)]
-                
-                for idx, product_id in enumerate(product_ids):
-                    if idx % max_products_per_slide == 0:
-                        # Find the Title Only layout
-                        title_only_layout = None
-                        for layout in prs.slide_layouts:
-                            if layout.name == 'Title Only':
-                                title_only_layout = layout
-                                break
-                        
-                        if not title_only_layout:
-                            title_only_layout = prs.slide_layouts[5]
-                            print("Title Only layout not found, using fallback layout")
-                        
-                        slide = prs.slides.add_slide(title_only_layout)
-                        if slide_title and hasattr(slide, 'shapes') and hasattr(slide.shapes, 'title'):
-                            slide.shapes.title.text = slide_title
-                    
-                    product_data = fetch_product_data(product_id)
-                    if product_data:
-                        create_product_card(slide, product_data, *positions[idx % max_products_per_slide])
-                
-                # Save and upload with retry logic
-                pptx_bytes = BytesIO()
-                prs.save(pptx_bytes)
-                pptx_bytes.seek(0)
-                
-                if upload_with_retry(pptx_bytes):
-                    print("Successfully updated the presentation!")
-                    return True
-                
-            except Exception as e:
-                print(f"Error processing presentation: {str(e)}")
-                traceback.print_exc()
-                return False
-            
+                return False, "Failed to retrieve file content"
+
+            prs = Presentation(BytesIO(file_content))
+
+            default_font_sizes = {}
+            if prs.slides:
+                for shape in prs.slides[0].shapes:
+                    if hasattr(shape, 'text_frame'):
+                        for paragraph in shape.text_frame.paragraphs:
+                            for run in paragraph.runs:
+                                if run.font.size:
+                                    default_font_sizes[shape.name] = run.font.size
+
+            max_products_per_slide = 4
+            positions = [(Inches(0.5) + Inches(i * 3.3), Inches(1.5)) for i in range(max_products_per_slide)]
+
+            for idx, product_id in enumerate(product_ids):
+                if idx % max_products_per_slide == 0:
+                    title_only_layout = next((l for l in prs.slide_layouts if l.name == 'Title Only'), prs.slide_layouts[5])
+                    slide = prs.slides.add_slide(title_only_layout)
+                    if slide_title and hasattr(slide.shapes, 'title'):
+                        slide.shapes.title.text = slide_title
+
+                product_data = fetch_product_data(product_id)
+                if product_data:
+                    create_product_card(slide, product_data, *positions[idx % max_products_per_slide])
+
+            pptx_bytes = BytesIO()
+            prs.save(pptx_bytes)
+            pptx_bytes.seek(0)
+
+            return upload_with_retry(pptx_bytes)
+
         except Exception as e:
-            print(f"Error: {str(e)}")
-            return False
+            return False, f"Unhandled error: {str(e)}"
+
+
     
     def upload_file_to_shared_location(self, local_file_path: str, sharing_url: str) -> bool:
         """Upload a file back to the shared location."""
