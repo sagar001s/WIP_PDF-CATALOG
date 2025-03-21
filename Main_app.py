@@ -106,6 +106,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
             paragraph.font.size = Pt(8)
             paragraph.font.bold = True
             paragraph.alignment = PP_ALIGN.CENTER
+            cell.text_frame.auto_size = MSO_AUTO_SIZE.NONE
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
 
         # Data rows
@@ -126,7 +127,7 @@ def create_product_card(slide, product_data, left, top, table_style=None):
                 paragraph = cell.text_frame.paragraphs[0]
                 paragraph.font.size = Pt(8)
                 paragraph.alignment = PP_ALIGN.CENTER
-                cell.text_frame.auto_size = False
+                cell.text_frame.auto_size = MSO_AUTO_SIZE.NONE
                 cell.vertical_anchor = MSO_ANCHOR.MIDDLE
 
 
