@@ -8,7 +8,6 @@ import re
 from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN
 import xml.etree.ElementTree as ET
 from pptx.util import Pt
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
 import xml.etree.ElementTree as ET
 
