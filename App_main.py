@@ -57,45 +57,41 @@ def callback():
             return redirect(url_for('index'))
     flash('Authentication failed!', 'error')
     return redirect(url_for('login'))
-
 @app.route('/generate', methods=['POST'])
-@login_required
 def generate_presentation():
     try:
         shared_link = request.form.get('shared_link', '').strip()
         presentation_title = request.form.get('presentation_title', '').strip()
         product_urls = request.form.get('product_urls', '').strip()
+
         if not shared_link or not presentation_title or not product_urls:
             flash('Please provide shared link, title, and product URLs', 'error')
             return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-        
+
         if not ppt_handler.ensure_authenticated():
             flash('Authentication failed!', 'error')
             return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-            
-        # Extract product IDs from URLs
+
+        # Extract product IDs
         product_ids = extract_product_ids(product_urls)
         if not product_ids:
             flash('No valid product IDs found in URLs', 'error')
             return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-            
-        # Append product data to the shared presentation
-        try:
-            if ppt_handler.append_product_data_to_ppt(
-                sharing_url=shared_link,
-                product_ids=product_ids,
-                slide_title=presentation_title
-            ):
-                flash('Presentation updated successfully!', 'success')
-                return redirect(url_for('index'))  # Only redirect on success
-            else:
-                flash('Failed to update presentation', 'error')
-                return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-        except Exception as e:
-            print(f"Error in presentation generation: {str(e)}")
-            flash('Error while updating presentation', 'error')
+
+        # Generate presentation and handle result
+        success, error_msg = ppt_handler.append_product_data_to_ppt(
+            sharing_url=shared_link,
+            product_ids=product_ids,
+            slide_title=presentation_title
+        )
+
+        if success:
+            flash('Presentation updated successfully!', 'success')
+            return redirect(url_for('index'))
+        else:
+            flash(error_msg or 'Failed to update presentation', 'error')
             return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-        
+
     except Exception as e:
         flash(f'Error generating presentation: {str(e)}', 'error')
         return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
