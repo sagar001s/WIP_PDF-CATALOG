@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="main-content" style="max-width: 800px ;box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<div class="main-content" style="max-width: 800px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
     <h1>PowerPoint Generator</h1>
 
     <form action="{{ url_for('generate_presentation') }}" method="post">
@@ -23,6 +23,16 @@
             <textarea id="product_urls" name="product_urls" rows="5" required 
                       placeholder="Paste product URLs here, one per line">{{ product_urls or '' }}</textarea>
         </div>
+
+        <!-- New checkbox for catalog creation -->
+        <div class="form-group catalog-option">
+            <label class="checkbox-container tooltip">
+                <input type="checkbox" id="add_to_catalog" name="add_to_catalog">
+                <span class="checkmark"></span>
+                Add to Catalogs Dashboard
+                <span class="tooltiptext">When checked, will create a new catalog with these products</span>
+            </label>
+        </div>
         
         <button type="submit">Generate Presentation</button>
     </form>
@@ -40,21 +50,137 @@
                 let urlObj = new URL(url);
                 let params = new URLSearchParams(urlObj.search);
 
-                // Check if "file" parameter exists in the URL
                 if (params.has('file')) {
                     fileName = params.get('file');
-                } 
-
-                // Decode the file name (e.g., convert %20 to spaces)
+                }
                 fileNameInput.value = decodeURIComponent(fileName.replace(/\+/g, ' '));
             } catch (error) {
                 console.error("Invalid URL format", error);
                 fileNameInput.value = "";
             }
         } else {
-            fileNameInput.value = ""; // Clear if no URL
+            fileNameInput.value = "";
         }
     }
 </script>
 
+<style>
+    /* Checkbox styling */
+    .checkbox-container {
+        display: block;
+        position: relative;
+        padding-left: 35px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        user-select: none;
+    }
+
+    .checkbox-container input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+
+    .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 20px;
+        width: 20px;
+        background-color: #eee;
+        border-radius: 4px;
+    }
+
+    .checkbox-container:hover input ~ .checkmark {
+        background-color: #ddd;
+    }
+
+    .checkbox-container input:checked ~ .checkmark {
+        background-color: #007bff;
+    }
+
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    .checkbox-container input:checked ~ .checkmark:after {
+        display: block;
+    }
+
+    .checkbox-container .checkmark:after {
+        left: 7px;
+        top: 3px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+
+    .help-text {
+        font-size: 13px;
+        color: #666;
+        margin-top: -10px;
+        margin-bottom: 15px;
+    }
+
+    .catalog-option {
+        margin-top: 15px;
+        margin-bottom: 5px;
+    }
+</style>
+<style>
+    /* Checkbox styling (keep existing styles) */
+    
+    /* Tooltip styling */
+    .tooltip {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 200px;
+        background-color: #555;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 8px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -100px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 13px;
+        font-weight: normal;
+    }
+    
+    .tooltip .tooltiptext::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #555 transparent transparent transparent;
+    }
+    
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+    }
+    
+    /* Adjust checkbox container to accommodate tooltip */
+    .checkbox-container {
+        padding-bottom: 10px; /* Add space for tooltip */
+    }
+</style>
 {% endblock %}

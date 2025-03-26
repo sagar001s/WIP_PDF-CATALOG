@@ -19,9 +19,63 @@ from fetch_deleted_products import fetch_deleted_products, save_deleted_products
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.secret_key = os.urandom(24)  # For session management
 CORS(app)
-
+def create_catalog_from_presentation(catalog_name, product_ids):
+    """Create a new catalog from presentation data"""
+    try:
+        # Load all products
+        products_file = os.path.join(current_app.root_path, "Test", "all_products.json")
+        if not os.path.exists(products_file):
+            return False
+        
+        with open(products_file, 'r', encoding='utf-8') as f:
+            all_products = json.load(f)
+        
+        # Get product details for each ID
+        catalog_products = []
+        for pid in product_ids:
+            product = all_products.get(str(pid))
+            if product:
+                catalog_products.append({
+                    'id': pid,
+                    'name': product.get('name', ''),
+                    'price': product.get('price', ''),
+                    'image_url': product.get('image_url', []),
+                    'URL': product.get('URL', '')
+                })
+        
+        # Create catalog data
+        catalog_data = {
+            'name': catalog_name,
+            'description': f'Created from presentation on {datetime.now().strftime("%Y-%m-%d")}',
+            'products': catalog_products
+        }
+        
+        # Load or create catalogs file
+        catalogs_file = os.path.join(current_app.root_path, "Test", "catalogs.json")
+        catalogs = {}
+        if os.path.exists(catalogs_file):
+            with open(catalogs_file, 'r', encoding='utf-8') as f:
+                catalogs = json.load(f)
+        
+        # Generate new catalog ID
+        new_id = f"catalog_{len(catalogs) + 1}"
+        catalogs[new_id] = {
+            'id': new_id,
+            **catalog_data,
+            'created_at': datetime.now().isoformat()
+        }
+        
+        # Save back to file
+        with open(catalogs_file, 'w', encoding='utf-8') as f:
+            json.dump(catalogs, f, indent=4)
+        
+        return True
+    
+    except Exception as e:
+        current_app.logger.error(f"Error creating catalog: {str(e)}")
+        return False
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="https://power-automate.onrender.com/callback")
+auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
@@ -63,39 +117,87 @@ def generate_presentation():
         shared_link = request.form.get('shared_link', '').strip()
         presentation_title = request.form.get('presentation_title', '').strip()
         product_urls = request.form.get('product_urls', '').strip()
+        add_to_catalog = request.form.get('add_to_catalog') == 'on'  # Checkbox value
 
         if not shared_link or not presentation_title or not product_urls:
             flash('Please provide shared link, title, and product URLs', 'error')
-            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
+            return render_template('index.html', shared_link=shared_link, 
+                                presentation_title=presentation_title, 
+                                product_urls=product_urls)
 
         if not ppt_handler.ensure_authenticated():
             flash('Authentication failed!', 'error')
-            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
+            return render_template('index.html', shared_link=shared_link, 
+                                presentation_title=presentation_title, 
+                                product_urls=product_urls)
 
         # Extract product IDs
         product_ids = extract_product_ids(product_urls)
         if not product_ids:
             flash('No valid product IDs found in URLs', 'error')
-            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
+            return render_template('index.html', shared_link=shared_link, 
+                                presentation_title=presentation_title, 
+                                product_urls=product_urls)
 
-        # Generate presentation and handle result
-        success, error_msg = ppt_handler.append_product_data_to_ppt(
+        # Generate presentation
+        success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
             sharing_url=shared_link,
             product_ids=product_ids,
-            slide_title=presentation_title
+            slide_title=presentation_title,
+            create_catalog=add_to_catalog
         )
 
         if success:
-            flash('Presentation updated successfully!', 'success')
+            if add_to_catalog and catalog_products:
+                # Create new catalog with these products
+                catalog_created = create_catalog_from_products(presentation_title, catalog_products)
+                if catalog_created:
+                    flash('Presentation updated and catalog created successfully!', 'success')
+                else:
+                    flash('Presentation updated, but catalog creation failed', 'warning')
+            else:
+                flash('Presentation updated successfully!', 'success')
             return redirect(url_for('index'))
         else:
             flash(error_msg or 'Failed to update presentation', 'error')
-            return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
+            return render_template('index.html', shared_link=shared_link, 
+                                presentation_title=presentation_title, 
+                                product_urls=product_urls)
 
     except Exception as e:
         flash(f'Error generating presentation: {str(e)}', 'error')
-        return render_template('index.html', shared_link=shared_link, presentation_title=presentation_title, product_urls=product_urls)
-
+        return render_template('index.html', shared_link=shared_link, 
+                            presentation_title=presentation_title, 
+                            product_urls=product_urls)
+def create_catalog_from_products(catalog_name, products):
+    """Create a new catalog from product data"""
+    try:
+        # Load or create catalogs file
+        catalogs_file = os.path.join(current_app.root_path, "Test", "catalogs.json")
+        catalogs = {}
+        if os.path.exists(catalogs_file):
+            with open(catalogs_file, 'r', encoding='utf-8') as f:
+                catalogs = json.load(f)
+        
+        # Generate new catalog ID
+        new_id = f"catalog_{len(catalogs) + 1}"
+        catalogs[new_id] = {
+            'id': new_id,
+            'name': catalog_name,
+            'description': f'Created from presentation on {datetime.now().strftime("%Y-%m-%d")}',
+            'products': products,
+            'created_at': datetime.now().isoformat()
+        }
+        
+        # Save back to file
+        with open(catalogs_file, 'w', encoding='utf-8') as f:
+            json.dump(catalogs, f, indent=4)
+        
+        return True
+    
+    except Exception as e:
+        current_app.logger.error(f"Error creating catalog: {str(e)}")
+        return False
     
 @app.route('/logout')
 def logout():
@@ -214,10 +316,86 @@ def load_history_file():
 
     # Return full data as JSON
     return jsonify(data)
-@app.route('/catalogs')
+@app.route('/catalogs', methods=['GET', 'POST'])
 @login_required
 def catalogs():
-    return render_template('catalogs.html')
+    catalogs_file = os.path.join(current_app.root_path, "Test", "catalogs.json")
+    
+    if request.method == 'GET':
+        if not os.path.exists(catalogs_file):
+            return jsonify({}), 200
+        
+        with open(catalogs_file, 'r', encoding='utf-8') as f:
+            catalogs_data = json.load(f)
+        
+        if request.args.get('format') == 'json':
+            return jsonify(catalogs_data)
+        
+        return render_template('catalogs.html', catalogs=catalogs_data)
+    
+    elif request.method == 'POST':
+        # Handle catalog creation
+        data = request.get_json()
+        
+        # Load existing catalogs or create new dict
+        if os.path.exists(catalogs_file):
+            with open(catalogs_file, 'r', encoding='utf-8') as f:
+                catalogs_data = json.load(f)
+        else:
+            catalogs_data = {}
+        
+        # Generate new ID
+        new_id = f"catalog_{len(catalogs_data) + 1}"
+        
+        # Add new catalog
+        catalogs_data[new_id] = {
+            'id': new_id,
+            'name': data.get('name'),
+            'description': data.get('description'),
+            'products': []
+        }
+        
+        # Save back to file
+        with open(catalogs_file, 'w', encoding='utf-8') as f:
+            json.dump(catalogs_data, f, indent=4)
+        
+        return jsonify({'id': new_id}), 201
+
+@app.route('/catalogs/<catalog_id>', methods=['PUT', 'DELETE'])
+@login_required
+def catalog(catalog_id):
+    catalogs_file = os.path.join(current_app.root_path, "Test", "catalogs.json")
+    
+    if not os.path.exists(catalogs_file):
+        return jsonify({'error': 'No catalogs exist'}), 404
+    
+    with open(catalogs_file, 'r', encoding='utf-8') as f:
+        catalogs_data = json.load(f)
+    
+    if catalog_id not in catalogs_data:
+        return jsonify({'error': 'Catalog not found'}), 404
+    
+    if request.method == 'PUT':
+        # Update catalog
+        data = request.get_json()
+        catalogs_data[catalog_id].update({
+            'name': data.get('name', catalogs_data[catalog_id]['name']),
+            'description': data.get('description', catalogs_data[catalog_id]['description'])
+        })
+        
+        with open(catalogs_file, 'w', encoding='utf-8') as f:
+            json.dump(catalogs_data, f, indent=4)
+        
+        return jsonify({'message': 'Catalog updated'}), 200
+    
+    elif request.method == 'DELETE':
+        # Delete catalog
+        del catalogs_data[catalog_id]
+        
+        with open(catalogs_file, 'w', encoding='utf-8') as f:
+            json.dump(catalogs_data, f, indent=4)
+        
+        return jsonify({'message': 'Catalog deleted'}), 200
 
 # NEW: Route to show and back up "deleted products"
 @app.route('/deleted_products', methods=['GET'])
@@ -307,4 +485,4 @@ def show_deleted_products():
     return jsonify(final_deleted_data), 200
 
 if __name__ == '__main__':
-    app.run(debug=False, port=5000)
+    app.run(debug=True, port=5000)

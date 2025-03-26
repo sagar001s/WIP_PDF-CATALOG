@@ -1,117 +1,296 @@
 {% extends "base.html" %}
 
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
 <div class="container">
-    <h1>Catalogs</h1>
+    <div class="catalog-header">
+        <div class="header-top">
+            <h1 class="page-title">Catalogs</h1>
+            <div class="header-controls">
+                <div class="search-container">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" class="search-bar" placeholder="Search catalogs...">
+                </div>
+                <div class="header-actions">
+                    <button id="new-catalog-button" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        New Catalog
+                    </button>
+                    <div class="total-count">
+                        <span class="count-number">0</span> catalogs
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Search Bar -->
-    <input type="text" id="searchInput" class="search-bar" placeholder="Search catalogs..." oninput="filterCatalogs()">
-
-    <!-- New Button to Open Modal -->
-    <button id="newCatalogBtn" class="btn btn-primary">New</button>
-
-    <!-- Catalogs Table -->
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Catalog Name</th>
-
-            </tr>
-        </thead>
-        <tbody id="catalogsTableBody">
-            <!-- Data will be inserted dynamically -->
-        </tbody>
-    </table>
+    <div class="table-container">
+        <table class="catalog-table">
+            <thead>
+                <tr>
+                    <th>Catalog Name</th>
+                    <th>Products Count</th>
+                    <th class="actions-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="catalogsTableBody">
+                <!-- Data will be inserted dynamically -->
+                <tr>
+                    <td>Test</td>
+                    <td>0</td>
+                    <td class="actions-cell">
+                        <div class="action-buttons">
+                            <button class="btn btn-view">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                View
+                            </button>
+                            <button class="btn btn-edit">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                                Edit
+                            </button>
+                            <button class="btn btn-delete">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                                Delete
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
 
-<!-- Modal for Creating New Catalog -->
-<div id="catalogModal" class="modal">
+<!-- Modal for Creating/Editing Catalog -->
+<div class="modal" id="catalogModal">
     <div class="modal-content">
         <span class="close-modal">&times;</span>
-        <h2>Create New Catalog</h2>
+        <h2 id="modal-title">Create New Catalog</h2>
         
         <form id="catalogForm">
-            <label for="catalogName">Catalog Name:</label>
-            <input type="text" id="catalogName" name="catalogName" required>
-
-            <label for="catalogURL">Catalog URL:</label>
-            <input type="url" id="catalogURL" name="catalogURL" required>
-
-            <button type="submit" class="btn btn-success">Save</button>
+            <div class="form-group">
+                <label for="catalogName">Catalog Name:</label>
+                <input type="text" id="catalogName" name="catalogName" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label for="catalogDescription">Description:</label>
+                <textarea id="catalogDescription" name="catalogDescription" class="form-textarea"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-secondary" id="cancelButton">Cancel</button>
+            </div>
         </form>
     </div>
 </div>
 
-<!-- JavaScript for Modal and Filtering -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const modal = document.getElementById("catalogModal");
-    const newCatalogBtn = document.getElementById("newCatalogBtn");
-    const closeModal = document.querySelector(".close-modal");
-    const catalogForm = document.getElementById("catalogForm");
-    const catalogsTableBody = document.getElementById("catalogsTableBody");
+<!-- View Catalog Modal -->
+<div class="modal" id="viewCatalogModal">
+    <div class="modal-content wide-modal">
+        <span class="close-modal">&times;</span>
+        <h2 id="view-catalog-title">Catalog Details</h2>
+        
+        <div class="product-grid" id="catalog-products-container">
+            <!-- Products will be loaded here -->
+        </div>
+    </div>
+</div>
 
-    // Fetch and populate catalogs
-    async function loadCatalogs() {
-        try {
-            const response = await fetch("/products/history");
-            const data = await response.json();
-
-            catalogsTableBody.innerHTML = "";
-            data.history_files.forEach(file => {
-                let row = `<tr>
-                    <td>${file.name}</td>
-                    <td><a href="${file.url}" target="_blank">${file.url}</a></td>
-                </tr>`;
-                catalogsTableBody.innerHTML += row;
-            });
-        } catch (error) {
-            console.error("Error loading catalogs:", error);
-        }
-    }
-
-    loadCatalogs();
-
-    // Open Modal
-    newCatalogBtn.addEventListener("click", () => modal.style.display = "block");
-
-    // Close Modal
-    closeModal.addEventListener("click", () => modal.style.display = "none");
-
-    // Handle Form Submission
-    catalogForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const name = document.getElementById("catalogName").value.trim();
-        const url = document.getElementById("catalogURL").value.trim();
-
-        if (name && url) {
-            let newRow = `<tr>
-                <td>${name}</td>
-                <td><a href="${url}" target="_blank">${url}</a></td>
-            </tr>`;
-            catalogsTableBody.innerHTML += newRow;
-            modal.style.display = "none";
-            catalogForm.reset();
-        }
-    });
-
-    // Search Filter
-    function filterCatalogs() {
-        let input = document.getElementById("searchInput").value.toLowerCase();
-        let rows = catalogsTableBody.getElementsByTagName("tr");
-
-        for (let row of rows) {
-            let name = row.getElementsByTagName("td")[0].textContent.toLowerCase();
-            row.style.display = name.includes(input) ? "" : "none";
-        }
-    }
-
-    window.filterCatalogs = filterCatalogs;
-});
-</script>
+<script src="{{ url_for('static', filename='js/catalogs.js') }}"></script>
 
 <style>
-/* Modal Styling */
+/* Main Container */
+.container {
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+/* Header Styles */
+.catalog-header {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Search Bar */
+.search-container {
+    position: relative;
+    width: 240px;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 0.5rem 1rem 0.5rem 2.25rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    background-color: #f8fafc;
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+    background-color: #ffffff;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+.total-count {
+    font-size: 0.875rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.count-number {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* Table Styles */
+.table-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.catalog-table th {
+    background-color: #f8f9fa;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #2d3748;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.catalog-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.actions-header {
+    width: 200px;
+}
+
+.actions-cell {
+    padding: 8px 15px !important;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-view {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-view:hover, .btn-edit:hover, .btn-delete:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Modal Styles */
 .modal {
     display: none;
     position: fixed;
@@ -124,40 +303,152 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .modal-content {
-    background: white;
-    margin: 15% auto;
+    background-color: #ffffff;
+    margin: 5% auto;
+    padding-top: 20px !important;
     padding: 20px;
     border-radius: 8px;
-    width: 40%;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 50%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.wide-modal {
+    width: 80%;
+    max-width: 1000px;
 }
 
 .close-modal {
     float: right;
     font-size: 24px;
+    font-weight: bold;
     cursor: pointer;
 }
 
-/* Search Bar Styling */
-.search-bar {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    border: 1px solid #ddd;
+.close-modal:hover {
+    color: #ef4444;
 }
 
-/* Table Styling */
-.table {
-    width: 100%;
-    border-collapse: collapse;
+/* Form Styles */
+.form-group {
+    margin-bottom: 1rem;
 }
 
-.table th, .table td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+.form-textarea {
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: #2d3748;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e0;
+}
+
+/* Product Grid in View Modal */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* SVG Icons */
+svg {
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+}
+
+/* Confirmation Modal */
+.confirmation-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+}
+
+.confirmation-modal .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.confirmation-modal h3 {
+    margin-top: 0;
+    color: #2d3748;
+}
+
+.confirmation-modal p {
+    margin-bottom: 20px;
+    color: #4a5568;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #10b981;
+    color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    background-color: #ef4444;
+}
+
+/* No Data Styling */
+.no-data {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
 }
 </style>
-
 {% endblock %}
