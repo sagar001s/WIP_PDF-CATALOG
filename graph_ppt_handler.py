@@ -191,8 +191,17 @@ class GraphPowerPointHandler:
         return ""
     def append_product_data_to_ppt(self, sharing_url: str, product_ids: list, slide_title: str = None, create_catalog: bool = False) -> Tuple[bool, Optional[str], list]:
         """Append product data directly to a shared PowerPoint file."""
+        max_retries = 3
+        retry_delay = 2  # seconds
+
+        def refresh_auth():
+            try:
+                return self.auth.authenticate()
+            except Exception:
+                return False
+
         if not self.ensure_authenticated():
-            return False, "Initial authentication failed", []
+            return False, "Initial authentication failed",[]
 
         try:
             encoded_url = self.encode_sharing_url(sharing_url)
@@ -214,36 +223,84 @@ class GraphPowerPointHandler:
 
             drive_item = get_drive_item()
             if not drive_item:
-                return False, "Failed to get drive item after retries"
+                return False, "Failed to get drive item after retries",[]
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
 
             if not drive_id or not item_id:
-                return False, "Could not determine drive ID or item ID", []
+                return False, "Could not determine drive ID or item ID",[]
 
-            # Get current ETag
-            content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}"
-            response = requests.get(content_url, headers=self.auth.headers)
-            response.raise_for_status()
-            etag = response.json().get('eTag', '')
+            def get_fresh_etag():
+                for attempt in range(max_retries):
+                    try:
+                        content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}"
+                        response = requests.get(content_url, headers=self.auth.headers)
+                        response.raise_for_status()
+                        return response.json().get('eTag', '')
+                    except requests.exceptions.HTTPError as e:
+                        if "InvalidAuthenticationToken" in str(e.response.text):
+                            if not refresh_auth():
+                                return None
+                            continue
+                        raise
+                return None
 
-            # Download current file content
-            content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
-            response = requests.get(content_url, headers=self.auth.headers)
-            response.raise_for_status()
-            file_content = response.content
+            def upload_with_retry(pptx_bytes, attempt=1):
+                try:
+                    etag = get_fresh_etag()
+                    if not etag:
+                        return False, "Failed to get fresh ETag",[]
+
+                    headers = self.auth.headers.copy()
+                    headers.update({
+                        "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                        "If-Match": etag
+                    })
+
+                    upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
+                    response = requests.put(upload_url, headers=headers, data=pptx_bytes)
+                    response.raise_for_status()
+                    return True, None,catalog_products
+
+                except requests.exceptions.HTTPError as e:
+                    if "InvalidAuthenticationToken" in str(e.response.text):
+                        if refresh_auth():
+                            return upload_with_retry(pptx_bytes, attempt)
+                        return False, "Authentication token expired and refresh failed",[]
+
+                    if attempt < max_retries:
+                        if "ETag" in str(e.response.text):
+                            time.sleep(retry_delay)
+                            return upload_with_retry(pptx_bytes, attempt + 1)
+                        elif "locked" in str(e.response.text).lower():
+                            time.sleep(retry_delay)
+                            return upload_with_retry(pptx_bytes, attempt + 1)
+            
+
+                    return False,  f"Upload failed: {extract_error_message(e.response.text)}",[]
+
+            def get_file_content():
+                for attempt in range(max_retries):
+                    try:
+                        content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
+                        response = requests.get(content_url, headers=self.auth.headers)
+                        response.raise_for_status()
+                        return response.content
+                    except requests.exceptions.HTTPError as e:
+                        if "InvalidAuthenticationToken" in str(e.response.text):
+                            if not refresh_auth():
+                                return None
+                            continue
+                        raise
+                return None
+
+            file_content = get_file_content()
+            if not file_content:
+                return False, "Failed to retrieve file content",[]
 
             # Process PowerPoint
             prs = Presentation(BytesIO(file_content))
-            default_font_sizes = {}
-            if prs.slides:
-                for shape in prs.slides[0].shapes:
-                    if hasattr(shape, 'text_frame'):
-                        for paragraph in shape.text_frame.paragraphs:
-                            for run in paragraph.runs:
-                                if run.font.size:
-                                    default_font_sizes[shape.name] = run.font.size
 
             max_products_per_slide = 4
             positions = [(Inches(0.5) + Inches(i * 3.3), Inches(1.5)) for i in range(max_products_per_slide)]
