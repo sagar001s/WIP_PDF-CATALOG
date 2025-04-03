@@ -1,9 +1,11 @@
 import os
+import json
 from pptx import Presentation
 from pptx.util import Inches
 from Base import fetch_product_data
 from io import BytesIO
 import requests
+from Main_app import extract_product_ids
 
 def fix_image_url(image_url):
     """Fix image URL by appending base URL if missing scheme."""
@@ -217,12 +219,24 @@ def create_product_presentation(product_ids, output_path, slide_title=None):
 
 if __name__ == "__main__":
     # Example usage
-    product_ids = input("Enter product IDs (comma separated): ").split(',')
+    # Get product URLs
+    print("\n Enter product URLs (one per line, press Enter twice when done):")
+    urls = []
+    while True:
+        line = input()
+        if not line:
+            break
+        urls.append(line)
+    
+    urls_text = "\n".join(urls)
+    product_ids = extract_product_ids(urls_text)
+    print(f"Extracted {len(product_ids)} product IDs")
+
     output_path = input("Enter output file path (e.g., test_presentation.pptx): ")
     slide_title = input("Enter slide title (optional): ") or None
     
     create_product_presentation(
-        product_ids=[pid.strip() for pid in product_ids],
+        product_ids=product_ids,
         output_path=output_path,
         slide_title=slide_title
     )

@@ -196,12 +196,25 @@ class GraphPowerPointHandler:
 
         try:
             encoded_url = self.encode_sharing_url(sharing_url)
-            
-            # Get drive item info
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-            drive_item = response.json()
+
+            def get_drive_item():
+                for attempt in range(max_retries):
+                    try:
+                        share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
+                        response = requests.get(share_api_url, headers=self.auth.headers)
+                        response.raise_for_status()
+                        return response.json()
+                    except requests.exceptions.HTTPError as e:
+                        if "InvalidAuthenticationToken" in str(e.response.text):
+                            if not refresh_auth():
+                                return None
+                            continue
+                        raise
+                return None
+
+            drive_item = get_drive_item()
+            if not drive_item:
+                return False, "Failed to get drive item after retries"
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
@@ -257,8 +270,8 @@ class GraphPowerPointHandler:
             prs.save(pptx_bytes)
             pptx_bytes.seek(0)
 
-
-            return True, None, catalog_products
+        
+            return upload_with_retry(pptx_bytes)
 
         except requests.exceptions.HTTPError as e:
             error_msg = f"HTTP error: {extract_error_message(e.response.text)}" if hasattr(e, 'response') else str(e)
@@ -495,15 +508,15 @@ def main():
         slide_title = input("\nEnter a title for the new slides (leave empty for no title): ")
         
         # Append slides directly to the shared presentation
- 
-        if handler.append_product_data_to_ppt(sharing_url, product_ids, slide_title):
+        success,msg,catalog =handler.append_product_data_to_ppt(sharing_url, product_ids, slide_title)
+        if success:
             print("Successfully updated the shared presentation")
+            print(f"Catalog data: {len(catalog)} products")
         else:
-            print("Failed to update the presentation")
+            print("Failed to update the presentation",msg)
             
     except Exception as e:
         print(f"An error occurred: {str(e)}")
 
 if __name__ == "__main__":
-    main() 
-    
+    main()
