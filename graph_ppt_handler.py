@@ -13,6 +13,8 @@ from requests.exceptions import HTTPError
 from typing import Tuple, Optional
 import json
 from datetime import datetime
+# Import all necessary functions from utils
+from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data, extract_main_category 
 
 def extract_error_message(response_text):
     try:
@@ -20,43 +22,6 @@ def extract_error_message(response_text):
         return error_data.get("error", {}).get("message", "Unknown error occurred")
     except json.JSONDecodeError:
         return "Unknown error occurred"
-def calculate_product_price(product_data):
-    """
-    Calculate the display price from product data's pricing structure.
-    Returns formatted price string with QUR indication if present
-    (e.g., "$23.66 and up", "QUR", or "Price not available")
-    """
-    try:
-        # Get pricing data from either Prices or Variants->Prices
-        pricing_data = product_data.get("Prices", []) or product_data.get("Variants", [{}])[-1].get("Prices", [])
-        
-        # Get the last price tier (usually the lowest unit price)
-        last_price_tier = pricing_data[-1]
-        is_qur = last_price_tier.get("IsQUR", False)
-        if is_qur:
-            return "QUR"
-        else:
-            cost = last_price_tier.get("Cost")
-            if cost is None:
-                return "Price not available"
-            
-            formatted_cost = f"{float(cost):.2f}"
-
-        # Determine currency
-        currency_code = last_price_tier.get("CurrencyCode", "USD")
-        currency_symbol = "$"  # Default to USD
-        if currency_code == "EUR":
-            currency_symbol = "€"
-        elif currency_code == "GBP":
-            currency_symbol = "£"
-        
-        if formatted_cost:   # Get the first price tier for comparison
-            return f"{currency_symbol}{formatted_cost} and up"
-    
-    except Exception as e:
-        print(f"Error calculating price: {str(e)}")
-        return "Price not available"
-    
 
 #Catalog Creation Function 
         
@@ -318,7 +283,8 @@ class GraphPowerPointHandler:
                     create_product_card(slide, product_data, *positions[idx % max_products_per_slide])
 
                     if create_catalog:
-                        catalog_product = self.create_catalog_product_data(product_data)
+                        # Call the imported utility function directly
+                        catalog_product = create_catalog_product_data(product_data) 
                         if catalog_product:
                             catalog_products.append(catalog_product)
 
