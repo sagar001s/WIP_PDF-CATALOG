@@ -14,7 +14,8 @@ from typing import Tuple, Optional
 import json
 from datetime import datetime
 # Import all necessary functions from utils
-from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data, extract_main_category 
+from ppt_utils import create_catalog_product_data
+from test_ppt_generator import create_product_presentation
 
 def extract_error_message(response_text):
     try:
@@ -75,85 +76,7 @@ class GraphPowerPointHandler:
             
         except requests.exceptions.RequestException as e:
             print(f"Error downloading file: {str(e)}")
-            return None
-    
-    def create_catalog_product_data(self, product_data):
-        """Create catalog-ready product data from existing product_data"""
-        if not product_data:
-            return None
-        
-        def fix_image_url(image_url):
-            """Fix image URL by appending base URL if missing scheme."""
-            if not image_url.startswith("https://"):
-                base_url = "https://media.asicdn.com/images/jpgb/"
-                number = ''.join(filter(str.isdigit, image_url))  # Extract numeric part
-                image_url = f"{base_url}{number}.jpg"
-            return image_url
-        # Extract and fix image URLs
-        image_urls = []
-        if 'Images' in product_data and isinstance(product_data['Images'], list):
-            image_urls = [fix_image_url(img) for img in product_data['Images'] if img]
-        elif 'ImageUrl' in product_data:
-            main_image = product_data['ImageUrl']
-            if isinstance(main_image, list):
-                image_urls = [fix_image_url(img) for img in main_image]
-            else:
-                image_urls = [fix_image_url(main_image)]
-        
-        # Fallback image if none available
-        if not image_urls:
-            image_urls = ["/images/ImageNotInCatalog.png"]
-        
-        # Get product URL
-        product_link = f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={product_data.get("Id", "")}&autoLaunchVS=0&tab=TopSellerlist"
-
-        
-        # Create catalog product structure
-        catalog_product = {
-            "id": str(product_data.get("Id", "")),
-            "name": product_data.get("Name", "Unnamed Product"),
-            "price": calculate_product_price(product_data),
-            "image_url": image_urls,
-            "URL": product_link,
-            "description": product_data.get("Description", ""),
-            "category": self._extract_main_category(product_data),
-            "created_at": datetime.now().isoformat()
-        }
-        
-        return catalog_product
-    
-    #Extract Categories
-    def _extract_main_category(self, product_data):
-        """Extract and format categories in title case as 'MAIN CATEGORY, Parent-Subcategory' format"""
-        if 'Categories' not in product_data or not product_data['Categories']:
-            return ""
-        
-        categories = product_data['Categories']
-        main_category = ""
-        subcategory = ""
-        
-        # Extract main category (first category without parent)
-        for cat in categories:
-            if 'Parent' not in cat:
-                main_category = cat.get('Name', '').upper()  # Uppercase for main category
-                break
-        
-        # Extract subcategory (category with parent)
-        for cat in categories:
-            if 'Parent' in cat:
-                parent_name = cat['Parent'].get('Name', '')
-                sub_name = cat.get('Name', '')
-                subcategory = f"{parent_name}-{sub_name}"  # Parent-Sub format
-                break
-        
-        # Format the final string
-        if main_category and subcategory:
-            return f"{main_category}, {subcategory}"
-        elif main_category:
-            return main_category
-        elif subcategory:
-            return subcategory
-        return ""
+            return None 
     def append_product_data_to_ppt(self, sharing_url: str, product_ids: list, slide_title: str = None, create_catalog: bool = False) -> Tuple[bool, Optional[str], list]:
         """Append product data directly to a shared PowerPoint file."""
         max_retries = 3
@@ -264,34 +187,16 @@ class GraphPowerPointHandler:
             if not file_content:
                 return False, "Failed to retrieve file content",[]
 
-            # Process PowerPoint
-            prs = Presentation(BytesIO(file_content))
-
-            max_products_per_slide = 4
-            positions = [(Inches(0.5) + Inches(i * 3.3), Inches(1.5)) for i in range(max_products_per_slide)]
-            catalog_products = []
-
-            for idx, product_id in enumerate(product_ids):
-                if idx % max_products_per_slide == 0:
-                    title_only_layout = next((l for l in prs.slide_layouts if l.name == 'Title Only'), prs.slide_layouts[5])
-                    slide = prs.slides.add_slide(title_only_layout)
-                    if slide_title and hasattr(slide.shapes, 'title'):
-                        slide.shapes.title.text = slide_title
-
-                product_data = fetch_product_data(product_id)
-                if product_data:
-                    create_product_card(slide, product_data, *positions[idx % max_products_per_slide])
-
-                    if create_catalog:
-                        # Call the imported utility function directly
-                        catalog_product = create_catalog_product_data(product_data) 
-                        if catalog_product:
-                            catalog_products.append(catalog_product)
-
-            # Save and upload
-            pptx_bytes = BytesIO()
-            prs.save(pptx_bytes)
-            pptx_bytes.seek(0)
+            # Process PowerPoint using imported function
+            try:
+                pptx_bytes, catalog_products = create_product_presentation(
+                    file_content=file_content,
+                    product_ids=product_ids,
+                    slide_title=slide_title,
+                    create_catalog=create_catalog
+                )
+            except Exception as e:
+                return False, f"Failed to create presentation: {str(e)}", []
 
         
             return upload_with_retry(pptx_bytes)

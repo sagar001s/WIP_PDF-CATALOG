@@ -200,11 +200,12 @@
   <!-- UNIVERSAL NAV BAR FOR ALL PAGES -->
   <div class="navbar">
     <div class="navbar-container">
-      <img src="{{ url_for('static', filename='images/y-not-logo.png') }}" alt="Y-Not Logo" class="navbar-logo">
+      <img src="https://i0.wp.com/y-not.com/wp-content/uploads/2023/08/Y-Not-Website-Logo-Main.png?w=1533&ssl=1" alt="Y-Not Logo" class="navbar-logo">
       <div class="nav-links">
         <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">Home</a>
         <a href="{{ url_for('show_products') }}" class="{{ 'active' if request.endpoint == 'show_products' else '' }}">Products</a>
         <a href="{{ url_for('catalogs') }}" class="{{ 'active' if request.endpoint == 'catalogs' else '' }}">Catalogs</a>
+        <a href="{{ url_for('templates') }}" class="{{ 'active' if request.endpoint == 'templates' else '' }}">Templates</a>
         <a href="{{ url_for('logout') }}" class="{{ 'active' if request.endpoint == 'logout' else '' }}">Logout</a>
       </div>
     </div>

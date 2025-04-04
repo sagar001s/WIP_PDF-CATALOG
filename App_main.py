@@ -1,6 +1,7 @@
 import json
 import os
 from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app
+from pptx import Presentation  # For PPT file analysis
 from functools import wraps
 import threading
 from flask_cors import CORS
@@ -116,8 +117,15 @@ def generate_presentation():
     try:
         shared_link = request.form.get('shared_link', '').strip()
         presentation_title = request.form.get('presentation_title', '').strip()
-        product_urls = request.form.get('product_urls', '').strip()
+        product_urls = request.form.get('product_urls', '').strip() 
+        template_name = request.form.get('template_name', '')
         add_to_catalog = request.form.get('add_to_catalog') == 'on'  # Checkbox value
+        
+        # Get template path if specified
+        template_path = None
+        if template_name:
+            template_dir = os.path.join(current_app.root_path, "templates_data")
+            template_path = os.path.join(template_dir, f"{template_name}.json")
 
         if not shared_link or not presentation_title or not product_urls:
             flash('Please provide shared link, title, and product URLs', 'error')
@@ -204,17 +212,118 @@ def logout():
     session.clear()
     return redirect(url_for('login'))
 
-@app.route('/favicon.ico')
-def favicon():
-    return send_from_directory(
-        os.path.join(app.root_path, 'static', 'images'),
-        'favicon.ico',
-        mimetype='image/vnd.microsoft.icon'
-    )
+@app.route('/templates')
+@login_required
+def templates():
+    """Endpoint for template management"""
+    template_dir = os.path.join(current_app.root_path, "templates_data")
+    templates = []
+    
+    if os.path.exists(template_dir):
+        templates = [f.replace('.json', '') 
+                    for f in os.listdir(template_dir) 
+                    if f.endswith('.json')]
+    
+    return render_template('templates.html', templates=templates)
 
-@app.route('/static/<path:filename>')
-def static_files(filename):
-    return send_from_directory('static', filename)
+@app.route('/templates/upload', methods=['POST'])
+@login_required
+def upload_template():
+    """Handle PPT file upload and extract layout/placeholder info"""
+    if 'template' not in request.files:
+        return jsonify({'error': 'No file uploaded'}), 400
+        
+    file = request.files['template']
+    if not file.filename.lower().endswith('.pptx'):
+        return jsonify({'error': 'Only .pptx files are allowed'}), 400
+
+    try:
+        # Save temp file
+        temp_dir = os.path.join(current_app.root_path, "temp")
+        os.makedirs(temp_dir, exist_ok=True)
+        temp_path = os.path.join(temp_dir, file.filename)
+        file.save(temp_path)
+
+        # Analyze PPT
+        prs = Presentation(temp_path)
+        layouts = []
+        
+        for layout in prs.slide_layouts:
+            placeholders = []
+            for ph in layout.placeholders:
+                placeholders.append({
+                    'id': ph.placeholder_format.idx,
+                    'name': ph.name or f'placeholder_{ph.placeholder_format.idx}',
+                    'type': str(ph.placeholder_format.type)
+                })
+            
+            layouts.append({
+                'name': layout.name or f'layout_{len(layouts)+1}',
+                'placeholders': placeholders
+            })
+
+        # Clean up temp file
+        os.remove(temp_path)
+
+        # Generate template name from filename
+        template_name = os.path.splitext(file.filename)[0]
+        
+        return jsonify({
+            'template_name': template_name,
+            'layouts': layouts
+        })
+
+    except Exception as e:
+        return jsonify({'error': f'Error processing PPT: {str(e)}'}), 500
+
+@app.route('/templates/save', methods=['POST'])
+@login_required
+def save_template():
+    """Save template data to file"""
+    try:
+        template_data = request.get_json()
+        # Use 'template_name' key consistent with frontend
+        template_name = template_data.get('template_name') 
+        
+        if not template_name:
+            return jsonify({'error': 'Template name required'}), 400
+            
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        os.makedirs(template_dir, exist_ok=True)
+        
+        file_path = os.path.join(template_dir, f"{template_name}.json")
+        with open(file_path, 'w') as f:
+            json.dump(template_data, f, indent=4) # Added indent for readability
+            
+        return jsonify({'message': 'Template saved successfully'}), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/templates/load')
+@login_required
+def load_template():
+    """Load template data from file"""
+    try:
+        template_name = request.args.get('name')
+        if not template_name:
+            return jsonify({'error': 'Template name required'}), 400
+
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        file_path = os.path.join(template_dir, f"{template_name}.json")
+
+        if not os.path.exists(file_path):
+            return jsonify({'error': 'Template not found'}), 404
+
+        with open(file_path, 'r') as f:
+            template_data = json.load(f)
+            
+        return jsonify(template_data), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
 
 scrape_thread = None  # We'll store the background thread here
 

@@ -1,0 +1,582 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="templates-container">
+    <h2>Presentation Templates</h2>
+    
+    <div class="template-actions">
+        <button id="new-template-btn" class="btn-primary">
+            <i class="fas fa-plus"></i> New Template
+        </button>
+    </div>
+
+    <div class="templates-grid">
+        {% for template in templates %}
+        <div class="template-card" data-template="{{ template }}">
+            <div class="template-preview">
+                <div class="slide-preview-container">
+                    <div class="slide-preview">
+                        <div class="preview-placeholder" style="background-color: rgba(0,120,215,0.15); top: 15%; height: 15%; width: 80%; left: 10%;">
+                            {{ template }}
+                        </div>
+                        <div class="preview-placeholder" style="background-color: rgba(23,100,23,0.15); top: 40%; height: 30%; width: 40%; left: 30%;">
+                            Image
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>{{ template }}</h3>
+                <div class="template-actions">
+                    <button class="btn-use" onclick="useTemplate('{{ template }}')">
+                        <i class="fas fa-play"></i> Use
+                    </button>
+                    <button class="btn-edit" onclick="editTemplate('{{ template }}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+    <!-- Template Editor Modal -->
+    <div id="template-editor" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Template Editor</h3>
+            
+            <!-- Editor Container -->
+            <div class="editor-container">
+                <!-- Layout Preview Section -->
+                <div class="editor-preview">
+                    <h4>Layout Preview</h4>
+                    <div class="layout-thumbnail">
+                        <!-- Layout preview will be dynamically updated here -->
+                        <div id="layout-preview" class="slide-preview-container"></div>
+                    </div>
+                    <!-- Dropdown for selecting layouts -->
+                    <select id="layout-selector" class="form-control">
+                        <!-- Layout options will be populated here -->
+                    </select>
+                </div>
+                
+                <!-- Field Mapping Section -->
+                <div class="editor-mapping">
+                    <h4>Field Mapping</h4>
+                    <!-- Placeholder mapping form will be dynamically generated here -->
+                    <div id="placeholder-mapping">
+                        <!-- Placeholder mapping form will appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer" style="display: flex;">
+                <button id="save-template" class="btn-primary">Save Template</button>
+                <button id="delete-template" class="btn-danger">Delete Template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Progress Modal -->
+    <div id="upload-progress" class="modal">
+        <div class="modal-content">
+            <h3>Uploading Template</h3>
+            <progress value="0" max="100"></progress>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-confirm" class="modal">
+        <div class="modal-content">
+            <p>Are you sure you want to delete this template?</p>
+            <button id="confirm-delete" class="btn-danger">Delete</button>
+            <button id="cancel-delete" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+<style>
+    /* Template-specific styles */
+    .editor-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        height: 500px;
+    }
+
+    .editor-preview, .editor-mapping {
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 5px;
+    }
+
+    .layout-thumbnail {
+        width: 100%;
+        height: 300px;
+        background: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    .slide-preview-container {
+        height: 300px;
+        overflow: auto;
+        padding: 10px;
+        background: #f5f5f5;
+    }
+    
+    .slide-preview {
+        width: 100%;
+        height: 225px; /* 4:3 aspect ratio */
+        background: white;
+        border: 1px solid #ddd;
+        position: relative;
+        margin-bottom: 15px;
+    }
+    
+    .preview-placeholder {
+        position: absolute;
+        border: 1px dashed rgba(0,0,0,0.3);
+        padding: 5px;
+        font-size: 12px;
+    }
+    
+    .preview-placeholder[style*="rgba(0,120,215"] {
+        /* Style for text placeholders */
+        width: 80%;
+        height: 15%;
+        left: 10%;
+        top: 15%;
+    }
+    
+    .preview-placeholder[style*="rgba(23,100,23"] {
+        /* Style for image placeholders */
+        width: 40%;
+        height: 30%;
+        left: 30%;
+        top: 40%;
+    }
+
+    .mapping-field {
+        margin-bottom: 15px;
+    }
+
+    .mapping-field label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    .mapping-field select {
+        width: 100%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+    .templates-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .templates-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .template-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .template-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .template-preview {
+        height: 200px;
+        padding: 10px;
+    }
+    
+    .template-preview .slide-preview-container {
+        height: 100%;
+    }
+    
+    .template-preview .slide-preview {
+        height: 150px; /* Adjusted for card size */
+    }
+    
+    .template-info {
+        padding: 15px;
+    }
+    
+    .template-info h3 {
+        margin: 0 0 10px 0;
+        color: var(--primary-color);
+    }
+    
+    .template-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .btn-use, .btn-edit {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .btn-use {
+        background-color: var(--primary-color);
+        color: white;
+    }
+    
+    .btn-edit {
+        background-color: var(--secondary-color);
+        color: white;
+    }
+    
+    /* Modal styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1001;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7);
+    }
+    
+    .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 20px;
+        border-radius: 8px;
+        width: 80%;
+        max-width: 1000px;
+    }
+    
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    
+    .editor-container {
+        display: grid;
+        grid-template-columns: 50px 1fr 300px;
+        gap: 20px;
+        height: 500px;
+    }
+    
+    .editor-toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .tool-btn {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .editor-canvas {
+        border: 1px dashed #ddd;
+        background: #f9f9f9;
+    }
+</style>
+
+<script>
+    // Enhanced Template Management Functions
+    document.getElementById('new-template-btn').addEventListener('click', () => {
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.pptx';
+        
+        fileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Show upload progress
+            const progressModal = document.getElementById('upload-progress');
+            progressModal.style.display = 'block';
+            
+            const formData = new FormData();
+            formData.append('template', file);
+            
+            try {
+                const response = await fetch('/templates/upload', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                if (response.ok) {
+                    openTemplateEditor(result.template_name, result.layouts);
+                } else {
+                    alert(`Upload failed: ${result.error}`);
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            } finally {
+                progressModal.style.display = 'none';
+            }
+        };
+        
+        fileInput.click();
+    });
+
+    function openTemplateEditor(templateName, layouts) {
+        const modal = document.getElementById('template-editor');
+        if (!modal) return;
+        
+        modal.dataset.templateName = templateName;
+        modal.style.display = 'block';
+        
+        const layoutSelect = document.getElementById('layout-selector');
+        if (!layoutSelect) return;
+        
+        layoutSelect.innerHTML = '';
+        
+        if (Array.isArray(layouts)) {
+            layouts.forEach(layout => {
+                if (layout && layout.name) {
+                    const option = document.createElement('option');
+                    option.value = layout.name;
+                    option.textContent = layout.name;
+                    layoutSelect.appendChild(option);
+                }
+            });
+            
+            // Load first valid layout
+            const firstValidLayout = layouts.find(l => l && l.placeholders);
+            if (firstValidLayout) {
+                updateLayoutPreview(firstValidLayout);
+                renderMappingForm(firstValidLayout.placeholders);
+            }
+            
+            // Handle layout selection change
+            layoutSelect.addEventListener('change', () => {
+                const selectedValue = layoutSelect.value;
+                const selectedLayout = layouts.find(l => l && l.name === selectedValue);
+                if (selectedLayout) {
+                    updateLayoutPreview(selectedLayout);
+                    if (selectedLayout.placeholders) {
+                        renderMappingForm(selectedLayout.placeholders);
+                    }
+                }
+            });
+        }
+    }
+
+    function updateLayoutPreview(layout) {
+        const preview = document.getElementById('layout-preview');
+        if (!preview) return;
+        
+        preview.innerHTML = '';
+        
+        const slide = document.createElement('div');
+        slide.className = 'slide-preview';
+        
+        if (layout && layout.placeholders) {
+            layout.placeholders.forEach(ph => {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'preview-placeholder';
+                placeholder.textContent = ph.name || `Placeholder ${ph.id}`;
+                placeholder.style.backgroundColor = ph.type && ph.type.includes('TITLE') ? 
+                    'rgba(0,120,215,0.15)' : 'rgba(23,100,23,0.15)';
+                placeholder.style.border = '1px dashed rgba(0,0,0,0.3)';
+                placeholder.style.padding = '5px';
+                placeholder.style.margin = '5px';
+                slide.appendChild(placeholder);
+            });
+        }
+        
+        preview.appendChild(slide);
+    }
+
+    function renderMappingForm(placeholders) {
+        const mappingForm = document.getElementById('placeholder-mapping');
+        mappingForm.innerHTML = '';
+        
+        placeholders.forEach(ph => {
+            const field = document.createElement('div');
+            field.className = 'mapping-field';
+            field.dataset.placeholderId = ph.id;
+            field.innerHTML = `
+                <label>${ph.name || 'Placeholder '+ph.id}</label>
+                <select class="field-mapping">
+                    <option value="">-- Not Mapped --</option>
+                    <option value="product_name">Product Name</option>
+                    <option value="product_image">Product Image</option>
+                    <option value="product_description">Description</option>
+                    <option value="product_price">Price</option>
+                </select>
+            `;
+            mappingForm.appendChild(field);
+        });
+    }
+
+    // Save template handler
+    document.getElementById('save-template').addEventListener('click', async () => {
+        const templateName = document.getElementById('template-editor').dataset.templateName;
+        const layoutName = document.getElementById('layout-selector').value;
+        
+        // Create a direct map from field type to placeholder ID
+        const placeholderMap = {}; 
+        document.querySelectorAll('.mapping-field').forEach(field => {
+            const placeholderId = field.dataset.placeholderId;
+            const fieldType = field.querySelector('select').value; // e.g., "product_name"
+            if (fieldType && placeholderId !== undefined) {
+                 // Convert placeholderId to integer if it's numeric, otherwise keep as string
+                const idValue = /^\d+$/.test(placeholderId) ? parseInt(placeholderId, 10) : placeholderId;
+                placeholderMap[fieldType] = idValue;
+            }
+        });
+        
+        // Construct the new payload structure
+        const payload = {
+            template_name: templateName,
+            layout_name: layoutName,
+            placeholder_map: placeholderMap 
+        };
+
+        try {
+            const response = await fetch('/templates/save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload) // Send the new payload structure
+            });
+            
+            if (response.ok) {
+                alert('Template saved successfully!');
+                window.location.reload();
+            } else {
+                const error = await response.json();
+                alert(`Error: ${error.message}`);
+            }
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        }
+    });
+
+    // Delete template handlers
+    document.getElementById('delete-template').addEventListener('click', () => {
+        document.getElementById('delete-confirm').style.display = 'block';
+    });
+
+    document.getElementById('confirm-delete').addEventListener('click', async () => {
+        const templateName = document.getElementById('template-editor').dataset.templateName;
+        
+        try {
+            const response = await fetch(`/templates/delete/${templateName}`, {
+                method: 'DELETE'
+            });
+            
+            if (response.ok) {
+                alert('Template deleted successfully!');
+                window.location.reload();
+            } else {
+                const error = await response.json();
+                alert(`Error: ${error.message}`);
+            }
+        } catch (error) {
+            alert(`Error: ${error.message}`);
+        } finally {
+            document.getElementById('delete-confirm').style.display = 'none';
+        }
+    });
+
+    document.getElementById('cancel-delete').addEventListener('click', () => {
+        document.getElementById('delete-confirm').style.display = 'none';
+    });
+    function useTemplate(templateName) {
+        // Show loading state
+        const loader = document.createElement('div');
+        loader.className = 'loader';
+        loader.innerHTML = 'Loading template...';
+        document.body.appendChild(loader);
+        
+        fetch('/generate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                'template_name': templateName,
+                'shared_link': prompt('Enter the PowerPoint file sharing link:'),
+                'presentation_title': prompt('Enter presentation title:'),
+                'product_urls': prompt('Enter product URLs (one per line):')
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.text();
+        })
+        .then(text => {
+            document.body.removeChild(loader);
+            window.location.href = '/'; // Return to home page after success
+        })
+        .catch(error => {
+            document.body.removeChild(loader);
+            alert(`Error using template: ${error.message}`);
+        });
+    }
+    
+    function editTemplate(templateName) {
+        const modal = document.getElementById('template-editor');
+        modal.style.display = 'block';
+        
+        // Load template data and initialize editor
+        fetch(`/templates/load?name=${templateName}`)
+            .then(response => response.json())
+            .then(data => {
+                // Initialize editor with template data
+                console.log('Loaded template:', data);
+            });
+    }
+    
+    // Modal close functionality
+    document.querySelector('.close').onclick = function() {
+        document.getElementById('template-editor').style.display = 'none';
+    }
+    
+    // New template button
+    document.getElementById('new-template-btn').onclick = function() {
+        editTemplate('New Template');
+    }
+    
+
+</script>
+{% endblock %}

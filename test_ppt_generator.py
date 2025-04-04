@@ -6,50 +6,39 @@ from Base import fetch_product_data
 from io import BytesIO
 import requests
 from Main_app import extract_product_ids
+# Import create_catalog_product_data as well
+from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data 
 
-def fix_image_url(image_url):
-    """Fix image URL by appending base URL if missing scheme."""
-    if not image_url.startswith("https://"):
-        base_url = "https://media.asicdn.com/images/jpgb/"
-        number = ''.join(filter(str.isdigit, image_url))  # Extract numeric part
-        image_url = f"{base_url}{number}.jpg"
-    return image_url
+from typing import Optional, List, Union, Tuple, Dict # Add Dict for catalog list type hint
 
-def calculate_product_price(product_data):
-    """Calculate product price from pricing data"""
-    try:
-        pricing_data = product_data.get("Prices", []) or product_data.get("Variants", [{}])[-1].get("Prices", [])
-        last_price_tier = pricing_data[-1]
-        is_qur = last_price_tier.get("IsQUR", False)
-        if is_qur:
-            return "QUR"
-        else:
-            cost = last_price_tier.get("Cost")
-            if cost is None:
-                return "Price not available"
-            formatted_cost = f"{float(cost):.2f}"
-        currency_code = last_price_tier.get("CurrencyCode", "USD")
-        currency_symbol = "$"
-        if currency_code == "EUR":
-            currency_symbol = "€"
-        elif currency_code == "GBP":
-            currency_symbol = "£"
-        return f"{currency_symbol}{formatted_cost} and up"
-    except Exception:
-        return "Price not available"
+# ... other imports ...
 
-def create_product_presentation(product_ids, output_path, slide_title=None):
-    """Appends product slides to an existing PowerPoint or creates a new one from template."""
+def create_product_presentation(product_ids: List[str], 
+                                output_path: Optional[str] = None, 
+                                slide_title: Optional[str] = None, 
+                                create_catalog: bool = False, # Parameter already exists
+                                file_content: Optional[bytes] = None) -> Tuple[Optional[bytes], List[Dict]]:
+    """
+    Appends product slides to an existing PowerPoint (from path or bytes) or creates a new one from template.
+    Returns a tuple containing:
+        - The generated presentation content as bytes (or None on error).
+        - A list of catalog product data dictionaries (if create_catalog is True).
+    Optionally saves the presentation to output_path.
+    """
     
-    # Clean and validate output path early
-    output_path = output_path.strip('"\'')  # Remove any quotes
-    output_path = output_path.replace('\\', '/')  # Normalize path separators
+    # Clean and validate output path if provided
+    if output_path:
+        output_path = output_path.strip('"\'')  # Remove any quotes
+        output_path = output_path.replace('\\', '/')  # Normalize path separators
     template_path = r"C:\Users\Nikhil\OneDrive - INDIA Y-NOT DESIGN AND MANUFACTURING PRIVATE\Documents\Powerpoint_automate\GOOGLE - Copy.pptx"
     
     # Try loading existing presentation, fallback to template
     try:
+        if file_content:
+            # If file_content is provided, use it to create a new presentation
+            prs = Presentation(BytesIO(file_content))
         # Check if file exists before trying to load
-        if os.path.exists(output_path):
+        elif os.path.exists(output_path):
             prs = Presentation(output_path)
             # print(f"Loaded existing presentation: {output_path}") # Removed debug print
         else:
@@ -65,7 +54,7 @@ def create_product_presentation(product_ids, output_path, slide_title=None):
         # Handle potential errors loading either existing file or template
         print(f"Error loading presentation: {e}")
         print("Please ensure the template file exists and paths are correct.")
-        return
+        return None, [] # Return None bytes and empty list on error
 
     # Find the desired layout in the loaded presentation (either existing or template)
     slide_layout = None
@@ -78,11 +67,13 @@ def create_product_presentation(product_ids, output_path, slide_title=None):
             
     if not slide_layout:
         available_layouts = "\n".join(l.name for l in prs.slide_layouts if l.name)
-        print(f"Error: Slide layout '1product' not found in the loaded presentation.") # Keep error print
-        print(f"Available layouts:\n{available_layouts}") # Keep error print
+        print(f"Error: Slide layout '1product' not found in the loaded presentation.")
+        print(f"Available layouts:\n{available_layouts}")
         # Attempt to use a default blank layout as a last resort? Or just fail? Let's fail for now.
-        return
+        return None, [] # Return None bytes and empty list if layout not found
     
+    # Initialize catalog list
+    catalog_products = []
     # Add slides for each product
     for product_id in product_ids:
         # print(f"\nProcessing product ID: {product_id}") # Removed debug print
@@ -196,26 +187,52 @@ def create_product_presentation(product_ids, output_path, slide_title=None):
         except Exception as e:
             print(f"Error processing placeholders: {str(e)}")
             continue
-    
-    # Clean and validate output path
-    output_path = output_path.strip('"\'')  # Remove any quotes
-    output_path = output_path.replace('\\', '/')  # Normalize path separators
-    
-    # Create directory if it doesn't exist
-    # Check if dirname is not empty before creating
-    dir_name = os.path.dirname(output_path)
-    if dir_name: 
-        os.makedirs(dir_name, exist_ok=True)
-    
+            
+        # Optionally create catalog data for the product
+        if create_catalog:
+            catalog_product = create_catalog_product_data(product_data)
+            if catalog_product:
+                catalog_products.append(catalog_product)
+
+    # Save presentation to an in-memory buffer
+    pptx_bytes_io = BytesIO()
     try:
-        # Save the presentation
-        prs.save(output_path)
-        print(f"Presentation successfully saved to {output_path}") # Keep final success message
-    except PermissionError:
-        print(f"Error: Permission denied when trying to save to {output_path}") # Keep error
-        print("Please choose a different location or check your permissions.") # Keep error
+        prs.save(pptx_bytes_io)
+        pptx_bytes = pptx_bytes_io.getvalue()
     except Exception as e:
-        print(f"Error saving presentation: {str(e)}") # Keep error
+        print(f"Error saving presentation to memory buffer: {str(e)}")
+        return None, catalog_products # Return None bytes, but potentially populated catalog list
+
+    # Optionally save to output_path if provided
+    if output_path:
+        # Clean and validate output path again before saving
+        output_path = output_path.strip('"\'')
+        output_path = output_path.replace('\\', '/')
+        
+        # Create directory if it doesn't exist
+        dir_name = os.path.dirname(output_path)
+        if dir_name: 
+            os.makedirs(dir_name, exist_ok=True)
+            
+        try:
+            with open(output_path, 'wb') as f:
+                f.write(pptx_bytes)
+            print(f"Presentation successfully saved to {output_path}")
+        except PermissionError:
+            print(f"Error: Permission denied when trying to save to {output_path}")
+            print("Please choose a different location or check your permissions.")
+            # Decide if we should still return bytes even if saving fails
+            # return pptx_bytes, catalog_products # Option 1: Return bytes anyway
+            return None, catalog_products       # Option 2: Return None bytes if saving fails
+        except Exception as e:
+            print(f"Error saving presentation to file '{output_path}': {str(e)}")
+            # Decide if we should still return bytes even if saving fails
+            # return pptx_bytes, catalog_products # Option 1: Return bytes anyway
+            return None, catalog_products       # Option 2: Return None bytes if saving fails
+
+    # Return the presentation content as bytes and the catalog list
+    return pptx_bytes, catalog_products
+
 
 if __name__ == "__main__":
     # Example usage
@@ -232,11 +249,40 @@ if __name__ == "__main__":
     product_ids = extract_product_ids(urls_text)
     print(f"Extracted {len(product_ids)} product IDs")
 
-    output_path = input("Enter output file path (e.g., test_presentation.pptx): ")
+    output_path = input("Enter output file path (e.g., test_presentation.pptx, leave blank to skip saving): ") or None
     slide_title = input("Enter slide title (optional): ") or None
-    
-    create_product_presentation(
+    create_catalog_input = input("Create catalog data? (yes/no): ").lower()
+    create_catalog_flag = create_catalog_input == 'yes'
+
+    # Example usage demonstrating returning bytes and catalog list, and optional saving
+    presentation_bytes, catalog_data = create_product_presentation(
         product_ids=product_ids,
-        output_path=output_path,
-        slide_title=slide_title
+        output_path=output_path, 
+        slide_title=slide_title,
+        create_catalog=create_catalog_flag
     )
+
+    if presentation_bytes:
+        print(f"\nSuccessfully generated presentation content ({len(presentation_bytes)} bytes).")
+        if output_path:
+             print(f"Presentation saved to: {output_path}")
+        else:
+             print("Presentation not saved to a file (output_path was not provided).")
+
+        if create_catalog_flag:
+            print(f"Generated catalog data for {len(catalog_data)} products:")
+            # Optionally print catalog data (can be long)
+            # import pprint
+            # pprint.pprint(catalog_data) 
+        else:
+             print("Catalog data creation was skipped.")
+
+        # You can now use presentation_bytes, e.g., send it in an HTTP response
+        # If output_path was provided, it should also be saved to the file.
+        
+        # Example: Save bytes to another file if needed (demonstration)
+        # with open("returned_presentation.pptx", "wb") as f:
+        #     f.write(presentation_bytes)
+        # print("Saved returned bytes to returned_presentation.pptx")
+    else:
+        print("Failed to generate presentation.")
