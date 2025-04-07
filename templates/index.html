@@ -41,23 +41,23 @@
 <!-- JavaScript to Extract File Name -->
 <script>
     function extractFileName() {
-        let url = document.getElementById("shared_link").value;
-        let fileNameInput = document.getElementById("presentation_title");
-        let fileName = "";
+            let url = document.getElementById("shared_link").value;
+            let fileNameInput = document.getElementById("presentation_title");
+            let fileName = "";
 
-        if (url) {
-            try {
-                let urlObj = new URL(url);
-                let params = new URLSearchParams(urlObj.search);
+            if (url) {
+                try {
+                    let urlObj = new URL(url);
+                    let params = new URLSearchParams(urlObj.search);
 
-                if (params.has('file')) {
-                    fileName = params.get('file');
-                }
-                fileNameInput.value = decodeURIComponent(fileName.replace(/\+/g, ' '));
-            } catch (error) {
-                console.error("Invalid URL format", error);
+                    if (params.has('file')) {
+                        fileName = params.get('file');
+                    }
+                        fileNameInput.value = decodeURIComponent(fileName.replace(/\+/g, ' '));
+                } catch (error) {
+                    console.error("Invalid URL format", error);
                 fileNameInput.value = "";
-            }
+            } 
         } else {
             fileNameInput.value = "";
         }
@@ -133,8 +133,7 @@
         margin-top: 15px;
         margin-bottom: 5px;
     }
-</style>
-<style>
+
     /* Checkbox styling (keep existing styles) */
     
     /* Tooltip styling */

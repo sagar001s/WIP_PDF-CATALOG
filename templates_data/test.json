@@ -1,8 +1,0 @@
-{
-    "template_name": "test",
-    "layout_name": "1product",
-    "placeholder_map": {
-        "product_image": 13,
-        "product_description": 11
-    }
-}

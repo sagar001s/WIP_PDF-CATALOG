@@ -162,3 +162,51 @@ def create_catalog_product_data(product_data):
     }
     
     return catalog_product
+
+
+def map_placeholders(slide, layout_ph_info, slide_ph_info):
+    """Map layout placeholders to slide placeholders based on names, types and indexes.
+    
+    Args:
+        slide: The slide object containing the shapes.
+        layout_ph_info: List of layout placeholder info dicts.
+        slide_ph_info: List of slide placeholder info dicts.
+        
+    Returns:
+        Dictionary mapping layout placeholder names to slide shapes with metadata.
+    """
+    mapping = {}
+    
+    # Create lookup by index for slide placeholders
+    slide_by_index = {ph['index']: ph for ph in slide_ph_info}
+    
+    for layout_ph in layout_ph_info:
+        if not layout_ph['name']:
+            continue
+            
+        # Find matching slide placeholder by index
+        if layout_ph['index'] in slide_by_index:
+            slide_ph = slide_by_index[layout_ph['index']]
+            
+            # Verify types match
+            if layout_ph['type'] == slide_ph['type']:
+                try:
+                    # Ensure the shape index exists before accessing
+                    shape = slide.shapes[slide_ph['index']]
+                    mapping[layout_ph['name']] = {
+                        'slide_shape': shape,
+                        'layout_type': layout_ph['type'],
+                        'slide_type': slide_ph['type'],
+                        'layout_index': layout_ph['index'],
+                        'slide_index': slide_ph['index']
+                    }
+                except IndexError:
+                    print(f"Error: Slide shape index {slide_ph['index']} out of range for slide.")
+                except Exception as e:
+                     print(f"Error accessing shape for placeholder {layout_ph['name']}: {e}")
+
+            else:
+                print(f"Type mismatch for {layout_ph['name']}: "
+                      f"layout={layout_ph['type']} vs slide={slide_ph['type']}")
+    
+    return mapping

@@ -1,21 +1,83 @@
 import os
 import json
 from pptx import Presentation
-from pptx.util import Inches
+from pptx.util import Inches, Pt # Added Pt import
+from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN # Added enum imports
+# Placeholder type constants (assuming standard values, adjust if needed)
+from pptx.enum.shapes import MSO_SHAPE_TYPE,PP_PLACEHOLDER_TYPE # Import if using symbolic names
+PP_PLACEHOLDER_TYPE_TITLE = 1
+PP_PLACEHOLDER_TYPE_BODY = 2
+PP_PLACEHOLDER_TYPE_PICTURE = 18
+PP_PLACEHOLDER_TYPE_TABLE = 12
+
 from Base import fetch_product_data
 from io import BytesIO
 import requests
 from Main_app import extract_product_ids
-# Import create_catalog_product_data as well
-from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data 
+from product_model import ProductModel # Import ProductModel
+# Import create_catalog_product_data and map_placeholders as well
+from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data, map_placeholders
 
 from typing import Optional, List, Union, Tuple, Dict # Add Dict for catalog list type hint
 
-# ... other imports ...
+from pptx.util import Pt
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 
-def create_product_presentation(product_ids: List[str], 
-                                output_path: Optional[str] = None, 
-                                slide_title: Optional[str] = None, 
+def insert_dynamic_table_in_placeholder(slide, placeholder_shape, data: List[Dict[str, str]]):
+    """
+    Insert a dynamic table in place of a table placeholder, preserving position and theme.
+    Applies 7pt font size to all cells.
+    """
+    if not data:
+        print(f" No pricing data provided to populate table.")
+        return
+
+    # Use placeholder dimensions
+    left = placeholder_shape.left
+    top = placeholder_shape.top
+    width = placeholder_shape.width
+    height = placeholder_shape.height
+
+    rows = len(data) + 1  # +1 for headers
+    cols = 3  # Quantity, Price, Cost
+
+    # Optional: remove the placeholder shape before replacing
+    sp = placeholder_shape
+    slide.shapes._spTree.remove(sp._element)
+
+    # Insert new table
+    table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
+    table = table_shape.table
+
+    # Header row
+    headers = ["Quantity", "Price", "Cost"]
+    for col_idx, header in enumerate(headers):
+        cell = table.cell(0, col_idx)
+        cell.text = header
+        paragraph = cell.text_frame.paragraphs[0]
+        paragraph.font.bold = True
+        paragraph.font.size = Pt(7)  # Set font size
+        paragraph.alignment = PP_ALIGN.CENTER
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+
+    # Data rows
+    for row_idx, price_data in enumerate(data, start=1):
+        row_values = [
+            price_data.get("Quantity", "N/A"),
+            price_data.get("Price", "N/A"),
+            price_data.get("Cost", "N/A")
+        ]
+        for col_idx, val in enumerate(row_values):
+            cell = table.cell(row_idx, col_idx)
+            cell.text = val
+            paragraph = cell.text_frame.paragraphs[0]
+            paragraph.font.size = Pt(7)  # Set font size
+            paragraph.alignment = PP_ALIGN.CENTER
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+from math import ceil
+def create_product_presentation(product_ids: List[str],
+                                output_path: Optional[str] = None,
+                                slide_title: Optional[str] = None,
                                 create_catalog: bool = False, # Parameter already exists
                                 file_content: Optional[bytes] = None) -> Tuple[Optional[bytes], List[Dict]]:
     """
@@ -25,173 +87,104 @@ def create_product_presentation(product_ids: List[str],
         - A list of catalog product data dictionaries (if create_catalog is True).
     Optionally saves the presentation to output_path.
     """
-    
-    # Clean and validate output path if provided
-    if output_path:
-        output_path = output_path.strip('"\'')  # Remove any quotes
-        output_path = output_path.replace('\\', '/')  # Normalize path separators
-    template_path = r"C:\Users\Nikhil\OneDrive - INDIA Y-NOT DESIGN AND MANUFACTURING PRIVATE\Documents\Powerpoint_automate\GOOGLE - Copy.pptx"
-    
-    # Try loading existing presentation, fallback to template
-    try:
-        if file_content:
-            # If file_content is provided, use it to create a new presentation
-            prs = Presentation(BytesIO(file_content))
-        # Check if file exists before trying to load
-        elif os.path.exists(output_path):
-            prs = Presentation(output_path)
-            # print(f"Loaded existing presentation: {output_path}") # Removed debug print
-        else:
-            # print(f"Output file '{output_path}' not found. Creating new presentation from template.") # Removed debug print
-            prs = Presentation(template_path)
-            # If creating new, ensure output directory exists
-            # Check if dirname is not empty before creating
-            dir_name = os.path.dirname(output_path)
-            if dir_name: 
-                os.makedirs(dir_name, exist_ok=True)
-            
-    except Exception as e:
-        # Handle potential errors loading either existing file or template
-        print(f"Error loading presentation: {e}")
-        print("Please ensure the template file exists and paths are correct.")
-        return None, [] # Return None bytes and empty list on error
-
+        # Calculate number of slides needed
+    template_path = r"C:\Users\Nikhil\Downloads\PPT TEMPLATE - PROJECT REQUESTS1.pptx"  # Path to the template presentation
     # Find the desired layout in the loaded presentation (either existing or template)
+    prs = Presentation(template_path)
     slide_layout = None
-    # print("\nSearching for '1product' layout in the loaded presentation...") # Removed debug print
+    # print("\nSearching for '4Product' layout in the loaded presentation...") # Corrected layout name
     for layout in prs.slide_layouts:
-        if layout.name == "1product":
+        if layout.name == "4Product": # Ensure this matches your template layout name
             slide_layout = layout
             # print(f"Found layout '{layout.name}'.") # Removed debug print
             break
-            
+
     if not slide_layout:
         available_layouts = "\n".join(l.name for l in prs.slide_layouts if l.name)
-        print(f"Error: Slide layout '1product' not found in the loaded presentation.")
+        print(f"Error: Slide layout '4Product' not found in the loaded presentation.") # Corrected layout name
         print(f"Available layouts:\n{available_layouts}")
         # Attempt to use a default blank layout as a last resort? Or just fail? Let's fail for now.
         return None, [] # Return None bytes and empty list if layout not found
-    
+
     # Initialize catalog list
     catalog_products = []
-    # Add slides for each product
-    for product_id in product_ids:
-        # print(f"\nProcessing product ID: {product_id}") # Removed debug print
-        product_data = fetch_product_data(product_id)
-        if not product_data:
-            print(f"Warning: No data found for product ID: {product_id}") # Keep warning print
-            continue
-            
-        # print(f"Product data: {product_data.get('Name')}") # Removed debug print
+    PRODUCTS_PER_SLIDE = 4  # Number of products per slide
+
+    for i in range(0, len(product_ids), PRODUCTS_PER_SLIDE):
+        group = product_ids[i:i + PRODUCTS_PER_SLIDE]
         slide = prs.slides.add_slide(slide_layout)
-        
-        # Debug: Print all shapes in slide
-        # print(f"Slide shapes: {[shape.name for shape in slide.shapes if shape.name]}") # Removed debug print
-        
-        # Get layout placeholder info (needed for mapping)
-        layout_ph_info = []
-        for idx, ph in enumerate(slide_layout.placeholders):
-            ph_info = {
-                'index': idx,
-                'ph_idx': ph.placeholder_format.idx,
-                'type': ph.placeholder_format.type,
-                'name': ph.name,
-                'shape_type': type(ph).__name__
+
+        layout_ph_info = [{
+            'index': idx,
+            'ph_idx': ph.placeholder_format.idx,
+            'type': ph.placeholder_format.type,
+            'name': ph.name,
+            'shape_type': type(ph).__name__
+        } for idx, ph in enumerate(slide_layout.placeholders)]
+
+        slide_ph_info = [{
+            'index': idx,
+            'ph_idx': ph.placeholder_format.idx,
+            'type': ph.placeholder_format.type,
+            'name': ph.name,
+            'shape_type': type(ph).__name__
+        } for idx, ph in enumerate(slide.placeholders)]
+
+        placeholder_map = map_placeholders(slide, layout_ph_info, slide_ph_info)
+
+        for j, product_id in enumerate(group):
+            suffix = str(j + 1)
+            product_data = fetch_product_data(product_id)
+            if not product_data:
+                continue
+
+            try:
+                product = ProductModel.from_api_data(product_data)
+            except Exception as e:
+                print(f"Failed to parse product model: {e}")
+                continue
+
+            mappings = {
+                f'name{suffix}': product.name,
+                f'Picture{suffix}': product.images[0] if product.images else None,
+                f'attributes{suffix}': "\n".join([
+                    f"Color: {', '.join(product.attributes.get('colors', []))}",
+                    f"Size: {', '.join(product.attributes.get('sizes', []))}",
+                    f"Material: {', '.join(product.attributes.get('materials', []))}"
+                ]),
+                f'Table{suffix}': product.get_pricing_table_data(),
+                f'link{suffix}': f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={product.id}&autoLaunchVS=0&tab=TopSellerlist"
             }
-            layout_ph_info.append(ph_info)
-        
-        # Get slide placeholder info (needed for mapping)
-        slide_ph_info = []
-        for idx, ph in enumerate(slide.placeholders):
-            ph_info = {
-                'index': idx,
-                'ph_idx': ph.placeholder_format.idx,
-                'type': ph.placeholder_format.type,
-                'name': ph.name,
-                'shape_type': type(ph).__name__
-            }
-            slide_ph_info.append(ph_info)
-        
-        # Build mapping between layout and slide placeholders
-        layout_ph_map = {}
-        slide_ph_map = {}
-        
-        # Map layout placeholders by name and index
-        for ph in layout_ph_info:
-            if ph['name']:  # Only consider named placeholders
-                layout_ph_map[ph['name']] = ph['index']
-        
-        # Map slide placeholders by index
-        for ph in slide_ph_info:
-            slide_ph_map[ph['index']] = ph
-            
-        # Find corresponding slide placeholders for named layout placeholders
-        slide_placeholders = {}
-        for name, layout_idx in layout_ph_map.items():
-            if layout_idx in slide_ph_map:
-                slide_ph = slide_ph_map[layout_idx]
-                # Verify placeholder types match
-                layout_ph = layout_ph_info[layout_idx]
-                if slide_ph['type'] == layout_ph['type']:
-                    slide_placeholders[name] = slide.shapes[slide_ph['index']]
-                else:
-                    # Keep warning about type mismatch if it occurs
-                    print(f"Warning: Type mismatch for placeholder '{name}': layout={layout_ph['type']} vs slide={slide_ph['type']}") 
-        
-        # Populate content based on layout mapping
-        try:
-            # Set product name
-            if 'product_name' in slide_placeholders:
-                text = product_data.get("Name", "Name not available")
-                slide_placeholders['product_name'].text = text
-                # print(f"Set product name: {text}") # Removed debug print
-            
-            # Set price and description
-            price = calculate_product_price(product_data)
-            desc = product_data.get("Description", "Description not available")
-            if 'product_description' in slide_placeholders:
-                slide_placeholders['product_description'].text = f"{price}\n{desc}"
-            
-            # Set slide title
-            if slide_title:
-                if 'product_title' in slide_placeholders:
-                    slide_placeholders['product_title'].text = slide_title
-            
-            # Handle image insertion with more robust checks
-            if 'product_image' in slide_placeholders:
-                ph = slide_placeholders['product_image']
-                
-                if product_data.get("Images"):
-                    image_url = fix_image_url(product_data["Images"][0])
-                    
-                    if image_url.startswith("http"):
+
+            for key, val in mappings.items():
+                if key not in placeholder_map:
+                    continue
+
+                shape = placeholder_map[key]['slide_shape']
+                ph_type = placeholder_map[key]['slide_type']
+
+                if ph_type in (PP_PLACEHOLDER_TYPE.TITLE, PP_PLACEHOLDER_TYPE.BODY):
+                    shape.text = str(val)
+                elif ph_type == PP_PLACEHOLDER_TYPE.PICTURE and val:
+                    try:
+                        response = requests.get(val)
+                        image_stream = BytesIO(response.content)
+                        shape.insert_picture(image_stream)
+                    except Exception as e:
+                        print(f"Image load failed: {e}")
+                elif ph_type == PP_PLACEHOLDER_TYPE_TABLE:
+                    if val and isinstance(val, dict):
                         try:
-                            # Verify placeholder can accept pictures
-                            if hasattr(ph, 'insert_picture'):
-                                response = requests.get(image_url, timeout=10)
-                                response.raise_for_status()
-                                image_stream = BytesIO(response.content)
-                                ph.insert_picture(image_stream)
-                            else:
-                                print(f"Warning: Placeholder '{ph.name}' does not support image insertion.") # Keep warning
-                        except requests.RequestException as e:
-                            print(f"Error: Failed to download image '{image_url}': {str(e)}") # Keep error
+                            insert_dynamic_table_in_placeholder(slide, shape, [
+                                {"Quantity": val["Quantity"][i], "Price": val["Price"][i], "Cost": val["Cost"][i]}
+                                for i in range(len(val["Quantity"]))
+                            ])
                         except Exception as e:
-                            print(f"Error: Failed to insert image '{image_url}' into placeholder '{ph.name}': {str(e)}") # Keep error
+                            print(f"Error inserting dynamic table in placeholder : {e}")
                     else:
-                        print(f"Warning: Invalid image URL format: {image_url}") # Keep warning
-                else:
-                    print(f"Warning: No product images available for product {product_id}") # Keep warning
-            else:
-                print("Warning: No 'product_image' placeholder found in slide layout.") # Keep warning
-        except Exception as e:
-            print(f"Error processing placeholders: {str(e)}")
-            continue
-            
-        # Optionally create catalog data for the product
-        if create_catalog:
-            catalog_product = create_catalog_product_data(product_data)
-            if catalog_product:
+                        print(f" No valid data for table placeholder '{key}'")
+
+            if catalog_product := create_catalog_product_data(product_data):
                 catalog_products.append(catalog_product)
 
     # Save presentation to an in-memory buffer
@@ -208,12 +201,12 @@ def create_product_presentation(product_ids: List[str],
         # Clean and validate output path again before saving
         output_path = output_path.strip('"\'')
         output_path = output_path.replace('\\', '/')
-        
+
         # Create directory if it doesn't exist
         dir_name = os.path.dirname(output_path)
-        if dir_name: 
+        if dir_name:
             os.makedirs(dir_name, exist_ok=True)
-            
+
         try:
             with open(output_path, 'wb') as f:
                 f.write(pptx_bytes)
@@ -244,7 +237,7 @@ if __name__ == "__main__":
         if not line:
             break
         urls.append(line)
-    
+
     urls_text = "\n".join(urls)
     product_ids = extract_product_ids(urls_text)
     print(f"Extracted {len(product_ids)} product IDs")
@@ -257,7 +250,7 @@ if __name__ == "__main__":
     # Example usage demonstrating returning bytes and catalog list, and optional saving
     presentation_bytes, catalog_data = create_product_presentation(
         product_ids=product_ids,
-        output_path=output_path, 
+        output_path=output_path,
         slide_title=slide_title,
         create_catalog=create_catalog_flag
     )
@@ -273,16 +266,12 @@ if __name__ == "__main__":
             print(f"Generated catalog data for {len(catalog_data)} products:")
             # Optionally print catalog data (can be long)
             # import pprint
-            # pprint.pprint(catalog_data) 
+            # pprint.pprint(catalog_data)
         else:
              print("Catalog data creation was skipped.")
 
         # You can now use presentation_bytes, e.g., send it in an HTTP response
         # If output_path was provided, it should also be saved to the file.
-        
+
         # Example: Save bytes to another file if needed (demonstration)
         # with open("returned_presentation.pptx", "wb") as f:
-        #     f.write(presentation_bytes)
-        # print("Saved returned bytes to returned_presentation.pptx")
-    else:
-        print("Failed to generate presentation.")

@@ -1,14 +1,21 @@
 import json
 import os
-from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app
-from pptx import Presentation  # For PPT file analysis
+# Added send_file, BytesIO, requests, Inches
+from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file 
+from pptx import Presentation
+from pptx.util import Inches # Needed for image handling potentially
 from functools import wraps
 import threading
 from flask_cors import CORS
 from datetime import datetime
+from io import BytesIO # Needed for in-memory file handling
+import requests # Needed for downloading images
 
 # Existing imports from your code
 from Main_app import extract_product_ids
+# Import necessary functions from utils and base
+from ppt_utils import fix_image_url, calculate_product_price, create_catalog_product_data 
+from Base import fetch_product_data
 from oauth_login import GraphAuthenticator
 from graph_ppt_handler import GraphPowerPointHandler
 from scrapper_3 import SCRAPE_STATUS, run_scraper
@@ -91,7 +98,22 @@ def login_required(f):
 @login_required
 def index():
     product_urls = request.form.get("product_urls", "").strip()  # Get product URLs if sent via POST
-    return render_template('index.html', product_urls=product_urls)
+    
+    # Get available template configuration names
+    template_dir = os.path.join(current_app.root_path, "templates_data")
+    available_templates = []
+    if os.path.exists(template_dir):
+        # List .json files and remove the extension
+        available_templates = sorted([
+            f.replace('.json', '') 
+            for f in os.listdir(template_dir) 
+            if f.endswith('.json')
+        ])
+                               
+    # Pass templates to the template context
+    return render_template('index.html', 
+                           product_urls=product_urls, 
+                           available_templates=available_templates) # Pass the list
 
 
 @app.route('/login')
@@ -238,38 +260,98 @@ def upload_template():
         return jsonify({'error': 'Only .pptx files are allowed'}), 400
 
     try:
-        # Save temp file
-        temp_dir = os.path.join(current_app.root_path, "temp")
-        os.makedirs(temp_dir, exist_ok=True)
-        temp_path = os.path.join(temp_dir, file.filename)
-        file.save(temp_path)
+        # Determine template name and target path in templates_data
+        template_name = os.path.splitext(file.filename)[0]
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        os.makedirs(template_dir, exist_ok=True)
+        target_pptx_path = os.path.join(template_dir, f"{template_name}.pptx")
 
-        # Analyze PPT
-        prs = Presentation(temp_path)
+        # Save the uploaded file permanently
+        file.save(target_pptx_path)
+
+        # Analyze the saved PPT
+        prs = Presentation(target_pptx_path)
         layouts = []
         
-        for layout in prs.slide_layouts:
+        # Create temp dir for slide images
+        temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
+        os.makedirs(temp_dir, exist_ok=True)
+        
+        for idx, layout in enumerate(prs.slide_layouts):
             placeholders = []
-            for ph in layout.placeholders:
+            for ph_idx, ph in enumerate(layout.placeholders):
                 placeholders.append({
-                    'id': ph.placeholder_format.idx,
+                    'index': ph_idx,
+                    'ph_idx': ph.placeholder_format.idx,
+                    'type': str(ph.placeholder_format.type),
                     'name': ph.name or f'placeholder_{ph.placeholder_format.idx}',
-                    'type': str(ph.placeholder_format.type)
+                    'shape_type': type(ph).__name__
                 })
+            
+            # Create a slide preview representation
+            try:
+                slide = prs.slides.add_slide(layout)
+                img_path = os.path.join(temp_dir, f"{template_name}_layout_{idx}.png")
+                
+                # Get slide dimensions (in inches)
+                slide_width = prs.slide_width.inches
+                slide_height = prs.slide_height.inches
+                
+                # Convert to pixels (assuming 96 DPI)
+                width_px = int(slide_width * 96)
+                height_px = int(slide_height * 96)
+                
+                # Create blank image with slide dimensions
+                from PIL import Image, ImageDraw
+                img = Image.new('RGB', (width_px, height_px), color='white')
+                draw = ImageDraw.Draw(img)
+                
+                # Draw placeholder representations
+                for shape in slide.shapes:
+                    if shape.has_text_frame:
+                        # Draw text placeholder
+                        left = int(shape.left.inches * 96)
+                        top = int(shape.top.inches * 96)
+                        width = int(shape.width.inches * 96)
+                        height = int(shape.height.inches * 96)
+                        draw.rectangle([left, top, left+width, top+height], 
+                                     outline='blue', width=2)
+                        draw.text((left+5, top+5), shape.name or 'Text', fill='blue')
+                    elif shape.shape_type == 13:  # Picture placeholder
+                        # Draw image placeholder
+                        left = int(shape.left.inches * 96)
+                        top = int(shape.top.inches * 96)
+                        width = int(shape.width.inches * 96)
+                        height = int(shape.height.inches * 96)
+                        draw.rectangle([left, top, left+width, top+height],
+                                     outline='green', width=2)
+                        draw.text((left+5, top+5), 'Image', fill='green')
+                
+                # Save the preview image
+                img.save(img_path, 'PNG', quality=100)
+                print(f"Created layout preview at: {img_path}")
+                
+            except Exception as e:
+                print(f"Error creating layout preview: {str(e)}")
+                import traceback
+                traceback.print_exc()
+                # Fallback to placeholder image
+                import shutil
+                placeholder_path = os.path.join(current_app.root_path, "static", "images", "template-placeholder.png")
+                if os.path.exists(placeholder_path):
+                    shutil.copy(placeholder_path, img_path)
             
             layouts.append({
                 'name': layout.name or f'layout_{len(layouts)+1}',
-                'placeholders': placeholders
+                'placeholders': placeholders,
+                'preview_url': f"/static/temp_layouts/{template_name}_layout_{idx}.png"
             })
-
-        # Clean up temp file
-        os.remove(temp_path)
-
-        # Generate template name from filename
-        template_name = os.path.splitext(file.filename)[0]
         
+        # No need to clean up temp file as we saved it permanently
+        # template_name is already determined above
+
         return jsonify({
-            'template_name': template_name,
+            'template_name': template_name, # Use the name derived earlier
             'layouts': layouts
         })
 
@@ -323,7 +405,50 @@ def load_template():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@app.route('/templates/delete/<template_name>', methods=['DELETE'])
+@login_required
+def delete_template(template_name):
+    """Delete template configuration (.json) and associated .pptx file."""
+    if not template_name:
+        return jsonify({'error': 'Template name required'}), 400
 
+    template_dir = os.path.join(current_app.root_path, "templates_data")
+    json_path = os.path.join(template_dir, f"{template_name}.json")
+    pptx_path = os.path.join(template_dir, f"{template_name}.pptx")
+
+    deleted_files = []
+    errors = []
+
+    # Attempt to delete JSON file
+    try:
+        if os.path.exists(json_path):
+            os.remove(json_path)
+            deleted_files.append(f"{template_name}.json")
+        else:
+            errors.append(f"File not found: {template_name}.json")
+    except Exception as e:
+        errors.append(f"Error deleting {template_name}.json: {str(e)}")
+
+    # Attempt to delete PPTX file
+    try:
+        if os.path.exists(pptx_path):
+            os.remove(pptx_path)
+            deleted_files.append(f"{template_name}.pptx")
+        else:
+            # It's okay if the pptx doesn't exist, maybe it wasn't saved previously
+            pass 
+    except Exception as e:
+        errors.append(f"Error deleting {template_name}.pptx: {str(e)}")
+
+    if errors:
+        # Return error if deletion failed for JSON or encountered issues with PPTX
+        return jsonify({'error': '; '.join(errors), 'deleted': deleted_files}), 500
+    elif not deleted_files:
+         # If neither file existed
+         return jsonify({'error': f"Template '{template_name}' not found."}), 404
+    else:
+        # Return success if at least the JSON was deleted without critical errors
+        return jsonify({'message': f"Deleted: {', '.join(deleted_files)}"}), 200
 
 scrape_thread = None  # We'll store the background thread here
 
@@ -592,6 +717,166 @@ def show_deleted_products():
 
     # Return the structured JSON response
     return jsonify(final_deleted_data), 200
+
+# New route for generating presentation from template
+@app.route('/generate_from_template', methods=['POST'])
+@login_required
+def generate_from_template():
+    """Generates a new presentation from a stored template and product data."""
+    try:
+        # --- 1. Get Data from Form ---
+        template_name = request.form.get('template_name', '').strip()
+        presentation_title = request.form.get('presentation_title', '').strip()
+        product_urls = request.form.get('product_urls', '').strip()
+        add_to_catalog = request.form.get('add_to_catalog') == 'on'
+
+        if not template_name or not presentation_title or not product_urls:
+            flash('Please select a template, provide a title, and product URLs', 'error')
+            # Redirect back to index, preserving form data if possible
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        # --- 2. Load Template Files ---
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        json_path = os.path.join(template_dir, f"{template_name}.json")
+        pptx_path = os.path.join(template_dir, f"{template_name}.pptx")
+
+        if not os.path.exists(json_path) or not os.path.exists(pptx_path):
+            flash(f"Template files for '{template_name}' not found.", 'error')
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        # Load JSON configuration
+        try:
+            with open(json_path, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+            layout_name = config.get('layout_name')
+            placeholder_map = config.get('placeholder_map') # e.g., {"product_name": 1, "product_image": 2}
+            if not layout_name or not placeholder_map:
+                raise ValueError("Invalid template configuration: missing layout_name or placeholder_map.")
+        except Exception as e:
+            flash(f"Error loading template configuration '{template_name}.json': {str(e)}", 'error')
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        # Load Base Presentation
+        try:
+            prs = Presentation(pptx_path)
+        except Exception as e:
+            flash(f"Error loading template presentation '{template_name}.pptx': {str(e)}", 'error')
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        # --- 3. Find Slide Layout ---
+        slide_layout = None
+        for layout in prs.slide_layouts:
+            if layout.name == layout_name:
+                slide_layout = layout
+                break
+        
+        if not slide_layout:
+            flash(f"Slide layout '{layout_name}' not found in template '{template_name}.pptx'.", 'error')
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        # --- 4. Process Products ---
+        product_ids = extract_product_ids(product_urls)
+        if not product_ids:
+            flash('No valid product IDs found in URLs', 'error')
+            return redirect(url_for('index', 
+                                    product_urls=product_urls, 
+                                    presentation_title=presentation_title))
+
+        catalog_products = [] # For optional catalog creation
+
+        for product_id in product_ids:
+            product_data = fetch_product_data(product_id)
+            if not product_data:
+                print(f"Warning: No data found for product ID: {product_id}") # Log warning
+                continue
+
+            slide = prs.slides.add_slide(slide_layout)
+
+            # --- 5. Populate Placeholders using Map ---
+            for ph in slide.placeholders:
+                ph_idx = str(ph.placeholder_format.idx)
+                if ph_idx in placeholder_map:
+                    field_type = placeholder_map[ph_idx]
+                    
+                    if field_type == "product_name":
+                        ph.text = product_data.get("Name", "N/A")
+                    elif field_type == "product_description":
+                        ph.text = product_data.get("Description", "N/A")
+                    elif field_type == "product_price":
+                        ph.text = calculate_product_price(product_data)
+                    elif field_type == "product_image" and product_data.get("Images"):
+                        image_url = fix_image_url(product_data["Images"][0])
+                        if image_url.startswith("http"):
+                            try:
+                                response = requests.get(image_url, timeout=10)
+                                response.raise_for_status()
+                                image_stream = BytesIO(response.content)
+                                ph.insert_picture(image_stream)
+                            except Exception as e:
+                                print(f"Warning: Failed to handle image {image_url}: {str(e)}")
+                        else:
+                            print(f"Warning: Invalid image URL format")
+            
+            # Set slide title (if a title placeholder exists and is mapped)
+            title_ph_id = placeholder_map.get("product_title") # Assuming 'product_title' is the key used during mapping
+            if title_ph_id and presentation_title:
+                 target_placeholder = None
+                 for ph in slide.placeholders:
+                     if ph.placeholder_format.idx == int(title_ph_id):
+                         target_placeholder = ph
+                         break
+                 if target_placeholder:
+                     try:
+                         target_placeholder.text = presentation_title
+                     except Exception as title_e:
+                         print(f"Warning: Error setting slide title for product {product_id}: {str(title_e)}")
+
+            # Optionally create catalog data
+            if add_to_catalog:
+                catalog_product = create_catalog_product_data(product_data)
+                if catalog_product:
+                    catalog_products.append(catalog_product)
+
+        # --- 6. Save and Return Presentation ---
+        output_buffer = BytesIO()
+        prs.save(output_buffer)
+        output_buffer.seek(0)
+
+        # Optionally create catalog if requested
+        if add_to_catalog and catalog_products:
+             catalog_created = create_catalog_from_products(presentation_title, catalog_products)
+             if catalog_created:
+                 flash('Catalog created successfully!', 'success')
+             else:
+                 flash('Catalog creation failed.', 'warning')
+
+
+        # Determine filename for download
+        output_filename = f"{presentation_title.replace(' ', '_')}_{template_name}.pptx"
+
+        return send_file(
+            output_buffer,
+            as_attachment=True,
+            download_name=output_filename,
+            mimetype='application/vnd.openxmlformats-officedocument.presentationml.presentation'
+        )
+
+    except Exception as e:
+        # Log the full error for debugging
+        current_app.logger.error(f"Error in generate_from_template: {str(e)}", exc_info=True) 
+        flash(f'An unexpected error occurred: {str(e)}', 'danger')
+        return redirect(url_for('index'))
+
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

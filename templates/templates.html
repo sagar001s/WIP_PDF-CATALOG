@@ -15,14 +15,10 @@
         <div class="template-card" data-template="{{ template }}">
             <div class="template-preview">
                 <div class="slide-preview-container">
-                    <div class="slide-preview">
-                        <div class="preview-placeholder" style="background-color: rgba(0,120,215,0.15); top: 15%; height: 15%; width: 80%; left: 10%;">
-                            {{ template }}
-                        </div>
-                        <div class="preview-placeholder" style="background-color: rgba(23,100,23,0.15); top: 40%; height: 30%; width: 40%; left: 30%;">
-                            Image
-                        </div>
-                    </div>
+                    <img src="/static/temp_layouts/{{ template }}_layout_0.png" 
+                         alt="{{ template }} preview" 
+                         class="template-preview-img"
+                         onerror="this.onerror=null;this.src='/static/images/template-placeholder.png'">
                 </div>
             </div>
             <div class="template-info">
@@ -97,19 +93,26 @@
     </div>
 
 <style>
-    /* Template-specific styles */
-    .editor-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        height: 500px;
-    }
 
-    .editor-preview, .editor-mapping {
-        padding: 15px;
-        border: 1px solid #eee;
-        border-radius: 5px;
-    }
+    /* Template-specific styles */
+
+    .form-control {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+    .editor-preview,.editor-mapping {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    overflow-y: auto;
+    max-height: 65vh;
+}
 
     .layout-thumbnail {
         width: 100%;
@@ -162,19 +165,64 @@
 
     .mapping-field {
         margin-bottom: 15px;
+        padding: 12px;
+        background: #f9f9f9;
+        border-radius: 4px;
+        border: 1px solid #eee;
+    }
+    
+    .mapping-type-section {
+        margin: 15px 0;
+        padding: 10px;
+        background: #f5f5f5;
+        border-radius: 4px;
+    }
+    
+    .mapping-type-section h6 {
+        margin: 0 0 10px 0;
+        color: #555;
+        text-transform: capitalize;
+    }
+    
+    .mapping-group {
+        margin-bottom: 10px;
+        padding: 8px;
+        background: #f9f9f9;
+        border-radius: 4px;
+    }
+    
+    .mapping-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
     }
 
     .mapping-field label {
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
         font-weight: bold;
+        color: #333;
     }
 
-    .mapping-field select {
+    .mapping-field input {
         width: 100%;
         padding: 8px;
         border-radius: 4px;
         border: 1px solid #ddd;
+        margin-bottom: 8px;
+    }
+
+    .placeholder-info {
+        font-size: 12px;
+        color: #666;
+        display: flex;
+        gap: 10px;
+    }
+
+    .placeholder-info span {
+        background: #eee;
+        padding: 2px 5px;
+        border-radius: 3px;
     }
 
     .btn-danger {
@@ -268,13 +316,18 @@
     }
     
     .modal-content {
-        background-color: white;
-        margin: 5% auto;
-        padding: 20px;
-        border-radius: 8px;
-        width: 80%;
-        max-width: 1000px;
-    }
+    background-color: white;
+    margin: 2% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
     
     .close {
         color: #aaa;
@@ -285,12 +338,14 @@
     }
     
     .editor-container {
-        display: grid;
-        grid-template-columns: 50px 1fr 300px;
-        gap: 20px;
-        height: 500px;
-    }
-    
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-height: 70vh;
+
+}
+
+
     .editor-toolbar {
         display: flex;
         flex-direction: column;
@@ -400,74 +455,181 @@
 
     function updateLayoutPreview(layout) {
         const preview = document.getElementById('layout-preview');
-        if (!preview) return;
+        if (!preview) {
+            console.error('Preview container not found');
+            return;
+        }
         
         preview.innerHTML = '';
         
-        const slide = document.createElement('div');
-        slide.className = 'slide-preview';
-        
-        if (layout && layout.placeholders) {
-            layout.placeholders.forEach(ph => {
-                const placeholder = document.createElement('div');
-                placeholder.className = 'preview-placeholder';
-                placeholder.textContent = ph.name || `Placeholder ${ph.id}`;
-                placeholder.style.backgroundColor = ph.type && ph.type.includes('TITLE') ? 
-                    'rgba(0,120,215,0.15)' : 'rgba(23,100,23,0.15)';
-                placeholder.style.border = '1px dashed rgba(0,0,0,0.3)';
-                placeholder.style.padding = '5px';
-                placeholder.style.margin = '5px';
-                slide.appendChild(placeholder);
-            });
+        if (!layout || !layout.preview_url) {
+            console.warn('No layout or preview URL provided');
+            const fallback = document.createElement('div');
+            fallback.className = 'slide-preview';
+            fallback.textContent = 'No preview available';
+            preview.appendChild(fallback);
+            return;
         }
+
+        console.log('Loading preview from:', layout.preview_url);
         
-        preview.appendChild(slide);
+        const container = document.createElement('div');
+        container.style.position = 'relative';
+        container.style.width = '100%';
+        container.style.height = '100%';
+        container.style.display = 'flex';
+        container.style.alignItems = 'center';
+        container.style.justifyContent = 'center';
+        
+        const img = document.createElement('img');
+        img.src = layout.preview_url;
+        img.alt = `${layout.name} preview`;
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '100%';
+        img.style.objectFit = 'contain';
+        
+        // Enhanced error handling
+        img.onerror = function() {
+            console.error('Failed to load preview image:', this.src);
+            this.onerror = null;
+            this.src = '/static/images/template-placeholder.png';
+        };
+        
+        // Show all elements including placeholders
+        const style = document.createElement('style');
+        style.textContent = `
+            .preview-placeholder {
+                visibility: visible !important;
+            }
+        `;
+        
+        // Show loading state
+        const loader = document.createElement('div');
+        loader.className = 'loader';
+        loader.textContent = 'Loading preview...';
+        preview.appendChild(loader);
+        
+        img.onload = function() {
+            console.log('Preview image loaded successfully');
+            preview.removeChild(loader);
+            container.appendChild(img);
+            container.appendChild(style);
+            preview.appendChild(container);
+        };
+        
+        // Handle cached images
+        if (img.complete) {
+            img.onload();
+        }
     }
 
     function renderMappingForm(placeholders) {
-        const mappingForm = document.getElementById('placeholder-mapping');
-        mappingForm.innerHTML = '';
+    const mappingForm = document.getElementById('placeholder-mapping');
+    mappingForm.innerHTML = '';
+
+    // Function to get base name by removing numbers
+    const getBaseName = (name) => name.replace(/\d+$/, '');
+
+    // Group placeholders by type and base name
+    const grouped = {
+        'TITLE': {},
+        'PICTURE': {}, 
+        'TEXT': {},
+        'TABLE': {},
+        'LINK': {}
+    };
+
+    placeholders.forEach(ph => {
+        const type = ph.type.includes('TITLE') ? 'TITLE' :
+                     ph.type.includes('PICTURE') ? 'PICTURE' :
+                     ph.type.includes('TABLE') ? 'TABLE' :
+                     ph.type.includes('LINK') ? 'LINK' : 'TEXT';
         
-        placeholders.forEach(ph => {
-            const field = document.createElement('div');
-            field.className = 'mapping-field';
-            field.dataset.placeholderId = ph.id;
-            field.innerHTML = `
-                <label>${ph.name || 'Placeholder '+ph.id}</label>
-                <select class="field-mapping">
-                    <option value="">-- Not Mapped --</option>
-                    <option value="product_name">Product Name</option>
-                    <option value="product_image">Product Image</option>
-                    <option value="product_description">Description</option>
-                    <option value="product_price">Price</option>
-                </select>
-            `;
-            mappingForm.appendChild(field);
+        const baseName = getBaseName(ph.name);
+        if (!grouped[type][baseName]) {
+            grouped[type][baseName] = [];
+        }
+        grouped[type][baseName].push(ph);
+    });
+
+    // Create mapping section
+    const section = document.createElement('div');
+    section.className = 'mapping-section';
+    section.innerHTML = '<h5>Slide Layout Elements</h5>';
+
+    // Render each type group
+    Object.entries(grouped).forEach(([type, groups]) => {
+        if (Object.keys(groups).length === 0) return;
+
+        const typeSection = document.createElement('div');
+        typeSection.className = 'mapping-type-section';
+        typeSection.innerHTML = `<h6>${type} Elements</h6>`;
+
+        Object.entries(groups).forEach(([baseName, phs]) => {
+            const groupDiv = document.createElement('div');
+            groupDiv.className = 'mapping-group';
+            
+            const label = document.createElement('label');
+            label.textContent = `${baseName} (${phs.length})`;
+            groupDiv.appendChild(label);
+
+            const select = document.createElement('select');
+            select.className = 'form-control data-field-select';
+            select.dataset.type = type;
+            
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = '-- Select --';
+            select.appendChild(defaultOption);
+
+            const options = {
+                'TITLE': ['presentation_title'],
+                'PICTURE': ['product_image'],
+                'TEXT': ['product_name', 'product_description', 'product_price'],
+                'TABLE': ['product_table'],
+                'LINK': ['product_link']
+            };
+
+            options[type].forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt.replace('_', ' ');
+                select.appendChild(option);
+            });
+
+            groupDiv.appendChild(select);
+            typeSection.appendChild(groupDiv);
         });
-    }
+
+        section.appendChild(typeSection);
+    });
+
+    mappingForm.appendChild(section);
+}
+
 
     // Save template handler
     document.getElementById('save-template').addEventListener('click', async () => {
         const templateName = document.getElementById('template-editor').dataset.templateName;
         const layoutName = document.getElementById('layout-selector').value;
         
-        // Create a direct map from field type to placeholder ID
-        const placeholderMap = {}; 
+        // Create data field to placeholder mapping
+        const fieldMappings = {};
+        
         document.querySelectorAll('.mapping-field').forEach(field => {
-            const placeholderId = field.dataset.placeholderId;
-            const fieldType = field.querySelector('select').value; // e.g., "product_name"
-            if (fieldType && placeholderId !== undefined) {
-                 // Convert placeholderId to integer if it's numeric, otherwise keep as string
-                const idValue = /^\d+$/.test(placeholderId) ? parseInt(placeholderId, 10) : placeholderId;
-                placeholderMap[fieldType] = idValue;
+            const phIdx = field.dataset.placeholderId;
+            const fieldType = field.querySelector('select').value;
+            
+            if (fieldType && phIdx !== undefined) {
+                fieldMappings[phIdx] = fieldType;
             }
         });
         
-        // Construct the new payload structure
+        // Construct payload
         const payload = {
             template_name: templateName,
             layout_name: layoutName,
-            placeholder_map: placeholderMap 
+            field_mappings: fieldMappings
         };
 
         try {
