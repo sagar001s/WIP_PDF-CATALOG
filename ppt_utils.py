@@ -1,7 +1,10 @@
-# Utility functions for PowerPoint generation  and data handling
+# Utility functions for PowerPoint generation and data handling
 from datetime import datetime
 import requests
 from io import BytesIO
+from typing import Dict, List, Any
+from pptx.slide import Slide
+from pptx.enum.shapes import PP_PLACEHOLDER_TYPE
 
 def fix_image_url(image_url):
     """Fix image URL by appending base URL if missing scheme."""
@@ -163,25 +166,15 @@ def create_catalog_product_data(product_data):
     
     return catalog_product
 
-
-def map_placeholders(slide, layout_ph_info, slide_ph_info):
-    """Map layout placeholders to slide placeholders based on names, types and indexes.
-    
-    Args:
-        slide: The slide object containing the shapes.
-        layout_ph_info: List of layout placeholder info dicts.
-        slide_ph_info: List of slide placeholder info dicts.
-        
-    Returns:
-        Dictionary mapping layout placeholder names to slide shapes with metadata.
-    """
-    mapping = {}
+def map_placeholders(slide: Slide, layout_ph_info: List[Dict], slide_ph_info: List[Dict]) -> Dict[str, Any]:
+    """Original function to map layout placeholders to slide placeholders"""
+    mapping = {'mapping': {}, 'errors': [], 'warnings': []}
     
     # Create lookup by index for slide placeholders
     slide_by_index = {ph['index']: ph for ph in slide_ph_info}
     
     for layout_ph in layout_ph_info:
-        if not layout_ph['name']:
+        if not layout_ph.get('name'):
             continue
             
         # Find matching slide placeholder by index
@@ -191,22 +184,65 @@ def map_placeholders(slide, layout_ph_info, slide_ph_info):
             # Verify types match
             if layout_ph['type'] == slide_ph['type']:
                 try:
-                    # Ensure the shape index exists before accessing
                     shape = slide.shapes[slide_ph['index']]
-                    mapping[layout_ph['name']] = {
+                    mapping['mapping'][layout_ph['name']] = {
                         'slide_shape': shape,
-                        'layout_type': layout_ph['type'],
+                        'slide_index': slide_ph['index'],
                         'slide_type': slide_ph['type'],
-                        'layout_index': layout_ph['index'],
-                        'slide_index': slide_ph['index']
+                        'layout_type': layout_ph['type']
                     }
-                except IndexError:
-                    print(f"Error: Slide shape index {slide_ph['index']} out of range for slide.")
                 except Exception as e:
-                     print(f"Error accessing shape for placeholder {layout_ph['name']}: {e}")
-
+                    mapping['errors'].append(f"Error mapping {layout_ph['name']}: {str(e)}")
             else:
-                print(f"Type mismatch for {layout_ph['name']}: "
-                      f"layout={layout_ph['type']} vs slide={slide_ph['type']}")
+                mapping['warnings'].append(
+                    f"Type mismatch for {layout_ph['name']}: "
+                    f"layout={layout_ph['type']} vs slide={slide_ph['type']}"
+                )
     
     return mapping
+
+def validate_template_mappings(grouped_placeholders: Dict, user_mappings: Dict) -> List[str]:
+    """Validate template mappings against layout placeholders
+    
+    Args:
+        grouped_placeholders: Output from generate_placeholder_mapping
+        user_mappings: Dictionary of {base_name: data_source}
+        
+    Returns:
+        List of error messages or empty list if valid
+    """
+    errors = []
+    
+    # Check required groups exist
+    required_groups = {'name', 'Picture', 'attributes', 'Table', 'link'}
+    missing = required_groups - set(grouped_placeholders.keys())
+    if missing:
+        errors.append(f"Missing required placeholder groups: {', '.join(missing)}")
+    
+    # Get expected product count from first product group (skip Title)
+    product_count = None
+    for base_name, group in grouped_placeholders.items():
+        if base_name == 'Title':
+            continue
+        if product_count is None:
+            product_count = group['count']
+        elif group['count'] != product_count:
+            errors.append(f"Inconsistent counts: {group['count']} {base_name} placeholders (expected {product_count})")
+    
+    # Validate each mapped group
+    for base_name, data_source in user_mappings.items():
+        if base_name not in grouped_placeholders:
+            errors.append(f"Unknown placeholder group: {base_name}")
+            continue
+            
+        group = grouped_placeholders[base_name]
+        
+        # Validate each placeholder in group
+        for ph in group['placeholders']:
+            expected_type = group['expected_type'].upper()
+            actual_type = ph['type_name'].upper()
+            
+            if expected_type != actual_type:
+                errors.append(f"Type mismatch for {ph['name']}: expected {expected_type} but found {actual_type}")
+    
+    return errors
