@@ -57,6 +57,12 @@
                     <select id="layout-selector" class="form-control">
                         <!-- Layout options will be populated here -->
                     </select>
+                    
+                    <div class="form-group">
+                        <label for="product-count">Product Count (Max):</label>
+                        <input type="number" id="product-count" class="form-control" value="4" min="1" required>
+                        <p class="help-text">Maximum number of products to display on this layout. Enter 0 for dynamic.</p>
+                    </div>
                 </div>
                 
                 <!-- Field Mapping Section -->
@@ -217,12 +223,6 @@
         border-radius: 4px;
     }
     
-    .mapping-type-section h6 {
-        margin: 0 0 10px 0;
-        color: #555;
-        text-transform: capitalize;
-    }
-    
     .mapping-group {
         margin-bottom: 10px;
         padding: 8px;
@@ -323,13 +323,6 @@
     .template-actions {
         display: flex;
         gap: 10px;
-    }
-    
-    .btn-use, .btn-edit {
-        padding: 8px 15px;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
     }
     
     .btn-use {
@@ -483,7 +476,7 @@
                     
                     if (response.ok) {
                         // Pass the grouped placeholders to the rendering function
-                        renderMappingForm(mappingData.grouped_placeholders); 
+                        renderMappingForm(groupedPlaceholders); 
                         
                         // Show any warnings/errors
                         if (mappingData.schema?.warnings?.length) {
@@ -508,13 +501,13 @@
                     updateLayoutPreview(selectedLayout);
                     
                     try {
-                        // Generate fresh mapping for selected layout
+                        // Generate fresh placeholder mapping
                         const response = await fetch(`/templates/generate_mapping?template=${templateName}&layout=${selectedValue}`);
                         const mappingData = await response.json();
                         
                         if (response.ok && selectedLayout.placeholders) {
                             // Pass the grouped placeholders to the rendering function
-                            renderMappingForm(mappingData.grouped_placeholders); 
+                            renderMappingForm(groupedPlaceholders); 
                             
                             // Show any warnings/errors
                             if (mappingData.schema?.warnings?.length) {
@@ -604,17 +597,15 @@
 
     function renderMappingForm(groupedPlaceholders) {
         const mappingForm = document.getElementById('placeholder-mapping');
-        mappingForm.innerHTML = ''; // Clear previous form
+        mappingForm.innerHTML = '';
 
-        // Define available data sources
         const dataSources = {
             'TITLE': [
                 { value: 'presentation_title', text: 'Presentation Title' }
             ],
             'BODY': [
                 { value: 'product.name', text: 'Product Name' },
-                { value: 'product.description', text: 'Product Description' },
-                { value: 'product.price', text: 'Product Price' },
+                { value: 'product.description', text: 'Product Price' },
                 { value: 'product.attributes', text: 'Product Attributes (Combined)' },
                 { value: 'product.link', text: 'Product Link' }
             ],
@@ -627,37 +618,32 @@
             'LINK': [ // Assuming LINK type maps to product link
                  { value: 'product.link', text: 'Product Link' }
             ]
-            // Add more types and sources as needed
         };
 
-        // Create mapping section
         const section = document.createElement('div');
         section.className = 'mapping-section';
         section.innerHTML = '<h5>Map Data Fields to Placeholder Groups</h5>';
 
-        // Render each placeholder group
         for (const baseName in groupedPlaceholders) {
             const group = groupedPlaceholders[baseName];
-            const expectedType = group.expected_type.toUpperCase(); // Use expected type for options
+            const expectedType = group.expected_type.toUpperCase();
 
             const groupDiv = document.createElement('div');
             groupDiv.className = 'mapping-group';
             
             const label = document.createElement('label');
-            // Display base name, count, and expected type
             label.textContent = `${baseName} (${group.count} found, Type: ${expectedType})`;
             groupDiv.appendChild(label);
 
             const select = document.createElement('select');
             select.className = 'form-control data-field-select';
-            select.dataset.baseName = baseName; // Store base name for saving
+            select.dataset.baseName = baseName;
             
             const defaultOption = document.createElement('option');
             defaultOption.value = '';
             defaultOption.textContent = '-- Select Data Source --';
             select.appendChild(defaultOption);
 
-            // Populate options based on the *expected* type of the group
             const optionsForType = dataSources[expectedType] || []; 
             optionsForType.forEach(opt => {
                 const option = document.createElement('option');
@@ -678,7 +664,15 @@
     document.getElementById('save-template').addEventListener('click', async () => {
         const templateName = document.getElementById('template-editor').dataset.templateName;
         const layoutName = document.getElementById('layout-selector').value;
+        let productCount = document.getElementById('product-count').value;
         
+        let product_count_value = null;
+        if (productCount === "0" || productCount === "") {
+            product_count_value = null;
+        } else {
+            product_count_value = parseInt(productCount);
+        }
+
         // Collect user mappings (base_name -> data_source_string)
         const userMappings = {};
         document.querySelectorAll('.data-field-select').forEach(select => {
@@ -693,28 +687,27 @@
         const payload = {
             template_name: templateName,
             layout_name: layoutName,
-            user_mappings: userMappings 
+            product_count: product_count_value,
+            mappings: userMappings,
+            layouts: []
         };
 
-        console.log("Saving mapping:", payload); // Debug log
+        console.log("Saving mapping:", payload);
 
         try {
-            // Call the new save mapping endpoint
             const response = await fetch('/templates/save_mapping', { 
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(payload)
             });
             
-            const result = await response.json(); // Always parse JSON
+            const result = await response.json();
 
             if (response.ok) {
                 alert('Mapping saved successfully!');
-                // Close modal and reload page to refresh template list
                 document.getElementById('template-editor').style.display = 'none';
                 window.location.reload();
             } else {
-                // Display validation errors or general error
                 const errorMsg = result.details ? `Validation failed:\n- ${result.details.join('\n- ')}` : result.error || 'Unknown error';
                 alert(`Error saving mapping: ${errorMsg}`);
                 console.error("Save mapping error:", result);
@@ -782,7 +775,7 @@
         })
         .then(text => {
             document.body.removeChild(loader);
-            window.location.href = '/'; // Return to home page after success
+            window.location.href = '/';
         })
         .catch(error => {
             document.body.removeChild(loader);
@@ -795,12 +788,10 @@
         modal.style.display = 'block';
         
         if (templateName === 'New Template') {
-            // Initialize editor with a blank template
-            openTemplateEditor(templateName, []); // Pass an empty array for layouts
+            openTemplateEditor(templateName, []);
             return;
         }
 
-        // Load template data and initialize editor
         fetch(`/templates/load?name=${templateName}`)
             .then(response => {
                 if (!response.ok) {
@@ -809,20 +800,11 @@
                 return response.json();
             })
             .then(data => {
-                // Initialize editor with template data
                 console.log('Loaded template:', data);
-                // Call openTemplateEditor to populate the modal and set the template name
-                // Assuming the loaded 'data' has a 'layouts' property similar to upload response
-                // If the structure is different, adjust accordingly
                 if (data && data.layouts) { 
                     openTemplateEditor(templateName, data.layouts); 
-                    // Pre-fill mapping if saved data exists (requires modification to renderMappingForm/save logic)
-                    // Example: if (data.field_mappings) { prefillMappingForm(data.field_mappings); }
                 } else {
-                     // Handle case where loaded data might not have layouts (e.g., only config)
-                     // Maybe just set the name and show a message or load defaults
                      modal.dataset.templateName = templateName; 
-                     // Potentially clear or show default state for preview/mapping
                      document.getElementById('layout-preview').innerHTML = '<div>Select layout to configure mapping.</div>';
                      document.getElementById('placeholder-mapping').innerHTML = '';
                      console.warn("Loaded template data missing 'layouts' property. Editor might not fully initialize.");
@@ -831,7 +813,7 @@
             .catch(error => {
                  console.error('Error loading template for editing:', error);
                  alert(`Failed to load template '${templateName}'. Please try again.`);
-                 modal.style.display = 'none'; // Close modal on error
+                 modal.style.display = 'none';
             });
     }
     
