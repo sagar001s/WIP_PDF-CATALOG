@@ -1312,17 +1312,25 @@ def generate_from_template():
                                     product_urls=product_urls, 
                                     presentation_title=presentation_title))
 
-        # --- 3. Find Slide Layout ---
+        # --- 3. Determine Slide Layout Dynamically ---
+        num_products = len(extract_product_ids(product_urls))
+        if num_products <= 4:
+            layout_name = "4Product"
+        elif num_products <= 8:
+            layout_name = "8Product"
+        else:
+            layout_name = "4Product"  # Default layout
+
         slide_layout = None
         for layout in prs.slide_layouts:
             if layout.name == layout_name:
                 slide_layout = layout
                 break
-        
+
         if not slide_layout:
             flash(f"Slide layout '{layout_name}' not found in template '{template_name}.pptx'.", 'error')
-            return redirect(url_for('index', 
-                                    product_urls=product_urls, 
+            return redirect(url_for('index',
+                                    product_urls=product_urls,
                                     presentation_title=presentation_title))
 
         # --- 4. Process Products ---
