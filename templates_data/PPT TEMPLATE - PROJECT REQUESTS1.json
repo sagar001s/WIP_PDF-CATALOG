@@ -1,15 +1,8 @@
 {
     "template_name": "PPT TEMPLATE - PROJECT REQUESTS1",
-    "layout_name": "4Product",
+    "layout_name": "3Product",
     "product_count": 1,
-    "mappings": {
-        "Picture": "product.images[0]",
-        "Table": "product.get_pricing_table_data()",
-        "Title": "presentation_title",
-        "attributes": "product.description",
-        "link": "product.description",
-        "name": "product.attributes"
-    },
+    "mappings": {},
     "layouts": [
         {
             "name": "1_Title Slide",
@@ -199,6 +192,252 @@
                     "ph_idx": 29,
                     "type": "BODY (2)",
                     "name": "link3",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ]
+        },
+        {
+            "name": "3Product",
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 0,
+                    "type": "TITLE (1)",
+                    "name": "Title",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 10,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 11,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 12,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 13,
+                    "type": "TABLE (12)",
+                    "name": "Table1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 14,
+                    "type": "BODY (2)",
+                    "name": "link1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 15,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 16,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 9,
+                    "ph_idx": 18,
+                    "type": "TABLE (12)",
+                    "name": "Table2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 10,
+                    "ph_idx": 19,
+                    "type": "BODY (2)",
+                    "name": "link2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 11,
+                    "ph_idx": 25,
+                    "type": "BODY (2)",
+                    "name": "name3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 12,
+                    "ph_idx": 26,
+                    "type": "PICTURE (18)",
+                    "name": "Picture3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 13,
+                    "ph_idx": 27,
+                    "type": "BODY (2)",
+                    "name": "attributes3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 14,
+                    "ph_idx": 28,
+                    "type": "TABLE (12)",
+                    "name": "Table3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 15,
+                    "ph_idx": 29,
+                    "type": "BODY (2)",
+                    "name": "link3",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ]
+        },
+        {
+            "name": "2Product",
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 0,
+                    "type": "TITLE (1)",
+                    "name": "Title",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 10,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 11,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 12,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 13,
+                    "type": "TABLE (12)",
+                    "name": "Table1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 14,
+                    "type": "BODY (2)",
+                    "name": "link1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 15,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 16,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 9,
+                    "ph_idx": 18,
+                    "type": "TABLE (12)",
+                    "name": "Table2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 10,
+                    "ph_idx": 19,
+                    "type": "BODY (2)",
+                    "name": "link2",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ]
+        },
+        {
+            "name": "1Product",
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 0,
+                    "type": "TITLE (1)",
+                    "name": "Title",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 10,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 11,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 12,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 13,
+                    "type": "TABLE (12)",
+                    "name": "Table1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 14,
+                    "type": "BODY (2)",
+                    "name": "link1",
                     "shape_type": "LayoutPlaceholder"
                 }
             ]

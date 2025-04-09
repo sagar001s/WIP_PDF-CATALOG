@@ -82,8 +82,37 @@ def setup_driver():
     )
     return driver
 
+from supabase_handler import SupabaseHandler
+
+def save_to_supabase(data):
+    """Save product data to Supabase database."""
+    sup = SupabaseHandler()
+    for product_id, product_data in data.items():
+        try:
+            # Prepare product data for Supabase
+            product = {
+                "id": product_id,
+                "name": product_data["name"],
+                "price": product_data["price"],
+                "images": product_data["image_url"],
+                "categories": product_data["stores"],
+                "url": product_data["URL"]
+            }
+            
+            # Check if product exists
+            existing = sup.get_product(product_id)
+            if existing:
+                # Update existing product
+                sup.update_product(product_id, product)
+            else:
+                # Create new product
+                sup.create_product(product)
+                
+        except Exception as e:
+            logger.error(f"Error saving product {product_id} to Supabase: {str(e)}")
+
 def save_to_json(data, filename):
-    """Save the scraped product data to a JSON file."""
+    """Save the scraped product data to a JSON file (backup)."""
     with open(filename, 'w', encoding='utf-8') as json_file:
         json.dump(data, json_file, indent=4)
 
@@ -279,14 +308,18 @@ def run_scraper():
             SCRAPE_STATUS["progress"] = index
             SCRAPE_STATUS["message"] = f"Scraped {num_products_extracted} products (URL {index}/{len(urls)})"
 
-        SCRAPE_STATUS["message"] = f"Scraped {total_products} products."
+        SCRAPE_STATUS["message"] = f"Scraped {total_products} products. Saving to Supabase..."
         SCRAPE_STATUS["status"] = "done"
 
-        # Save all product details to JSON
+        # Save all product details to Supabase
+        save_to_supabase(all_product_details)
+        logger.info(f"Saved {len(all_product_details)} products to Supabase")
+
+        # Create JSON backup
         os.makedirs("Test", exist_ok=True)
         OUTPUT_FILE = "Test/all_products.json"
         save_to_json(all_product_details, OUTPUT_FILE)
-        logger.info(f"Saved to {OUTPUT_FILE}")
+        logger.info(f"Created backup JSON file at {OUTPUT_FILE}")
 
         # Create a timestamped backup
         timestamp = datetime.now().strftime("%Y%m%d_%H%M")

@@ -1,8 +1,9 @@
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Union
 import re
 from datetime import datetime
 from ppt_utils import fix_image_url
+from supabase_handler import SupabaseHandler
 
 @dataclass
 class ProductModel:
@@ -16,6 +17,27 @@ class ProductModel:
     categories: List[str] = field(default_factory=list)
     last_updated: datetime = field(default_factory=datetime.utcnow)
     api_raw_data: Dict = field(default_factory=dict, repr=False)
+
+    @classmethod
+    def from_supabase(cls, product_id: str) -> Optional['ProductModel']:
+        """Load product data from Supabase"""
+        handler = SupabaseHandler()
+        product_data = handler.get_product(product_id)
+        if not product_data:
+            return None
+            
+        return cls(
+            id=str(product_data['id']),
+            name=cls._sanitize_text(product_data.get('name', '')),
+            description=cls._sanitize_text(product_data.get('description', '')),
+            price=product_data.get('price', 'Price not available'),
+            cost=float(product_data.get('cost', 0.0)),
+            images=product_data.get('images', []),
+            attributes=product_data.get('attributes', {}),
+            categories=product_data.get('categories', []),
+            last_updated=datetime.fromisoformat(product_data['last_updated']),
+            api_raw_data=product_data
+        )
 
     @classmethod
     def from_api_data(cls, api_data: Dict) -> 'ProductModel':
@@ -160,4 +182,3 @@ class ProductModel:
                 continue
 
         return table_columns
-
