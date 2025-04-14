@@ -51,15 +51,25 @@ This application automatically generates PowerPoint presentations from product d
 
 ## File Structure
 - `Main_app.py`: Entry point of the application
-- `graph_ppt_handler.py`: PowerPoint generation and SharePoint integration
+- `graph_ppt_handler.py`: PowerPoint generation and SharePoint integration (uses TemplateProcessor)
 - `oauth_login.py`: Microsoft Graph authentication
 - `Base.py`: Core functionality and utilities
+- `template_models.py`: Pydantic models for template configuration schema.
+- `template_analyzer.py`: Analyzes PPTX layouts and placeholders.
+- `template_processor.py`: Loads templates and generates presentations based on configuration.
+
+## Template System
+The application now features a flexible template system:
+- **Upload Templates:** Upload custom `.pptx` files via the `/templates` UI.
+- **Analyze Layouts:** The system automatically analyzes layouts and placeholders.
+- **Configure Mappings:** Use the Template Editor UI to define how product data (e.g., `product.name`, `product.images[0]`) maps to placeholder patterns (e.g., `name\\d+`, `Picture.*`) within each layout. Supports literal text and Python expressions.
+- **Generate Presentations:** Generate new presentations using a selected template and product IDs via the UI or API. The `TemplateProcessor` handles populating the placeholders based on the configured mappings.
+- **SharePoint Integration:** Presentations generated using templates can be uploaded to replace existing files in SharePoint via the `/generate` endpoint (using the `GraphPowerPointHandler`).
 
 ## Additional Notes
 - Ensure that the required permissions are granted for the application to access SharePoint and Microsoft Graph.
-- The application uses Microsoft Graph API for authentication and data retrieval.
-- The PowerPoint generation process involves creating product cards and converting pricing tables to images.
-- The application supports SharePoint integration for storing generated presentations.
+- The application uses Microsoft Graph API for authentication and data retrieval/upload.
+- The template-based PowerPoint generation process uses the mappings defined in the template's JSON configuration file (`templates_data/*.json`).
 
 ## Troubleshooting
 - If you encounter issues with the application, please check the logs for error messages.
@@ -88,9 +98,15 @@ Powerpoint_automate/
 │   ├── images/            # Image assets
 │   ├── js/                # JavaScript files
 │   └── temp_layouts/      # Temporary layout files
-├── templates/             # HTML templates
-├── templates_data/        # PowerPoint template data
+├── templates/             # HTML templates (including templates.html for UI)
+├── templates_data/        # Stores uploaded .pptx templates and their .json configurations
+├── template_analyzer.py   # Analyzes PPTX layouts
+├── template_models.py     # Pydantic models for template JSON schema
+├── template_processor.py  # Processes templates to generate presentations
 └── Test/                  # Test files and data
+    ├── test_template_analyzer.py
+    ├── test_template_models.py
+    └── test_template_processor.py
 ```
 
 ### Testing
@@ -100,10 +116,12 @@ python -m pytest
 ```
 
 Tests should cover:
-- PowerPoint generation
-- SharePoint integration
-- Authentication flow
-- Data model validation
+- Template analysis (`template_analyzer.py`)
+- Template configuration models (`template_models.py`)
+- Template-based presentation generation (`template_processor.py`)
+- SharePoint integration (`graph_ppt_handler.py`)
+- Authentication flow (`oauth_login.py`)
+- Data model validation (`product_model.py`)
 
 ### Contribution Guidelines
 1. Create a new branch for your changes

@@ -1,6 +1,6 @@
 import re
 from typing import List, Optional, Dict, Any, Literal, Union
-from pydantic import BaseModel, Field, validator, root_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 class PlaceholderInfo(BaseModel):
     """Information about a single placeholder extracted from a layout."""
@@ -34,7 +34,8 @@ class PlaceholderMapping(BaseModel):
     )
     # Optional: Add formatting instructions, default values, etc. later
 
-    @validator('placeholder_name_pattern')
+    @field_validator('placeholder_name_pattern')
+    @classmethod
     def validate_pattern(cls, v):
         try:
             # Attempt to compile regex to catch basic errors early
@@ -51,13 +52,15 @@ class RequiredPlaceholder(BaseModel):
     type_pattern: Optional[str] = Field(None, description="Regex pattern for placeholder type (e.g., 'TITLE.*', 'PICTURE.*').")
     min_count: int = Field(1, description="Minimum number of matching placeholders required.")
 
-    @root_validator(pre=True)
+    @model_validator(mode="before")
+    @classmethod
     def check_at_least_one_pattern(cls, values):
         if not values.get('name_pattern') and not values.get('type_pattern'):
             raise ValueError('Either name_pattern or type_pattern must be provided for RequiredPlaceholder.')
         return values
 
-    @validator('name_pattern', 'type_pattern')
+    @field_validator('name_pattern', 'type_pattern')
+    @classmethod
     def validate_patterns(cls, v):
         if v is not None:
             try:
@@ -105,7 +108,8 @@ class TemplateConfig(BaseModel):
     version: str = Field("1.0.0", description="Version of the template configuration schema.")
     # Optional: Add metadata like author, creation_date, tags, etc.
 
-    @validator('layouts')
+    @field_validator('layouts')
+    @classmethod
     def check_layout_names_unique(cls, layouts: List[LayoutConfig]):
         names = [layout.name for layout in layouts]
         if len(names) != len(set(names)):

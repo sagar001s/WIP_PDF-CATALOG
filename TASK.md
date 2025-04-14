@@ -17,16 +17,16 @@
 - [x] **2.3:** Implement Dynamic Table Generation (port `insert_dynamic_table_in_placeholder`, customizable styles, error handling) (4/14/2025)
 
 ### 3. Frontend Template Management
-- [ ] **3.1:** Enhance Template Editor UI (new mapping features, layout preview, validation)
-- [ ] **3.2:** Improve Template Selection UI (filtering/sorting, template preview, metadata display)
+- [ ] **3.1:** Enhance Template Editor UI (new mapping features, layout preview, validation) - *Partially complete (mapping editor done, sample data preview deferred)* (4/14/2025)
+- [ ] **3.2:** Improve Template Selection UI (filtering/sorting, template preview, metadata display) - *Partially complete (filtering added, sorting/metadata/sample preview deferred)* (4/14/2025)
 
 ### 4. Integration with Existing Systems
-- [ ] **4.1:** Connect with Product Data Sources (Supabase, ASI API, caching)
-- [ ] **4.2:** SharePoint Integration (template-based generation, append slides, error handling)
+- [ ] **4.1:** Connect with Product Data Sources (Supabase, ASI API, caching) - *Partially complete (Supabase done)*
+- [x] **4.2:** SharePoint Integration (template-based generation, append slides, error handling) (4/14/2025)
 
 ### 5. Testing and Documentation
-- [ ] **5.1:** Create Unit Tests (template processing, mapping, table/image handling)
-- [ ] **5.2:** Update Documentation (README, User Guide, API Docs)
+- [ ] **5.1:** Create Unit Tests (template processing, mapping, table/image handling) - *Partially complete (tests added for models, analyzer, processor basics)* (4/14/2025)
+- [ ] **5.2:** Update Documentation (README, User Guide, API Docs) - *Partially complete (README updated, Guide/API docs pending)* (4/14/2025)
 
 ## In Progress
 - None currently
