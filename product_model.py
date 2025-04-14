@@ -182,3 +182,9 @@ class ProductModel:
                 continue
 
         return table_columns
+
+    def get_esp_link(self) -> str:
+        """Constructs the ESPWeb link for the product."""
+        if not self.id:
+            return ""
+        return f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={self.id}&autoLaunchVS=0&tab=TopSellerlist"

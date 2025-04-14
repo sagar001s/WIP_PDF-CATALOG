@@ -1,11 +1,13 @@
 {
     "template_name": "PPT TEMPLATE - PROJECT REQUESTS1",
-    "layout_name": "3Product",
-    "product_count": 1,
-    "mappings": {},
     "layouts": [
         {
             "name": "1_Title Slide",
+            "product_count": 0,
+            "mappings": {
+                "Title 1": "presentation_title",
+                "Subtitle 2": "presentation_subtitle"
+            },
             "placeholders": [
                 {
                     "index": 0,
@@ -46,6 +48,15 @@
         },
         {
             "name": "4Product",
+            "product_count": 4,
+            "mappings": {
+                "Title": "presentation_title",
+                "name": "product.name",
+                "Picture": "product.images[0]",
+                "attributes": "product.attributes",
+                "Table": "product.get_pricing_table_data()",
+                "link": "product.get_esp_link()"
+            },
             "placeholders": [
                 {
                     "index": 0,
@@ -198,6 +209,15 @@
         },
         {
             "name": "3Product",
+            "product_count": 3,
+            "mappings": {
+                "Title": "presentation_title",
+                "name": "product.name",
+                "Picture": "product.images[0]",
+                "attributes": "product.attributes",
+                "Table": "product.get_pricing_table_data()",
+                "link": "product.get_esp_link()"
+            },
             "placeholders": [
                 {
                     "index": 0,
@@ -315,6 +335,15 @@
         },
         {
             "name": "2Product",
+            "product_count": 2,
+            "mappings": {
+                "Title": "presentation_title",
+                "name": "product.name",
+                "Picture": "product.images[0]",
+                "attributes": "product.attributes",
+                "Table": "product.get_pricing_table_data()",
+                "link": "product.get_esp_link()"
+            },
             "placeholders": [
                 {
                     "index": 0,
@@ -397,6 +426,15 @@
         },
         {
             "name": "1Product",
+            "product_count": 1,
+            "mappings": {
+                "Title": "presentation_title",
+                "name": "product.name",
+                "Picture": "product.images[0]",
+                "attributes": "product.attributes",
+                "Table": "product.get_pricing_table_data()",
+                "link": "product.get_esp_link()"
+            },
             "placeholders": [
                 {
                     "index": 0,

@@ -1,0 +1,605 @@
+import json
+import os
+from typing import Dict, List, Any, Optional
+from pptx import Presentation
+from pptx.util import Inches, Pt
+from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN
+from pptx.slide import Slide # Import Slide for type hinting
+# Import BaseShape for type hinting placeholders instead of Placeholder
+from pptx.shapes.base import BaseShape
+import re # Import re for expression parsing
+import requests # For image download
+from io import BytesIO # For image download
+from pptx.enum.shapes import PP_PLACEHOLDER_TYPE
+from product_model import ProductModel
+# Import fetch_product_data from Base
+from Base import fetch_product_data
+from ppt_utils import fix_image_url # Keep fix_image_url
+# Table function will be moved into this class
+from template_analyzer import analyze_template_layouts # Use the analyzer
+
+class TemplateProcessor:
+    """
+    Handles loading, validating, and processing PowerPoint templates based on
+    a JSON configuration file.
+    """
+    def __init__(self, config_path: str):
+        """
+        Initializes the TemplateProcessor by loading the template configuration.
+
+        Args:
+            config_path: Path to the JSON configuration file for the template.
+        """
+        self.config_path = config_path
+        self.config: Optional[Dict[str, Any]] = None
+        self.template_name: Optional[str] = None
+        self.layouts: Dict[str, Dict[str, Any]] = {}
+        self.pptx_path: Optional[str] = None # Path to the actual .pptx file
+
+        if not self._load_config():
+            raise ValueError(f"Failed to load or validate template configuration from {config_path}")
+
+        # Derive pptx path (assuming it's in the same dir with the same base name)
+        base_dir = os.path.dirname(config_path)
+        base_name = os.path.splitext(os.path.basename(config_path))[0]
+        potential_pptx_path = os.path.join(base_dir, f"{base_name}.pptx")
+        if os.path.exists(potential_pptx_path):
+            self.pptx_path = potential_pptx_path
+        else:
+            # Fallback: Check if config specifies a pptx file path explicitly?
+            # For now, we assume convention over configuration.
+             print(f"Warning: Corresponding PPTX file not found at {potential_pptx_path}. Generation might fail.")
+             # raise ValueError(f"PPTX file not found for config {config_path}")
+
+
+    def _load_config(self) -> bool:
+        """Loads and validates the JSON configuration file."""
+        if not os.path.exists(self.config_path):
+            print(f"Error: Configuration file not found at {self.config_path}")
+            return False
+        try:
+            with open(self.config_path, 'r') as f:
+                self.config = json.load(f)
+
+            # Basic validation
+            if not isinstance(self.config, dict):
+                raise ValueError("Configuration must be a JSON object.")
+            if "template_name" not in self.config or not isinstance(self.config["template_name"], str):
+                 raise ValueError("Missing or invalid 'template_name' in configuration.")
+            if "layouts" not in self.config or not isinstance(self.config["layouts"], list):
+                raise ValueError("Missing or invalid 'layouts' array in configuration.")
+
+            self.template_name = self.config["template_name"]
+
+            # Process layouts into a dictionary for easy lookup
+            for layout_config in self.config["layouts"]:
+                if not isinstance(layout_config, dict) or "name" not in layout_config:
+                    print(f"Warning: Skipping invalid layout entry in {self.config_path}")
+                    continue
+                layout_name = layout_config["name"]
+                # Further validation per layout (optional but recommended)
+                if "product_count" not in layout_config or not isinstance(layout_config["product_count"], int):
+                     print(f"Warning: Layout '{layout_name}' missing or invalid 'product_count'. Defaulting to 0.")
+                     layout_config["product_count"] = 0 # Default or raise error
+                if "mappings" not in layout_config or not isinstance(layout_config["mappings"], dict):
+                     print(f"Warning: Layout '{layout_name}' missing or invalid 'mappings'. Defaulting to empty.")
+                     layout_config["mappings"] = {}
+                if "placeholders" not in layout_config or not isinstance(layout_config["placeholders"], list):
+                     print(f"Warning: Layout '{layout_name}' missing or invalid 'placeholders'.")
+                     # Optionally try to analyze the PPTX here if placeholders are missing
+                     layout_config["placeholders"] = [] # Default or raise error
+
+                self.layouts[layout_name] = layout_config
+
+            print(f"Successfully loaded configuration for template '{self.template_name}' with {len(self.layouts)} layouts.")
+            return True
+
+        except json.JSONDecodeError as e:
+            print(f"Error decoding JSON from {self.config_path}: {e}")
+            return False
+        except ValueError as e:
+            print(f"Invalid configuration in {self.config_path}: {e}")
+            return False
+        except Exception as e:
+            print(f"An unexpected error occurred loading config {self.config_path}: {e}")
+            return False
+
+    def get_layout_config(self, layout_name: str) -> Optional[Dict[str, Any]]:
+        """
+        Retrieves the configuration for a specific layout by name.
+
+        Args:
+            layout_name: The name of the layout to retrieve.
+
+        Returns:
+            A dictionary containing the layout configuration, or None if not found.
+        """
+        return self.layouts.get(layout_name)
+
+    def validate_layout_mapping(self, layout_name: str) -> List[str]:
+        """
+        Validates the mappings defined for a specific layout against its placeholders.
+        (Placeholder for more sophisticated validation logic)
+
+        Args:
+            layout_name: The name of the layout to validate.
+
+        Returns:
+            A list of error messages, or an empty list if validation passes.
+        """
+        layout_config = self.get_layout_config(layout_name)
+        if not layout_config:
+            return [f"Layout '{layout_name}' not found in configuration."]
+
+        errors = []
+        layout_placeholders = {ph['name']: ph for ph in layout_config.get("placeholders", [])}
+        layout_mappings = layout_config.get("mappings", {})
+
+        # 1. Check if all mapped placeholders exist in the layout
+        for mapped_ph_name in layout_mappings.keys():
+             # Handle base names like 'name' mapping to 'name1', 'name2' etc.
+             is_base_mapping = not any(char.isdigit() for char in mapped_ph_name)
+             if is_base_mapping:
+                 # Check if at least one numbered placeholder exists for this base name
+                 found_numbered = False
+                 for i in range(1, layout_config.get("product_count", 0) + 2): # Check a bit beyond count
+                     if f"{mapped_ph_name}{i}" in layout_placeholders:
+                         found_numbered = True
+                         break
+                 if not found_numbered and mapped_ph_name not in layout_placeholders: # Check for non-numbered too (like 'Title')
+                      errors.append(f"Mapping key '{mapped_ph_name}' does not correspond to any placeholder in layout '{layout_name}'.")
+
+             elif mapped_ph_name not in layout_placeholders:
+                 errors.append(f"Mapped placeholder '{mapped_ph_name}' not found in layout '{layout_name}'.")
+
+
+        # 2. Check if required placeholders (based on product_count) have mappings
+        #    (This requires defining what's "required")
+        required_base_names = {"name", "Picture", "attributes", "Table", "link"} # Example
+        product_count = layout_config.get("product_count", 0)
+
+        if product_count > 0:
+            for i in range(1, product_count + 1):
+                for base_name in required_base_names:
+                    ph_name = f"{base_name}{i}"
+                    # Check if the specific placeholder exists and if a mapping exists for its base name
+                    if ph_name in layout_placeholders and base_name not in layout_mappings:
+                         errors.append(f"Missing mapping for required base placeholder '{base_name}' (needed for '{ph_name}') in layout '{layout_name}'.")
+
+
+        # 3. (Optional) Check if mapping data source seems valid for placeholder type
+        #    (e.g., mapping 'product.images[0]' to a PICTURE placeholder)
+        #    This is more complex and might be done during generation.
+
+        return errors
+
+    def generate_presentation(self, product_ids: List[str], output_path: str, presentation_title: Optional[str] = None):
+        """
+        Generates a new PowerPoint presentation using the configured template
+        and populates it with data for the given product IDs.
+
+        Args:
+            product_ids: A list of product IDs to include.
+            output_path: The path where the generated presentation will be saved.
+            presentation_title: Optional title for the presentation/slides.
+        """
+        if not self.pptx_path:
+             print("Error: Cannot generate presentation, PPTX template path not set.")
+             return False
+
+        try:
+            prs = Presentation(self.pptx_path)
+            print(f"Generating presentation using template: {self.template_name} ({self.pptx_path})")
+
+            # --- Determine Layout Strategy ---
+            # Find layouts suitable for products (e.g., names containing 'Product')
+            product_layout_configs = {name: config for name, config in self.layouts.items() if config.get("product_count", 0) > 0}
+            if not product_layout_configs:
+                print("Error: No layouts suitable for products found in the template configuration.")
+                return False
+
+            # Simple strategy: Use the layout with the highest product_count first, then others.
+            # More complex strategies could involve matching product count exactly.
+            sorted_layouts = sorted(product_layout_configs.items(), key=lambda item: item[1]['product_count'], reverse=True)
+            primary_layout_name, primary_layout_config = sorted_layouts[0]
+            products_per_slide = primary_layout_config['product_count']
+            print(f"Using primary layout '{primary_layout_name}' ({products_per_slide} products per slide).")
+
+
+            # --- Fetch Product Data ---
+            fetched_products: List[ProductModel] = []
+            print(f"Fetching data for {len(product_ids)} product IDs...")
+            for pid in product_ids:
+                product_api_data = fetch_product_data(pid) # Use the imported function
+                if product_api_data:
+                    try:
+                        # Use the classmethod from ProductModel
+                        product = ProductModel.from_api_data(product_api_data)
+                        fetched_products.append(product)
+                        print(f"Successfully fetched and parsed product {pid}")
+                    except Exception as e:
+                        print(f"Warning: Failed to parse product model for {pid}: {e}")
+                else:
+                     print(f"Warning: Failed to fetch data for product {pid}. Skipping.")
+            print(f"Successfully fetched data for {len(fetched_products)} products.")
+
+
+            # --- Add Slides and Populate ---
+            num_products = len(fetched_products)
+            product_idx = 0
+            while product_idx < num_products:
+                # Add a new slide using the chosen layout
+                try:
+                    slide_layout = prs.slide_layouts.get_by_name(primary_layout_name)
+                    if not slide_layout:
+                         # Fallback if layout name isn't found in actual PPTX
+                         print(f"Error: Layout '{primary_layout_name}' not found in the PPTX file. Trying first layout.")
+                         slide_layout = prs.slide_layouts[0] # Risky fallback
+                    slide = prs.slides.add_slide(slide_layout)
+                    print(f"Added slide {len(prs.slides)} using layout '{primary_layout_name}'")
+                except Exception as e:
+                     print(f"Error adding slide with layout '{primary_layout_name}': {e}")
+                     return False # Stop generation if slides can't be added
+
+                # Determine products for this slide
+                products_on_this_slide = fetched_products[product_idx : product_idx + products_per_slide]
+
+                # --- Populate Placeholders on the Slide ---
+                layout_mappings = primary_layout_config.get("mappings", {})
+                layout_placeholders_config = primary_layout_config.get("placeholders", [])
+
+                # --- Map slide placeholders by their placeholder index (ph_idx) ---
+                slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders}
+                print(f"Debug: Mapped {len(slide_placeholders_map_by_idx)} placeholders on slide {len(prs.slides)} by ph_idx.")
+                # --- End Debug ---
+
+                # Handle slide-level placeholders (like Title) - using layout config
+                title_ph_idx = None
+                title_mapping_expr = None
+                # Find Title placeholder index and its mapping from layout config
+                for ph_config in layout_placeholders_config:
+                    ph_name = ph_config.get("name")
+                    ph_type = ph_config.get("type")
+                    ph_idx = ph_config.get("ph_idx") # Use ph_idx from config
+
+                    if ph_type == "TITLE" and ph_name in layout_mappings:
+                         title_ph_idx = ph_idx
+                         title_mapping_expr = layout_mappings[ph_name] # Should be something like "presentation_title"
+                         break # Assuming only one title
+
+                # Populate Title if found and presentation_title is provided
+                if title_ph_idx is not None and presentation_title:
+                    title_shape = slide_placeholders_map_by_idx.get(title_ph_idx)
+                    if title_shape:
+                        try:
+                            title_shape.text_frame.text = presentation_title
+                            print(f"Populated Title placeholder (ph_idx={title_ph_idx})")
+                        except Exception as e:
+                            print(f"Warning: Failed to set title for ph_idx {title_ph_idx}: {e}")
+                    else:
+                         print(f"Warning: Title placeholder with ph_idx {title_ph_idx} not found on slide.")
+
+
+                # --- Handle product-specific placeholders by iterating through layout config ---
+                for ph_config in layout_placeholders_config:
+                    ph_name = ph_config.get("name")
+                    ph_idx = ph_config.get("ph_idx")
+                    ph_type_str = ph_config.get("type") # Type string from config (e.g., "BODY", "PICTURE")
+
+                    if not ph_name or ph_idx is None or ph_type_str == "TITLE": # Skip title again and invalid entries
+                        continue
+
+                    # Attempt to parse base name and item number (e.g., "name", 1 from "name1")
+                    match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
+                    if not match:
+                        # print(f"Debug: Skipping placeholder '{ph_name}' - does not match product pattern.")
+                        continue # Skip placeholders not matching the pattern (like Footer, Date)
+
+                    base_name, item_num_str = match.groups()
+                    item_num = int(item_num_str) # 1-based index
+
+                    # Check if this item number is valid for the current products on the slide
+                    product_index_on_slide = item_num - 1 # 0-based index
+                    if not (0 <= product_index_on_slide < len(products_on_this_slide)):
+                        # print(f"Debug: Skipping placeholder '{ph_name}' - item number {item_num} out of range for this slide.")
+                        continue # Item number doesn't correspond to a product on this slide
+
+                    # Find the corresponding shape on the slide using ph_idx
+                    shape = slide_placeholders_map_by_idx.get(ph_idx)
+                    if not shape:
+                        print(f"Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout not found on slide {len(prs.slides)}.")
+                        continue
+
+                    # Get the mapping expression for the base name (e.g., "product.name" for "name")
+                    data_source_expr = layout_mappings.get(base_name)
+                    if not data_source_expr:
+                        # print(f"Debug: No mapping found for base name '{base_name}' derived from '{ph_name}'.")
+                        continue # No mapping defined for this type of placeholder
+
+                    # Get the correct product for this placeholder
+                    product = products_on_this_slide[product_index_on_slide]
+
+                    # --- Get Value from Product Data using safer evaluation ---
+                    value = self._evaluate_mapping_expression(product, data_source_expr, ph_name) # Pass ph_name for logging
+
+                    # --- Populate Shape Based on Type ---
+                    # Get the actual placeholder type from the shape on the slide
+                    try:
+                        ph_type_actual = shape.placeholder_format.type
+                    except AttributeError:
+                         print(f"Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder. Skipping.")
+                         continue
+
+                    # --- Populate Shape Based on Type ---
+                    try:
+                        # Use ph_type_actual (the type read from the shape) for checks
+                        if ph_type_actual in (PP_PLACEHOLDER_TYPE.TITLE, PP_PLACEHOLDER_TYPE.BODY, PP_PLACEHOLDER_TYPE.SUBTITLE, PP_PLACEHOLDER_TYPE.CENTER_TITLE, PP_PLACEHOLDER_TYPE.VERTICAL_BODY):
+                            if isinstance(value, dict): # e.g., attributes
+                                 # Improved dict to string conversion for attributes
+                                 attr_lines = []
+                                 for k, v_list in value.items():
+                                     if isinstance(v_list, list) and v_list:
+                                         attr_lines.append(f"{k.capitalize()}: {', '.join(map(str, v_list))}")
+                                     elif v_list: # Handle non-list values if necessary
+                                          attr_lines.append(f"{k.capitalize()}: {v_list}")
+                                 shape.text_frame.text = "\n".join(attr_lines) if attr_lines else "N/A"
+                            else:
+                                # Handle hyperlink case for 'link' base_name
+                                if base_name == 'link' and isinstance(value, str) and value.startswith('http'):
+                                    # Clear existing text and add a hyperlink run
+                                    p = shape.text_frame.paragraphs[0]
+                                    p.clear() # Remove any default text
+                                    run = p.add_run()
+                                    run.text = value # Display the URL as text
+                                    hlink = run.hyperlink
+                                    hlink.address = value
+                                    # Optionally set font size for link
+                                    # run.font.size = Pt(8)
+                                    print(f"Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
+                                else:
+                                    # Default text setting for other placeholders
+                                    shape.text_frame.text = str(value) if value is not None else ""
+                                    print(f"Populated text for '{ph_name}' (ph_idx={ph_idx})")
+                            # Apply default formatting? Consider moving this to template config
+                            # shape.text_frame.paragraphs[0].font.size = Pt(10)
+
+
+                        elif ph_type_actual == PP_PLACEHOLDER_TYPE.PICTURE and value:
+                            if isinstance(value, str) and value.startswith("http"): # Check if it looks like a URL
+                                # Use fix_image_url from ppt_utils
+                                fixed_url = fix_image_url(value) # Assuming fix_image_url is available
+                                if fixed_url:
+                                    try:
+                                        # Download image
+                                        response = requests.get(fixed_url, timeout=15)
+                                        response.raise_for_status()
+                                        image_stream = BytesIO(response.content)
+                                        # Insert picture
+                                        shape.insert_picture(image_stream)
+                                        print(f"Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
+                                    except requests.exceptions.RequestException as img_req_e:
+                                        print(f"Warning: Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
+                                    except Exception as img_ins_e:
+                                        print(f"Warning: Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
+                                else:
+                                     print(f"Warning: Could not fix image URL '{value}' for '{ph_name}'")
+                            elif value: # If value exists but isn't a valid URL string
+                                 print(f"Warning: Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
+                            else:
+                                print(f"Debug: No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+
+                        elif ph_type_actual == PP_PLACEHOLDER_TYPE.TABLE and value:
+                             # Expecting value format: {'Quantity': [...], 'Price': [...], 'Cost': [...]}
+                            print(f"Debug: Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
+                            if isinstance(value, dict) and all(isinstance(v, list) for v in value.values()) and value.get("Quantity"):
+                                # Convert dict of lists to list of dicts for the table function
+                                table_data = []
+                                keys = list(value.keys())
+                                num_rows = len(value["Quantity"]) # Use Quantity length as reference
+                                for r in range(num_rows):
+                                    row_dict = {k: value[k][r] for k in keys if r < len(value.get(k, []))}
+                                    table_data.append(row_dict)
+
+                                if table_data:
+                                     try:
+                                         # Use the local helper method
+                                         self._insert_dynamic_table(slide, shape, table_data)
+                                         # print(f"Inserted table for '{ph_name}' with {len(table_data)} rows.") # Already printed inside helper
+                                     except Exception as table_e:
+                                         print(f"Warning: Error inserting table for '{ph_name}': {table_e}")
+                                else:
+                                     print(f"Warning: No data rows generated for table '{ph_name}'")
+                            elif value: # If value exists but isn't the expected format
+                                print(f"Warning: Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
+                            else:
+                                 print(f"Debug: No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
+
+                        # Add handling for other types (CHART, etc.) if needed
+                        else:
+                             print(f"Debug: Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
+
+                    except Exception as populate_e:
+                                print(f"Warning: Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
+
+
+                product_idx += products_per_slide # Move to the next batch of products
+
+            # --- Save Presentation ---
+            prs.save(output_path)
+            print(f"Presentation successfully generated and saved to {output_path}")
+            return True
+
+        except Exception as e:
+            print(f"Error during presentation generation: {e}")
+            import traceback
+            # traceback.print_exc() # Keep commented out unless debugging needed
+            return False
+
+    def _evaluate_mapping_expression(self, product: ProductModel, expression: str, placeholder_name: str) -> Any:
+        """
+        Safely evaluates a mapping expression against a ProductModel instance.
+        Supports direct attribute access, simple list indexing, and method calls.
+
+        Args:
+            product: The ProductModel instance.
+            expression: The mapping expression string (e.g., "product.name", "product.images[0]", "product.get_pricing_table_data()").
+            placeholder_name: The name of the placeholder being populated (for logging).
+
+        Returns:
+            The evaluated value, or None if evaluation fails or is unsafe.
+        """
+        value = None
+        try:
+            if expression.startswith("product."):
+                parts = expression.split("product.")[1]
+                # Check for method call: method_name()
+                if parts.endswith("()"):
+                    method_name = parts[:-2]
+                    if hasattr(product, method_name) and callable(getattr(product, method_name)):
+                        value = getattr(product, method_name)()
+                    else:
+                        print(f"Warning: Method '{method_name}' not found or not callable on ProductModel for {placeholder_name}")
+                # Check for list index access: attribute_name[index]
+                elif "[" in parts and parts.endswith("]"):
+                    match = re.match(r"(\w+)\[(\d+)\]$", parts)
+                    if match:
+                        attr_name, index_str = match.groups()
+                        index = int(index_str)
+                        if hasattr(product, attr_name):
+                            attr_list = getattr(product, attr_name)
+                            if isinstance(attr_list, list):
+                                if 0 <= index < len(attr_list):
+                                    value = attr_list[index]
+                                else:
+                                    print(f"Warning: Index {index} out of bounds for list '{attr_name}' (len: {len(attr_list)}) for {placeholder_name}")
+                            else:
+                                print(f"Warning: Attribute '{attr_name}' is not a list for {placeholder_name}")
+                        else:
+                            print(f"Warning: Attribute '{attr_name}' not found on ProductModel for {placeholder_name}")
+                    else:
+                        print(f"Warning: Invalid list access expression '{parts}' for {placeholder_name}")
+                # Direct attribute access: attribute_name
+                else:
+                    attr_name = parts
+                    if hasattr(product, attr_name):
+                        value = getattr(product, attr_name)
+                    else:
+                        print(f"Warning: Attribute '{attr_name}' not found on ProductModel for {placeholder_name}")
+            # Handle non-product expressions if needed (e.g., "presentation_title")
+            elif expression == "presentation_title":
+                 # This should be handled directly in the calling loop, but added here for completeness
+                 # The actual title value isn't available in this method scope.
+                 value = expression # Return the key itself as a signal? Or handle outside.
+            else:
+                 print(f"Warning: Unsupported mapping expression format '{expression}' for {placeholder_name}")
+
+        except Exception as e:
+            print(f"Error evaluating expression '{expression}' for {placeholder_name}: {e}")
+            value = None # Ensure value is None on error
+
+        return value
+
+    def _insert_dynamic_table(self, slide: Slide, placeholder_shape: BaseShape, data: List[Dict[str, str]]):
+        """
+        Insert a dynamic table in place of a table placeholder, preserving position and theme.
+        Applies 7pt font size to all cells. (Moved from test_ppt_generator)
+        """
+        if not data:
+            print(f" No pricing data provided to populate table for placeholder '{placeholder_shape.name}'.")
+            return
+
+        # Use placeholder dimensions
+        left = placeholder_shape.left
+        top = placeholder_shape.top
+        width = placeholder_shape.width
+        height = placeholder_shape.height
+
+        rows = len(data) + 1  # +1 for headers
+        # Determine columns based on keys in the first data row, default to 3 if needed
+        cols = len(data[0].keys()) if data else 3
+        headers = list(data[0].keys()) if data else ["Quantity", "Price", "Cost"] # Use actual keys as headers
+
+        # Optional: remove the placeholder shape before replacing
+        try:
+            sp = placeholder_shape._element
+            placeholder_shape.element.getparent().remove(sp) # More robust removal
+            print(f"Removed placeholder shape '{placeholder_shape.name}' before inserting table.")
+        except Exception as remove_e:
+             print(f"Warning: Could not remove placeholder shape '{placeholder_shape.name}': {remove_e}")
+
+
+        # Insert new table
+        try:
+            table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
+            table = table_shape.table
+            print(f"Added new table shape at position of '{placeholder_shape.name}'.")
+        except Exception as add_table_e:
+             print(f"Error: Failed to add table shape for '{placeholder_shape.name}': {add_table_e}")
+             return # Cannot proceed if table shape fails
+
+        # Header row
+        for col_idx, header in enumerate(headers):
+            try:
+                cell = table.cell(0, col_idx)
+                cell.text = header
+                paragraph = cell.text_frame.paragraphs[0]
+                paragraph.font.bold = True
+                paragraph.font.size = Pt(7)  # Set font size
+                paragraph.alignment = PP_ALIGN.CENTER
+                cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            except Exception as header_e:
+                 print(f"Warning: Error setting header '{header}' for table '{placeholder_shape.name}': {header_e}")
+
+
+        # Data rows
+        for row_idx, price_data in enumerate(data, start=1):
+            # Use the headers order to get values, providing 'N/A' for missing keys
+            row_values = [price_data.get(header, "N/A") for header in headers]
+
+            for col_idx, val in enumerate(row_values):
+                 try:
+                     cell = table.cell(row_idx, col_idx)
+                     cell.text = str(val) # Ensure value is string
+                     paragraph = cell.text_frame.paragraphs[0]
+                     paragraph.font.size = Pt(7)  # Set font size
+                     paragraph.alignment = PP_ALIGN.CENTER
+                     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+                 except Exception as cell_e:
+                      print(f"Warning: Error setting cell ({row_idx},{col_idx}) with value '{val}' for table '{placeholder_shape.name}': {cell_e}")
+
+# Example Usage (Updated) - Moved to top level (removed indentation)
+if __name__ == "__main__":
+    config_file = os.path.join("templates_data", "PPT TEMPLATE - PROJECT REQUESTS1.json")
+    output_file = "generated_presentation_from_template.pptx"
+    # Example product IDs
+    p_ids = ["551291015", "7245609", "554273419", "555654818", "123456"] # Add more as needed
+
+    if os.path.exists(config_file):
+        try:
+            processor = TemplateProcessor(config_file)
+
+            # Validate mappings for a specific layout (optional)
+            validation_errors = processor.validate_layout_mapping("4Product")
+            if validation_errors:
+                print("\nMapping Validation Errors for '4Product':")
+                for error in validation_errors:
+                    print(f"- {error}")
+            else:
+                print("\nMapping for '4Product' seems valid (basic check).")
+
+
+            print(f"\nGenerating presentation for {len(p_ids)} products...")
+            success = processor.generate_presentation(p_ids, output_file, presentation_title="My Product Showcase")
+
+            if success:
+                print(f"\nCheck the generated file: {output_file}")
+            else:
+                print("\nPresentation generation failed.")
+
+        except ValueError as e:
+            print(f"Initialization Error: {e}")
+        except Exception as e:
+            print(f"An unexpected error occurred: {e}")
+    else:
+        print(f"Config file not found: {config_file}")
+        print(f"Config file not found: {config_file}")

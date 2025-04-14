@@ -20,61 +20,9 @@ from ppt_utils import fix_image_url, calculate_product_price, create_catalog_pro
 
 from typing import Optional, List, Union, Tuple, Dict # Add Dict for catalog list type hint
 
-from pptx.util import Pt
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-
-def insert_dynamic_table_in_placeholder(slide, placeholder_shape, data: List[Dict[str, str]]):
-    """
-    Insert a dynamic table in place of a table placeholder, preserving position and theme.
-    Applies 7pt font size to all cells.
-    """
-    if not data:
-        print(f" No pricing data provided to populate table.")
-        return
-
-    # Use placeholder dimensions
-    left = placeholder_shape.left
-    top = placeholder_shape.top
-    width = placeholder_shape.width
-    height = placeholder_shape.height
-
-    rows = len(data) + 1  # +1 for headers
-    cols = 3  # Quantity, Price, Cost
-
-    # Optional: remove the placeholder shape before replacing
-    sp = placeholder_shape
-    slide.shapes._spTree.remove(sp._element)
-
-    # Insert new table
-    table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
-    table = table_shape.table
-
-    # Header row
-    headers = ["Quantity", "Price", "Cost"]
-    for col_idx, header in enumerate(headers):
-        cell = table.cell(0, col_idx)
-        cell.text = header
-        paragraph = cell.text_frame.paragraphs[0]
-        paragraph.font.bold = True
-        paragraph.font.size = Pt(7)  # Set font size
-        paragraph.alignment = PP_ALIGN.CENTER
-        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-
-    # Data rows
-    for row_idx, price_data in enumerate(data, start=1):
-        row_values = [
-            price_data.get("Quantity", "N/A"),
-            price_data.get("Price", "N/A"),
-            price_data.get("Cost", "N/A")
-        ]
-        for col_idx, val in enumerate(row_values):
-            cell = table.cell(row_idx, col_idx)
-            cell.text = val
-            paragraph = cell.text_frame.paragraphs[0]
-            paragraph.font.size = Pt(7)  # Set font size
-            paragraph.alignment = PP_ALIGN.CENTER
-            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
 from math import ceil
+# Removed insert_dynamic_table_in_placeholder function as it's moved to TemplateProcessor
+
 def create_product_presentation(product_ids: List[str],
                                 output_path: Optional[str] = None,
                                 slide_title: Optional[str] = None,
@@ -174,13 +122,11 @@ def create_product_presentation(product_ids: List[str],
                         print(f"Image load failed: {e}")
                 elif ph_type == PP_PLACEHOLDER_TYPE_TABLE:
                     if val and isinstance(val, dict):
-                        try:
-                            insert_dynamic_table_in_placeholder(slide, shape, [
-                                {"Quantity": val["Quantity"][i], "Price": val["Price"][i], "Cost": val["Cost"][i]}
-                                for i in range(len(val["Quantity"]))
-                            ])
-                        except Exception as e:
-                            print(f"Error inserting dynamic table in placeholder : {e}")
+                        # Table insertion logic is now handled by TemplateProcessor or similar
+                        # This part needs refactoring if create_product_presentation is still used directly
+                        # For now, just print a warning or skip
+                        print(f"Warning: Table insertion for {key} skipped in test_ppt_generator. Use TemplateProcessor.")
+                        # Removed the try block as it was empty after commenting out the call
                     else:
                         print(f" No valid data for table placeholder '{key}'")
 
