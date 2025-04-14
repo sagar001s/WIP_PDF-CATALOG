@@ -65,13 +65,17 @@ def analyze_template_layouts(pptx_path: str) -> Optional[List[Dict[str, Any]]]:
                         "type": ph_type_name,
                         "name": shape.name or f"Placeholder_{shape.placeholder_format.idx}",
                         "shape_type": type(shape).__name__,
-                        # Add position/size if needed:
-                        # "left": shape.left.inches,
-                        # "top": shape.top.inches,
-                        # "width": shape.width.inches,
-                        # "height": shape.height.inches,
+                        # Add position/size
+                        "left": round(shape.left.inches, 4),
+                        "top": round(shape.top.inches, 4),
+                        "width": round(shape.width.inches, 4),
+                        "height": round(shape.height.inches, 4),
                     }
                     placeholders_data.append(placeholder_info)
+                except AttributeError:
+                     # Handle shapes that might not have placeholder_format (though loop is over layout.placeholders)
+                     print(f"Warning: Skipping shape without placeholder format in layout '{layout_name}'.")
+                     continue
                 except Exception as e:
                     print(f"Warning: Could not process placeholder {getattr(shape, 'name', 'Unnamed')} in layout '{layout_name}': {e}")
                     continue # Skip this placeholder
@@ -79,11 +83,18 @@ def analyze_template_layouts(pptx_path: str) -> Optional[List[Dict[str, Any]]]:
             # Sort placeholders by index for consistent order
             placeholders_data.sort(key=lambda x: x['index'])
 
+            # Construct conventional preview URL
+            template_base_name = os.path.splitext(os.path.basename(pptx_path))[0]
+            # Sanitize layout name for URL/filename (replace spaces, etc.)
+            safe_layout_name = "".join(c if c.isalnum() else "_" for c in layout_name)
+            preview_filename = f"{template_base_name}_layout_{i}_{safe_layout_name}.png"
+            preview_url_path = f"/static/temp_layouts/{preview_filename}" # Assumes static route serves this dir
+
             layout_info = {
                 "name": layout_name,
                 "placeholders": placeholders_data,
-                # Placeholder for preview image path/data (Task 1.2 extension)
-                "preview_url": None
+                # Add preview image URL (actual generation is external)
+                "preview_url": preview_url_path
             }
             layouts_data.append(layout_info)
 
