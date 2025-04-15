@@ -203,16 +203,33 @@ class TemplateProcessor:
 
         return errors
 
-    def generate_presentation(self, product_ids: List[str], output_path: str, presentation_title: Optional[str] = None):
+    def generate_presentation(self, product_ids: List[str], 
+                              output_path: Optional[str] = None, 
+                              presentation_title: Optional[str] = None,
+                              output_buffer: Optional[BytesIO] = None,
+                              return_presentation_object: bool = False):
         """
         Generates a new PowerPoint presentation using the configured template
-        and populates it with data for the given product IDs.
+        and populates it with data for the given product IDs. Saves to either
+        a file path, an in-memory buffer, or returns the Presentation object.
 
         Args:
             product_ids: A list of product IDs to include.
-            output_path: The path where the generated presentation will be saved.
+            output_path: Optional path where the generated presentation will be saved.
             presentation_title: Optional title for the presentation/slides.
+            output_buffer: Optional BytesIO buffer to save the presentation to.
+            return_presentation_object: If True, returns the Presentation object instead of saving.
+
+        Returns:
+            Union[bool, Presentation]: True if saving was successful, False on failure, 
+                                       or the Presentation object if return_presentation_object is True.
+            
+        Raises:
+            ValueError: If none of output_path, output_buffer, or return_presentation_object is specified.
         """
+        if not output_path and not output_buffer and not return_presentation_object:
+            raise ValueError("One of output_path, output_buffer, or return_presentation_object=True must be specified.")
+            
         if not self.pptx_path:
             print("Error: Cannot generate presentation, PPTX template not found.")
             return False
@@ -454,10 +471,22 @@ class TemplateProcessor:
 
                 product_idx += products_per_slide # Move to the next batch of products
 
-            # --- Save Presentation ---
-            prs.save(output_path)
-            print(f"Presentation successfully generated and saved to {output_path}")
-            return True
+            # --- Save or Return Presentation ---
+            if return_presentation_object:
+                print(f"Presentation generated successfully in memory.")
+                return prs # Return the object directly
+            elif output_buffer:
+                prs.save(output_buffer)
+                output_buffer.seek(0) # Reset buffer position for reading
+                print(f"Presentation successfully generated to in-memory buffer.")
+                return True
+            elif output_path:
+                prs.save(output_path)
+                print(f"Presentation successfully generated and saved to {output_path}")
+                return True
+            
+            # This part should not be reachable due to the check at the start
+            return False 
 
         except Exception as e:
             print(f"Error during presentation generation: {e}")

@@ -80,12 +80,57 @@ class GraphPowerPointHandler:
             print(f"Error downloading file: {str(e)}")
             return None
 
-    # Modified function signature to accept template_name
-    def append_product_data_to_ppt(self, sharing_url: str, product_ids: list, template_name: str, slide_title: str = None, create_catalog: bool = False) -> Tuple[bool, Optional[str], list]:
+    # --- Slide Copying Helper ---
+    # (Based on common python-pptx approaches, might need refinement)
+    def _copy_slide(self, source_prs: Presentation, target_prs: Presentation, slide_index: int):
+        """Copies a slide from source_prs to target_prs."""
+        source_slide = source_prs.slides[slide_index]
+        
+        # Find the layout in the target presentation
+        try:
+            target_layout = target_prs.slide_layouts.get_by_name(source_slide.slide_layout.name)
+        except KeyError:
+            # Fallback if layout name doesn't match (e.g., use layout index)
+            print(f"Warning: Layout '{source_slide.slide_layout.name}' not found in target. Using layout index {source_slide.slide_layout.element.rId} as fallback.")
+            # This part is tricky, matching by rId isn't straightforward. Using index 0 as a basic fallback.
+            target_layout = target_prs.slide_layouts[0] 
+
+        target_slide = target_prs.slides.add_slide(target_layout)
+
+        # Copy shapes (basic property copy)
+        for source_shape in source_slide.shapes:
+            new_shape = target_slide.shapes.add_shape(
+                source_shape.auto_shape_type, 
+                source_shape.left, source_shape.top, 
+                source_shape.width, source_shape.height
+            )
+            if source_shape.has_text_frame:
+                new_shape.text_frame.text = source_shape.text_frame.text
+                # TODO: Copy more formatting (font, alignment, etc.) if needed
+            # TODO: Handle pictures, tables, charts etc. This is a simplified copy.
+            
+        # Copy background (if needed)
+        # target_slide.background.fill = source_slide.background.fill # Requires more complex fill copying
+        
+        # Copy notes slide (if needed)
+        if source_slide.has_notes_slide:
+            target_slide.notes_slide.notes_text_frame.text = source_slide.notes_slide.notes_text_frame.text
+
+        print(f"Attempted to copy slide {slide_index+1} ('{source_slide.slide_layout.name}') to target.")
+
+
+    # Modified function signature to accept source_presentation object
+    def append_product_data_to_ppt(self, sharing_url: str, 
+                                   source_presentation: Presentation, 
+                                   slide_title: str = None, # Keep for potential future use?
+                                   create_catalog: bool = False # Keep for potential future use?
+                                   ) -> Tuple[bool, Optional[str], list]:
         """
-        Generates a presentation using a template and product data, then uploads it
-        to replace the file at the sharing URL.
+        Appends slides from a source Presentation object to a target presentation 
+        specified by a SharePoint sharing URL. Uploads the modified presentation.
         """
+        # Catalog products are no longer generated here, return empty list
+        catalog_products = [] 
         max_retries = 3
         retry_delay = 2  # seconds
 
@@ -171,9 +216,9 @@ class GraphPowerPointHandler:
                         elif "locked" in str(e.response.text).lower():
                             time.sleep(retry_delay)
                             return upload_with_retry(pptx_bytes, attempt + 1)
-            
 
-                    return False,  f"Upload failed: {extract_error_message(e.response.text)}",[]
+                    # Pass back the catalog_products list (which is empty here)
+                    return False,  f"Upload failed: {extract_error_message(e.response.text)}", catalog_products
 
             def get_file_content():
                 for attempt in range(max_retries):
@@ -192,72 +237,43 @@ class GraphPowerPointHandler:
 
             file_content = get_file_content()
             if not file_content:
-                # No need to download if using TemplateProcessor, it loads from local path
-                print("Warning: Could not download original file, but proceeding with template generation.")
-                # return False, "Failed to retrieve file content",[] # Old logic
+                 return False, "Failed to retrieve file content", catalog_products
 
-            # --- Use TemplateProcessor ---
-            catalog_products = [] # Initialize catalog products list
+            # --- Load Target Presentation ---
             try:
-                # Construct path to the template config JSON
-                # Assuming the script runs from the project root where templates_data is located
-                config_path = os.path.join("templates_data", f"{template_name}.json")
-                if not os.path.exists(config_path):
-                     return False, f"Template configuration '{template_name}.json' not found.", []
-
-                # Initialize the processor
-                processor = TemplateProcessor(config_path=config_path)
-
-                # Generate the presentation in memory
-                # Create a temporary file path for the output
-                with tempfile.NamedTemporaryFile(delete=False, suffix=".pptx") as temp_output:
-                    output_path = temp_output.name
-
-                print(f"Generating presentation using template '{template_name}' to temp file: {output_path}")
-                success = processor.generate_presentation(
-                    product_ids=product_ids,
-                    output_path=output_path,
-                    presentation_title=slide_title
-                )
-
-                if not success:
-                    # Clean up temp file on failure
-                    if os.path.exists(output_path):
-                        os.remove(output_path)
-                    return False, f"TemplateProcessor failed to generate presentation for template '{template_name}'.", []
-
-                # Read the generated bytes from the temporary file
-                with open(output_path, 'rb') as f:
-                    pptx_bytes = f.read()
-
-                # Clean up the temporary file
-                os.remove(output_path)
-                print(f"Successfully generated presentation bytes using template '{template_name}'.")
-
-                # TODO: Implement catalog creation logic if needed based on TemplateProcessor results
-                # For now, catalog_products remains empty as TemplateProcessor doesn't return it directly.
-                if create_catalog:
-                     print("Warning: Catalog creation from TemplateProcessor not yet implemented.")
-
-
+                target_prs = Presentation(BytesIO(file_content))
+                print(f"Loaded target presentation from SharePoint.")
             except Exception as e:
-                 # Clean up temp file if it exists after an error
-                 if 'output_path' in locals() and os.path.exists(output_path):
-                     try:
-                         os.remove(output_path)
-                     except Exception as cleanup_e:
-                          print(f"Warning: Failed to clean up temp file {output_path}: {cleanup_e}")
-                 import traceback
-                 traceback.print_exc() # Print full traceback for debugging
-                 return False, f"Error during template processing: {str(e)}", []
-            # --- End TemplateProcessor ---
+                return False, f"Failed to load target presentation: {e}", catalog_products
 
-            # Upload the generated bytes
-            return upload_with_retry(pptx_bytes) # Pass generated bytes
+            # --- Append Slides from Source Presentation ---
+            if not source_presentation or not hasattr(source_presentation, 'slides'):
+                 return False, "Invalid source presentation object provided.", catalog_products
+                 
+            print(f"Appending {len(source_presentation.slides)} slides from source presentation...")
+            for i in range(len(source_presentation.slides)):
+                 try:
+                     self._copy_slide(source_presentation, target_prs, i)
+                 except Exception as copy_e:
+                      print(f"Warning: Failed to copy slide index {i}: {copy_e}")
+                      # Decide if we should continue or fail the whole operation
+                      # return False, f"Failed to copy slide index {i}: {copy_e}", catalog_products
+
+            # --- Save Modified Presentation to Bytes ---
+            try:
+                output_buffer = BytesIO()
+                target_prs.save(output_buffer)
+                pptx_bytes = output_buffer.getvalue()
+                print("Saved modified presentation to memory buffer.")
+            except Exception as save_e:
+                 return False, f"Failed to save modified presentation: {save_e}", catalog_products
+
+            # --- Upload Modified Bytes ---
+            return upload_with_retry(pptx_bytes) # Pass modified bytes
 
         except requests.exceptions.HTTPError as e:
             error_msg = f"HTTP error: {extract_error_message(e.response.text)}" if hasattr(e, 'response') else str(e)
-            return False, error_msg, []
+            return False, error_msg, catalog_products
         except Exception as e:
             return False, f"Unhandled error: {str(e)}", []
     

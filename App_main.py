@@ -25,6 +25,10 @@ from scrapper_3 import SCRAPE_STATUS, run_scraper
 from check_deleted_products import check_products_in_files
 from fetch_deleted_products import fetch_deleted_products, save_deleted_products_to_file
 
+# Import TemplateProcessor and models
+from template_processor import TemplateProcessor
+from product_model import ProductModel # Import ProductModel
+
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable caching for dev
 app.secret_key = os.urandom(24)  # For session management
@@ -171,13 +175,43 @@ def generate_presentation():
                                 presentation_title=presentation_title, 
                                 product_urls=product_urls)
 
-        # Generate presentation
-        success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
-            sharing_url=shared_link,
-            product_ids=product_ids,
-            slide_title=presentation_title,
-            create_catalog=add_to_catalog
-        )
+        # --- New Logic using TemplateProcessor and GraphPowerPointHandler ---
+        try:
+            # 1. Instantiate TemplateProcessor
+            config_path = os.path.join(current_app.root_path, "templates_data", f"{template_name}.json")
+            if not os.path.exists(config_path):
+                 flash(f"Template configuration '{template_name}.json' not found.", 'error')
+                 return redirect(url_for('index')) # Or render template with error
+            
+            processor = TemplateProcessor(config_path)
+
+            # 2. Generate slides in memory
+            # Note: We might need to pass the selected layout_name here in the future
+            generated_prs = processor.generate_presentation(
+                product_ids=product_ids, 
+                presentation_title=presentation_title,
+                return_presentation_object=True
+            )
+
+            if not isinstance(generated_prs, Presentation):
+                 flash('Failed to generate slides from template.', 'error')
+                 return redirect(url_for('index')) # Or render template
+
+            # 3. Append generated slides to SharePoint presentation
+            # TODO: Modify append_product_data_to_ppt to accept a Presentation object
+            # For now, assuming it can handle it or will be modified later.
+            # We pass the generated_prs object instead of product_ids directly.
+            success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
+                sharing_url=shared_link,
+                # product_ids=product_ids, # Pass generated slides instead
+                source_presentation=generated_prs, 
+                slide_title=presentation_title, # Keep title if needed by handler
+                create_catalog=add_to_catalog
+            )
+        except Exception as proc_e:
+             current_app.logger.error(f"Error during template processing or appending: {proc_e}", exc_info=True)
+             flash(f'Error processing template or appending slides: {proc_e}', 'error')
+             return redirect(url_for('index')) # Or render template
 
         if success:
             if add_to_catalog and catalog_products:
@@ -237,6 +271,7 @@ def logout():
     return redirect(url_for('login'))
 
 
+# --- Template Management Routes ---
 
 from template_models import TemplateConfig
 
@@ -537,6 +572,47 @@ def load_template():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+@app.route('/templates/layouts')
+@login_required
+def get_template_layouts():
+    """
+    Returns a list of layout names for a given template.
+    """
+    template_name = request.args.get('name')
+    if not template_name:
+        return jsonify({'error': 'Template name required'}), 400
+
+    template_dir = os.path.join(current_app.root_path, "templates_data")
+    config_path = os.path.join(template_dir, f"{template_name}.json")
+
+    if not os.path.exists(config_path):
+        return jsonify({'error': 'Template configuration not found'}), 404
+
+    try:
+        with open(config_path, 'r', encoding='utf-8') as f:
+            config_data = json.load(f)
+        
+        # Basic validation of loaded data
+        if not isinstance(config_data, dict) or 'layouts' not in config_data or not isinstance(config_data['layouts'], list):
+             raise ValueError("Invalid config format: missing or invalid 'layouts' list.")
+
+        layout_names = [layout.get('name') for layout in config_data['layouts'] if isinstance(layout, dict) and layout.get('name')]
+        
+        return jsonify(layout_names)
+
+    except json.JSONDecodeError:
+        current_app.logger.error(f"Error decoding JSON for template: {template_name}")
+        return jsonify({'error': 'Invalid template configuration file format.'}), 500
+    except ValueError as e:
+         current_app.logger.error(f"Invalid config data for template {template_name}: {e}")
+         return jsonify({'error': str(e)}), 500
+    except Exception as e:
+        current_app.logger.error(f"Error loading layouts for template {template_name}: {e}", exc_info=True)
+        return jsonify({'error': 'Failed to load template layouts.'}), 500
+
+
+# --- Sync & Product Routes ---
+
 scrape_thread = None  # We'll store the background thread here
 @app.route('/sync', methods=['POST'])
 def start_sync():
@@ -609,6 +685,33 @@ def show_products():
     
     # Otherwise, render the template
     return render_template('products.html', products=products_data,version=version)
+
+@app.route('/products/list', methods=['GET'])
+@login_required
+def list_products():
+    """
+    Returns a list of all products from the main product file for the selection modal.
+    """
+    # TODO: Consider switching to Supabase fetch later if needed
+    file_path = os.path.join(current_app.root_path, "Test", "all_products.json")
+    
+    if not os.path.exists(file_path):
+        return jsonify({"error": "Product data file not found."}), 404
+        
+    try:
+        with open(file_path, encoding='utf-8') as f:
+            products_data_dict = json.load(f)
+        
+        # Convert dictionary to list, adding product_id to each object
+        products_list = []
+        for product_id, product_details in products_data_dict.items():
+            product_details['product_id'] = product_id # Ensure product_id is part of the object
+            products_list.append(product_details)
+            
+        return jsonify(products_list)
+    except Exception as e:
+        current_app.logger.error(f"Error loading or processing products for list: {str(e)}")
+        return jsonify({"error": "Failed to load product data."}), 500
 
 # NEW: Route to list all available product history
 @app.route('/products/history', methods=['GET'])
@@ -864,7 +967,103 @@ def delete_template(template_name):
     else:
         # Return success if at least the JSON was deleted without critical errors
         return jsonify({'message': f"Deleted: {', '.join(deleted_files)}"}), 200
-# New route for generating presentation from template
+
+# NEW Endpoint for Template Generation with Product Selection
+# TODO: Implement the actual generation logic using TemplateProcessor
+@app.route('/templates/generate_presentation', methods=['POST'])
+@login_required
+def generate_presentation_from_template_and_products():
+    """
+    Generates a presentation using a selected template and a list of product IDs.
+    """
+    try:
+        data = request.get_json()
+        template_name = data.get('template_name')
+        product_ids = data.get('product_ids')
+
+        if not template_name or not product_ids:
+            return jsonify({"error": "Missing template_name or product_ids"}), 400
+
+        current_app.logger.info(f"Received request to generate presentation for template '{template_name}' with products: {product_ids}")
+
+        # --- Implementation ---
+        
+        # 1. Construct config path and check existence
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        config_path = os.path.join(template_dir, f"{template_name}.json")
+        
+        if not os.path.exists(config_path):
+            current_app.logger.error(f"Template config not found: {config_path}")
+            return jsonify({"error": f"Template configuration '{template_name}.json' not found."}), 404
+
+        # 2. Instantiate TemplateProcessor (will also check for .pptx file)
+        try:
+            processor = TemplateProcessor(config_path)
+        except ValueError as e:
+            current_app.logger.error(f"Failed to initialize TemplateProcessor for {template_name}: {e}")
+            return jsonify({"error": f"Failed to load template '{template_name}': {e}"}), 500
+            
+        # 3. Fetch product data (using logic similar to /products/list for now)
+        #    TODO: Switch to Supabase fetch later
+        products_file_path = os.path.join(current_app.root_path, "Test", "all_products.json")
+        if not os.path.exists(products_file_path):
+             current_app.logger.error(f"Product data file not found: {products_file_path}")
+             return jsonify({"error": "Product data file not found."}), 500
+        
+        try:
+            with open(products_file_path, encoding='utf-8') as f:
+                all_products_dict = json.load(f)
+        except Exception as e:
+             current_app.logger.error(f"Error reading product data file: {e}")
+             return jsonify({"error": "Failed to read product data."}), 500
+
+        # Filter and validate product data for the requested IDs
+        products_to_process = []
+        for pid in product_ids:
+            product_api_data = all_products_dict.get(str(pid)) # Ensure ID is string for lookup
+            if product_api_data:
+                try:
+                    # Add product_id if missing before validation
+                    # Instantiate ProductModel using the classmethod
+                    product = ProductModel.from_api_data(product_api_data) 
+                    products_to_process.append(product)
+                except Exception as e: # Catch instantiation/parsing errors
+                    current_app.logger.warning(f"Skipping product {pid} due to instantiation/parsing error: {e}")
+            else:
+                current_app.logger.warning(f"Product ID {pid} not found in data file. Skipping.")
+
+        if not products_to_process:
+             return jsonify({"error": "No valid product data found for the selected IDs."}), 400
+
+        # 4. Generate presentation into buffer
+        output_buffer = BytesIO()
+        # Using template_name as presentation_title for now, as it's not passed from frontend
+        success = processor.generate_presentation(
+            product_ids=[p.id for p in products_to_process], # Correct attribute is p.id
+            output_buffer=output_buffer, 
+            presentation_title=template_name # Use template name as title
+        )
+
+        # 5. Check success and return file
+        if not success:
+            current_app.logger.error(f"TemplateProcessor failed to generate presentation for {template_name}")
+            return jsonify({"error": "Failed to generate presentation."}), 500
+
+        output_filename = f"{template_name}_generated_{datetime.now().strftime('%Y%m%d%H%M')}.pptx"
+        
+        return send_file(
+            output_buffer,
+            as_attachment=True,
+            download_name=output_filename,
+            mimetype='application/vnd.openxmlformats-officedocument.presentationml.presentation'
+        )
+
+    except Exception as e:
+        current_app.logger.error(f"Error in /templates/generate_presentation: {str(e)}", exc_info=True)
+        return jsonify({"error": f"An unexpected error occurred: {str(e)}"}), 500
+
+
+# Old route for generating presentation from template (kept for reference/potential reuse)
 @app.route('/generate_from_template', methods=['POST'])
 @login_required
 def generate_from_template():

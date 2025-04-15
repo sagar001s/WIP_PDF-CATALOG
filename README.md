@@ -172,3 +172,6 @@ Other tests should cover:
 - [ ] Add batch processing capability
 - [ ] Implement caching for product data
 - [ ] Add support for custom themes
+
+## Deployment
+- [EC2 Deployment Plan](EC2_DEPLOYMENT.md)

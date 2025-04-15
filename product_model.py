@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Union
 import re
-from datetime import datetime
+from datetime import datetime, timezone # Import timezone
 from ppt_utils import fix_image_url
 from supabase_handler import SupabaseHandler
 
@@ -15,7 +15,7 @@ class ProductModel:
     images: List[str] = field(default_factory=list)
     attributes: Dict[str, List[str]] = field(default_factory=dict)
     categories: List[str] = field(default_factory=list)
-    last_updated: datetime = field(default_factory=datetime.utcnow)
+    last_updated: datetime = field(default_factory=lambda: datetime.now(timezone.utc)) # Use timezone-aware UTC now
     api_raw_data: Dict = field(default_factory=dict, repr=False)
 
     @classmethod

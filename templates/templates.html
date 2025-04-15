@@ -35,7 +35,7 @@
                 <span class="template-layout-count">Layouts: {{ template.layout_count }}</span>
                 <div class="template-actions">
                     {# Pass template.name to JS functions #}
-                    <button class="btn-use" onclick="useTemplate('{{ template.name }}')">
+                    <button class="btn-use" onclick="openProductSelectionModal('{{ template.name }}')"> {# Changed onclick #}
                         <i class="fas fa-play"></i> Use
                     </button>
                     <button class="btn-edit" onclick="editTemplate('{{ template.name }}')">
@@ -121,6 +121,30 @@
             </div>
         </div>
     </div>
+
+    <!-- Product Selection Modal -->
+    <div id="product-selection-modal" class="modal">
+        <div class="modal-content" style="max-width: 900px;"> {# Wider modal for products #}
+            <span class="close">&times;</span>
+            <h3>Select Products for Template: <span id="product-selection-template-name"></span></h3>
+
+            <div class="product-selection-controls" style="margin-bottom: 15px; display: flex; gap: 10px;">
+                <input type="text" id="product-search-input" placeholder="Search products..." class="form-control" style="flex-grow: 1;">
+                {# Add more filters if needed #}
+            </div>
+
+            <div id="product-list-container" style="max-height: 400px; overflow-y: auto; border: 1px solid #eee; padding: 10px; margin-bottom: 15px;">
+                <!-- Product list will be loaded here -->
+                <p>Loading products...</p>
+            </div>
+
+            <div class="modal-footer" style="text-align: right;">
+                 <button id="generate-presentation-btn" class="btn-primary">Generate Presentation</button>
+            </div>
+        </div>
+    </div>
+    <!-- End Product Selection Modal -->
+
 
 <style>
     /* Enhanced Modal Styles */
@@ -1195,50 +1219,219 @@
     }
 
 
-    // Use Template Function (no changes needed here)
+    // --- Product Selection Modal Logic ---
+
+    const productSelectionModal = document.getElementById('product-selection-modal');
+    const productListContainer = document.getElementById('product-list-container');
+    const productSearchInput = document.getElementById('product-search-input');
+    const generatePresentationBtn = document.getElementById('generate-presentation-btn');
+    const productSelectionTemplateNameSpan = document.getElementById('product-selection-template-name');
+    let currentTemplateNameForGeneration = null; // Store the template name when modal opens
+    let allProducts = []; // Store all fetched products for filtering
+
+    function openProductSelectionModal(templateName) {
+        currentTemplateNameForGeneration = templateName;
+        productSelectionTemplateNameSpan.textContent = templateName;
+        productSearchInput.value = ''; // Clear search
+        productListContainer.innerHTML = '<p>Loading products...</p>'; // Show loading state
+        productSelectionModal.style.display = 'block';
+        fetchProducts();
+    }
+
+    async function fetchProducts() {
+        try {
+            // TODO: Adjust endpoint if needed
+            const response = await fetch('/products/list'); 
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            allProducts = await response.json();
+            renderProductList(allProducts);
+        } catch (error) {
+            console.error('Error fetching products:', error);
+            productListContainer.innerHTML = `<p class="error">Error loading products: ${error.message}</p>`;
+        }
+    }
+
+    function renderProductList(products) {
+        productListContainer.innerHTML = ''; // Clear previous list
+        if (products.length === 0) {
+            productListContainer.innerHTML = '<p>No products found.</p>';
+            return;
+        }
+
+        products.forEach(product => {
+            const div = document.createElement('div');
+            div.className = 'product-item'; // Add class for styling if needed
+            div.style.display = 'flex'; // Use flexbox for layout
+            div.style.alignItems = 'center';
+            div.style.marginBottom = '10px';
+            div.style.paddingBottom = '10px';
+            div.style.borderBottom = '1px solid #eee';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = product.product_id; // Use product_id as value
+            checkbox.id = `product-${product.product_id}`;
+            checkbox.style.marginRight = '15px';
+
+            const img = document.createElement('img');
+            // Use the first image URL, or a placeholder
+            img.src = (product.images && product.images.length > 0) ? product.images[0] : '/static/images/template-placeholder.png';
+            img.alt = product.name;
+            img.style.width = '50px';
+            img.style.height = '50px';
+            img.style.objectFit = 'contain';
+            img.style.marginRight = '15px';
+            img.onerror = function() { this.src='/static/images/template-placeholder.png'; }; // Fallback
+
+            const label = document.createElement('label');
+            label.htmlFor = `product-${product.product_id}`;
+            label.textContent = `${product.name} (${product.product_id})`;
+            label.style.flexGrow = '1'; // Allow label to take remaining space
+            label.style.cursor = 'pointer';
+
+            div.appendChild(checkbox);
+            div.appendChild(img);
+            div.appendChild(label);
+            productListContainer.appendChild(div);
+        });
+    }
+
+    // Filter products based on search input
+    productSearchInput.addEventListener('input', () => {
+        const searchTerm = productSearchInput.value.toLowerCase();
+        const filteredProducts = allProducts.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) || 
+            product.product_id.toLowerCase().includes(searchTerm) ||
+            (product.description && product.description.toLowerCase().includes(searchTerm)) ||
+            (product.category && product.category.toLowerCase().includes(searchTerm)) ||
+            (product.sku && product.sku.toLowerCase().includes(searchTerm))
+        );
+        renderProductList(filteredProducts);
+    });
+
+    // Handle Generate Presentation button click
+    generatePresentationBtn.addEventListener('click', async () => {
+        const selectedProductCheckboxes = productListContainer.querySelectorAll('input[type="checkbox"]:checked');
+        const selectedProductIds = Array.from(selectedProductCheckboxes).map(cb => cb.value);
+
+        if (selectedProductIds.length === 0) {
+            alert('Please select at least one product.');
+            return;
+        }
+
+        if (!currentTemplateNameForGeneration) {
+            alert('Error: Template name is missing.');
+            return;
+        }
+
+        console.log(`Generating presentation for template: ${currentTemplateNameForGeneration} with products: ${selectedProductIds.join(', ')}`);
+        
+        // Show loading indicator (optional)
+        const originalButtonText = generatePresentationBtn.textContent;
+        generatePresentationBtn.textContent = 'Generating...';
+        generatePresentationBtn.disabled = true;
+
+        try {
+            // TODO: Adjust endpoint and payload as needed
+            const response = await fetch('/templates/generate_presentation', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    template_name: currentTemplateNameForGeneration,
+                    product_ids: selectedProductIds
+                })
+            });
+
+            if (!response.ok) {
+                 // Try to get error message from JSON response
+                 let errorMsg = `HTTP error! status: ${response.status}`;
+                 try {
+                     const errorData = await response.json();
+                     errorMsg = errorData.detail || errorData.error || errorMsg;
+                 } catch (e) {
+                     // If response is not JSON, use status text
+                     errorMsg = response.statusText || errorMsg;
+                 }
+                 throw new Error(errorMsg);
+            }
+
+            // Handle successful response (expecting a file download)
+            const blob = await response.blob();
+            const contentDisposition = response.headers.get('content-disposition');
+            let filename = `${currentTemplateNameForGeneration}_presentation.pptx`; // Default filename
+            if (contentDisposition) {
+                const filenameMatch = contentDisposition.match(/filename="?(.+)"?/i);
+                if (filenameMatch && filenameMatch.length > 1) {
+                    filename = filenameMatch[1];
+                }
+            }
+
+            // Create a link to trigger the download
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(link.href); // Clean up blob URL
+
+            productSelectionModal.style.display = 'none'; // Close modal on success
+
+        } catch (error) {
+            console.error('Error generating presentation:', error);
+            alert(`Error generating presentation: ${error.message}`);
+        } finally {
+            // Restore button state
+            generatePresentationBtn.textContent = originalButtonText;
+            generatePresentationBtn.disabled = false;
+        }
+    });
+
+    // Close Product Selection Modal
+    const productModalCloseBtn = productSelectionModal.querySelector('.close');
+    if (productModalCloseBtn) {
+        productModalCloseBtn.onclick = function() {
+            productSelectionModal.style.display = 'none';
+            currentTemplateNameForGeneration = null; // Clear template name
+        }
+    }
+
+    // --- End Product Selection Modal Logic ---
+
+
+    // Old Use Template Function (keep for reference or remove if fully replaced)
+    /*
     function useTemplate(templateName) {
         // Show loading state
         const loader = document.createElement('div');
         loader.className = 'loader';
-        loader.innerHTML = 'Loading template...';
-        document.body.appendChild(loader);
+        loader.innerHTML = 'Loading template...'; // This part is from the old function
+        document.body.appendChild(loader); // This part is from the old function
         
-        fetch('/generate', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: new URLSearchParams({
-                'template_name': templateName,
-                'shared_link': prompt('Enter the PowerPoint file sharing link:'),
-                'presentation_title': prompt('Enter presentation title:'),
-                'product_urls': prompt('Enter product URLs (one per line):')
-            })
-        })
-        .then(response => {
-            if (!response.ok) {
-                // Try to get error message from response body
-                return response.text().then(text => { 
-                     throw new Error(text || `Network response was not ok (${response.status})`);
-                });
+        // The rest of the old function's fetch logic is removed or commented out
+        // as it's replaced by the product selection modal flow.
+        
+        // fetch('/generate', { ... }) // Old fetch call
+        
+        // Simulate completion for now if keeping the function stub
+        setTimeout(() => { 
+            if (document.body.contains(loader)) {
+                 document.body.removeChild(loader);
             }
-            return response.text(); // Or handle file download if backend sends one
-        })
-        .then(text => {
-            // Assuming success means redirect or message
-            document.body.removeChild(loader);
-            // Potentially parse 'text' if it contains success info or redirect URL
-            alert("Presentation generation initiated (check backend logs/output)."); // Simple feedback
-            // window.location.href = '/'; // Or redirect as needed
-        })
-        .catch(error => {
-            document.body.removeChild(loader);
-            alert(`Error using template: ${error.message}`);
-        });
+            alert("Old 'useTemplate' function called - should be replaced by product selection modal.");
+        }, 500);
     }
+    */
     
     // Edit Template Function - Modified to load full config
-    function editTemplate(templateName) {
+    function editTemplate(templateName) { // Keep the correct function definition
+        // Removed the erroneous lines from the previous merge conflict/edit.
+        // The actual implementation of editTemplate starts below.
+
         const modal = document.getElementById('template-editor');
         
         // Handle "New Template" case (maybe trigger upload directly?)

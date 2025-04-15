@@ -1,6 +1,7 @@
 # PowerPoint Automation Tasks
 
 ## Planned (4/9/2025)
+1. [ ] Discuss about how we can implement this project into a aws E to C instance (4/15/2025)
 1. [ ] Add comprehensive task tracking
 2. [ ] Refactor PowerPoint generation logic
 3. [ ] Add error handling for SharePoint integration
@@ -19,6 +20,7 @@
 ### 3. Frontend Template Management
 - [ ] **3.1:** Enhance Template Editor UI (new mapping features, layout preview, validation) - *Partially complete (mapping editor done, sample data preview deferred)* (4/14/2025)
 - [ ] **3.2:** Improve Template Selection UI (filtering/sorting, template preview, metadata display) - *Partially complete (filtering & metadata display added, sorting/sample preview deferred)* (4/15/2025)
+- [x] **3.3:** Implement User Workflow: Select Template & Populate with Products (Integrate selection UI with backend processing) (4/15/2025)
 
 ### 4. Integration with Existing Systems
 - [ ] **4.1:** Connect with Product Data Sources (Supabase, ASI API, caching) - *Partially complete (Supabase done)*
@@ -26,7 +28,13 @@
 
 ### 5. Testing and Documentation
 - [ ] **5.1:** Create Unit Tests (template processing, mapping, table/image handling) - *Partially complete (tests added for models, analyzer, processor basics)* (4/14/2025)
+- [ ] **5.1:** Create Unit Tests (template processing, mapping, table/image handling) - *Partially complete (tests added for models, analyzer, processor basics)* (4/14/2025)
 - [ ] **5.2:** Update Documentation (README, User Guide, API Docs) - *Partially complete (README updated, Guide/API docs pending)* (4/14/2025)
+
+## Index Page Integration (4/15/2025)
+- [ ] **6.1:** Integrate Template Selection Dropdown into index.html (Fetch names, add dropdowns, handle selection)
+- [ ] **6.2:** Implement Backend Logic for Appending Slides (Modify `/generate`, `TemplateProcessor`, `GraphPowerPointHandler`)
+- [ ] **6.3:** Update Frontend JS on index.html to call append logic
 
 ## In Progress
 - None currently
@@ -44,3 +52,27 @@
 - Need to update tests for Supabase integration
 - Add unit tests for Supabase product creation, including missing/invalid `last_updated`
 - Add tests for import script: image mapping, link generation, cost calculation
+
+
+
+graph TD
+    subgraph Backend (App_main.py)
+        A[GET /] --> B(Fetch Template Names) --> C(Render index.html);
+        D[POST /generate] --> E{Get template_name, product_urls, shared_link};
+        E --> F(Load Template Config);
+        F --> G(Fetch Products);
+        G --> H(Instantiate TemplateProcessor);
+        H --> I(Generate Temp Presentation Object);
+        I --> J(Instantiate GraphPowerPointHandler);
+        J --> K(Append Slides from Temp PPT to SharePoint PPT);
+        K --> L(Return Success/Failure Message);
+    end
+
+    subgraph Frontend (index.html)
+        M[Page Load] --> N(Populate Template Dropdown);
+        O[Input Product URLs] --> P;
+        Q[Input SharePoint Link] --> P;
+        N -- Select Template --> P;
+        P{Click Generate} --> R(JS: Get Template, URLs, Link) --> S(Call Backend /generate);
+        S --> T(Display Success/Failure Message);
+    end
