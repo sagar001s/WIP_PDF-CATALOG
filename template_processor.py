@@ -2,6 +2,7 @@ import json
 import os
 from typing import Dict, List, Any, Optional
 from pptx import Presentation
+from template_models import TemplateConfig, LayoutConfig, PlaceholderMapping
 from pptx.util import Inches, Pt
 from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN
 from pptx.slide import Slide # Import Slide for type hinting
@@ -54,69 +55,77 @@ class TemplateProcessor:
 
     def _load_config(self) -> bool:
         """
-        Loads and validates the JSON configuration file specified during initialization.
+        Loads and validates the JSON configuration file using Pydantic models.
         Sets default mappings and product_count for product layouts if not specified.
 
         Returns:
-            bool: True if loading and basic validation are successful, False otherwise.
+            bool: True if loading and validation are successful, False otherwise.
         """
         if not os.path.exists(self.config_path):
             print(f"Error: Configuration file not found at {self.config_path}")
             return False
         try:
             with open(self.config_path, 'r') as f:
-                self.config = json.load(f)
+                config_data = json.load(f)
 
-            # Basic validation
-            if not isinstance(self.config, dict):
-                raise ValueError("Configuration must be a JSON object.")
-            if "template_name" not in self.config or not isinstance(self.config["template_name"], str):
-                 raise ValueError("Missing or invalid 'template_name' in configuration.")
-            if "layouts" not in self.config or not isinstance(self.config["layouts"], list):
-                raise ValueError("Missing or invalid 'layouts' array in configuration.")
-
-            self.template_name = self.config["template_name"]
+            # Validate using Pydantic model
+            template_config = TemplateConfig(**config_data)
+            self.config = template_config.model_dump()
+            self.template_name = template_config.template_name
 
             # Default mappings for product placeholders
-            DEFAULT_MAPPINGS = {
-                "Title": "presentation_title",
-                "name": "product.name",
-                "Picture": "product.images[0]",
-                "attributes": "product.attributes",
-                "Table": "product.get_pricing_table_data()",
-                "link": "product.URL"
-            }
+            DEFAULT_MAPPINGS = [
+                PlaceholderMapping(
+                    placeholder_name_pattern="Title",
+                    data_source="presentation_title"
+                ),
+                PlaceholderMapping(
+                    placeholder_name_pattern="name",
+                    data_source="product.name",
+                    applies_to_product_index=True
+                ),
+                PlaceholderMapping(
+                    placeholder_name_pattern="Picture",
+                    data_source="product.images[0]",
+                    applies_to_product_index=True
+                ),
+                PlaceholderMapping(
+                    placeholder_name_pattern="attributes",
+                    data_source="product.attributes",
+                    applies_to_product_index=True
+                ),
+                PlaceholderMapping(
+                    placeholder_name_pattern="Table",
+                    data_source="product.get_pricing_table_data()",
+                    applies_to_product_index=True
+                ),
+                PlaceholderMapping(
+                    placeholder_name_pattern="link",
+                    data_source="product.URL",
+                    applies_to_product_index=True
+                )
+            ]
 
-            # Process layouts into a dictionary for easy lookup
-            for layout_config in self.config["layouts"]:
-                if not isinstance(layout_config, dict) or "name" not in layout_config:
-                    print(f"Warning: Skipping invalid layout entry in {self.config_path}")
-                    continue
-                    
-                layout_name = layout_config["name"]
+            # Process layouts
+            for layout in template_config.layouts:
+                layout_name = layout.name
+                layout_config = layout.model_dump()
                 
                 # Set default product_count based on layout name if not specified
-                if "product_count" not in layout_config or not isinstance(layout_config["product_count"], int):
-                    if "Product" in layout_name:
-                        try:
-                            # Extract number from layout name (e.g. "4Product" -> 4)
-                            count = int(''.join(filter(str.isdigit, layout_name)))
-                            layout_config["product_count"] = count
-                            print(f"Set default product_count={count} for layout '{layout_name}'")
-                        except:
-                            layout_config["product_count"] = 0
-                            print(f"Warning: Could not determine product_count for layout '{layout_name}'. Defaulting to 0.")
-                    else:
+                if layout.product_count == 0 and "Product" in layout_name:
+                    try:
+                        # Extract number from layout name (e.g. "4Product" -> 4)
+                        count = int(''.join(filter(str.isdigit, layout_name)))
+                        layout_config["product_count"] = count
+                        print(f"Set default product_count={count} for layout '{layout_name}'")
+                    except:
                         layout_config["product_count"] = 0
+                        print(f"Warning: Could not determine product_count for layout '{layout_name}'. Defaulting to 0.")
 
                 # Set default mappings for product layouts if not specified
-                if "mappings" not in layout_config or not layout_config["mappings"]:
-                    if "Product" in layout_name:
-                        layout_config["mappings"] = DEFAULT_MAPPINGS.copy()
-                        print(f"Set default mappings for product layout '{layout_name}'")
-
-                if "placeholders" not in layout_config or not isinstance(layout_config["placeholders"], list):
-                    layout_config["placeholders"] = []
+                if not layout.mappings and "Product" in layout_name:
+                    layout_config["mappings"] = [m.model_dump() for m in DEFAULT_MAPPINGS]
+                    print(f"Set default mappings for product layout '{layout_name}'")
 
                 self.layouts[layout_name] = layout_config
 
@@ -151,7 +160,7 @@ class TemplateProcessor:
         """
         Validates the mappings defined for a specific layout against its placeholders.
 
-        Checks if mapped placeholder base names correspond to actual placeholders
+        Checks if mapped placeholder patterns correspond to actual placeholders
         in the layout configuration and checks if required placeholders have mappings.
         Note: This is a basic check based on the config, not the actual PPTX.
 
@@ -168,38 +177,40 @@ class TemplateProcessor:
 
         errors = []
         layout_placeholders = {ph['name']: ph for ph in layout_config.get("placeholders", [])}
-        layout_mappings = layout_config.get("mappings", {})
+        layout_mappings = layout_config.get("mappings", [])
 
-        # 1. Check if all mapped placeholders exist in the layout
-        for mapped_ph_name in layout_mappings.keys():
-             # Handle base names like 'name' mapping to 'name1', 'name2' etc.
-             is_base_mapping = not any(char.isdigit() for char in mapped_ph_name)
-             if is_base_mapping:
-                 # Check if at least one numbered placeholder exists for this base name
-                 found_numbered = False
-                 for i in range(1, layout_config.get("product_count", 0) + 2): # Check a bit beyond count
-                     if f"{mapped_ph_name}{i}" in layout_placeholders:
-                         found_numbered = True
-                         break
-                 if not found_numbered and mapped_ph_name not in layout_placeholders: # Check for non-numbered too (like 'Title')
-                      errors.append(f"Mapping key '{mapped_ph_name}' does not correspond to any placeholder in layout '{layout_name}'.")
+        # 1. Check if all mapped placeholder patterns match actual placeholders
+        for mapping in layout_mappings:
+            pattern = mapping.get("placeholder_name_pattern")
+            if not pattern:
+                continue
 
-             elif mapped_ph_name not in layout_placeholders:
-                 errors.append(f"Mapped placeholder '{mapped_ph_name}' not found in layout '{layout_name}'.")
+            # Check if pattern matches any placeholder
+            matched = False
+            for ph_name in layout_placeholders:
+                if re.fullmatch(pattern, ph_name):
+                    matched = True
+                    break
 
+            if not matched and mapping.get("is_required", False):
+                errors.append(f"Mapping pattern '{pattern}' does not match any placeholder in layout '{layout_name}'")
 
         # 2. Check if required placeholders (based on product_count) have mappings
-        #    (This requires defining what's "required")
-        required_base_names = {"name", "Picture", "attributes", "Table", "link"} # Example
+        required_base_names = {"name", "Picture", "attributes", "Table", "link"}
         product_count = layout_config.get("product_count", 0)
 
         if product_count > 0:
             for i in range(1, product_count + 1):
                 for base_name in required_base_names:
                     ph_name = f"{base_name}{i}"
-                    # Check if the specific placeholder exists and if a mapping exists for its base name
-                    if ph_name in layout_placeholders and base_name not in layout_mappings:
-                         errors.append(f"Missing mapping for required base placeholder '{base_name}' (needed for '{ph_name}') in layout '{layout_name}'.")
+                    if ph_name in layout_placeholders:
+                        # Check if any mapping pattern matches this placeholder
+                        has_mapping = any(
+                            re.fullmatch(m.get("placeholder_name_pattern", ""), ph_name)
+                            for m in layout_mappings
+                        )
+                        if not has_mapping:
+                            errors.append(f"Missing mapping for required placeholder '{ph_name}' in layout '{layout_name}'")
 
         return errors
 
@@ -283,7 +294,11 @@ class TemplateProcessor:
                          print(f"Error: Layout '{primary_layout_name}' not found in the PPTX file. Trying first layout.")
                          slide_layout = prs.slide_layouts[0] # Risky fallback
                     slide = prs.slides.add_slide(slide_layout)
-                    print(f"Added slide {len(prs.slides)} using layout '{primary_layout_name}'")
+                    # Handle title placeholder
+                    for placeholder in slide.placeholders:
+                        if placeholder.placeholder_format.type == PP_PLACEHOLDER_TYPE.TITLE and presentation_title:
+                            placeholder.text = presentation_title
+                            break
                 except Exception as e:
                      print(f"Error adding slide with layout '{primary_layout_name}': {e}")
                      return False # Stop generation if slides can't be added
@@ -292,7 +307,7 @@ class TemplateProcessor:
                 products_on_this_slide = fetched_products[product_idx : product_idx + products_per_slide]
 
                 # --- Populate Placeholders on the Slide ---
-                layout_mappings = primary_layout_config.get("mappings", {})
+                layout_mappings = primary_layout_config.get("mappings", [])
                 layout_placeholders_config = primary_layout_config.get("placeholders", [])
 
                 # --- Map slide placeholders by their placeholder index (ph_idx) ---
@@ -302,29 +317,31 @@ class TemplateProcessor:
 
                 # Handle slide-level placeholders (like Title) - using layout config
                 title_ph_idx = None
-                title_mapping_expr = None
+                title_shape = None
                 # Find Title placeholder index and its mapping from layout config
+                print(f"Debug: Searching for title placeholder in {len(layout_placeholders_config)} placeholders")
                 for ph_config in layout_placeholders_config:
                     ph_name = ph_config.get("name")
                     ph_type = ph_config.get("type")
                     ph_idx = ph_config.get("ph_idx") # Use ph_idx from config
+                    print(f"Debug: Checking placeholder '{ph_name}' type '{ph_type}' ph_idx={ph_idx}")
 
-                    if ph_type == "TITLE" and ph_name in layout_mappings:
-                         title_ph_idx = ph_idx
-                         title_mapping_expr = layout_mappings[ph_name] # Should be something like "presentation_title"
-                         break # Assuming only one title
-
-                # Populate Title if found and presentation_title is provided
-                if title_ph_idx is not None and presentation_title:
-                    title_shape = slide_placeholders_map_by_idx.get(title_ph_idx)
-                    if title_shape:
-                        try:
-                            title_shape.text_frame.text = presentation_title
-                            print(f"Populated Title placeholder (ph_idx={title_ph_idx})")
-                        except Exception as e:
-                            print(f"Warning: Failed to set title for ph_idx {title_ph_idx}: {e}")
+                    if ph_type == "TITLE (1)" or (isinstance(ph_type, str) and "TITLE (1)" in ph_type):
+                        print(f"Debug: Found TITLE placeholder '{ph_name}' (ph_idx={ph_idx}) - checking mappings")
+                        # Find matching mapping for this placeholder
+                        for mapping in layout_mappings:
+                            pattern = mapping.get("placeholder_name_pattern", "")
+                            print(f"Debug: Checking pattern '{pattern}' against placeholder '{ph_name}'")
+                            if re.fullmatch(pattern, ph_name):
+                                print(f"Matched TITLE placeholder: {ph_name} (ph_idx={ph_idx}) with mapping: {mapping}")
+                                title_ph_idx = ph_idx
+                                print(f"Debug: Set title_ph_idx to {title_ph_idx}")
+                                break
+                        if title_ph_idx is not None:
+                            print(f"Debug: Found title mapping at ph_idx {title_ph_idx}")
+                            break # Found title mapping
                     else:
-                         print(f"Warning: Title placeholder with ph_idx {title_ph_idx} not found on slide.")
+                        print(f"Warning: No matching mapping found for TITLE placeholder '{ph_name}'")
 
 
                 # --- Handle product-specific placeholders by iterating through layout config ---
@@ -357,11 +374,24 @@ class TemplateProcessor:
                         print(f"Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout not found on slide {len(prs.slides)}.")
                         continue
 
-                    # Get the mapping expression for the base name (e.g., "product.name" for "name")
-                    data_source_expr = layout_mappings.get(base_name)
+                    # Get the mapping expression for this placeholder
+                    data_source_expr = None
+                    for mapping in layout_mappings:
+                        if re.fullmatch(mapping.get("placeholder_name_pattern", ""), ph_name):
+                            data_source_expr = mapping["data_source"]
+                            break
+                    
                     if not data_source_expr:
-                        # print(f"Debug: No mapping found for base name '{base_name}' derived from '{ph_name}'.")
-                        continue # No mapping defined for this type of placeholder
+                        # Try matching base name pattern (e.g., "name" for "name1")
+                        for mapping in layout_mappings:
+                            if (mapping.get("applies_to_product_index", False) and 
+                                re.fullmatch(mapping["placeholder_name_pattern"], base_name)):
+                                data_source_expr = mapping["data_source"]
+                                break
+                    
+                    if not data_source_expr:
+                        # print(f"Debug: No mapping found for placeholder '{ph_name}' or base name '{base_name}'")
+                        continue # No mapping defined for this placeholder
 
                     # Get the correct product for this placeholder
                     product = products_on_this_slide[product_index_on_slide]

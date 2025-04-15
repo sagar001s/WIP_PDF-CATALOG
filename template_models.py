@@ -178,7 +178,7 @@ if __name__ == "__main__":
     try:
         template = TemplateConfig(**example_config)
         print("Example TemplateConfig created successfully:")
-        print(template.json(indent=2))
+        print(template.model_dump_json(indent=2))
 
         # Test validation
         invalid_config = example_config.copy()
