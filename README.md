@@ -6,6 +6,8 @@ This application automatically generates PowerPoint presentations from product d
 - Fetches product data from API
 - Creates formatted product cards with images and pricing
 - Supports SharePoint integration for file storage
+- Enhanced template editor UI for better mapping and layout preview
+- Integration with ASI API for fetching product data
 - Handles authentication with Microsoft Graph API
 - Converts pricing tables to images for better compatibility
 
@@ -60,12 +62,28 @@ This application automatically generates PowerPoint presentations from product d
 
 ## Template System
 The application now features a flexible template system:
-- **Upload Templates:** Upload custom `.pptx` files via the `/templates` UI.
-- **Analyze Layouts:** The system automatically analyzes layouts and placeholders.
-- **Configure Mappings:** Use the Template Editor UI to define how product data (e.g., `product.name`, `product.images[0]`) maps to placeholder patterns (e.g., `name\\d+`, `Picture.*`) within each layout. Supports literal text and Python expressions.
+- **Upload Templates:** Upload custom `.pptx` files via the `/templates` UI or `/templates/upload` API endpoint. The backend uses `TemplateAnalyzer` to extract layouts and placeholders, and `TemplateProcessor` to generate an initial mapping schema supporting dynamic product counts and complex expressions.
+- **Analyze Layouts:** The system automatically analyzes layouts and placeholders, categorizing them by type (text, image, table) and supporting advanced mapping logic.
+- **Configure Mappings:** Use the Template Editor UI or `/templates/edit/<template_name>` API endpoint to define how product data (e.g., `product.name`, `product.images[0]`) maps to placeholder patterns (e.g., `name\\d+`, `Picture.*`) within each layout. Supports literal text and Python expressions. All mappings are validated using Pydantic models.
+- **List & Load Templates:** Use `/templates` (GET) to list all available templates with metadata, and `/templates/load/<template_name>` (GET) to load a specific template's configuration. Both endpoints return the enhanced JSON schema.
 - **Generate Presentations:** Generate new presentations using a selected template and product IDs via the UI or API. The `TemplateProcessor` handles populating the placeholders based on the configured mappings.
 - **SharePoint Integration:** Presentations generated using templates can be uploaded to replace existing files in SharePoint via the `/generate` endpoint (using the `GraphPowerPointHandler`).
+- **Important:** For a template to be loadable, both a `.json` configuration file and a `.pptx` file with the same base name must exist in `templates_data/`.
 
+### Backend Template API
+The backend exposes the following template management endpoints:
+- `POST /templates/upload`: Upload a `.pptx` template. Extracts layouts, identifies placeholders, generates a mapping schema, and saves a validated JSON config.
+- `POST /templates/edit/<template_name>`: Edit a template's mapping schema and description. Validates and saves the updated config.
+- `GET /templates`: List all available templates with metadata.  
+  - **Response fields:**  
+    - `name` (str): Template name  
+    - `preview_urls` (list[str]): List of preview image URLs for each layout (used by the UI for template previews)  
+    - `description` (str): Template description  
+    - `layout_count` (int): Number of layouts in the template  
+    - `created_at` (str): ISO timestamp of template creation  
+- `GET /templates/load/<template_name>`: Load a template's configuration by name (returns the enhanced JSON schema).
+
+All endpoints use Pydantic validation and return clear error messages for invalid input or processing errors. The backend logic is fully modular, using `TemplateAnalyzer` and `TemplateProcessor` for all template operations.
 ## Additional Notes
 - Ensure that the required permissions are granted for the application to access SharePoint and Microsoft Graph.
 - The application uses Microsoft Graph API for authentication and data retrieval/upload.
@@ -110,12 +128,25 @@ Powerpoint_automate/
 ```
 
 ### Testing
-To run tests:
+To run all tests:
 ```bash
 python -m pytest
 ```
 
-Tests should cover:
+#### Template Management Endpoint Tests
+Unit tests for the main template management API endpoints in `App_main.py` are provided in:
+- `tests/test_app_main.py`
+
+These tests cover:
+- `/templates` (GET): List templates
+- `/templates/upload` (POST): Upload PPTX template (expected, edge, and failure cases)
+- `/templates/save` (POST): Save template config (expected, edge, and failure cases)
+- `/templates/load` (GET): Load template config (expected, edge, and failure cases)
+- `/templates/delete/<template_name>` (DELETE): Delete template (expected, edge, and failure cases)
+
+All tests use Flask's test client and Pytest, and are designed to run in isolation using a temporary directory.
+
+Other tests should cover:
 - Template analysis (`template_analyzer.py`)
 - Template configuration models (`template_models.py`)
 - Template-based presentation generation (`template_processor.py`)

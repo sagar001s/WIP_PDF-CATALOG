@@ -2,10 +2,15 @@ import requests
 import time
 import datetime
 import os
+import json # Added for caching
 from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
+
+# Define cache directory
+CACHE_DIR = "api_cache"
+os.makedirs(CACHE_DIR, exist_ok=True) # Ensure cache directory exists
 
 # ASI API Credentials
 API_BASE_URL = "https://api.asicentral.com/v1/products/"
@@ -17,7 +22,24 @@ auth_header = f"AsiMemberAuth client_id={CLIENT_ID}&client_secret={CLIENT_SECRET
 headers = {"Authorization": auth_header, "Content-Type": "application/json"}
 
 def fetch_product_data(product_id, max_retries=3, retry_delay=5, timeout=20):
-    """Fetch product data from ASI API with rate limit, timeout handling, and retries."""
+    """
+    Fetch product data from ASI API with caching, rate limit, timeout handling, and retries.
+    """
+    # --- Caching Logic ---
+    cache_file_path = os.path.join(CACHE_DIR, f"{product_id}.json")
+    
+    # Check cache first
+    if os.path.exists(cache_file_path):
+        try:
+            with open(cache_file_path, 'r', encoding='utf-8') as f:
+                print(f"Cache hit for Product {product_id}. Loading from file.")
+                return json.load(f)
+        except (json.JSONDecodeError, IOError) as e:
+            print(f"Error reading cache file {cache_file_path}: {e}. Fetching from API.")
+            # Proceed to fetch from API if cache is corrupted
+
+    # --- API Fetching Logic (if not cached or cache read failed) ---
+    print(f"Cache miss for Product {product_id}. Fetching from API.")
     url = f"{API_BASE_URL}{product_id}.json"
 
     for attempt in range(1, max_retries + 1):
@@ -37,7 +59,18 @@ def fetch_product_data(product_id, max_retries=3, retry_delay=5, timeout=20):
                 continue  # Retry after waiting
             
             response.raise_for_status()  # Raise HTTPError for bad responses (4xx, 5xx)
-            return response.json()
+            product_data = response.json()
+
+            # --- Save successful response to cache ---
+            try:
+                with open(cache_file_path, 'w', encoding='utf-8') as f:
+                    json.dump(product_data, f, indent=4) # Save with indentation
+                print(f"Saved Product {product_id} data to cache.")
+            except IOError as e:
+                print(f"Error writing cache file {cache_file_path}: {e}")
+            # --- End cache saving ---
+                
+            return product_data # Return the fetched data
 
         except requests.exceptions.Timeout:
             # Timeout Error - Retry with backoff

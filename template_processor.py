@@ -53,7 +53,13 @@ class TemplateProcessor:
 
 
     def _load_config(self) -> bool:
-        """Loads and validates the JSON configuration file."""
+        """
+        Loads and validates the JSON configuration file specified during initialization.
+        Sets default mappings and product_count for product layouts if not specified.
+
+        Returns:
+            bool: True if loading and basic validation are successful, False otherwise.
+        """
         if not os.path.exists(self.config_path):
             print(f"Error: Configuration file not found at {self.config_path}")
             return False
@@ -71,23 +77,46 @@ class TemplateProcessor:
 
             self.template_name = self.config["template_name"]
 
+            # Default mappings for product placeholders
+            DEFAULT_MAPPINGS = {
+                "Title": "presentation_title",
+                "name": "product.name",
+                "Picture": "product.images[0]",
+                "attributes": "product.attributes",
+                "Table": "product.get_pricing_table_data()",
+                "link": "product.URL"
+            }
+
             # Process layouts into a dictionary for easy lookup
             for layout_config in self.config["layouts"]:
                 if not isinstance(layout_config, dict) or "name" not in layout_config:
                     print(f"Warning: Skipping invalid layout entry in {self.config_path}")
                     continue
+                    
                 layout_name = layout_config["name"]
-                # Further validation per layout (optional but recommended)
+                
+                # Set default product_count based on layout name if not specified
                 if "product_count" not in layout_config or not isinstance(layout_config["product_count"], int):
-                     print(f"Warning: Layout '{layout_name}' missing or invalid 'product_count'. Defaulting to 0.")
-                     layout_config["product_count"] = 0 # Default or raise error
-                if "mappings" not in layout_config or not isinstance(layout_config["mappings"], dict):
-                     print(f"Warning: Layout '{layout_name}' missing or invalid 'mappings'. Defaulting to empty.")
-                     layout_config["mappings"] = {}
+                    if "Product" in layout_name:
+                        try:
+                            # Extract number from layout name (e.g. "4Product" -> 4)
+                            count = int(''.join(filter(str.isdigit, layout_name)))
+                            layout_config["product_count"] = count
+                            print(f"Set default product_count={count} for layout '{layout_name}'")
+                        except:
+                            layout_config["product_count"] = 0
+                            print(f"Warning: Could not determine product_count for layout '{layout_name}'. Defaulting to 0.")
+                    else:
+                        layout_config["product_count"] = 0
+
+                # Set default mappings for product layouts if not specified
+                if "mappings" not in layout_config or not layout_config["mappings"]:
+                    if "Product" in layout_name:
+                        layout_config["mappings"] = DEFAULT_MAPPINGS.copy()
+                        print(f"Set default mappings for product layout '{layout_name}'")
+
                 if "placeholders" not in layout_config or not isinstance(layout_config["placeholders"], list):
-                     print(f"Warning: Layout '{layout_name}' missing or invalid 'placeholders'.")
-                     # Optionally try to analyze the PPTX here if placeholders are missing
-                     layout_config["placeholders"] = [] # Default or raise error
+                    layout_config["placeholders"] = []
 
                 self.layouts[layout_name] = layout_config
 
@@ -106,26 +135,32 @@ class TemplateProcessor:
 
     def get_layout_config(self, layout_name: str) -> Optional[Dict[str, Any]]:
         """
-        Retrieves the configuration for a specific layout by name.
+        Retrieves the configuration dictionary for a specific layout by its name.
 
         Args:
-            layout_name: The name of the layout to retrieve.
+            layout_name (str): The name of the layout as defined in the configuration.
 
         Returns:
-            A dictionary containing the layout configuration, or None if not found.
+            Optional[Dict[str, Any]]: A dictionary containing the layout configuration
+            (including name, product_count, mappings, placeholders), or None if the
+            layout name is not found in the loaded configuration.
         """
         return self.layouts.get(layout_name)
 
     def validate_layout_mapping(self, layout_name: str) -> List[str]:
         """
         Validates the mappings defined for a specific layout against its placeholders.
-        (Placeholder for more sophisticated validation logic)
+
+        Checks if mapped placeholder base names correspond to actual placeholders
+        in the layout configuration and checks if required placeholders have mappings.
+        Note: This is a basic check based on the config, not the actual PPTX.
 
         Args:
-            layout_name: The name of the layout to validate.
+            layout_name (str): The name of the layout to validate.
 
         Returns:
-            A list of error messages, or an empty list if validation passes.
+            List[str]: A list of error messages found during validation. An empty
+                       list indicates that the basic validation passed.
         """
         layout_config = self.get_layout_config(layout_name)
         if not layout_config:
@@ -166,11 +201,6 @@ class TemplateProcessor:
                     if ph_name in layout_placeholders and base_name not in layout_mappings:
                          errors.append(f"Missing mapping for required base placeholder '{base_name}' (needed for '{ph_name}') in layout '{layout_name}'.")
 
-
-        # 3. (Optional) Check if mapping data source seems valid for placeholder type
-        #    (e.g., mapping 'product.images[0]' to a PICTURE placeholder)
-        #    This is more complex and might be done during generation.
-
         return errors
 
     def generate_presentation(self, product_ids: List[str], output_path: str, presentation_title: Optional[str] = None):
@@ -184,8 +214,8 @@ class TemplateProcessor:
             presentation_title: Optional title for the presentation/slides.
         """
         if not self.pptx_path:
-             print("Error: Cannot generate presentation, PPTX template path not set.")
-             return False
+            print("Error: Cannot generate presentation, PPTX template not found.")
+            return False
 
         try:
             prs = Presentation(self.pptx_path)
@@ -438,28 +468,49 @@ class TemplateProcessor:
     def _evaluate_mapping_expression(self, product: ProductModel, expression: str, placeholder_name: str) -> Any:
         """
         Safely evaluates a mapping expression against a ProductModel instance.
-        Supports direct attribute access, simple list indexing, and method calls.
+        Includes special handling for image URLs to ensure they're valid.
 
         Args:
             product: The ProductModel instance.
-            expression: The mapping expression string (e.g., "product.name", "product.images[0]", "product.get_pricing_table_data()").
-            placeholder_name: The name of the placeholder being populated (for logging).
+            expression: The mapping expression string.
+            placeholder_name: The name of the placeholder being populated.
 
         Returns:
-            The evaluated value, or None if evaluation fails or is unsafe.
+            The evaluated value, or None if evaluation fails.
         """
         value = None
         try:
             if expression.startswith("product."):
                 parts = expression.split("product.")[1]
-                # Check for method call: method_name()
+                
+                # Handle image URLs specially
+                if parts.startswith("images[") and "Picture" in placeholder_name:
+                    try:
+                        match = re.match(r"images\[(\d+)\]", parts)
+                        if match:
+                            index = int(match.group(1))
+                            if hasattr(product, "images") and isinstance(product.images, list):
+                                if 0 <= index < len(product.images):
+                                    img_url = product.images[index]
+                                    if img_url and isinstance(img_url, str) and img_url.startswith(("http://", "https://")):
+                                        # Verify URL is accessible
+                                        try:
+                                            response = requests.head(img_url, timeout=5)
+                                            if response.status_code == 200:
+                                                return img_url
+                                            print(f"Warning: Image URL returned status {response.status_code} for {placeholder_name}")
+                                        except requests.RequestException as e:
+                                            print(f"Warning: Could not verify image URL for {placeholder_name}: {e}")
+                                    return None
+                    except Exception as img_e:
+                        print(f"Warning: Error processing image URL for {placeholder_name}: {img_e}")
+                        return None
+
+                # Default handling for other expressions
                 if parts.endswith("()"):
                     method_name = parts[:-2]
                     if hasattr(product, method_name) and callable(getattr(product, method_name)):
                         value = getattr(product, method_name)()
-                    else:
-                        print(f"Warning: Method '{method_name}' not found or not callable on ProductModel for {placeholder_name}")
-                # Check for list index access: attribute_name[index]
                 elif "[" in parts and parts.endswith("]"):
                     match = re.match(r"(\w+)\[(\d+)\]$", parts)
                     if match:
@@ -467,35 +518,20 @@ class TemplateProcessor:
                         index = int(index_str)
                         if hasattr(product, attr_name):
                             attr_list = getattr(product, attr_name)
-                            if isinstance(attr_list, list):
-                                if 0 <= index < len(attr_list):
-                                    value = attr_list[index]
-                                else:
-                                    print(f"Warning: Index {index} out of bounds for list '{attr_name}' (len: {len(attr_list)}) for {placeholder_name}")
-                            else:
-                                print(f"Warning: Attribute '{attr_name}' is not a list for {placeholder_name}")
-                        else:
-                            print(f"Warning: Attribute '{attr_name}' not found on ProductModel for {placeholder_name}")
-                    else:
-                        print(f"Warning: Invalid list access expression '{parts}' for {placeholder_name}")
-                # Direct attribute access: attribute_name
+                            if isinstance(attr_list, list) and 0 <= index < len(attr_list):
+                                value = attr_list[index]
                 else:
-                    attr_name = parts
-                    if hasattr(product, attr_name):
-                        value = getattr(product, attr_name)
-                    else:
-                        print(f"Warning: Attribute '{attr_name}' not found on ProductModel for {placeholder_name}")
-            # Handle non-product expressions if needed (e.g., "presentation_title")
+                    if hasattr(product, parts):
+                        value = getattr(product, parts)
+
             elif expression == "presentation_title":
-                 # This should be handled directly in the calling loop, but added here for completeness
-                 # The actual title value isn't available in this method scope.
-                 value = expression # Return the key itself as a signal? Or handle outside.
-            else:
-                 print(f"Warning: Unsupported mapping expression format '{expression}' for {placeholder_name}")
+                value = expression
+
+            if value is None:
+                print(f"Warning: Could not evaluate expression '{expression}' for {placeholder_name}")
 
         except Exception as e:
             print(f"Error evaluating expression '{expression}' for {placeholder_name}: {e}")
-            value = None # Ensure value is None on error
 
         return value
 
@@ -572,7 +608,7 @@ if __name__ == "__main__":
     config_file = os.path.join("templates_data", "PPT TEMPLATE - PROJECT REQUESTS1.json")
     output_file = "generated_presentation_from_template.pptx"
     # Example product IDs
-    p_ids = ["551291015", "7245609", "554273419", "555654818", "123456"] # Add more as needed
+    p_ids = ["551291015", "7245609", "554273419", "555654818"] # Add more as needed
 
     if os.path.exists(config_file):
         try:

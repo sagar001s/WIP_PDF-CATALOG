@@ -10,25 +10,35 @@
         </button>
     </div>
 
+    {# Add Filter/Sort controls here #}
+    <div class="filter-sort-controls" style="margin-bottom: 15px;">
+        <input type="text" id="template-filter-input" placeholder="Filter templates..." class="form-control" style="max-width: 300px; display: inline-block;">
+        <select id="template-sort-select" class="form-control" style="max-width: 150px; display: inline-block; margin-left: 10px;">
+            <option value="name-asc">Sort A-Z</option>
+            <option value="name-desc">Sort Z-A</option>
+        </select>
+    </div>
+
     <div class="templates-grid">
         {% for template in templates %}
-        <div class="template-card" data-template="{{ template }}">
+        {# Correctly access template object properties #}
+        <div class="template-card" data-template-name="{{ template.name }}"> {# Use data-template-name for clarity #}
             <div class="template-preview">
-                <div class="slide-preview-container">
-                    <img src="/static/temp_layouts/{{ template }}_layout_0.png" 
-                         alt="{{ template }} preview" 
-                         class="template-preview-img"
-                         style="width:100%; height:100%; object-fit:cover;"
-                         onerror="this.onerror=null;this.src='/static/images/template-placeholder.png'">
-                </div>
+                 <img src="{{ template.preview_urls[0] if template.preview_urls else '/static/images/template-placeholder.png' }}"
+                      alt="{{ template.name }} preview"
+                      class="template-preview-img" 
+                      onerror="this.onerror=null;this.src='/static/images/template-placeholder.png'">
             </div>
             <div class="template-info">
-                <h3>{{ template }}</h3>
+                <h3>{{ template.name }}</h3>
+                <p class="template-description">{{ template.description if template.description else 'No description available.' }}</p> 
+                <span class="template-layout-count">Layouts: {{ template.layout_count }}</span>
                 <div class="template-actions">
-                    <button class="btn-use" onclick="useTemplate('{{ template }}')">
+                    {# Pass template.name to JS functions #}
+                    <button class="btn-use" onclick="useTemplate('{{ template.name }}')">
                         <i class="fas fa-play"></i> Use
                     </button>
-                    <button class="btn-edit" onclick="editTemplate('{{ template }}')">
+                    <button class="btn-edit" onclick="editTemplate('{{ template.name }}')">
                         <i class="fas fa-edit"></i> Edit
                     </button>
                 </div>
@@ -46,7 +56,16 @@
             
             <!-- Editor Container -->
             <div class="editor-container">
-                <!-- Layout Preview Section -->
+                <!-- Field Mapping Section (Now Left) -->
+                <div class="editor-mapping">
+                    <h4>Field Mapping</h4>
+                    <button id="refresh-preview-btn" class="btn-secondary btn-small" type="button" style="margin-bottom: 10px;">Refresh Preview</button>
+                    <div id="placeholder-mapping">
+                        <!-- Placeholder mapping form will appear here -->
+                    </div>
+                </div>
+
+                <!-- Layout Preview Section (Now Middle) -->
                 <div class="editor-preview">
                     <h4>Layout Preview</h4>
                     <div class="layout-thumbnail">
@@ -64,57 +83,56 @@
                         <p class="help-text">Maximum number of products to display on this layout. Enter 0 for dynamic.</p>
                     </div>
                 </div>
-                
-                <!-- Field Mapping Section -->
-                <div class="editor-mapping">
-                    <h4>Field Mapping</h4>
-                    <!-- Placeholder mapping form will be dynamically generated here -->
-                    <div id="placeholder-mapping">
-                        <!-- Placeholder mapping form will appear here -->
-                    </div>
+
+                <!-- Sample Data Preview Section (Now Right) -->
+                <div class="editor-sample-preview">
+                     <h4>Sample Data Preview</h4>
+                     <div id="sample-preview-output" class="sample-preview-box">
+                         <!-- Preview content will be generated here -->
+                         <p>Preview will appear here after refresh.</p>
+                     </div>
                 </div>
             </div>
             
-            <div class="modal-footer" style="display: flex;">
-                <button id="save-template" class="btn-primary">Save Template</button>
+            <div class="modal-footer" style="display: flex; justify-content: space-between;margin:10px;padding-top: 15px"> {# Adjusted footer layout #}
                 <button id="delete-template" class="btn-danger">Delete Template</button>
+                <button id="save-template" class="btn-primary">Save Template</button>
             </div>
         </div>
     </div>
 
     <!-- Upload Progress Modal -->
     <div id="upload-progress" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" style="text-align: center;"> {# Centered content #}
             <h3>Uploading Template</h3>
-            <progress value="0" max="100"></progress>
+            <progress value="0" max="100" style="width: 80%; margin-top: 15px;"></progress>
         </div>
     </div>
 
     <!-- Delete Confirmation Modal -->
     <div id="delete-confirm" class="modal">
-        <div class="modal-content">
-            <p>Are you sure you want to delete this template?</p>
+        <div class="modal-content" style="max-width: 400px; text-align: center;"> {# Smaller width #}
+            <span class="close">&times;</span> {# Added close button #}
+            <h4>Confirm Deletion</h4>
+            <p>Are you sure you want to delete this template? This action cannot be undone.</p>
             <div class="modal-actions">
-                <button id="confirm-delete" class="btn-danger">Delete</button>
                 <button id="cancel-delete" class="btn-secondary">Cancel</button>
+                <button id="confirm-delete" class="btn-danger">Delete</button>
             </div>
         </div>
     </div>
 
 <style>
     /* Enhanced Modal Styles */
-    #delete-confirm .modal-content {
-        text-align: center;
-    }
-
     #delete-confirm .modal-content p {
-        font-size: 1.2em;
-        margin-bottom: 20px;
+        font-size: 1.1em; /* Adjusted size */
+        margin-bottom: 25px; /* More space */
+        margin-top: 15px;
     }
 
     #delete-confirm .modal-actions {
         display: flex;
-        justify-content: center;
+        justify-content: center; /* Center buttons */
         gap: 15px;
     }
 
@@ -124,16 +142,23 @@
         border-radius: 5px;
         cursor: pointer;
         font-size: 1em;
+        transition: background-color 0.2s ease; /* Added transition */
     }
 
     #confirm-delete {
         background-color: #dc3545; /* Danger/Red */
         color: white;
     }
+    #confirm-delete:hover {
+        background-color: #c82333; 
+    }
 
     #cancel-delete {
         background-color: #6c757d; /* Secondary/Gray */
         color: white;
+    }
+     #cancel-delete:hover {
+        background-color: #5a6268;
     }
 </style>
 
@@ -142,86 +167,82 @@
     /* Template-specific styles */
 
     .form-control {
-  width: 100%;
-  padding: 8px;
-  margin-top: 5px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
-}
+      width: 100%;
+      padding: 8px 12px; /* Adjusted padding */
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 0.95em; /* Slightly larger font */
+    }
+    
+    /* Style for filter/sort controls */
+    .filter-sort-controls {
+        margin-bottom: 20px; /* More space below controls */
+    }
+    .filter-sort-controls .form-control {
+        height: 40px; /* Consistent height */
+    }
 
-    .editor-preview,.editor-mapping {
+    .editor-preview,.editor-mapping,.editor-sample-preview {
     padding: 20px;
     background: #fff;
     border: 1px solid #eee;
     border-radius: 6px;
-    overflow-y: auto;
-    max-height: 65vh;
+    overflow: auto; /* Enable scrolling */
+
+    /* Hide scrollbar (cross-browser) */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    max-height: calc(90vh - 160px);
 }
+.editor-preview::-webkit-scrollbar,.editor-mapping::-webkit-scrollbar,.editor-sample-preview::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
 
     .layout-thumbnail {
         width: 100%;
         height: 300px;
-        background: #f5f5f5;
+        background: #f0f0f0; /* Slightly darker background */
         display: flex;
         align-items: center;
         justify-content: center;
         margin-bottom: 15px;
+        border: 1px solid #ddd; /* Added border */
+        border-radius: 4px; /* Rounded corners */
     }
 
     .slide-preview-container {
-        height: 300px;
+        /* Removed fixed height, let thumbnail control size */
         overflow: hidden;
         padding: 10px;
-        background: #f5f5f5;
+        background: #f0f0f0; /* Match thumbnail */
+        width: 100%;
+        height: 100%;
     }
     
-    .slide-preview {
-        width: 100%;
-        height: 225px; /* 4:3 aspect ratio */
-        background: white;
-        border: 1px solid #ddd;
-        position: relative;
-        margin-bottom: 15px;
-    }
+    /* Removed unused .slide-preview */
     
     .preview-placeholder {
         position: absolute;
         border: 1px dashed rgba(0,0,0,0.3);
         padding: 5px;
         font-size: 12px;
+        background-color: rgba(255, 255, 255, 0.7); /* Semi-transparent background */
     }
     
-    .preview-placeholder[style*="rgba(0,120,215"] {
-        /* Style for text placeholders */
-        width: 80%;
-        height: 15%;
-        left: 10%;
-        top: 15%;
-    }
-    
-    .preview-placeholder[style*="rgba(23,100,23"] {
-        /* Style for image placeholders */
-        width: 40%;
-        height: 30%;
-        left: 30%;
-        top: 40%;
-    }
+    /* Removed specific placeholder styles, rely on actual preview */
 
     .mapping-field {
         margin-bottom: 15px;
-        padding: 12px;
+        padding: 15px; /* Increased padding */
         background: #f9f9f9;
         border-radius: 4px;
         border: 1px solid #eee;
     }
     
-    .mapping-type-section {
-        margin: 15px 0;
-        padding: 10px;
-        background: #f5f5f5;
-        border-radius: 4px;
-    }
+    /* Removed unused .mapping-type-section */
     
     .mapping-group {
         margin-bottom: 10px;
@@ -238,17 +259,31 @@
 
     .mapping-field label {
         display: block;
-        margin-bottom: 8px;
-        font-weight: bold;
+        margin-bottom: 6px; /* Adjusted margin */
+        font-weight: 600; /* Bolder label */
         color: #333;
+        font-size: 0.9em;
     }
 
-    .mapping-field input {
+    .mapping-field input[type="text"],
+    .mapping-field select { /* Target text inputs and selects */
         width: 100%;
-        padding: 8px;
+        padding: 8px 12px;
         border-radius: 4px;
         border: 1px solid #ddd;
         margin-bottom: 8px;
+        box-sizing: border-box;
+    }
+    
+    .mapping-checkboxes label {
+        display: block; /* Stack checkboxes */
+        margin-bottom: 5px;
+        font-weight: normal; /* Normal weight for checkbox labels */
+        font-size: 0.9em;
+    }
+    .mapping-checkboxes input[type="checkbox"] {
+        margin-right: 5px;
+        vertical-align: middle; /* Align checkbox */
     }
 
     .placeholder-info {
@@ -256,6 +291,7 @@
         color: #666;
         display: flex;
         gap: 10px;
+        margin-top: 8px; /* Add space above info */
     }
 
     .placeholder-info span {
@@ -267,12 +303,33 @@
     .btn-danger {
         background-color: #dc3545;
         color: white;
+        border: none; /* Ensure no border */
+        padding: 8px 15px; /* Consistent padding */
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    .btn-danger:hover {
+         background-color: #c82333;
     }
 
     .btn-secondary {
         background-color: #6c757d;
         color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
     }
+     .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+     .btn-small {
+        font-size: 0.85em;
+        padding: 5px 10px;
+     }
+
     .templates-container {
         max-width: 1200px;
         margin: 0 auto;
@@ -281,58 +338,116 @@
     
     .templates-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Slightly smaller min size */
+        gap: 25px; /* Increased gap */
         margin-top: 20px;
     }
     
     .template-card {
-        border: 1px solid #ddd;
+        border: 1px solid #e0e0e0; /* Lighter border */
         border-radius: 8px;
         overflow: hidden;
-        transition: transform 0.3s, box-shadow 0.3s;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smoother transition */
+        display: flex; 
+        flex-direction: column; 
+        background-color: #fff; /* Ensure white background */
     }
     
     .template-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12); /* Enhanced shadow */
     }
     
     .template-preview {
-        height: 200px;
-        padding: 10px;
+        height: 180px; /* Adjusted height */
+        padding: 0; /* Remove padding */
+        background-color: #f8f9fa; 
+        display: flex; 
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #e0e0e0; /* Separator line */
     }
     
-    .template-preview .slide-preview-container {
-        height: 100%;
-    }
+    /* Removed .template-preview .slide-preview-container rule */
     
-    .template-preview .slide-preview {
-        height: 150px; /* Adjusted for card size */
+    .template-preview img { 
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain; 
+        display: block; 
+        margin: auto; 
     }
     
     .template-info {
         padding: 15px;
+        flex-grow: 1; 
+        display: flex; 
+        flex-direction: column; 
+    }
+
+    .template-description {
+        font-size: 0.9em;
+        color: #555;
+        margin-bottom: 12px; /* More space */
+        flex-grow: 1; 
+        line-height: 1.4; /* Improve readability */
+    }
+
+    .template-layout-count {
+        font-size: 0.8em;
+        color: #777;
+        background-color: #eee;
+        padding: 3px 8px; /* Adjusted padding */
+        border-radius: 4px;
+        display: inline-block; 
+        margin-bottom: 15px; /* More space */
     }
     
     .template-info h3 {
-        margin: 0 0 10px 0;
+        margin: 0 0 8px 0; /* Adjusted margin */
         color: var(--primary-color);
+        font-size: 1.15em; /* Slightly larger heading */
+        font-weight: 600; /* Bolder */
     }
     
     .template-actions {
         display: flex;
         gap: 10px;
+        margin-top: auto; /* Push actions to the bottom */
+        padding-top: 10px; /* Add space above buttons */
+    }
+
+    /* Ensure consistent button styling */
+    .template-actions button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9em;
+        display: inline-flex; 
+        align-items: center;
+        gap: 5px; 
+        transition: background-color 0.2s ease;
+    }
+
+    .template-actions button i {
+        font-size: 1em; 
     }
     
     .btn-use {
         background-color: var(--primary-color);
         color: white;
     }
+     .btn-use:hover {
+        background-color: #0056b3; /* Darker shade on hover */
+    }
     
     .btn-edit {
         background-color: var(--secondary-color);
         color: white;
+    }
+     .btn-edit:hover {
+        background-color: #5a6268; /* Darker shade on hover */
     }
     
     /* Modal styles */
@@ -344,62 +459,123 @@
         top: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0,0,0,0.7);
+        background-color: rgba(0,0,0,0.6); /* Slightly darker overlay */
+        backdrop-filter: blur(3px); /* Add blur effect */
     }
     
     .modal-content {
-    background-color: white;
-    margin: 2% auto;
-    padding: 20px;
-    border-radius: 8px;
-    width: 80%;
-    max-width: 1000px;
-    max-height: 90vh;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-}
+        background-color: white;
+        margin: 3% auto; /* Adjusted margin */
+        padding: 20px 30px; /* Increased padding */
+        border-radius: 8px;
+        width: 85%; /* Slightly wider */
+        max-width: 1200px; 
+        max-height: 85vh; /* Limit modal height */
+        overflow-y: hidden; /* Prevent modal content itself from scrolling */
+        display: flex;
+        flex-direction: column;
+        position: relative; /* Needed for absolute positioning of close button */
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2); /* Add shadow */
+    }
 
     
     .close {
+        position: absolute; 
+        top: 15px; /* Adjusted position */
+        right: 20px; 
         color: #aaa;
-        float: right;
-        font-size: 28px;
+        font-size: 32px; /* Slightly larger */
         font-weight: bold;
         cursor: pointer;
+        line-height: 1; 
+        z-index: 10; 
+        padding: 0 5px; /* Add padding for easier clicking */
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #333; /* Darker on hover */
+        text-decoration: none;
     }
     
     .editor-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  max-height: 70vh;
-
-}
-
-
-    .editor-toolbar {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        display: grid;
+        /* Reordered: Mapping | Preview | Sample. Made Preview wider. */
+        grid-template-columns: 1fr 2.5fr 1fr; 
+        gap: 25px; /* Increased gap */
+        flex-grow: 1; /* Allow container to fill space */
+        overflow: hidden; /* Prevent container itself from scrolling */
+        min-height: 0; /* Necessary for flex/grid children overflow */
     }
-    
-    .tool-btn {
-        width: 40px;
-        height: 40px;
-        border: 1px solid #ddd;
-        background: white;
+
+    /* .editor-sample-preview rule is already combined above */
+
+    .sample-preview-box {
+        font-family: monospace; 
+        font-size: 0.9em;
+        white-space: pre-wrap; 
+        background-color: #fff;
+        padding: 15px; /* Increased padding */
         border-radius: 4px;
-        cursor: pointer;
+        border: 1px solid #ddd;
+        min-height: 100px; 
     }
+
+    .sample-preview-box h5 {
+        margin-top: 0;
+        margin-bottom: 8px; /* More space */
+        color: #0056b3; 
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px; /* More padding */
+    }
+
+    .sample-preview-box p {
+        margin: 4px 0; /* Adjusted margin */
+    }
+
+    .sample-preview-box .error {
+        color: #dc3545; 
+        font-weight: bold;
+    }
+
+
+    /* Removed unused .editor-toolbar */
     
-    .editor-canvas {
-        border: 1px dashed #ddd;
-        background: #f9f9f9;
-    }
+    /* Removed unused .tool-btn */
+    
+    /* Removed unused .editor-canvas */
 </style>
 
 <script>
+    // --- Sample Product Data ---
+    const sampleProducts = [
+        { 
+            product_id: "SAMPLE001", 
+            name: "Eco-Friendly Bamboo Tumbler", 
+            description: "A stylish and sustainable tumbler made from natural bamboo. Keeps drinks hot or cold.",
+            images: ["/static/images/y-not-logo.png", "/static/images/template-placeholder.png"], // Placeholder images
+            price: 15.99,
+            category: "Drinkware",
+            sku: "ECOTUMB01",
+            colors: ["Natural", "Black"],
+            supplier: "GreenSource Inc."
+        },
+        { 
+            product_id: "SAMPLE002", 
+            name: "Recycled Cotton Tote Bag", 
+            description: "Durable tote bag made from recycled cotton fibers. Perfect for shopping or daily use.",
+            images: ["/static/images/template-placeholder.png"],
+            price: 8.50,
+            category: "Bags",
+            sku: "RECTOTE02",
+            colors: ["Gray", "Blue", "Green"],
+            supplier: "ReFab Co."
+        },
+        // Add more sample products if needed
+    ];
+    // --- End Sample Product Data ---
+
+
     // Enhanced Template Management Functions
     document.getElementById('new-template-btn').addEventListener('click', () => {
         const fileInput = document.createElement('input');
@@ -496,23 +672,44 @@
             const firstLayoutName = layouts[0].name;
             layoutSelect.value = firstLayoutName; // Set dropdown to first layout
             updateEditorForLayout(firstLayoutName);
+            // Trigger initial preview generation
+            generateSamplePreview(); 
         } else {
              mappingForm.innerHTML = '<p>No layouts found in this template.</p>';
              updateLayoutPreview(null);
              productCountInput.value = 0;
+             // Clear preview if no layouts
+             document.getElementById('sample-preview-output').innerHTML = '<p>No layout selected.</p>'; 
         }
             
         // Handle layout selection change - remove previous listener if exists
-        const newLayoutSelect = layoutSelect.cloneNode(true); // Clone to remove old listeners
+        const newLayoutSelect = layoutSelect.cloneNode(true); 
         layoutSelect.parentNode.replaceChild(newLayoutSelect, layoutSelect);
         newLayoutSelect.addEventListener('change', () => {
              updateEditorForLayout(newLayoutSelect.value);
+             generateSamplePreview(); // Update preview on layout change
         });
-        // Ensure the new node is used for future references if needed elsewhere
-        // document.getElementById('layout-selector') = newLayoutSelect; // This direct assignment won't work, manage via variable if needed
+
+        // Add listener for product count change
+        const newProductCountInput = productCountInput.cloneNode(true);
+        productCountInput.parentNode.replaceChild(newProductCountInput, productCountInput);
+        newProductCountInput.addEventListener('change', () => {
+            generateSamplePreview(); // Update preview on product count change
+        });
+
+        // Add listener for the refresh button
+        const refreshBtn = document.getElementById('refresh-preview-btn');
+        if (refreshBtn) {
+            // Clone to remove potential old listeners
+            const newRefreshBtn = refreshBtn.cloneNode(true);
+            refreshBtn.parentNode.replaceChild(newRefreshBtn, refreshBtn);
+            newRefreshBtn.addEventListener('click', () => {
+                generateSamplePreview(); // Update preview on button click
+            });
+        }
     }
 
-    function updateLayoutPreview(layout) { // Keep existing preview logic
+    function updateLayoutPreview(layout) { // Keep existing preview logic (no changes needed here for sample preview)
         const preview = document.getElementById('layout-preview');
         if (!preview) {
             console.error('Preview container not found');
@@ -605,58 +802,264 @@
         mappingDiv.className = 'mapping-field'; // Use existing class for styling
 
         // Placeholder Name Pattern Input
+        // Placeholder Name Pattern Input & Validation Span
         mappingDiv.innerHTML += `
-            <label>Placeholder Name/Pattern:</label>
-            <input type="text" class="form-control mapping-pattern" value="${mapping.placeholder_name_pattern || ''}" placeholder="e.g., Title, Picture\\d+, name.*">
+            <div class="form-group">
+                <label>Placeholder Name/Pattern:</label>
+                <input type="text" class="form-control mapping-pattern" value="${mapping.placeholder_name_pattern || ''}" placeholder="e.g., Title, Picture\\d+, name.*">
+                <span class="validation-error pattern-error" style="color: red; font-size: 0.8em; display: none;">Pattern cannot be empty.</span>
+            </div>
         `;
 
-        // Data Source Input
+        // Data Source Input & Validation Span
         mappingDiv.innerHTML += `
-            <label>Data Source Expression:</label>
-            <input type="text" class="form-control mapping-source" value="${mapping.data_source || ''}" placeholder="e.g., product.name, 'Literal Text', product.images[0]">
+            <div class="form-group">
+                <label>Data Source Expression:</label>
+                <input type="text" class="form-control mapping-source" value="${mapping.data_source || ''}" placeholder="e.g., product.name, 'Literal Text', product.images[0]">
+                <span class="validation-error source-error" style="color: red; font-size: 0.8em; display: none;">Source cannot be empty.</span>
+            </div>
         `;
 
         // Mapping Type Select
+        const typeDiv = document.createElement('div'); // Wrap type select in a div for structure
+        typeDiv.className = 'form-group';
+        const typeLabel = document.createElement('label');
+        typeLabel.textContent = 'Mapping Type:';
         const typeSelect = document.createElement('select');
         typeSelect.className = 'form-control mapping-type';
         typeSelect.innerHTML = `
             <option value="expression" ${mapping.mapping_type === 'expression' ? 'selected' : ''}>Expression</option>
             <option value="literal" ${mapping.mapping_type === 'literal' ? 'selected' : ''}>Literal Text</option>
         `;
-        const typeLabel = document.createElement('label');
-        typeLabel.textContent = 'Mapping Type:';
-        mappingDiv.appendChild(typeLabel);
-        mappingDiv.appendChild(typeSelect);
+        typeDiv.appendChild(typeLabel);
+        typeDiv.appendChild(typeSelect);
+        mappingDiv.appendChild(typeDiv);
 
 
         // Checkboxes for Booleans
-        mappingDiv.innerHTML += `
-            <div class="mapping-checkboxes">
-                <label>
-                    <input type="checkbox" class="mapping-applies-product" ${mapping.applies_to_product_index ? 'checked' : ''}> Applies per Product Index?
-                </label>
-                <label>
-                    <input type="checkbox" class="mapping-is-required" ${mapping.is_required ? 'checked' : ''}> Is Required?
-                </label>
-            </div>
+        const checkboxDiv = document.createElement('div');
+        checkboxDiv.className = 'mapping-checkboxes form-group'; // Add form-group for consistency
+        checkboxDiv.innerHTML = `
+            <label>
+                <input type="checkbox" class="mapping-applies-product" ${mapping.applies_to_product_index ? 'checked' : ''}> Applies per Product Index?
+            </label>
+            <label>
+                <input type="checkbox" class="mapping-is-required" ${mapping.is_required ? 'checked' : ''}> Is Required?
+            </label>
         `;
+        mappingDiv.appendChild(checkboxDiv);
         
         // Remove Button
+        const removeBtnDiv = document.createElement('div'); // Wrap button for layout
+        removeBtnDiv.style.marginTop = '10px';
         const removeBtn = document.createElement('button');
         removeBtn.textContent = 'Remove';
         removeBtn.className = 'btn-danger btn-small btn-remove-mapping';
         removeBtn.type = 'button';
         removeBtn.onclick = () => mappingDiv.remove(); // Remove this mapping row
-        mappingDiv.appendChild(removeBtn);
+        removeBtnDiv.appendChild(removeBtn);
+        mappingDiv.appendChild(removeBtnDiv);
+
+        // Add event listeners to clear errors on input
+        const patternInput = mappingDiv.querySelector('.mapping-pattern');
+        const sourceInput = mappingDiv.querySelector('.mapping-source');
+        patternInput.addEventListener('input', () => clearValidationError(patternInput));
+        sourceInput.addEventListener('input', () => clearValidationError(sourceInput));
+
 
         // Insert before the "Add Mapping" button
-        const addBtn = container.querySelector('.btn-small'); // Find the add button
+        const addBtn = container.querySelector('.btn-secondary.btn-small'); // More specific selector for add button
         container.insertBefore(mappingDiv, addBtn); 
     }
 
+    // --- Validation Logic ---
+    function clearValidationError(inputElement) {
+        const errorSpan = inputElement.parentNode.querySelector('.validation-error');
+        if (errorSpan) {
+            errorSpan.style.display = 'none';
+            errorSpan.textContent = ''; // Clear message
+        }
+    }
 
-    // Save template mapping handler - Updated to collect detailed mappings
+    function showValidationError(inputElement, message) {
+        const errorSpan = inputElement.parentNode.querySelector('.validation-error');
+         if (errorSpan) {
+            errorSpan.textContent = message;
+            errorSpan.style.display = 'block';
+        }
+    }
+
+    function validateMappingRow(rowElement) {
+        let isValid = true;
+        const patternInput = rowElement.querySelector('.mapping-pattern');
+        const sourceInput = rowElement.querySelector('.mapping-source');
+
+        clearValidationError(patternInput); // Clear previous errors
+        clearValidationError(sourceInput);
+
+        if (!patternInput.value.trim()) {
+            showValidationError(patternInput, 'Pattern cannot be empty.');
+            isValid = false;
+        }
+        // Add more complex pattern validation if needed (e.g., basic regex check)
+
+        if (!sourceInput.value.trim()) {
+            showValidationError(sourceInput, 'Source cannot be empty.');
+            isValid = false;
+        }
+        // Add more complex source validation if needed
+
+        return isValid;
+    }
+
+    function validateAllMappings() {
+        let allValid = true;
+        const mappingRows = document.querySelectorAll('#placeholder-mapping .mapping-field');
+        mappingRows.forEach(row => {
+            if (!validateMappingRow(row)) {
+                allValid = false;
+            }
+        });
+        return allValid;
+    }
+    // --- End Validation Logic ---
+
+
+    // --- Sample Preview Generation Logic ---
+    function generateSamplePreview() {
+        console.log("Generating sample preview...");
+        const previewOutput = document.getElementById('sample-preview-output');
+        if (!previewOutput) {
+            console.error("Sample preview output area not found.");
+            return;
+        }
+        previewOutput.innerHTML = ''; // Clear previous preview
+
+        if (!currentTemplateConfig || !currentTemplateConfig.layouts) {
+            previewOutput.innerHTML = '<p class="error">Template configuration not loaded.</p>';
+            return;
+        }
+
+        const layoutName = document.getElementById('layout-selector').value;
+        const productCount = parseInt(document.getElementById('product-count').value) || 0; // Use 0 for dynamic
+        const selectedLayout = currentTemplateConfig.layouts.find(l => l.name === layoutName);
+
+        if (!selectedLayout) {
+            previewOutput.innerHTML = '<p class="error">Selected layout not found.</p>';
+            return;
+        }
+
+        // Collect current mappings from the form (similar to save logic)
+        const currentMappings = [];
+        document.querySelectorAll('#placeholder-mapping .mapping-field').forEach(row => {
+            const patternInput = row.querySelector('.mapping-pattern');
+            const sourceInput = row.querySelector('.mapping-source');
+            const typeSelect = row.querySelector('.mapping-type');
+            const appliesCheckbox = row.querySelector('.mapping-applies-product');
+            const requiredCheckbox = row.querySelector('.mapping-is-required');
+
+            if (patternInput && sourceInput && patternInput.value.trim() && sourceInput.value.trim()) {
+                 currentMappings.push({
+                     placeholder_name_pattern: patternInput.value.trim(),
+                     data_source: sourceInput.value.trim(),
+                     mapping_type: typeSelect ? typeSelect.value : 'expression',
+                     applies_to_product_index: appliesCheckbox ? appliesCheckbox.checked : false,
+                     is_required: requiredCheckbox ? requiredCheckbox.checked : false
+                 });
+            }
+        });
+
+        if (currentMappings.length === 0) {
+            previewOutput.innerHTML = '<p>No mapping rules defined for this layout.</p>';
+            return;
+        }
+
+        // Determine number of products to show in preview
+        const maxProductsToShow = productCount > 0 ? productCount : sampleProducts.length;
+        const productsToPreview = sampleProducts.slice(0, maxProductsToShow);
+
+        let previewHTML = `<h5>Preview for Layout: ${layoutName} (Max ${productCount || 'Dynamic'} Products)</h5>`;
+
+        // Simulate processing for each placeholder based on mappings
+        // This is a simplified simulation, not a full regex/expression engine
+        
+        // 1. Process non-product-specific mappings
+        previewHTML += `<h6>Global Mappings:</h6>`;
+        let globalFound = false;
+        currentMappings.forEach(mapping => {
+            if (!mapping.applies_to_product_index) {
+                globalFound = true;
+                let value = 'Error: Could not evaluate';
+                try {
+                    if (mapping.mapping_type === 'literal') {
+                        value = `'${mapping.data_source}'`; // Show literal in quotes
+                    } else {
+                        // VERY basic expression evaluation (only direct property access on first product for simplicity)
+                        // A real implementation would need a safer/more robust evaluator
+                        if (mapping.data_source.startsWith('product.')) {
+                             value = sampleProducts[0] ? sampleProducts[0][mapping.data_source.substring(8)] : 'N/A (No sample product)';
+                        } else {
+                             value = `Cannot evaluate global expression: ${mapping.data_source}`;
+                        }
+                        value = JSON.stringify(value); // Display evaluated value
+                    }
+                } catch (e) { /* ignore errors in basic preview */ }
+                previewHTML += `<p><b>${mapping.placeholder_name_pattern}:</b> ${value}</p>`;
+            }
+        });
+        if (!globalFound) previewHTML += `<p><i>None</i></p>`;
+
+
+        // 2. Process product-specific mappings for each sample product
+        productsToPreview.forEach((product, index) => {
+            previewHTML += `<hr><h6>Product ${index + 1} (${product.name}):</h6>`;
+            let productMappingFound = false;
+            currentMappings.forEach(mapping => {
+                if (mapping.applies_to_product_index) {
+                    productMappingFound = true;
+                    let value = 'Error: Could not evaluate';
+                     try {
+                         if (mapping.mapping_type === 'literal') {
+                             value = `'${mapping.data_source}'`;
+                         } else {
+                             // Basic evaluation on the current product
+                             if (mapping.data_source.startsWith('product.')) {
+                                 // Handle nested properties like images[0] very simply
+                                 if (mapping.data_source.includes('[')) {
+                                     const parts = mapping.data_source.substring(8).split('[');
+                                     const prop = parts[0];
+                                     const arrayIndex = parseInt(parts[1].replace(']', ''));
+                                     value = (product[prop] && product[prop][arrayIndex] !== undefined) ? product[prop][arrayIndex] : 'N/A';
+                                 } else {
+                                     value = product[mapping.data_source.substring(8)] !== undefined ? product[mapping.data_source.substring(8)] : 'N/A';
+                                 }
+                             } else {
+                                 value = `Cannot evaluate product expression: ${mapping.data_source}`;
+                             }
+                             value = JSON.stringify(value);
+                         }
+                     } catch (e) { /* ignore errors */ }
+                    previewHTML += `<p><b>${mapping.placeholder_name_pattern}:</b> ${value}</p>`;
+                }
+            });
+             if (!productMappingFound) previewHTML += `<p><i>No product-specific mappings applied.</i></p>`;
+        });
+
+        previewOutput.innerHTML = previewHTML;
+        console.log("Sample preview generated.");
+    }
+    // --- End Sample Preview Generation Logic ---
+
+
+    // Save template mapping handler - Added Validation
     document.getElementById('save-template').addEventListener('click', async () => {
+        // --- Run Validation First ---
+        if (!validateAllMappings()) {
+            alert("Please fix the validation errors in the mapping rules before saving.");
+            return; // Stop saving if validation fails
+        }
+        // --- End Validation ---
+
         if (!currentTemplateConfig) {
              alert("Error: No template configuration loaded.");
              return;
@@ -745,13 +1148,16 @@
 
     // Delete template handlers (no changes needed here)
     document.getElementById('delete-template').addEventListener('click', () => {
-        document.getElementById('delete-confirm').style.display = 'block';
+        const confirmModal = document.getElementById('delete-confirm');
+        // Store template name on the confirm modal for the delete action
+        confirmModal.dataset.templateName = document.getElementById('template-editor').dataset.templateName; 
+        confirmModal.style.display = 'block';
     });
 
     document.getElementById('confirm-delete').addEventListener('click', async () => {
-        const templateName = document.getElementById('template-editor').dataset.templateName;
+        const templateName = document.getElementById('delete-confirm').dataset.templateName; // Get name from confirm modal
         if (!templateName) {
-             alert("Error: Template name not found.");
+             alert("Error: Template name not found for deletion.");
              return;
         }
         
@@ -764,7 +1170,7 @@
 
             if (response.ok) {
                 alert(result.message || 'Template deleted successfully!');
-                window.location.reload();
+                window.location.reload(); // Reload the page to reflect deletion
             } else {
                 alert(`Error deleting template: ${result.error || response.statusText}`);
             }
@@ -779,6 +1185,15 @@
     document.getElementById('cancel-delete').addEventListener('click', () => {
         document.getElementById('delete-confirm').style.display = 'none';
     });
+    
+    // Add close functionality to delete confirm modal's close button
+    const deleteConfirmCloseBtn = document.querySelector('#delete-confirm .close');
+     if (deleteConfirmCloseBtn) {
+        deleteConfirmCloseBtn.onclick = function() {
+            document.getElementById('delete-confirm').style.display = 'none';
+        }
+    }
+
 
     // Use Template Function (no changes needed here)
     function useTemplate(templateName) {
@@ -885,35 +1300,52 @@
     // New template button listener (already exists, no change needed)
     // document.getElementById('new-template-btn').onclick = function() { ... }
 
-    // Add basic filtering to template grid (Task 3.2 enhancement)
-    const searchInput = document.createElement('input');
-    searchInput.type = 'text';
-    searchInput.placeholder = 'Filter templates...';
-    searchInput.className = 'form-control template-filter'; // Add class for styling
-    searchInput.style.marginBottom = '15px'; // Add some spacing
-    searchInput.style.maxWidth = '400px'; // Limit width
-
+    // Add filtering and sorting to template grid
+    const searchInput = document.getElementById('template-filter-input');
+    const sortSelect = document.getElementById('template-sort-select');
     const gridContainer = document.querySelector('.templates-grid');
-    const actionsContainer = document.querySelector('.template-actions');
     
-    if (gridContainer && actionsContainer) {
-        // Insert search input after the action buttons
-        actionsContainer.parentNode.insertBefore(searchInput, gridContainer);
+    if (gridContainer && searchInput && sortSelect) {
+        // Combined Filter and Sort Function
+        function applyFilterAndSort() {
+            const filterValue = searchInput.value.toLowerCase();
+            const sortValue = sortSelect.value;
+            const cards = Array.from(gridContainer.querySelectorAll('.template-card')); 
 
-        searchInput.addEventListener('input', (e) => {
-            const filterValue = e.target.value.toLowerCase();
-            const cards = gridContainer.querySelectorAll('.template-card');
+            // Sort cards
+            cards.sort((a, b) => {
+                // Use the data attribute set earlier
+                const nameA = a.dataset.templateName.toLowerCase(); 
+                const nameB = b.dataset.templateName.toLowerCase();
+                if (sortValue === 'name-asc') {
+                    return nameA.localeCompare(nameB);
+                } else if (sortValue === 'name-desc') {
+                    return nameB.localeCompare(nameA);
+                }
+                return 0; // Default no sort
+            });
+
+            // Clear grid and re-append sorted cards, applying filter
+            // Use DocumentFragment for performance
+            const fragment = document.createDocumentFragment();
             cards.forEach(card => {
-                const templateName = card.dataset.template.toLowerCase();
+                const templateName = card.dataset.templateName.toLowerCase();
                 if (templateName.includes(filterValue)) {
-                    card.style.display = ''; // Show card
-                } else {
-                    card.style.display = 'none'; // Hide card
+                    fragment.appendChild(card); // Append to fragment
                 }
             });
-        });
+            gridContainer.innerHTML = ''; // Clear grid once
+            gridContainer.appendChild(fragment); // Append all filtered/sorted cards
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', applyFilterAndSort);
+        sortSelect.addEventListener('change', applyFilterAndSort);
+
+        // Initial sort/filter on load (optional)
+        // applyFilterAndSort(); 
     } else {
-         console.warn("Could not find template grid or actions container for filter input.");
+         console.warn("Could not find required elements for filter/sort controls.");
     }
 
 </script>

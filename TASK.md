@@ -18,7 +18,7 @@
 
 ### 3. Frontend Template Management
 - [ ] **3.1:** Enhance Template Editor UI (new mapping features, layout preview, validation) - *Partially complete (mapping editor done, sample data preview deferred)* (4/14/2025)
-- [ ] **3.2:** Improve Template Selection UI (filtering/sorting, template preview, metadata display) - *Partially complete (filtering added, sorting/metadata/sample preview deferred)* (4/14/2025)
+- [ ] **3.2:** Improve Template Selection UI (filtering/sorting, template preview, metadata display) - *Partially complete (filtering & metadata display added, sorting/sample preview deferred)* (4/15/2025)
 
 ### 4. Integration with Existing Systems
 - [ ] **4.1:** Connect with Product Data Sources (Supabase, ASI API, caching) - *Partially complete (Supabase done)*
@@ -32,6 +32,7 @@
 - None currently
 
 ## Completed
+- [x] Review and test templates/templates.html and App_main.py for correctness, integration, and coverage. Add/verify unit tests and update documentation as needed. (4/14/2025)
 - [x] Improve README documentation (4/9/2025)
 - [x] Implement Supabase Products DB integration (4/9/2025)
 - [x] Fix Supabase product creation validation error due to missing `last_updated` (4/10/2025)

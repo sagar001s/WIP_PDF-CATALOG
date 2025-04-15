@@ -29,6 +29,28 @@ def get_placeholder_type_name(ph_type: PP_PLACEHOLDER_TYPE) -> str:
     """Returns a readable name for a placeholder type."""
     return PLACEHOLDER_TYPE_MAP.get(ph_type, f"UNKNOWN ({ph_type})")
 
+class TemplateAnalyzer:
+    """
+    Analyzes PowerPoint template files for layouts and placeholders.
+
+    Methods:
+        analyze_layouts(pptx_path: str) -> Optional[List[Dict[str, Any]]]:
+            Extracts layouts and placeholder details from a PPTX file.
+    """
+
+    @staticmethod
+    def analyze_layouts(pptx_path: str) -> Optional[List[Dict[str, Any]]]:
+        """
+        Extracts layouts and placeholder details from a PPTX file.
+
+        Args:
+            pptx_path (str): Path to the PowerPoint template.
+
+        Returns:
+            Optional[List[Dict[str, Any]]]: List of layout dictionaries, or None if error.
+        """
+        return analyze_template_layouts(pptx_path)
+
 def analyze_template_layouts(pptx_path: str) -> Optional[List[Dict[str, Any]]]:
     """
     Analyzes a PowerPoint template file (.pptx) and extracts information

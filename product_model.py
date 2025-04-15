@@ -188,3 +188,8 @@ class ProductModel:
         if not self.id:
             return ""
         return f"https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID={self.id}&autoLaunchVS=0&tab=TopSellerlist"
+
+    @property
+    def URL(self) -> str:
+        """Alias for get_esp_link() to match template mapping requirements."""
+        return self.get_esp_link()
