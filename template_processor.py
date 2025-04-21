@@ -1,5 +1,6 @@
 import json
 import os
+import logging # Import logging
 from typing import Dict, List, Any, Optional
 from template_models import TemplateConfig, LayoutConfig, PlaceholderMapping
 from pptx import Presentation
@@ -18,6 +19,12 @@ from Base import fetch_product_data
 from ppt_utils import fix_image_url, create_catalog_product_data # Keep fix_image_url, import create_catalog_product_data
 # Table function will be moved into this class
 from template_analyzer import analyze_template_layouts # Use the analyzer
+
+# --- Basic Logging Setup ---
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+# Set higher level for noisy libraries if needed, e.g.:
+# logging.getLogger("pptx").setLevel(logging.WARNING)
 
 class TemplateProcessor:
     """
@@ -75,7 +82,7 @@ class TemplateProcessor:
 
         if config_pptx_path and os.path.exists(config_pptx_path):
              self.pptx_path = config_pptx_path
-             print(f"Using PPTX path from config: {self.pptx_path}")
+             logger.info(f"Using PPTX path from config: {self.pptx_path}")
         elif self.config_path:
              # Fallback: Derive from config_path if provided and config doesn't specify path
              base_dir = os.path.dirname(self.config_path)
@@ -83,12 +90,12 @@ class TemplateProcessor:
              potential_pptx_path = os.path.join(base_dir, f"{base_name}.pptx")
              if os.path.exists(potential_pptx_path):
                  self.pptx_path = potential_pptx_path
-                 print(f"Derived PPTX path from config path: {self.pptx_path}")
+                 logger.info(f"Derived PPTX path from config path: {self.pptx_path}")
              else:
-                  print(f"Warning: Corresponding PPTX file not found at {potential_pptx_path} (derived from config path). Generation might fail if needed.")
+                  logger.warning(f"Corresponding PPTX file not found at {potential_pptx_path} (derived from config path). Generation might fail if needed.")
         else:
              # Cannot derive path if only dict was given and it lacks 'file_path'
-             print(f"Warning: PPTX file path not specified in config dictionary and no config_path provided. Standalone generation will fail.")
+             logger.warning(f"PPTX file path not specified in config dictionary and no config_path provided. Standalone generation will fail.")
 
 
     def _load_config(self, config_data: Dict[str, Any], source_desc: str) -> bool:
@@ -101,7 +108,7 @@ class TemplateProcessor:
             source_desc: Description of the config source (for error messages).
 
         Returns:
-            bool: True if validation is successful, False otherwise.
+            bool: True if validation is successful. Raises ValueError on failure.
         """
         try:
             # Validate using Pydantic model
@@ -153,32 +160,32 @@ class TemplateProcessor:
                         # Extract number from layout name (e.g. "4Product" -> 4)
                         count = int(''.join(filter(str.isdigit, layout_name)))
                         layout_config["product_count"] = count
-                        print(f"Set default product_count={count} for layout '{layout_name}'")
-                    except:
+                        logger.info(f"Set default product_count={count} for layout '{layout_name}'")
+                    except ValueError: # Be specific about the exception
                         layout_config["product_count"] = 0
-                        print(f"Warning: Could not determine product_count for layout '{layout_name}'. Defaulting to 0.")
+                        logger.warning(f"Could not determine product_count for layout '{layout_name}'. Defaulting to 0.")
 
                 # Set default mappings for product layouts if not specified
                 if not layout.mappings and "Product" in layout_name:
                     layout_config["mappings"] = [m.model_dump() for m in DEFAULT_MAPPINGS]
-                    print(f"Set default mappings for product layout '{layout_name}'")
+                    logger.info(f"Set default mappings for product layout '{layout_name}'")
 
                 self.layouts[layout_name] = layout_config
 
-            print(f"Successfully loaded configuration for template '{self.template_name}' with {len(self.layouts)} layouts.")
+            logger.info(f"Successfully loaded configuration for template '{self.template_name}' with {len(self.layouts)} layouts.")
             return True
 
         except json.JSONDecodeError as e:
-            print(f"Error decoding JSON from {self.config_path}: {e}")
-            return False
-        except ValueError as e:
-            print(f"Invalid configuration in {self.config_path}: {e}")
-            return False
+            logger.error(f"Error decoding JSON {source_desc}: {e}")
+            raise ValueError(f"Error decoding JSON {source_desc}: {e}") from e
+        except ValueError as e: # Catch Pydantic validation errors
+            logger.error(f"Invalid configuration {source_desc}: {e}")
+            raise ValueError(f"Invalid configuration {source_desc}: {e}") from e
         except Exception as e:
-            print(f"An unexpected error occurred loading config {self.config_path}: {e}")
-            return False
+            logger.error(f"An unexpected error occurred loading config {source_desc}: {e}")
+            raise ValueError(f"An unexpected error occurred loading config {source_desc}: {e}") from e
 
-    # --- New Method for Direct Population (Updated) ---
+    # --- Method for Direct Population ---
     def populate_presentation_direct(self,
                                      target_prs: Presentation,
                                      product_data: List[ProductModel],
@@ -202,7 +209,7 @@ class TemplateProcessor:
                                   suitable for catalog creation. Returns an empty list
                                   if no products are processed or on error before processing.
         """
-        print(f"Starting direct population for template '{self.template_name}' onto existing presentation using layout '{selected_layout_name}'.")
+        logger.info(f"Starting direct population for template '{self.template_name}' onto existing presentation using layout '{selected_layout_name}'.")
         catalog_products: List[Dict[str, Any]] = [] # Initialize list to store catalog data
 
         if not selected_layout_name:
@@ -216,7 +223,7 @@ class TemplateProcessor:
         products_per_slide = layout_config.get('product_count', 0)
         if products_per_slide <= 0:
              raise ValueError(f"Selected layout '{selected_layout_name}' is not configured for products (product_count is {products_per_slide}).")
-        print(f"Using selected layout '{selected_layout_name}' from config ({products_per_slide} products per slide).")
+        logger.info(f"Using selected layout '{selected_layout_name}' from config ({products_per_slide} products per slide).")
 
         # --- Add Slides and Populate ---
         num_products = len(product_data)
@@ -224,21 +231,23 @@ class TemplateProcessor:
         while product_idx < num_products:
             # --- Find and Add Slide using the Selected Layout from Target Presentation ---
             slide_layout = None
-            print(f"  Attempting to find layout '{selected_layout_name}' in target presentation...")
+            logger.debug(f"  Attempting to find layout '{selected_layout_name}' in target presentation...")
             try:
                 # Use the *exact* selected layout name
                 slide_layout = target_prs.slide_layouts.get_by_name(selected_layout_name)
-                print(f"  Found layout by name: '{selected_layout_name}'")
+                logger.debug(f"  Found layout by name: '{selected_layout_name}'")
             except KeyError:
                 # If the exact layout isn't found in the target, raise an error. No fallback.
+                logger.error(f"Selected layout '{selected_layout_name}' not found in the target SharePoint presentation.")
                 raise ValueError(f"Selected layout '{selected_layout_name}' not found in the target SharePoint presentation.")
 
             # Add the slide using the found layout
             try:
                 slide = target_prs.slides.add_slide(slide_layout)
-                print(f"  Added slide {len(target_prs.slides)} using layout '{selected_layout_name}'.")
+                logger.info(f"  Added slide {len(target_prs.slides)} using layout '{selected_layout_name}'.")
             except Exception as e:
-                 raise ValueError(f"Failed to add slide using layout '{selected_layout_name}': {e}")
+                 logger.error(f"Failed to add slide using layout '{selected_layout_name}': {e}")
+                 raise ValueError(f"Failed to add slide using layout '{selected_layout_name}': {e}") from e
 
             # --- Populate Placeholders on the Newly Added Slide ---
             processed_indices_for_slide = set() # Track processed indices for this slide
@@ -248,11 +257,11 @@ class TemplateProcessor:
                 title_placeholder = slide.shapes.title # Common attribute for title placeholder
                 if title_placeholder and presentation_title:
                     title_placeholder.text = presentation_title
-                    print(f"  Populated title placeholder with: '{presentation_title}'")
+                    logger.debug(f"  Populated title placeholder with: '{presentation_title}'")
             except AttributeError:
-                     print(f"  Layout '{selected_layout_name}' might not have a standard title placeholder.")
+                     logger.debug(f"  Layout '{selected_layout_name}' might not have a standard title placeholder.")
             except Exception as title_e:
-                 print(f"  Warning: Error setting title placeholder: {title_e}")
+                 logger.warning(f"  Error setting title placeholder: {title_e}")
 
 
             # Determine products for this slide
@@ -264,7 +273,7 @@ class TemplateProcessor:
 
             # Map slide placeholders by their placeholder index (ph_idx) - crucial for finding correct shape
             slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders if hasattr(ph, 'placeholder_format')}
-            print(f"  Debug: Mapped {len(slide_placeholders_map_by_idx)} placeholders on added slide by ph_idx.")
+            logger.debug(f"  Mapped {len(slide_placeholders_map_by_idx)} placeholders on added slide by ph_idx.")
 
             # --- Populate Product Placeholders ---
             for ph_config in layout_placeholders_config:
@@ -289,12 +298,12 @@ class TemplateProcessor:
                 # Find the corresponding shape on the *added slide* using ph_idx from config
                 shape = slide_placeholders_map_by_idx.get(ph_idx)
                 if not shape:
-                    print(f"  Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout config not found on added slide using layout '{selected_layout_name}'. Skipping.")
+                    logger.warning(f"  Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout config not found on added slide using layout '{selected_layout_name}'. Skipping.")
                     continue
 
                 # --- Check if this index was already processed for this slide ---
                 if ph_idx in processed_indices_for_slide:
-                    # print(f"  Debug: Skipping already processed ph_idx={ph_idx} ('{ph_name}') for this slide.")
+                    # logger.debug(f"  Skipping already processed ph_idx={ph_idx} ('{ph_name}') for this slide.")
                     continue
                 # --- End Check ---
 
@@ -331,9 +340,9 @@ class TemplateProcessor:
                      catalog_entry = create_catalog_product_data(product_dict_for_catalog)
                      if catalog_entry:
                          catalog_products.append(catalog_entry)
-                         print(f"  Added product {product.id} to catalog data list using create_catalog_product_data.")
+                         logger.debug(f"  Added product {product.id} to catalog data list using create_catalog_product_data.")
                      else:
-                          print(f"  Warning: create_catalog_product_data returned None for product {product.id}.")
+                          logger.warning(f"  create_catalog_product_data returned None for product {product.id}.")
                 # --- End Add to Catalog Data ---
 
                 value = self._evaluate_mapping_expression(product, data_source_expr, ph_name)
@@ -342,7 +351,7 @@ class TemplateProcessor:
                 try:
                     ph_type_actual = shape.placeholder_format.type
                 except AttributeError:
-                     print(f"  Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder on layout '{selected_layout_name}'. Skipping.")
+                     logger.warning(f"  Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder on layout '{selected_layout_name}'. Skipping.")
                      continue
 
                 try:
@@ -354,14 +363,14 @@ class TemplateProcessor:
                                  if isinstance(v_list, list) and v_list: attr_lines.append(f"{k.capitalize()}: {', '.join(map(str, v_list))}")
                                  elif v_list: attr_lines.append(f"{k.capitalize()}: {v_list}")
                              shape.text_frame.text = "\n".join(attr_lines) if attr_lines else "N/A"
-                             print(f"  Populated attributes for '{ph_name}' (ph_idx={ph_idx})")
+                             logger.debug(f"  Populated attributes for '{ph_name}' (ph_idx={ph_idx})")
                         else: # Handle text/links
                             if base_name == 'link' and isinstance(value, str) and value.startswith('http'):
                                 p = shape.text_frame.paragraphs[0]; p.clear(); run = p.add_run(); run.text = value; hlink = run.hyperlink; hlink.address = value
-                                print(f"  Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
+                                logger.debug(f"  Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
                             else:
                                 shape.text_frame.text = str(value) if value is not None else ""
-                                print(f"  Populated text for '{ph_name}' (ph_idx={ph_idx})")
+                                logger.debug(f"  Populated text for '{ph_name}' (ph_idx={ph_idx})")
 
                     elif ph_type_actual == PP_PLACEHOLDER_TYPE.PICTURE and value:
                         if isinstance(value, str) and value.startswith("http"):
@@ -371,29 +380,29 @@ class TemplateProcessor:
                                     response = requests.get(fixed_url); response.raise_for_status()
                                     image_stream = BytesIO(response.content)
                                     shape.insert_picture(image_stream)
-                                    print(f"  Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
-                                except requests.exceptions.RequestException as img_req_e: print(f"  Warning: Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
-                                except Exception as img_ins_e: print(f"  Warning: Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
-                            else: print(f"  Warning: Could not fix image URL '{value}' for '{ph_name}'")
-                        elif value: print(f"  Warning: Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
-                        else: print(f"  Debug: No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+                                    logger.debug(f"  Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
+                                except requests.exceptions.RequestException as img_req_e: logger.warning(f"  Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
+                                except Exception as img_ins_e: logger.warning(f"  Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
+                            else: logger.warning(f"  Could not fix image URL '{value}' for '{ph_name}'")
+                        elif value: logger.warning(f"  Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
+                        else: logger.debug(f"  No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
 
                     elif ph_type_actual == PP_PLACEHOLDER_TYPE.TABLE and value:
-                        print(f"  Debug: Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
+                        logger.debug(f"  Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
                         if isinstance(value, dict) and all(isinstance(v, list) for v in value.values()) and value.get("Quantity"):
                             table_data = []; keys = list(value.keys()); num_rows = len(value["Quantity"])
                             for r in range(num_rows): row_dict = {k: value[k][r] for k in keys if r < len(value.get(k, []))}; table_data.append(row_dict)
                             if table_data:
                                  try: self._insert_dynamic_table(slide, shape, table_data)
-                                 except Exception as table_e: print(f"  Warning: Error inserting table for '{ph_name}': {table_e}")
-                            else: print(f"  Warning: No data rows generated for table '{ph_name}'")
-                        elif value: print(f"  Warning: Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
-                        else: print(f"  Debug: No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
+                                 except Exception as table_e: logger.warning(f"  Error inserting table for '{ph_name}': {table_e}")
+                            else: logger.warning(f"  No data rows generated for table '{ph_name}'")
+                        elif value: logger.warning(f"  Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
+                        else: logger.debug(f"  No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
                     else:
-                         print(f"  Debug: Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
+                         logger.debug(f"  Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
 
                 except Exception as populate_e:
-                            print(f"  Warning: Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
+                            logger.warning(f"  Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
                 finally:
                      # --- Mark index as processed for this slide, regardless of success/failure ---
                      processed_indices_for_slide.add(ph_idx)
@@ -402,7 +411,7 @@ class TemplateProcessor:
 
             product_idx += products_per_slide # Move to next batch
 
-        print(f"Finished direct population for template '{self.template_name}'.")
+        logger.info(f"Finished direct population for template '{self.template_name}'.")
         # Return the collected catalog data
         return catalog_products
 
@@ -505,33 +514,33 @@ class TemplateProcessor:
         """
         if not output_path and not output_buffer and not return_presentation_object:
             raise ValueError("One of output_path, output_buffer, or return_presentation_object=True must be specified.")
-            
+
         if not self.pptx_path:
-            print("Error: Cannot generate presentation, PPTX template not found.")
-            return False
+            logger.error("Cannot generate presentation, PPTX template path not set or file not found.")
+            raise FileNotFoundError("PPTX template path not set or file not found.")
 
         try:
             prs = Presentation(self.pptx_path)
-            print(f"Generating presentation using template: {self.template_name} ({self.pptx_path})")
+            logger.info(f"Generating presentation using template: {self.template_name} ({self.pptx_path})")
 
             # --- Determine Layout Strategy ---
             # Find layouts suitable for products (e.g., names containing 'Product')
             product_layout_configs = {name: config for name, config in self.layouts.items() if config.get("product_count", 0) > 0}
             if not product_layout_configs:
-                print("Error: No layouts suitable for products found in the template configuration.")
-                return False
+                logger.error("No layouts suitable for products found in the template configuration.")
+                raise ValueError("No layouts suitable for products found in the template configuration.")
 
             # Simple strategy: Use the layout with the highest product_count first, then others.
             # More complex strategies could involve matching product count exactly.
             sorted_layouts = sorted(product_layout_configs.items(), key=lambda item: item[1]['product_count'], reverse=True)
             primary_layout_name, primary_layout_config = sorted_layouts[0]
             products_per_slide = primary_layout_config['product_count']
-            print(f"Using primary layout '{primary_layout_name}' ({products_per_slide} products per slide).")
+            logger.info(f"Using primary layout '{primary_layout_name}' ({products_per_slide} products per slide).")
 
 
             # --- Fetch Product Data ---
             fetched_products: List[ProductModel] = []
-            print(f"Fetching data for {len(product_ids)} product IDs...")
+            logger.info(f"Fetching data for {len(product_ids)} product IDs...")
             for pid in product_ids:
                 product_api_data = fetch_product_data(pid) # Use the imported function
                 if product_api_data:
@@ -539,12 +548,12 @@ class TemplateProcessor:
                         # Use the classmethod from ProductModel
                         product = ProductModel.from_api_data(product_api_data)
                         fetched_products.append(product)
-                        print(f"Successfully fetched and parsed product {pid}")
+                        logger.debug(f"Successfully fetched and parsed product {pid}")
                     except Exception as e:
-                        print(f"Warning: Failed to parse product model for {pid}: {e}")
+                        logger.warning(f"Failed to parse product model for {pid}: {e}")
                 else:
-                     print(f"Warning: Failed to fetch data for product {pid}. Skipping.")
-            print(f"Successfully fetched data for {len(fetched_products)} products.")
+                     logger.warning(f"Failed to fetch data for product {pid}. Skipping.")
+            logger.info(f"Successfully fetched data for {len(fetched_products)} products.")
 
 
             # --- Add Slides and Populate ---
@@ -554,19 +563,23 @@ class TemplateProcessor:
                 # Add a new slide using the chosen layout
                 try:
                     slide_layout = prs.slide_layouts.get_by_name(primary_layout_name)
-                    if not slide_layout:
-                         # Fallback if layout name isn't found in actual PPTX
-                         print(f"Error: Layout '{primary_layout_name}' not found in the PPTX file. Trying first layout.")
-                         slide_layout = prs.slide_layouts[0] # Risky fallback
+                except KeyError:
+                     # Layout name from config not found in actual PPTX
+                     logger.error(f"Layout '{primary_layout_name}' not found in the PPTX file '{self.pptx_path}'.")
+                     raise ValueError(f"Layout '{primary_layout_name}' not found in the PPTX file '{self.pptx_path}'.")
+
+                try:
                     slide = prs.slides.add_slide(slide_layout)
+                    logger.debug(f"Added slide {len(prs.slides)} using layout '{primary_layout_name}'.")
                     # Handle title placeholder
                     for placeholder in slide.placeholders:
                         if placeholder.placeholder_format.type == PP_PLACEHOLDER_TYPE.TITLE and presentation_title:
                             placeholder.text = presentation_title
+                            logger.debug(f"Set title on slide {len(prs.slides)}.")
                             break
                 except Exception as e:
-                     print(f"Error adding slide with layout '{primary_layout_name}': {e}")
-                     return False # Stop generation if slides can't be added
+                     logger.error(f"Error adding slide with layout '{primary_layout_name}': {e}")
+                     raise ValueError(f"Error adding slide with layout '{primary_layout_name}': {e}") from e
 
                 # Determine products for this slide
                 products_on_this_slide = fetched_products[product_idx : product_idx + products_per_slide]
@@ -576,38 +589,9 @@ class TemplateProcessor:
                 layout_placeholders_config = primary_layout_config.get("placeholders", [])
 
                 # --- Map slide placeholders by their placeholder index (ph_idx) ---
-                slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders}
-                print(f"Debug: Mapped {len(slide_placeholders_map_by_idx)} placeholders on slide {len(prs.slides)} by ph_idx.")
+                slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders if hasattr(ph, 'placeholder_format')} # Added check
+                logger.debug(f"Mapped {len(slide_placeholders_map_by_idx)} placeholders on slide {len(prs.slides)} by ph_idx.")
                 # --- End Debug ---
-
-                # Handle slide-level placeholders (like Title) - using layout config
-                title_ph_idx = None
-                title_shape = None
-                # Find Title placeholder index and its mapping from layout config
-                print(f"Debug: Searching for title placeholder in {len(layout_placeholders_config)} placeholders")
-                for ph_config in layout_placeholders_config:
-                    ph_name = ph_config.get("name")
-                    ph_type = ph_config.get("type")
-                    ph_idx = ph_config.get("ph_idx") # Use ph_idx from config
-                    print(f"Debug: Checking placeholder '{ph_name}' type '{ph_type}' ph_idx={ph_idx}")
-
-                    if ph_type == "TITLE (1)" or (isinstance(ph_type, str) and "TITLE (1)" in ph_type):
-                        print(f"Debug: Found TITLE placeholder '{ph_name}' (ph_idx={ph_idx}) - checking mappings")
-                        # Find matching mapping for this placeholder
-                        for mapping in layout_mappings:
-                            pattern = mapping.get("placeholder_name_pattern", "")
-                            print(f"Debug: Checking pattern '{pattern}' against placeholder '{ph_name}'")
-                            if re.fullmatch(pattern, ph_name):
-                                print(f"Matched TITLE placeholder: {ph_name} (ph_idx={ph_idx}) with mapping: {mapping}")
-                                title_ph_idx = ph_idx
-                                print(f"Debug: Set title_ph_idx to {title_ph_idx}")
-                                break
-                        if title_ph_idx is not None:
-                            print(f"Debug: Found title mapping at ph_idx {title_ph_idx}")
-                            break # Found title mapping
-                    else:
-                        print(f"Warning: No matching mapping found for TITLE placeholder '{ph_name}'")
-
 
                 # --- Handle product-specific placeholders by iterating through layout config ---
                 for ph_config in layout_placeholders_config:
@@ -615,13 +599,13 @@ class TemplateProcessor:
                     ph_idx = ph_config.get("ph_idx")
                     ph_type_str = ph_config.get("type") # Type string from config (e.g., "BODY", "PICTURE")
 
-                    if not ph_name or ph_idx is None or ph_type_str == "TITLE": # Skip title again and invalid entries
+                    if not ph_name or ph_idx is None or ph_type_str == "TITLE": # Skip title and invalid entries
                         continue
 
                     # Attempt to parse base name and item number (e.g., "name", 1 from "name1")
                     match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
                     if not match:
-                        # print(f"Debug: Skipping placeholder '{ph_name}' - does not match product pattern.")
+                        # logger.debug(f"Skipping placeholder '{ph_name}' - does not match product pattern.")
                         continue # Skip placeholders not matching the pattern (like Footer, Date)
 
                     base_name, item_num_str = match.groups()
@@ -630,13 +614,13 @@ class TemplateProcessor:
                     # Check if this item number is valid for the current products on the slide
                     product_index_on_slide = item_num - 1 # 0-based index
                     if not (0 <= product_index_on_slide < len(products_on_this_slide)):
-                        # print(f"Debug: Skipping placeholder '{ph_name}' - item number {item_num} out of range for this slide.")
+                        # logger.debug(f"Skipping placeholder '{ph_name}' - item number {item_num} out of range for this slide.")
                         continue # Item number doesn't correspond to a product on this slide
 
                     # Find the corresponding shape on the slide using ph_idx
                     shape = slide_placeholders_map_by_idx.get(ph_idx)
                     if not shape:
-                        print(f"Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout not found on slide {len(prs.slides)}.")
+                        logger.warning(f"Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout not found on slide {len(prs.slides)}.")
                         continue
 
                     # Get the mapping expression for this placeholder
@@ -653,9 +637,9 @@ class TemplateProcessor:
                                 re.fullmatch(mapping["placeholder_name_pattern"], base_name)):
                                 data_source_expr = mapping["data_source"]
                                 break
-                    
+
                     if not data_source_expr:
-                        # print(f"Debug: No mapping found for placeholder '{ph_name}' or base name '{base_name}'")
+                        # logger.debug(f"No mapping found for placeholder '{ph_name}' or base name '{base_name}'")
                         continue # No mapping defined for this placeholder
 
                     # Get the correct product for this placeholder
@@ -669,7 +653,7 @@ class TemplateProcessor:
                     try:
                         ph_type_actual = shape.placeholder_format.type
                     except AttributeError:
-                         print(f"Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder. Skipping.")
+                         logger.warning(f"Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder. Skipping.")
                          continue
 
                     # --- Populate Shape Based on Type ---
@@ -685,6 +669,7 @@ class TemplateProcessor:
                                      elif v_list: # Handle non-list values if necessary
                                           attr_lines.append(f"{k.capitalize()}: {v_list}")
                                  shape.text_frame.text = "\n".join(attr_lines) if attr_lines else "N/A"
+                                 logger.debug(f"Populated attributes for '{ph_name}' (ph_idx={ph_idx})")
                             else:
                                 # Handle hyperlink case for 'link' base_name
                                 if base_name == 'link' and isinstance(value, str) and value.startswith('http'):
@@ -697,11 +682,11 @@ class TemplateProcessor:
                                     hlink.address = value
                                     # Optionally set font size for link
                                     # run.font.size = Pt(8)
-                                    print(f"Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
+                                    logger.debug(f"Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
                                 else:
                                     # Default text setting for other placeholders
                                     shape.text_frame.text = str(value) if value is not None else ""
-                                    print(f"Populated text for '{ph_name}' (ph_idx={ph_idx})")
+                                    logger.debug(f"Populated text for '{ph_name}' (ph_idx={ph_idx})")
                             # Apply default formatting? Consider moving this to template config
                             # shape.text_frame.paragraphs[0].font.size = Pt(10)
 
@@ -718,21 +703,21 @@ class TemplateProcessor:
                                         image_stream = BytesIO(response.content)
                                         # Insert picture
                                         shape.insert_picture(image_stream)
-                                        print(f"Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
+                                        logger.debug(f"Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
                                     except requests.exceptions.RequestException as img_req_e:
-                                        print(f"Warning: Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
+                                        logger.warning(f"Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
                                     except Exception as img_ins_e:
-                                        print(f"Warning: Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
+                                        logger.warning(f"Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
                                 else:
-                                     print(f"Warning: Could not fix image URL '{value}' for '{ph_name}'")
+                                     logger.warning(f"Could not fix image URL '{value}' for '{ph_name}'")
                             elif value: # If value exists but isn't a valid URL string
-                                 print(f"Warning: Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
+                                 logger.warning(f"Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
                             else:
-                                print(f"Debug: No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+                                logger.debug(f"No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
 
                         elif ph_type_actual == PP_PLACEHOLDER_TYPE.TABLE and value:
                              # Expecting value format: {'Quantity': [...], 'Price': [...], 'Cost': [...]}
-                            print(f"Debug: Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
+                            logger.debug(f"Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
                             if isinstance(value, dict) and all(isinstance(v, list) for v in value.values()) and value.get("Quantity"):
                                 # Convert dict of lists to list of dicts for the table function
                                 table_data = []
@@ -746,48 +731,53 @@ class TemplateProcessor:
                                      try:
                                          # Use the local helper method
                                          self._insert_dynamic_table(slide, shape, table_data)
-                                         # print(f"Inserted table for '{ph_name}' with {len(table_data)} rows.") # Already printed inside helper
+                                         # logger.debug(f"Inserted table for '{ph_name}' with {len(table_data)} rows.") # Already logged inside helper
                                      except Exception as table_e:
-                                         print(f"Warning: Error inserting table for '{ph_name}': {table_e}")
+                                         logger.warning(f"Error inserting table for '{ph_name}': {table_e}")
                                 else:
-                                     print(f"Warning: No data rows generated for table '{ph_name}'")
+                                     logger.warning(f"No data rows generated for table '{ph_name}'")
                             elif value: # If value exists but isn't the expected format
-                                print(f"Warning: Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
+                                logger.warning(f"Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
                             else:
-                                 print(f"Debug: No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
+                                 logger.debug(f"No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
 
                         # Add handling for other types (CHART, etc.) if needed
                         else:
-                             print(f"Debug: Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
+                             logger.debug(f"Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
 
                     except Exception as populate_e:
-                                print(f"Warning: Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
+                                logger.warning(f"Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
 
 
                 product_idx += products_per_slide # Move to the next batch of products
 
             # --- Save or Return Presentation ---
             if return_presentation_object:
-                print(f"Presentation generated successfully in memory.")
+                logger.info(f"Presentation generated successfully in memory.")
                 return prs # Return the object directly
             elif output_buffer:
                 prs.save(output_buffer)
                 output_buffer.seek(0) # Reset buffer position for reading
-                print(f"Presentation successfully generated to in-memory buffer.")
-                return True
+                logger.info(f"Presentation successfully generated to in-memory buffer.")
+                return True # Indicate success
             elif output_path:
                 prs.save(output_path)
-                print(f"Presentation successfully generated and saved to {output_path}")
-                return True
-            
-            # This part should not be reachable due to the check at the start
-            return False 
+                logger.info(f"Presentation successfully generated and saved to {output_path}")
+                return True # Indicate success
 
+            # This part should not be reachable due to the check at the start
+            logger.error("Reached unexpected end of generate_presentation logic.")
+            return False # Should not happen
+
+        except FileNotFoundError as fnf_e: # Catch specific file errors
+            logger.error(f"Error during presentation generation: {fnf_e}")
+            raise # Re-raise file not found errors
+        except ValueError as val_e: # Catch specific value errors
+            logger.error(f"Error during presentation generation: {val_e}")
+            raise # Re-raise value errors
         except Exception as e:
-            print(f"Error during presentation generation: {e}")
-            import traceback
-            # traceback.print_exc() # Keep commented out unless debugging needed
-            return False
+            logger.exception(f"Unexpected error during presentation generation: {e}") # Log full traceback
+            raise RuntimeError(f"Unexpected error during presentation generation: {e}") from e # Raise a generic runtime error
 
     def _evaluate_mapping_expression(self, product: ProductModel, expression: str, placeholder_name: str) -> Any:
         """
@@ -822,12 +812,12 @@ class TemplateProcessor:
                                             response = requests.get(img_url)
                                             if response.status_code == 200:
                                                 return img_url
-                                            print(f"Warning: Image URL returned status {response.status_code} for {placeholder_name}")
+                                            logger.warning(f"Image URL returned status {response.status_code} for {placeholder_name}")
                                         except requests.RequestException as e:
-                                            print(f"Warning: Could not verify image URL for {placeholder_name}: {e}")
+                                            logger.warning(f"Could not verify image URL for {placeholder_name}: {e}")
                                     return None
                     except Exception as img_e:
-                        print(f"Warning: Error processing image URL for {placeholder_name}: {img_e}")
+                        logger.warning(f"Error processing image URL for {placeholder_name}: {img_e}")
                         return None
 
                 # Default handling for other expressions
@@ -849,23 +839,25 @@ class TemplateProcessor:
                         value = getattr(product, parts)
 
             elif expression == "presentation_title":
-                value = expression
+                value = expression # Special case for presentation_title
 
-            if value is None:
-                print(f"Warning: Could not evaluate expression '{expression}' for {placeholder_name}")
+            # Removed the warning here, as None is a valid return value if evaluation fails or attribute is missing
+            # if value is None:
+            #     logger.debug(f"Could not evaluate expression '{expression}' for {placeholder_name} or value was None.")
 
         except Exception as e:
-            print(f"Error evaluating expression '{expression}' for {placeholder_name}: {e}")
+            logger.warning(f"Error evaluating expression '{expression}' for {placeholder_name}: {e}")
+            value = None # Ensure None is returned on error
 
         return value
 
     def _insert_dynamic_table(self, slide: Slide, placeholder_shape: BaseShape, data: List[Dict[str, str]]):
         """
         Insert a dynamic table in place of a table placeholder, preserving position and theme.
-        Applies 7pt font size to all cells. (Moved from test_ppt_generator)
+        Applies 7pt font size to all cells.
         """
         if not data:
-            print(f" No pricing data provided to populate table for placeholder '{placeholder_shape.name}'.")
+            logger.warning(f" No pricing data provided to populate table for placeholder '{placeholder_shape.name}'.")
             return
 
         # Use placeholder dimensions
@@ -883,19 +875,20 @@ class TemplateProcessor:
         try:
             sp = placeholder_shape._element
             placeholder_shape.element.getparent().remove(sp) # More robust removal
-            print(f"Removed placeholder shape '{placeholder_shape.name}' before inserting table.")
+            logger.debug(f"Removed placeholder shape '{placeholder_shape.name}' before inserting table.")
         except Exception as remove_e:
-             print(f"Warning: Could not remove placeholder shape '{placeholder_shape.name}': {remove_e}")
+             logger.warning(f"Could not remove placeholder shape '{placeholder_shape.name}': {remove_e}")
 
 
         # Insert new table
         try:
             table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
             table = table_shape.table
-            print(f"Added new table shape at position of '{placeholder_shape.name}'.")
+            logger.debug(f"Added new table shape at position of '{placeholder_shape.name}'.")
         except Exception as add_table_e:
-             print(f"Error: Failed to add table shape for '{placeholder_shape.name}': {add_table_e}")
-             return # Cannot proceed if table shape fails
+             logger.error(f"Failed to add table shape for '{placeholder_shape.name}': {add_table_e}")
+             # Raise an error here as table insertion is critical for this function
+             raise RuntimeError(f"Failed to add table shape for '{placeholder_shape.name}'") from add_table_e
 
         # Header row
         for col_idx, header in enumerate(headers):
@@ -908,7 +901,7 @@ class TemplateProcessor:
                 paragraph.alignment = PP_ALIGN.CENTER
                 cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             except Exception as header_e:
-                 print(f"Warning: Error setting header '{header}' for table '{placeholder_shape.name}': {header_e}")
+                 logger.warning(f"Error setting header '{header}' for table '{placeholder_shape.name}': {header_e}")
 
 
         # Data rows
@@ -925,10 +918,14 @@ class TemplateProcessor:
                      paragraph.alignment = PP_ALIGN.CENTER
                      cell.vertical_anchor = MSO_ANCHOR.MIDDLE
                  except Exception as cell_e:
-                      print(f"Warning: Error setting cell ({row_idx},{col_idx}) with value '{val}' for table '{placeholder_shape.name}': {cell_e}")
+                      logger.warning(f"Error setting cell ({row_idx},{col_idx}) with value '{val}' for table '{placeholder_shape.name}': {cell_e}")
 
 # Example Usage (Updated) - Moved to top level (removed indentation)
 if __name__ == "__main__":
+    # Configure logging specifically for the example run if needed
+    logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+    logger.info("--- Running TemplateProcessor Example ---")
+
     config_file = os.path.join("templates_data", "PPT TEMPLATE - PROJECT REQUESTS1.json")
     output_file = "generated_presentation_from_template.pptx"
     # Example product IDs
@@ -941,25 +938,29 @@ if __name__ == "__main__":
             # Validate mappings for a specific layout (optional)
             validation_errors = processor.validate_layout_mapping("4Product")
             if validation_errors:
-                print("\nMapping Validation Errors for '4Product':")
+                logger.warning("\nMapping Validation Errors for '4Product':")
                 for error in validation_errors:
-                    print(f"- {error}")
+                    logger.warning(f"- {error}")
             else:
-                print("\nMapping for '4Product' seems valid (basic check).")
+                logger.info("\nMapping for '4Product' seems valid (basic check).")
 
 
-            print(f"\nGenerating presentation for {len(p_ids)} products...")
-            success = processor.generate_presentation(p_ids, output_file, presentation_title="My Product Showcase")
+            logger.info(f"\nGenerating presentation for {len(p_ids)} products...")
+            # generate_presentation now returns True/False or raises an exception
+            try:
+                success = processor.generate_presentation(p_ids, output_file, presentation_title="My Product Showcase")
+                if success:
+                    logger.info(f"\nCheck the generated file: {output_file}")
+                else:
+                    # This case might be less likely now with exceptions being raised
+                    logger.error("\nPresentation generation indicated failure (returned False).")
+            except (FileNotFoundError, ValueError, RuntimeError, Exception) as e:
+                 logger.exception(f"\nPresentation generation failed with an exception: {e}")
 
-            if success:
-                print(f"\nCheck the generated file: {output_file}")
-            else:
-                print("\nPresentation generation failed.")
 
-        except ValueError as e:
-            print(f"Initialization Error: {e}")
-        except Exception as e:
-            print(f"An unexpected error occurred: {e}")
+        except ValueError as e: # Catch initialization errors
+            logger.error(f"Initialization Error: {e}")
+        except Exception as e: # Catch other unexpected errors during setup
+            logger.exception(f"An unexpected error occurred during setup: {e}")
     else:
-        print(f"Config file not found: {config_file}")
-        print(f"Config file not found: {config_file}")
+        logger.error(f"Config file not found: {config_file}")

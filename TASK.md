@@ -60,6 +60,8 @@
 - ~~Switched SharePoint upload in `graph_ppt_handler.py` to use Graph API Upload Session instead of direct PUT /content to potentially mitigate locking issues (4/18/2025)~~ (Reverted to user-provided upload logic)
 - Integrated `TemplateProcessor` logic into `graph_ppt_handler.py`'s `append_product_data_to_ppt` function, replacing the `create_product_card` loop while keeping user-provided download/upload logic (4/18/2025)
 
+## Refactoring & Cleanup (4/21/2025)
+- [x] Remove debug statements and improve error handling in `template_processor.py` (4/21/2025)
 
 graph TD
     subgraph Backend (App_main.py)
