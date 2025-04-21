@@ -18,24 +18,25 @@
                        placeholder="Enter presentation title" value="{{ presentation_title or '' }}">
         </div>
 
-        <div class="form-group">
-            <label for="template_name">Select Template:</label>
-            <select id="template_name" name="template_name" class="form-control" required>
-                <option value="" disabled selected>-- Select a Template --</option>
-                {% for template in available_templates %}
-                    <option value="{{ template }}">{{ template }}</option>
-                {% endfor %}
-            </select>
-        </div>
+        <div class="template-layout-container">
+            <div class="form-group">
+                <label for="template_name">Select Template:</label>
+                <select id="template_name" name="template_name" class="form-control" required>
+                    <option value="" disabled selected>-- Select a Template --</option>
+                    {% for template in available_templates %}
+                        <option value="{{ template }}">{{ template }}</option>
+                    {% endfor %}
+                </select>
+            </div>
 
-        <div class="form-group">
-            <label for="layout_name">Select Layout:</label>
-            <select id="layout_name" name="layout_name" class="form-control" required disabled>
-                <option value="" disabled selected>-- Select Template First --</option>
-                <!-- Layout options will be populated by JavaScript -->
-            </select>
+            <div class="form-group">
+                <label for="layout_name">Select Layout:</label>
+                <select id="layout_name" name="layout_name" class="form-control" required disabled>
+                    <option value="" disabled selected>-- Select Template First --</option>
+                    <!-- Layout options will be populated by JavaScript -->
+                </select>
+            </div>
         </div>
-        
         <div class="form-group">
             <label for="product_urls">Product URLs:</label>
             <textarea id="product_urls" name="product_urls" rows="5" required 
@@ -240,5 +241,35 @@
     .checkbox-container {
         padding-bottom: 10px; /* Add space for tooltip */
     }
+
+    /* Dropdown Styling */
+.form-control {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 12px;
+    text-align: left;
+    color: #333;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    outline: none;
+}
+
+.form-control:hover {
+    border-color: #007bff;
+}
+
+    .template-layout-container {
+        display: flex;
+        flex-direction: row;
+        gap:15px;
+    }
+
 </style>
 {% endblock %}
