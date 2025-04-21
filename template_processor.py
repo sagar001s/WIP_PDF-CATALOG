@@ -15,7 +15,7 @@ from pptx.enum.shapes import PP_PLACEHOLDER_TYPE
 from product_model import ProductModel
 # Import fetch_product_data from Base
 from Base import fetch_product_data
-from ppt_utils import fix_image_url # Keep fix_image_url
+from ppt_utils import fix_image_url, create_catalog_product_data # Keep fix_image_url, import create_catalog_product_data
 # Table function will be moved into this class
 from template_analyzer import analyze_template_layouts # Use the analyzer
 
@@ -178,11 +178,15 @@ class TemplateProcessor:
             print(f"An unexpected error occurred loading config {self.config_path}: {e}")
             return False
 
-    # --- New Method for Direct Population ---
-    def populate_presentation_direct(self, target_prs: Presentation, product_data: List[ProductModel], presentation_title: Optional[str] = None):
+    # --- New Method for Direct Population (Updated) ---
+    def populate_presentation_direct(self,
+                                     target_prs: Presentation,
+                                     product_data: List[ProductModel],
+                                     presentation_title: Optional[str] = None,
+                                     selected_layout_name: Optional[str] = None): # <-- Add selected layout name
         """
         Adds slides directly to an existing Presentation object based on the
-        loaded template configuration and provided product data.
+        loaded template configuration, provided product data, and a specific layout name.
 
         Args:
             target_prs: The pptx.Presentation object to add slides to.
@@ -190,61 +194,54 @@ class TemplateProcessor:
             presentation_title: Optional title for the presentation/slides.
 
         Raises:
-            ValueError: If no suitable layouts are found or slides cannot be added.
+            ValueError: If the selected layout is invalid, not found, or slides cannot be added.
             Exception: Propagates exceptions during processing.
+
+        Returns:
+            List[Dict[str, Any]]: A list of dictionaries, each representing a product
+                                  suitable for catalog creation. Returns an empty list
+                                  if no products are processed or on error before processing.
         """
-        print(f"Starting direct population for template '{self.template_name}' onto existing presentation.")
+        print(f"Starting direct population for template '{self.template_name}' onto existing presentation using layout '{selected_layout_name}'.")
+        catalog_products: List[Dict[str, Any]] = [] # Initialize list to store catalog data
 
-        # --- Determine Layout Strategy ---
-        product_layout_configs = {name: config for name, config in self.layouts.items() if config.get("product_count", 0) > 0}
-        if not product_layout_configs:
-            raise ValueError(f"No layouts suitable for products found in template config '{self.template_name}'.")
+        if not selected_layout_name:
+            raise ValueError("A specific layout name must be selected for population.")
 
-        # Simple strategy: Use the layout with the highest product_count first.
-        sorted_layouts = sorted(product_layout_configs.items(), key=lambda item: item[1]['product_count'], reverse=True)
-        primary_layout_name_from_config, primary_layout_config = sorted_layouts[0]
-        products_per_slide = primary_layout_config['product_count']
-        print(f"Using primary layout '{primary_layout_name_from_config}' from config ({products_per_slide} products per slide).")
+        # --- Get Configuration for the Selected Layout ---
+        layout_config = self.get_layout_config(selected_layout_name)
+        if not layout_config:
+            raise ValueError(f"Configuration for selected layout '{selected_layout_name}' not found in template '{self.template_name}'.")
+
+        products_per_slide = layout_config.get('product_count', 0)
+        if products_per_slide <= 0:
+             raise ValueError(f"Selected layout '{selected_layout_name}' is not configured for products (product_count is {products_per_slide}).")
+        print(f"Using selected layout '{selected_layout_name}' from config ({products_per_slide} products per slide).")
 
         # --- Add Slides and Populate ---
         num_products = len(product_data)
         product_idx = 0
         while product_idx < num_products:
-            # --- Find and Add Slide using Layout from Target Presentation ---
+            # --- Find and Add Slide using the Selected Layout from Target Presentation ---
             slide_layout = None
-            target_layout_name_used = "Unknown"
-
-            # 1. Try finding layout by name in target_prs
-            print(f"  Attempting to find layout '{primary_layout_name_from_config}' in target presentation...")
+            print(f"  Attempting to find layout '{selected_layout_name}' in target presentation...")
             try:
-                slide_layout = target_prs.slide_layouts.get_by_name(primary_layout_name_from_config)
-                target_layout_name_used = primary_layout_name_from_config
-                print(f"  Found layout by name: '{target_layout_name_used}'")
+                # Use the *exact* selected layout name
+                slide_layout = target_prs.slide_layouts.get_by_name(selected_layout_name)
+                print(f"  Found layout by name: '{selected_layout_name}'")
             except KeyError:
-                print(f"  Layout '{primary_layout_name_from_config}' not found by name in target. Trying fallback 'Blank'.")
-                # 2. Fallback: Try finding a "Blank" layout
-                try:
-                    slide_layout = target_prs.slide_layouts.get_by_name("Blank")
-                    target_layout_name_used = "Blank"
-                    print(f"  Found fallback layout by name: '{target_layout_name_used}'")
-                except KeyError:
-                     print(f"  Layout 'Blank' not found. Trying fallback index 0.")
-                     # 3. Fallback: Use the first available layout (index 0)
-                     if len(target_prs.slide_layouts) > 0:
-                         slide_layout = target_prs.slide_layouts[0]
-                         target_layout_name_used = slide_layout.name
-                         print(f"  Using fallback layout index 0: '{target_layout_name_used}'")
-                     else:
-                         raise ValueError("Target presentation has no slide layouts.")
+                # If the exact layout isn't found in the target, raise an error. No fallback.
+                raise ValueError(f"Selected layout '{selected_layout_name}' not found in the target SharePoint presentation.")
 
-            # Add the slide using the determined layout
+            # Add the slide using the found layout
             try:
                 slide = target_prs.slides.add_slide(slide_layout)
-                print(f"  Added slide {len(target_prs.slides)} using layout '{target_layout_name_used}'.")
+                print(f"  Added slide {len(target_prs.slides)} using layout '{selected_layout_name}'.")
             except Exception as e:
-                 raise ValueError(f"Failed to add slide using layout '{target_layout_name_used}': {e}")
+                 raise ValueError(f"Failed to add slide using layout '{selected_layout_name}': {e}")
 
             # --- Populate Placeholders on the Newly Added Slide ---
+            processed_indices_for_slide = set() # Track processed indices for this slide
 
             # Handle title placeholder (if applicable for the used layout)
             try:
@@ -253,7 +250,7 @@ class TemplateProcessor:
                     title_placeholder.text = presentation_title
                     print(f"  Populated title placeholder with: '{presentation_title}'")
             except AttributeError:
-                 print(f"  Layout '{target_layout_name_used}' might not have a standard title placeholder.")
+                     print(f"  Layout '{selected_layout_name}' might not have a standard title placeholder.")
             except Exception as title_e:
                  print(f"  Warning: Error setting title placeholder: {title_e}")
 
@@ -261,9 +258,9 @@ class TemplateProcessor:
             # Determine products for this slide
             products_on_this_slide = product_data[product_idx : product_idx + products_per_slide]
 
-            # Get mappings and placeholder info from the *original* layout config
-            layout_mappings = primary_layout_config.get("mappings", [])
-            layout_placeholders_config = primary_layout_config.get("placeholders", [])
+            # Get mappings and placeholder info from the selected layout's config
+            layout_mappings = layout_config.get("mappings", [])
+            layout_placeholders_config = layout_config.get("placeholders", [])
 
             # Map slide placeholders by their placeholder index (ph_idx) - crucial for finding correct shape
             slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders if hasattr(ph, 'placeholder_format')}
@@ -292,8 +289,15 @@ class TemplateProcessor:
                 # Find the corresponding shape on the *added slide* using ph_idx from config
                 shape = slide_placeholders_map_by_idx.get(ph_idx)
                 if not shape:
-                    print(f"  Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout config not found on added slide using layout '{target_layout_name_used}'. Skipping.")
+                    print(f"  Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout config not found on added slide using layout '{selected_layout_name}'. Skipping.")
                     continue
+
+                # --- Check if this index was already processed for this slide ---
+                if ph_idx in processed_indices_for_slide:
+                    # print(f"  Debug: Skipping already processed ph_idx={ph_idx} ('{ph_name}') for this slide.")
+                    continue
+                # --- End Check ---
+
 
                 # Get mapping expression
                 data_source_expr = None
@@ -313,13 +317,32 @@ class TemplateProcessor:
 
                 # Get product and evaluate expression
                 product = products_on_this_slide[product_index_on_slide]
+
+                # --- Add product to catalog data list (if not already added for this slide iteration) ---
+                # We need a way to track if we've added this product to the catalog list *during this slide's processing*
+                # Let's add based on product_index_on_slide relative to the start of products_on_this_slide
+                current_product_global_index = product_idx + product_index_on_slide
+                # Check if this product ID has already been added to the catalog list
+                if not any(p.get('id') == str(product.id) for p in catalog_products):
+                     # Construct a dictionary mimicking the raw API data structure expected by create_catalog_product_data
+                     # Note: This might not perfectly replicate the original raw data if ProductModel doesn't store everything (e.g., raw Prices/Categories)
+                     product_dict_for_catalog = product.api_raw_data 
+                     # Call the utility function
+                     catalog_entry = create_catalog_product_data(product_dict_for_catalog)
+                     if catalog_entry:
+                         catalog_products.append(catalog_entry)
+                         print(f"  Added product {product.id} to catalog data list using create_catalog_product_data.")
+                     else:
+                          print(f"  Warning: create_catalog_product_data returned None for product {product.id}.")
+                # --- End Add to Catalog Data ---
+
                 value = self._evaluate_mapping_expression(product, data_source_expr, ph_name)
 
                 # --- Populate Shape Based on Actual Type on Slide ---
                 try:
                     ph_type_actual = shape.placeholder_format.type
                 except AttributeError:
-                     print(f"  Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder on layout '{target_layout_name_used}'. Skipping.")
+                     print(f"  Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder on layout '{selected_layout_name}'. Skipping.")
                      continue
 
                 try:
@@ -371,11 +394,17 @@ class TemplateProcessor:
 
                 except Exception as populate_e:
                             print(f"  Warning: Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
+                finally:
+                     # --- Mark index as processed for this slide, regardless of success/failure ---
+                     processed_indices_for_slide.add(ph_idx)
+                     # --- End Mark ---
+
 
             product_idx += products_per_slide # Move to next batch
 
         print(f"Finished direct population for template '{self.template_name}'.")
-        # The modified target_prs is implicitly returned by modifying the input object
+        # Return the collected catalog data
+        return catalog_products
 
 
     def get_layout_config(self, layout_name: str) -> Optional[Dict[str, Any]]:

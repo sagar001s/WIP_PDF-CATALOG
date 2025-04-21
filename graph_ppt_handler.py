@@ -104,11 +104,13 @@ class GraphPowerPointHandler:
                                    sharing_url: str,
                                    template_config: dict, # Accept template config dict
                                    product_data: List[ProductModel], # Accept list of ProductModel
-                                   presentation_title: Optional[str] = None # Keep optional title
-                                   ) -> Tuple[bool, Optional[str]]:
+                                   presentation_title: Optional[str] = None, # Keep optional title
+                                   selected_layout_name: Optional[str] = None # <-- Add selected layout name
+                                   ) -> Tuple[bool, Optional[str], Optional[List[Dict[str, Any]]]]:
         """
-        Downloads a presentation, populates it using TemplateProcessor, and uploads.
+        Downloads a presentation, populates it using TemplateProcessor with a specific layout, and uploads.
         Keeps the original download/upload logic provided by the user.
+        Returns success status, error message (if any), and catalog product data (if generated).
         """
         max_retries = 3 # Use retries from user-provided code
         retry_delay = 2 # Use delay from user-provided code
@@ -120,8 +122,10 @@ class GraphPowerPointHandler:
             except Exception:
                 return False
 
+        catalog_products_result: Optional[List[Dict[str, Any]]] = None # Initialize catalog data return value
+
         if not self.ensure_authenticated():
-            return False, "Initial authentication failed"
+            return False, "Initial authentication failed", None
 
         try:
             encoded_url = self.encode_sharing_url(sharing_url)
@@ -144,13 +148,13 @@ class GraphPowerPointHandler:
 
             drive_item = get_drive_item()
             if not drive_item:
-                return False, "Failed to get drive item after retries"
+                return False, "Failed to get drive item after retries", None
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
 
             if not drive_id or not item_id:
-                return False, "Could not determine drive ID or item ID"
+                return False, "Could not determine drive ID or item ID", None
 
             def get_fresh_etag():
                  # Keep get_fresh_etag logic exactly as provided by the user
@@ -197,8 +201,8 @@ class GraphPowerPointHandler:
                                 print("Retrying upload after auth refresh...")
                                 return upload_with_retry(pptx_bytes, attempt + 1)
                             else:
-                                return False, "Authentication token expired and refresh failed during upload retry"
-                        return False, "Authentication token expired and refresh failed"
+                                return False, "Authentication token expired and refresh failed during upload retry" # Removed None
+                        return False, "Authentication token expired and refresh failed" # Removed None
 
                     if attempt < max_retries:
                         if "ETag" in str(e.response.text) or "locked" in str(e.response.text).lower() or e.response.status_code == 423 or e.response.status_code == 409:
@@ -209,10 +213,10 @@ class GraphPowerPointHandler:
                     # Final failure after retries
                     error_msg = extract_error_message(e.response.text)
                     print(f"Upload failed after {max_retries} attempts. Error: {error_msg}")
-                    return False,  f"Upload failed: {error_msg}"
+                    return False,  f"Upload failed: {error_msg}" # Removed None
                 except Exception as upload_e: # Catch other potential upload errors
                      print(f"Unexpected error during upload: {upload_e}")
-                     return False, f"Unexpected error during upload: {str(upload_e)}"
+                     return False, f"Unexpected error during upload: {str(upload_e)}" # Removed None
 
 
             def get_file_content():
@@ -235,7 +239,7 @@ class GraphPowerPointHandler:
             print("Downloading presentation content...")
             file_content = get_file_content()
             if not file_content:
-                return False, "Failed to retrieve file content"
+                return False, "Failed to retrieve file content", None
 
             # --- Load Target Presentation ---
             print("Loading presentation from downloaded content...")
@@ -243,24 +247,31 @@ class GraphPowerPointHandler:
                 # Check if content looks like PPTX before loading
                 if not file_content.startswith(b'PK\x03\x04'):
                     error_preview = file_content[:500].decode('utf-8', errors='ignore')
-                    return False, f"Downloaded content does not appear to be a valid PPTX file. Preview: '{error_preview}'"
+                    return False, f"Downloaded content does not appear to be a valid PPTX file. Preview: '{error_preview}'", None
                 prs = Presentation(BytesIO(file_content))
             except Exception as load_e:
                  print(f"Error loading presentation from bytes: {load_e}")
-                 return False, f"Failed to load presentation content: {str(load_e)}"
+                 return False, f"Failed to load presentation content: {str(load_e)}", None
 
 
-            # --- Populate Slides using TemplateProcessor ---
+            # --- Populate Slides using TemplateProcessor and capture catalog data ---
+            # --- Populate Slides using TemplateProcessor and capture catalog data ---
             try:
-                print(f"Processing template '{template_config.get('template_name', 'Unknown')}' onto presentation...")
+                print(f"Processing template '{template_config.get('template_name', 'Unknown')}' onto presentation using layout '{selected_layout_name}'...")
                 processor = TemplateProcessor(template_config_dict=template_config)
-                processor.populate_presentation_direct(prs, product_data, presentation_title)
-                print("Successfully processed template onto presentation.")
+                # Capture the returned catalog data, passing the selected layout name
+                catalog_products_result = processor.populate_presentation_direct(
+                    target_prs=prs,
+                    product_data=product_data,
+                    presentation_title=presentation_title,
+                    selected_layout_name=selected_layout_name # <-- Pass it here
+                )
+                print(f"Successfully processed template onto presentation. Generated {len(catalog_products_result)} catalog entries.")
             except Exception as processing_e:
                  import traceback
                  print(f"ERROR during template processing: {processing_e}")
                  print(traceback.format_exc())
-                 return False, f"Failed during template processing: {processing_e}"
+                 return False, f"Failed during template processing: {processing_e}", None
 
             # --- Save Modified Presentation to Bytes ---
             print("Saving modified presentation to memory buffer...")
@@ -270,20 +281,23 @@ class GraphPowerPointHandler:
                 pptx_bytes = pptx_bytes_io.getvalue() # Get bytes from buffer
             except Exception as save_e:
                  print(f"Error saving presentation to buffer: {save_e}")
-                 return False, f"Failed to save modified presentation: {str(save_e)}"
+                 return False, f"Failed to save modified presentation: {str(save_e)}", catalog_products_result # Return catalog data even on save error? Maybe None is better. Let's return None on save error.
+                 # return False, f"Failed to save modified presentation: {str(save_e)}", None
 
             # --- Upload Modified Bytes ---
             print("Attempting to upload modified presentation...")
-            # Add a small delay before upload, as it might still help
+            # Increase delay significantly to allow SharePoint lock release
             print("Introducing a 5-second delay before upload...")
             time.sleep(5)
-            return upload_with_retry(pptx_bytes)
+            # Pass catalog data through upload_with_retry's return
+            upload_success, upload_error_msg = upload_with_retry(pptx_bytes)
+            return upload_success, upload_error_msg, catalog_products_result
 
         except Exception as e:
             import traceback
             print(f"Unhandled error in append_product_data_to_ppt: {str(e)}")
             traceback.print_exc()
-            return False, f"Unhandled error: {str(e)}"
+            return False, f"Unhandled error: {str(e)}", None
 
 
     # --- Keep other methods as provided by user ---
@@ -487,16 +501,19 @@ def main():
 
 
         # --- Call the modified append function ---
-        success, msg = handler.append_product_data_to_ppt(
+        success, msg,catalog_data = handler.append_product_data_to_ppt(
             sharing_url=sharing_url,
             template_config=template_config, # Pass the loaded config dict
             product_data=product_models,     # Pass the list of ProductModel objects
-            presentation_title=presentation_title
+            presentation_title=presentation_title, # Pass the catalog data
+            selected_layout_name="4Product"
         )
         # --- End Call ---
 
         if success:
             print(f"\nSuccessfully updated the shared presentation using template '{template_name}'")
+        elif success and catalog_data:
+            print(f"\nCatalog data generated: {catalog_data}")
         else:
             print(f"\nFailed to update the presentation. Error: {msg}")
 

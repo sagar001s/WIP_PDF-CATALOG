@@ -621,24 +621,65 @@
         ],
         "created_at": "2025-04-03T00:12:38.530606"
     },
-    "catalog_5": {
-        "id": "catalog_5",
-        "name": "PPT TEMPLATE - PROJECT REQUESTS.pptx",
-        "description": "Created from presentation on 2025-04-03",
+    "catalog_6": {
+        "id": "catalog_6",
+        "name": "test final",
+        "description": "Created from presentation on 2025-04-21",
         "products": [
             {
-                "id": "5808036",
-                "name": "Full Color Domed Decal Sticker (between 1 and 3 sq. in.)",
-                "price": "$0.85 and up",
+                "id": "2328518",
+                "name": "Throw Picnic Blanket with Waterproof Shell",
+                "price": "$9.25",
                 "image_url": [
-                    "https://media.asicdn.com/images/jpgb/20251324.jpg"
+                    "https://media.asicdn.com/images/jpgb/22127699.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117621.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117622.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117624.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117627.jpg",
+                    "https://media.asicdn.com/images/jpgb/28119437.jpg"
                 ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=5808036&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "These full color domed decals let you stick your logo or message where you need it. Crisp digital graphics with a protective polydome makes these decals stand out. Select from our array of standard sizes and shapes between 1 and 3 square inches or submit your own custom size and shape (special set-up and factory approval required).  The polydome is formulated to withstand outdoor elements. USA Assembled. Decals are also available undomed. Use the next quantity break for pricing.",
-                "category": "Decals-Vinyl",
-                "created_at": "2025-04-03T01:13:11.609403"
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=2328518&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Picnic Blanket: Our Deluxe Throw blanket with durable, water proof nylon shell. Comfortably seats 2 to 3 people and easily folds into itself with attached carrying straps.  Unique double pocket design enables imprint on outer shell.  Ideal for corporate gifts, promotional giveaways, outdoor events, stadium and concerts. The inner fleece blanket is made from our exclusive LofTek 300 deluxe fleece. Shell all black.",
+                "category": "BLANKETS",
+                "created_at": "2025-04-21T21:00:08.851301"
+            },
+            {
+                "id": "3235301",
+                "name": "Executive 3 Pen Stationary Set - Black",
+                "price": "$40.20 and up",
+                "image_url": [
+                    "https://media.asicdn.com/images/jpgb/4293801.jpg"
+                ],
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=3235301&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Executive three piece set includes one black ballpoint, roller ball, and pencil with gold accents. Pens and pencil feature solid brass caps and parts that provide it with a quality feel. Ballpoint pen and pencil utilize a twist-action mechanism, while roller ball is cap-action. The pencil and pens are placed within a beautifully designed curved wooden gift box. Pencil and pens are both refillable. Available in two colors.",
+                "category": "PEN & PENCIL SETS",
+                "created_at": "2025-04-21T21:00:09.272072"
+            },
+            {
+                "id": "3235304",
+                "name": "Executive 3 Pen Stationary Set - Silver",
+                "price": "$40.20 and up",
+                "image_url": [
+                    "https://media.asicdn.com/images/jpgb/4293802.jpg"
+                ],
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=3235304&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Executive three piece set includes one silver ballpoint, roller ball, and pencil with chrome accents. Pens and pencil feature solid brass caps and parts that provide it with a quality feel. Ballpoint pen and pencil utilize a twist-action mechanism, while roller ball is cap-action. The pencil and pens are placed within a beautifully designed curved wooden gift box. Pencil and pens are both refillable. Available in two colors.",
+                "category": "PEN & PENCIL SETS",
+                "created_at": "2025-04-21T21:00:09.455546"
+            },
+            {
+                "id": "4101684",
+                "name": "Stainless steel tumbler",
+                "price": "$7.01",
+                "image_url": [
+                    "https://media.asicdn.com/images/jpgb/6136456.jpg"
+                ],
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=4101684&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Morning commutes are a great time to get more eyes on your brand! Boost your brand exposure with this handy stainless-steel tumbler. This 16 oz. tumbler is designed with a plastic liner and features convenient hand grips on the exterior for a secure and firm hold. It comes with a seal tight spill-resistant lid and a tapered bottom that fits in most beverage consoles. The drinkware can be used with hot or cold beverages. Customize the tumbler with your company or organization's name, logo, and/or organizational message. Your success is a sip away with this travelling mug!",
+                "category": "TRAVEL MUGS/CUPS",
+                "created_at": "2025-04-21T21:00:09.649674"
             }
         ],
-        "created_at": "2025-04-03T01:13:30.493425"
+        "created_at": "2025-04-21T21:00:22.622993"
     }
 }

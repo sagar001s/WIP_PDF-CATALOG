@@ -393,7 +393,8 @@ syncButton.addEventListener('click', async () => {
 
 async function checkSyncStatus() {
   try {
-    const response = await fetch('https://power-automate.onrender.com/sync-status');
+    console.log('Checking sync status...');
+    const response = await fetch('/sync-status');
     const data = await response.json();
 
     if (!response.ok) {

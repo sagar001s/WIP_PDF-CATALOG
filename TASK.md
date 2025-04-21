@@ -5,6 +5,8 @@
 1. [ ] Add comprehensive task tracking
 2. [ ] Refactor PowerPoint generation logic
 3. [ ] Add error handling for SharePoint integration
+    - [x] Add check in `graph_ppt_handler.py` to verify downloaded SharePoint content is a valid PPTX before loading (4/16/2025)
+    - [x] Enhance `_copy_slide` in `graph_ppt_handler.py` to handle Picture, Text, and Table shapes correctly, resolving 'not an auto shape' error (4/16/2025)
 4. [ ] Implement template selection UI
 
 ## Template System Implementation (4/14/2025)
@@ -40,6 +42,7 @@
 - None currently
 
 ## Completed
+- [x] Integrate `append_product_data_to_ppt` call into `App_main.py` `/generate` route (Verified existing implementation) (4/21/2025)
 - [x] Review and test templates/templates.html and App_main.py for correctness, integration, and coverage. Add/verify unit tests and update documentation as needed. (4/14/2025)
 - [x] Improve README documentation (4/9/2025)
 - [x] Implement Supabase Products DB integration (4/9/2025)
@@ -52,7 +55,10 @@
 - Need to update tests for Supabase integration
 - Add unit tests for Supabase product creation, including missing/invalid `last_updated`
 - Add tests for import script: image mapping, link generation, cost calculation
-
+- ~~Investigate and enhance SharePoint upload retry logic to handle persistent file locks (Increased retries/delay in `graph_ppt_handler.py`) (4/18/2025)~~ (Reverted to user-provided upload logic)
+- Fix redundant placeholder processing loop in `template_processor.py` (`populate_presentation_direct`) by tracking processed indices per slide (4/18/2025)
+- ~~Switched SharePoint upload in `graph_ppt_handler.py` to use Graph API Upload Session instead of direct PUT /content to potentially mitigate locking issues (4/18/2025)~~ (Reverted to user-provided upload logic)
+- Integrated `TemplateProcessor` logic into `graph_ppt_handler.py`'s `append_product_data_to_ppt` function, replacing the `create_product_card` loop while keeping user-provided download/upload logic (4/18/2025)
 
 
 graph TD

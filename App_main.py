@@ -149,10 +149,29 @@ def generate_presentation():
     try:
         shared_link = request.form.get('shared_link', '').strip()
         presentation_title = request.form.get('presentation_title', '').strip()
-        product_urls = request.form.get('product_urls', '').strip() 
+        product_urls = request.form.get('product_urls', '').strip()
         template_name = request.form.get('template_name', '')
+        layout_name = request.form.get('layout_name', '') # <-- Get selected layout name
         add_to_catalog = request.form.get('add_to_catalog') == 'on'  # Checkbox value
-        
+
+        if not shared_link or not presentation_title or not product_urls or not template_name or not layout_name: # Added layout_name check
+            flash('Please provide shared link, title, product URLs, select a template, and select a layout', 'error')
+            # Re-render with existing values if possible
+            template_dir = os.path.join(current_app.root_path, "templates_data")
+            available_templates = []
+            if os.path.exists(template_dir):
+                available_templates = sorted([
+                    f.replace('.json', '')
+                    for f in os.listdir(template_dir)
+                    if f.endswith('.json') and os.path.exists(os.path.join(template_dir, f.replace('.json', '.pptx')))
+                ])
+            # We don't easily know the layouts for the previously selected template here, so layout dropdown won't be repopulated on error
+            return render_template('index.html', shared_link=shared_link,
+                                presentation_title=presentation_title,
+                                product_urls=product_urls,
+                                available_templates=available_templates,
+                                selected_template=template_name) # Pass back selected template
+
         # Get template path if specified
         template_path = None
         if template_name:
@@ -236,18 +255,21 @@ def generate_presentation():
 
             # 3. Call Graph Handler to Download, Process Directly, and Upload
             # Pass the raw config dict and list of ProductModel objects
+            # NOTE: append_product_data_to_ppt now returns (bool, Optional[str], Optional[List[Dict]])
             success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
                 sharing_url=shared_link,
                 template_config=template_config_dict, # Pass the loaded config dict
                 product_data=fetched_products,
-                presentation_title=presentation_title         # Pass the list of ProductModel objects
-                # presentation_title is now handled within populate_presentation_direct if needed
+                presentation_title=presentation_title,
+                selected_layout_name=layout_name # <-- Pass selected layout name
             )
         except Exception as proc_e:
              current_app.logger.error(f"Error during direct processing or SharePoint interaction: {proc_e}", exc_info=True)
              flash(f'Error processing template or updating SharePoint: {proc_e}', 'error')
              return redirect(url_for('index'))
 
+        # --- Handle Result ---
+        # Restore catalog creation logic
         if success:
             if add_to_catalog and catalog_products:
                 # Create new catalog with these products
@@ -261,7 +283,7 @@ def generate_presentation():
             return redirect(url_for('index'))
         else:
             flash(error_msg or 'Failed to update presentation', 'error')
-            return render_template('index.html', shared_link=shared_link, 
+            return render_template('index.html', shared_link=shared_link,
                                 presentation_title=presentation_title, 
                                 product_urls=product_urls)
 
