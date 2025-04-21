@@ -1,8 +1,8 @@
 import json
 import os
 from typing import Dict, List, Any, Optional
-from pptx import Presentation
 from template_models import TemplateConfig, LayoutConfig, PlaceholderMapping
+from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.enum.text import MSO_AUTO_SIZE, MSO_ANCHOR, PP_ALIGN
 from pptx.slide import Slide # Import Slide for type hinting
@@ -22,52 +22,88 @@ from template_analyzer import analyze_template_layouts # Use the analyzer
 class TemplateProcessor:
     """
     Handles loading, validating, and processing PowerPoint templates based on
-    a JSON configuration file.
+    a JSON configuration file or a pre-loaded dictionary.
     """
-    def __init__(self, config_path: str):
+    def __init__(self, config_path: Optional[str] = None, template_config_dict: Optional[Dict[str, Any]] = None):
         """
-        Initializes the TemplateProcessor by loading the template configuration.
+        Initializes the TemplateProcessor by loading the template configuration
+        from either a file path or a dictionary.
 
         Args:
             config_path: Path to the JSON configuration file for the template.
+            template_config_dict: A dictionary containing the template configuration.
+
+        Raises:
+            ValueError: If neither or both config_path and template_config_dict are provided,
+                        or if loading/validation fails.
         """
-        self.config_path = config_path
+        if not config_path and not template_config_dict:
+            raise ValueError("Either config_path or template_config_dict must be provided.")
+        if config_path and template_config_dict:
+            raise ValueError("Provide either config_path or template_config_dict, not both.")
+
+        self.config_path = config_path # Store path if provided
         self.config: Optional[Dict[str, Any]] = None
         self.template_name: Optional[str] = None
         self.layouts: Dict[str, Dict[str, Any]] = {}
         self.pptx_path: Optional[str] = None # Path to the actual .pptx file
 
-        if not self._load_config():
-            raise ValueError(f"Failed to load or validate template configuration from {config_path}")
+        config_data = None
+        source_description = "" # For error messages
 
-        # Derive pptx path (assuming it's in the same dir with the same base name)
-        base_dir = os.path.dirname(config_path)
-        base_name = os.path.splitext(os.path.basename(config_path))[0]
-        potential_pptx_path = os.path.join(base_dir, f"{base_name}.pptx")
-        if os.path.exists(potential_pptx_path):
-            self.pptx_path = potential_pptx_path
+        if config_path:
+            source_description = f"from path '{config_path}'"
+            if not os.path.exists(config_path):
+                raise ValueError(f"Configuration file not found at {config_path}")
+            try:
+                with open(config_path, 'r') as f:
+                    config_data = json.load(f)
+            except json.JSONDecodeError as e:
+                raise ValueError(f"Error decoding JSON {source_description}: {e}")
+            except Exception as e:
+                 raise ValueError(f"Error reading file {source_description}: {e}")
+        else: # Must be template_config_dict
+            source_description = "from provided dictionary"
+            config_data = template_config_dict
+
+        if not self._load_config(config_data, source_description):
+            raise ValueError(f"Failed to load or validate template configuration {source_description}")
+
+        # --- Derive pptx path ---
+        # Try getting path from config first (if it exists)
+        config_pptx_path = self.config.get('file_path') if self.config else None
+
+        if config_pptx_path and os.path.exists(config_pptx_path):
+             self.pptx_path = config_pptx_path
+             print(f"Using PPTX path from config: {self.pptx_path}")
+        elif self.config_path:
+             # Fallback: Derive from config_path if provided and config doesn't specify path
+             base_dir = os.path.dirname(self.config_path)
+             base_name = os.path.splitext(os.path.basename(self.config_path))[0]
+             potential_pptx_path = os.path.join(base_dir, f"{base_name}.pptx")
+             if os.path.exists(potential_pptx_path):
+                 self.pptx_path = potential_pptx_path
+                 print(f"Derived PPTX path from config path: {self.pptx_path}")
+             else:
+                  print(f"Warning: Corresponding PPTX file not found at {potential_pptx_path} (derived from config path). Generation might fail if needed.")
         else:
-            # Fallback: Check if config specifies a pptx file path explicitly?
-            # For now, we assume convention over configuration.
-             print(f"Warning: Corresponding PPTX file not found at {potential_pptx_path}. Generation might fail.")
-             # raise ValueError(f"PPTX file not found for config {config_path}")
+             # Cannot derive path if only dict was given and it lacks 'file_path'
+             print(f"Warning: PPTX file path not specified in config dictionary and no config_path provided. Standalone generation will fail.")
 
 
-    def _load_config(self) -> bool:
+    def _load_config(self, config_data: Dict[str, Any], source_desc: str) -> bool:
         """
-        Loads and validates the JSON configuration file using Pydantic models.
+        Validates the configuration data using Pydantic models.
         Sets default mappings and product_count for product layouts if not specified.
 
-        Returns:
-            bool: True if loading and validation are successful, False otherwise.
-        """
-        if not os.path.exists(self.config_path):
-            print(f"Error: Configuration file not found at {self.config_path}")
-            return False
-        try:
-            with open(self.config_path, 'r') as f:
-                config_data = json.load(f)
+        Args:
+            config_data: The dictionary containing the configuration data.
+            source_desc: Description of the config source (for error messages).
 
+        Returns:
+            bool: True if validation is successful, False otherwise.
+        """
+        try:
             # Validate using Pydantic model
             template_config = TemplateConfig(**config_data)
             self.config = template_config.model_dump()
@@ -141,6 +177,206 @@ class TemplateProcessor:
         except Exception as e:
             print(f"An unexpected error occurred loading config {self.config_path}: {e}")
             return False
+
+    # --- New Method for Direct Population ---
+    def populate_presentation_direct(self, target_prs: Presentation, product_data: List[ProductModel], presentation_title: Optional[str] = None):
+        """
+        Adds slides directly to an existing Presentation object based on the
+        loaded template configuration and provided product data.
+
+        Args:
+            target_prs: The pptx.Presentation object to add slides to.
+            product_data: List of ProductModel objects to populate slides with.
+            presentation_title: Optional title for the presentation/slides.
+
+        Raises:
+            ValueError: If no suitable layouts are found or slides cannot be added.
+            Exception: Propagates exceptions during processing.
+        """
+        print(f"Starting direct population for template '{self.template_name}' onto existing presentation.")
+
+        # --- Determine Layout Strategy ---
+        product_layout_configs = {name: config for name, config in self.layouts.items() if config.get("product_count", 0) > 0}
+        if not product_layout_configs:
+            raise ValueError(f"No layouts suitable for products found in template config '{self.template_name}'.")
+
+        # Simple strategy: Use the layout with the highest product_count first.
+        sorted_layouts = sorted(product_layout_configs.items(), key=lambda item: item[1]['product_count'], reverse=True)
+        primary_layout_name_from_config, primary_layout_config = sorted_layouts[0]
+        products_per_slide = primary_layout_config['product_count']
+        print(f"Using primary layout '{primary_layout_name_from_config}' from config ({products_per_slide} products per slide).")
+
+        # --- Add Slides and Populate ---
+        num_products = len(product_data)
+        product_idx = 0
+        while product_idx < num_products:
+            # --- Find and Add Slide using Layout from Target Presentation ---
+            slide_layout = None
+            target_layout_name_used = "Unknown"
+
+            # 1. Try finding layout by name in target_prs
+            print(f"  Attempting to find layout '{primary_layout_name_from_config}' in target presentation...")
+            try:
+                slide_layout = target_prs.slide_layouts.get_by_name(primary_layout_name_from_config)
+                target_layout_name_used = primary_layout_name_from_config
+                print(f"  Found layout by name: '{target_layout_name_used}'")
+            except KeyError:
+                print(f"  Layout '{primary_layout_name_from_config}' not found by name in target. Trying fallback 'Blank'.")
+                # 2. Fallback: Try finding a "Blank" layout
+                try:
+                    slide_layout = target_prs.slide_layouts.get_by_name("Blank")
+                    target_layout_name_used = "Blank"
+                    print(f"  Found fallback layout by name: '{target_layout_name_used}'")
+                except KeyError:
+                     print(f"  Layout 'Blank' not found. Trying fallback index 0.")
+                     # 3. Fallback: Use the first available layout (index 0)
+                     if len(target_prs.slide_layouts) > 0:
+                         slide_layout = target_prs.slide_layouts[0]
+                         target_layout_name_used = slide_layout.name
+                         print(f"  Using fallback layout index 0: '{target_layout_name_used}'")
+                     else:
+                         raise ValueError("Target presentation has no slide layouts.")
+
+            # Add the slide using the determined layout
+            try:
+                slide = target_prs.slides.add_slide(slide_layout)
+                print(f"  Added slide {len(target_prs.slides)} using layout '{target_layout_name_used}'.")
+            except Exception as e:
+                 raise ValueError(f"Failed to add slide using layout '{target_layout_name_used}': {e}")
+
+            # --- Populate Placeholders on the Newly Added Slide ---
+
+            # Handle title placeholder (if applicable for the used layout)
+            try:
+                title_placeholder = slide.shapes.title # Common attribute for title placeholder
+                if title_placeholder and presentation_title:
+                    title_placeholder.text = presentation_title
+                    print(f"  Populated title placeholder with: '{presentation_title}'")
+            except AttributeError:
+                 print(f"  Layout '{target_layout_name_used}' might not have a standard title placeholder.")
+            except Exception as title_e:
+                 print(f"  Warning: Error setting title placeholder: {title_e}")
+
+
+            # Determine products for this slide
+            products_on_this_slide = product_data[product_idx : product_idx + products_per_slide]
+
+            # Get mappings and placeholder info from the *original* layout config
+            layout_mappings = primary_layout_config.get("mappings", [])
+            layout_placeholders_config = primary_layout_config.get("placeholders", [])
+
+            # Map slide placeholders by their placeholder index (ph_idx) - crucial for finding correct shape
+            slide_placeholders_map_by_idx = {ph.placeholder_format.idx: ph for ph in slide.placeholders if hasattr(ph, 'placeholder_format')}
+            print(f"  Debug: Mapped {len(slide_placeholders_map_by_idx)} placeholders on added slide by ph_idx.")
+
+            # --- Populate Product Placeholders ---
+            for ph_config in layout_placeholders_config:
+                ph_name = ph_config.get("name")
+                ph_idx = ph_config.get("ph_idx") # Use index from config
+                ph_type_str_config = ph_config.get("type") # Type from config
+
+                if not ph_name or ph_idx is None or ph_type_str_config == "TITLE": # Skip title and invalid
+                    continue
+
+                # Parse base name and item number (e.g., "name", 1 from "name1")
+                match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
+                if not match: continue # Skip non-product placeholders
+
+                base_name, item_num_str = match.groups()
+                item_num = int(item_num_str) # 1-based index
+
+                # Check if item number is valid for products on this slide
+                product_index_on_slide = item_num - 1 # 0-based index
+                if not (0 <= product_index_on_slide < len(products_on_this_slide)): continue
+
+                # Find the corresponding shape on the *added slide* using ph_idx from config
+                shape = slide_placeholders_map_by_idx.get(ph_idx)
+                if not shape:
+                    print(f"  Warning: Placeholder '{ph_name}' (ph_idx={ph_idx}) defined in layout config not found on added slide using layout '{target_layout_name_used}'. Skipping.")
+                    continue
+
+                # Get mapping expression
+                data_source_expr = None
+                # Prioritize exact match
+                for mapping in layout_mappings:
+                    if re.fullmatch(mapping.get("placeholder_name_pattern", ""), ph_name):
+                        data_source_expr = mapping["data_source"]
+                        break
+                # Fallback to base name match if applies_to_product_index
+                if not data_source_expr:
+                    for mapping in layout_mappings:
+                        if (mapping.get("applies_to_product_index", False) and
+                            re.fullmatch(mapping["placeholder_name_pattern"], base_name)):
+                            data_source_expr = mapping["data_source"]
+                            break
+                if not data_source_expr: continue # No mapping found
+
+                # Get product and evaluate expression
+                product = products_on_this_slide[product_index_on_slide]
+                value = self._evaluate_mapping_expression(product, data_source_expr, ph_name)
+
+                # --- Populate Shape Based on Actual Type on Slide ---
+                try:
+                    ph_type_actual = shape.placeholder_format.type
+                except AttributeError:
+                     print(f"  Warning: Shape for '{ph_name}' (ph_idx={ph_idx}) is not a placeholder on layout '{target_layout_name_used}'. Skipping.")
+                     continue
+
+                try:
+                    # Populate based on actual type
+                    if ph_type_actual in (PP_PLACEHOLDER_TYPE.TITLE, PP_PLACEHOLDER_TYPE.BODY, PP_PLACEHOLDER_TYPE.SUBTITLE, PP_PLACEHOLDER_TYPE.CENTER_TITLE, PP_PLACEHOLDER_TYPE.VERTICAL_BODY, PP_PLACEHOLDER_TYPE.OBJECT): # Treat OBJECT as text too
+                        if isinstance(value, dict): # Attributes
+                             attr_lines = []
+                             for k, v_list in value.items():
+                                 if isinstance(v_list, list) and v_list: attr_lines.append(f"{k.capitalize()}: {', '.join(map(str, v_list))}")
+                                 elif v_list: attr_lines.append(f"{k.capitalize()}: {v_list}")
+                             shape.text_frame.text = "\n".join(attr_lines) if attr_lines else "N/A"
+                             print(f"  Populated attributes for '{ph_name}' (ph_idx={ph_idx})")
+                        else: # Handle text/links
+                            if base_name == 'link' and isinstance(value, str) and value.startswith('http'):
+                                p = shape.text_frame.paragraphs[0]; p.clear(); run = p.add_run(); run.text = value; hlink = run.hyperlink; hlink.address = value
+                                print(f"  Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
+                            else:
+                                shape.text_frame.text = str(value) if value is not None else ""
+                                print(f"  Populated text for '{ph_name}' (ph_idx={ph_idx})")
+
+                    elif ph_type_actual == PP_PLACEHOLDER_TYPE.PICTURE and value:
+                        if isinstance(value, str) and value.startswith("http"):
+                            fixed_url = value
+                            if fixed_url:
+                                try:
+                                    response = requests.get(fixed_url); response.raise_for_status()
+                                    image_stream = BytesIO(response.content)
+                                    shape.insert_picture(image_stream)
+                                    print(f"  Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
+                                except requests.exceptions.RequestException as img_req_e: print(f"  Warning: Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
+                                except Exception as img_ins_e: print(f"  Warning: Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
+                            else: print(f"  Warning: Could not fix image URL '{value}' for '{ph_name}'")
+                        elif value: print(f"  Warning: Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
+                        else: print(f"  Debug: No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+
+                    elif ph_type_actual == PP_PLACEHOLDER_TYPE.TABLE and value:
+                        print(f"  Debug: Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")
+                        if isinstance(value, dict) and all(isinstance(v, list) for v in value.values()) and value.get("Quantity"):
+                            table_data = []; keys = list(value.keys()); num_rows = len(value["Quantity"])
+                            for r in range(num_rows): row_dict = {k: value[k][r] for k in keys if r < len(value.get(k, []))}; table_data.append(row_dict)
+                            if table_data:
+                                 try: self._insert_dynamic_table(slide, shape, table_data)
+                                 except Exception as table_e: print(f"  Warning: Error inserting table for '{ph_name}': {table_e}")
+                            else: print(f"  Warning: No data rows generated for table '{ph_name}'")
+                        elif value: print(f"  Warning: Invalid data format for table '{ph_name}'. Expected dict of lists, got {type(value)}.")
+                        else: print(f"  Debug: No valid value or format for TABLE placeholder '{ph_name}'. Value: {value}")
+                    else:
+                         print(f"  Debug: Skipping population for placeholder '{ph_name}' with actual type {ph_type_actual}. Value: {value}")
+
+                except Exception as populate_e:
+                            print(f"  Warning: Failed to populate placeholder '{ph_name}' (ph_idx={ph_idx}): {populate_e}")
+
+            product_idx += products_per_slide # Move to next batch
+
+        print(f"Finished direct population for template '{self.template_name}'.")
+        # The modified target_prs is implicitly returned by modifying the input object
+
 
     def get_layout_config(self, layout_name: str) -> Optional[Dict[str, Any]]:
         """
@@ -554,7 +790,7 @@ class TemplateProcessor:
                                     if img_url and isinstance(img_url, str) and img_url.startswith(("http://", "https://")):
                                         # Verify URL is accessible
                                         try:
-                                            response = requests.head(img_url, timeout=5)
+                                            response = requests.get(img_url)
                                             if response.status_code == 200:
                                                 return img_url
                                             print(f"Warning: Image URL returned status {response.status_code} for {placeholder_name}")
@@ -667,7 +903,7 @@ if __name__ == "__main__":
     config_file = os.path.join("templates_data", "PPT TEMPLATE - PROJECT REQUESTS1.json")
     output_file = "generated_presentation_from_template.pptx"
     # Example product IDs
-    p_ids = ["551291015", "7245609", "554273419", "555654818"] # Add more as needed
+    p_ids = ["551291015"] # Add more as needed
 
     if os.path.exists(config_file):
         try:

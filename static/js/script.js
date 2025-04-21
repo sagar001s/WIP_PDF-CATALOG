@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 syncButton.addEventListener('click', async () => {
   // Start new scraping job
   try {
-    const response = await fetch('https://power-automate.onrender.com/sync', {
+    const response = await fetch('/sync', {
       method: 'POST'
     });
     const result = await response.json();

@@ -1,14 +1,16 @@
 import json
 import os
 # Added send_file, BytesIO, requests, Inches
-from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file 
-from pptx import Presentation
+from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file
+from pptx import Presentation # Moved import here and aliased
 from pptx.util import Inches # Needed for image handling potentially
 from functools import wraps
 import threading
 from flask_cors import CORS
 from datetime import datetime
+import threading # Needed for threading
 from io import BytesIO # Needed for in-memory file handling
+from typing import List # Import List for type annotations
 import requests # Needed for downloading images
 import re # Needed for regex in dynamic mapping inference
 
@@ -20,6 +22,8 @@ from Base import fetch_product_data
 from oauth_login import GraphAuthenticator
 from graph_ppt_handler import GraphPowerPointHandler
 from scrapper_3 import SCRAPE_STATUS, run_scraper
+from template_models import TemplateConfig, LayoutConfig, PlaceholderInfo, PlaceholderMapping 
+from PIL import Image, ImageDraw
 
 # NEW imports for the “deleted products” feature
 from check_deleted_products import check_products_in_files
@@ -175,43 +179,74 @@ def generate_presentation():
                                 presentation_title=presentation_title, 
                                 product_urls=product_urls)
 
-        # --- New Logic using TemplateProcessor and GraphPowerPointHandler ---
+        # --- New Workflow: Process Directly on Target ---
         try:
-            # 1. Instantiate TemplateProcessor
+            # 1. Load Template Configuration
             config_path = os.path.join(current_app.root_path, "templates_data", f"{template_name}.json")
             if not os.path.exists(config_path):
                  flash(f"Template configuration '{template_name}.json' not found.", 'error')
-                 return redirect(url_for('index')) # Or render template with error
-            
-            processor = TemplateProcessor(config_path)
+                 return render_template('index.html', shared_link=shared_link,
+                                presentation_title=presentation_title,
+                                product_urls=product_urls)
+            try:
+                # Load the raw config dictionary
+                with open(config_path, 'r', encoding='utf-8') as f:
+                    template_config_dict = json.load(f)
+                # We pass the dictionary to the handler, which passes it to the processor
+                # The processor itself can validate/parse using Pydantic if needed within its methods
+            except Exception as e:
+                 flash(f"Error loading template configuration '{template_name}.json': {e}", 'error')
+                 return render_template('index.html', shared_link=shared_link,
+                                presentation_title=presentation_title,
+                                product_urls=product_urls)
 
-            # 2. Generate slides in memory
-            # Note: We might need to pass the selected layout_name here in the future
-            generated_prs = processor.generate_presentation(
-                product_ids=product_ids, 
-                presentation_title=presentation_title,
-                return_presentation_object=True
-            )
+            # 2. Fetch and Parse Product Data directly from API
+            fetched_products: List[ProductModel] = []
+            print(f"Fetching and parsing data for {len(product_ids)} product IDs...")
+            for pid in product_ids:
+                try:
+                    # Fetch data using the function from Base.py
+                    product_api_data = fetch_product_data(pid)
 
-            if not isinstance(generated_prs, Presentation):
-                 flash('Failed to generate slides from template.', 'error')
-                 return redirect(url_for('index')) # Or render template
+                    if not product_api_data:
+                        print(f"Warning: No data returned from API for product ID {pid}. Skipping.")
+                        current_app.logger.warning(f"No API data found for {pid}")
+                        continue # Skip to next product ID
 
-            # 3. Append generated slides to SharePoint presentation
-            # TODO: Modify append_product_data_to_ppt to accept a Presentation object
-            # For now, assuming it can handle it or will be modified later.
-            # We pass the generated_prs object instead of product_ids directly.
+                    # Parse the fetched API data using the classmethod
+                    # The from_api_data method already handles checking for 'Id'
+                    product = ProductModel.from_api_data(product_api_data)
+                    fetched_products.append(product)
+                    print(f"Successfully fetched and parsed product {pid}")
+
+                except ValueError as ve: # Catch validation errors from from_api_data
+                    print(f"Warning: Failed to parse product model for {pid} due to validation error: {ve}")
+                    current_app.logger.warning(f"Product parsing failed for {pid}: {ve}")
+                except Exception as e: # Catch other API fetch or parsing errors
+                    print(f"Warning: Error fetching or parsing data for product {pid}: {e}")
+                    current_app.logger.warning(f"Error fetching/parsing product {pid}: {e}")
+
+            print(f"Successfully fetched data for {len(fetched_products)} products.")
+
+            if not fetched_products:
+                 flash("No valid product data could be fetched or parsed for the provided IDs.", 'error')
+                 return render_template('index.html', shared_link=shared_link,
+                                presentation_title=presentation_title,
+                                product_urls=product_urls)
+
+            # 3. Call Graph Handler to Download, Process Directly, and Upload
+            # Pass the raw config dict and list of ProductModel objects
             success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
                 sharing_url=shared_link,
-                # product_ids=product_ids, # Pass generated slides instead
-                source_presentation=generated_prs, 
-                slide_title=presentation_title, # Keep title if needed by handler
-                create_catalog=add_to_catalog
+                template_config=template_config_dict, # Pass the loaded config dict
+                product_data=fetched_products,
+                presentation_title=presentation_title         # Pass the list of ProductModel objects
+                # presentation_title is now handled within populate_presentation_direct if needed
             )
         except Exception as proc_e:
-             current_app.logger.error(f"Error during template processing or appending: {proc_e}", exc_info=True)
-             flash(f'Error processing template or appending slides: {proc_e}', 'error')
-             return redirect(url_for('index')) # Or render template
+             current_app.logger.error(f"Error during direct processing or SharePoint interaction: {proc_e}", exc_info=True)
+             flash(f'Error processing template or updating SharePoint: {proc_e}', 'error')
+             return redirect(url_for('index'))
 
         if success:
             if add_to_catalog and catalog_products:
@@ -273,7 +308,6 @@ def logout():
 
 # --- Template Management Routes ---
 
-from template_models import TemplateConfig
 
 @app.route('/templates')
 @login_required
@@ -316,9 +350,7 @@ def templates():
     return render_template('templates.html', templates=templates)
 
 # Import PlaceholderMapping along with other models
-from template_models import TemplateConfig, LayoutConfig, PlaceholderInfo, PlaceholderMapping 
-from pptx import Presentation
-from PIL import Image, ImageDraw
+
 
 @app.route('/templates/upload', methods=['POST'])
 @login_required
@@ -481,7 +513,7 @@ def upload_template():
         config = TemplateConfig(
             template_name=template_name,
             file_path=target_pptx_path,
-            description=f"Auto-generated config for {template_name}",
+            description=f"Auto-generated configuration for {template_name}",
             layouts=layouts
         )
         config_path = os.path.join(template_dir, f"{template_name}.json")
@@ -515,7 +547,6 @@ def save_template():
     """
     Save template data to file, validating with TemplateConfig (pydantic).
     """
-    from template_models import TemplateConfig
     try:
         template_data = request.get_json()
         if not template_data:
@@ -552,7 +583,6 @@ def load_template():
     """
     Load template data from file and return as dict (validated by TemplateConfig).
     """
-    from template_models import TemplateConfig
     try:
         template_name = request.args.get('name')
         if not template_name:
