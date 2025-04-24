@@ -2,6 +2,7 @@ import os
 import requests
 import tempfile
 import base64
+import uuid # Added for unique filenames
 from pptx import Presentation
 from pptx.util import Inches, Pt # Import Pt
 # Keep necessary pptx imports if needed by TemplateProcessor indirectly
@@ -21,6 +22,7 @@ import time
 from requests.exceptions import HTTPError
 from typing import Tuple, Optional, List, Dict, Any # Added List, Dict, Any
 import json
+from flask import current_app # Added to get app context for path
 
 # Import TemplateProcessor and related models/functions
 from template_processor import TemplateProcessor
@@ -106,14 +108,16 @@ class GraphPowerPointHandler:
                                    product_data: List[ProductModel], # Accept list of ProductModel
                                    presentation_title: Optional[str] = None, # Keep optional title
                                    selected_layout_name: Optional[str] = None # <-- Add selected layout name
-                                   ) -> Tuple[bool, Optional[str], Optional[List[Dict[str, Any]]]]:
+                                   ) -> Tuple[bool, Optional[str], Optional[str], Optional[List[Dict[str, Any]]]]:
         """
         Downloads a presentation, populates it using TemplateProcessor with a specific layout, and uploads.
+        If upload fails due to lock (423), saves locally and returns the path.
         Keeps the original download/upload logic provided by the user.
-        Returns success status, error message (if any), and catalog product data (if generated).
+        Returns success status, error message/status ('locked'), local file path (if locked), and catalog product data.
         """
         max_retries = 3 # Use retries from user-provided code
         retry_delay = 2 # Use delay from user-provided code
+        temp_save_dir = "temp_generated_files" # Directory to save locked files
 
         def refresh_auth():
             # Keep refresh_auth logic exactly as provided by the user
@@ -191,32 +195,63 @@ class GraphPowerPointHandler:
                     response = requests.put(upload_url, headers=headers, data=pptx_bytes)
                     response.raise_for_status()
                     print(f"Upload successful (Status: {response.status_code}).") # Added log
-                    return True, None
+                    return True, None, None # Success: no error, no local path
 
                 except requests.exceptions.HTTPError as e:
-                    if "InvalidAuthenticationToken" in str(e.response.text):
+                    status_code = e.response.status_code if hasattr(e.response, 'status_code') else 0
+                    response_text = e.response.text if hasattr(e.response, 'text') else str(e)
+
+                    if "InvalidAuthenticationToken" in response_text:
                         if refresh_auth():
-                            # Retry only once on auth failure during upload
-                            if attempt < 2:
+                            if attempt < 2: # Retry only once on auth failure
                                 print("Retrying upload after auth refresh...")
                                 return upload_with_retry(pptx_bytes, attempt + 1)
                             else:
-                                return False, "Authentication token expired and refresh failed during upload retry" # Removed None
-                        return False, "Authentication token expired and refresh failed" # Removed None
+                                return False, "Authentication token expired and refresh failed during upload retry", None
+                        return False, "Authentication token expired and refresh failed", None
 
+                    # Check for retryable errors (including 423 lock) within retry limit
                     if attempt < max_retries:
-                        if "ETag" in str(e.response.text) or "locked" in str(e.response.text).lower() or e.response.status_code == 423 or e.response.status_code == 409:
-                            print(f"Upload attempt {attempt} failed ({e.response.status_code}). Retrying in {retry_delay}s...")
+                        if "ETag" in response_text or "locked" in response_text.lower() or status_code in [409, 423]:
+                            print(f"Upload attempt {attempt} failed ({status_code}). Retrying in {retry_delay}s...")
                             time.sleep(retry_delay)
                             return upload_with_retry(pptx_bytes, attempt + 1)
 
-                    # Final failure after retries
-                    error_msg = extract_error_message(e.response.text)
-                    print(f"Upload failed after {max_retries} attempts. Error: {error_msg}")
-                    return False,  f"Upload failed: {error_msg}" # Removed None
+                    # --- Final failure after retries ---
+                    error_msg = extract_error_message(response_text)
+                    print(f"Upload failed after {max_retries} attempts. Status: {status_code}, Error: {error_msg}")
+
+                    # *** Check specifically for 423 Lock Error on final attempt ***
+                    if status_code == 423:
+                        try:
+                            # Create directory if it doesn't exist relative to app root
+                            save_dir_path = os.path.join(current_app.root_path, temp_save_dir)
+                            os.makedirs(save_dir_path, exist_ok=True)
+
+                            # Generate unique filename
+                            unique_id = uuid.uuid4()
+                            local_filename = f"generated_{unique_id}.pptx"
+                            local_file_path = os.path.join(save_dir_path, local_filename)
+
+                            # Save the bytes to the local file
+                            with open(local_file_path, 'wb') as f:
+                                f.write(pptx_bytes)
+
+                            print(f"File locked (423). Saved generated presentation locally to: {local_file_path}")
+                            # Return specific status and the relative path for download route
+                            return False, "locked", os.path.join(temp_save_dir, local_filename), None # Indicate lock and provide path
+
+                        except Exception as save_local_e:
+                            print(f"Error saving locked file locally: {save_local_e}")
+                            # Fallback to generic upload error if local save fails
+                            return False, f"Upload failed (locked) and local save failed: {save_local_e}", None
+                    else:
+                        # Return generic upload failure for other errors
+                        return False, f"Upload failed: {error_msg}", None
+
                 except Exception as upload_e: # Catch other potential upload errors
                      print(f"Unexpected error during upload: {upload_e}")
-                     return False, f"Unexpected error during upload: {str(upload_e)}" # Removed None
+                     return False, f"Unexpected error during upload: {str(upload_e)}", None
 
 
             def get_file_content():
@@ -290,14 +325,16 @@ class GraphPowerPointHandler:
             #print("Introducing a 5-second delay before upload...")
             #time.sleep(5)
             # Pass catalog data through upload_with_retry's return
-            upload_success, upload_error_msg = upload_with_retry(pptx_bytes)
-            return upload_success, upload_error_msg, catalog_products_result
+            # upload_with_retry now returns (bool, Optional[str], Optional[str], Optional[Any]) - the last None is unused here but needed for unpacking
+            upload_success, upload_status_msg, local_save_path, _ = upload_with_retry(pptx_bytes) # Unpack 4 values
+            # Return all values: success, status/error, local_path (if any), catalog data
+            return upload_success, upload_status_msg, local_save_path, catalog_products_result
 
         except Exception as e:
             import traceback
             print(f"Unhandled error in append_product_data_to_ppt: {str(e)}")
             traceback.print_exc()
-            return False, f"Unhandled error: {str(e)}", None
+            return False, f"Unhandled error: {str(e)}", None, None # Ensure 4 values are returned
 
 
     # --- Keep other methods as provided by user ---

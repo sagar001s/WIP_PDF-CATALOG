@@ -157,6 +157,16 @@ def callback():
     return redirect(url_for('login'))
 @app.route('/generate', methods=['POST'])
 def generate_presentation():
+    # Define available_templates early so it's in scope for error rendering
+    template_dir = os.path.join(current_app.root_path, "templates_data")
+    available_templates = []
+    if os.path.exists(template_dir):
+        available_templates = sorted([
+            f.replace('.json', '')
+            for f in os.listdir(template_dir)
+            if f.endswith('.json') and os.path.exists(os.path.join(template_dir, f.replace('.json', '.pptx')))
+        ])
+
     try:
         # Get form data
         shared_link = request.form.get('shared_link', '').strip()
@@ -177,14 +187,7 @@ def generate_presentation():
         if not shared_link or not presentation_title or not product_urls or not template_name or not layout_name: # Added layout_name check
             flash('Please provide shared link, title, product URLs, select a template, and select a layout', 'error')
             # Re-render with existing values if possible
-            template_dir = os.path.join(current_app.root_path, "templates_data")
-            available_templates = []
-            if os.path.exists(template_dir):
-                available_templates = sorted([
-                    f.replace('.json', '')
-                    for f in os.listdir(template_dir)
-                    if f.endswith('.json') and os.path.exists(os.path.join(template_dir, f.replace('.json', '.pptx')))
-                ])
+            # available_templates is already defined above
             # We don't easily know the layouts for the previously selected template here, so layout dropdown won't be repopulated on error
             return render_template('index.html', shared_link=shared_link,
                                 presentation_title=presentation_title,
@@ -275,8 +278,9 @@ def generate_presentation():
 
             # 3. Call Graph Handler to Download, Process Directly, and Upload
             # Pass the raw config dict and list of ProductModel objects
-            # NOTE: append_product_data_to_ppt now returns (bool, Optional[str], Optional[List[Dict]])
-            success, error_msg, catalog_products = ppt_handler.append_product_data_to_ppt(
+            # NOTE: append_product_data_to_ppt now returns (bool, Optional[str], Optional[str], Optional[List[Dict]])
+            # success, status_msg, local_save_path, catalog_products
+            success, status_msg, local_save_path, catalog_products = ppt_handler.append_product_data_to_ppt(
                 sharing_url=shared_link,
                 template_config=template_config_dict, # Pass the loaded config dict
                 product_data=fetched_products,
@@ -289,8 +293,15 @@ def generate_presentation():
              return redirect(url_for('index'))
 
         # --- Handle Result ---
-        # Restore catalog creation logic
         if success:
+            # Clear last saved state on success
+            session.pop('last_product_urls', None)
+            session.pop('last_shared_link', None)
+            session.pop('last_presentation_title', None)
+            session.pop('last_selected_template', None)
+            session.pop('last_selected_layout', None)
+            session.pop('last_add_to_catalog', None)
+
             if add_to_catalog and catalog_products:
                 # Create new catalog with these products
                 catalog_created = create_catalog_from_products(presentation_title, catalog_products)
@@ -301,11 +312,34 @@ def generate_presentation():
             else:
                 flash('Presentation updated successfully!', 'success')
             return redirect(url_for('index'))
+        # --- Handle Lock Scenario ---
+        elif not success and status_msg == "locked" and local_save_path:
+            # Extract just the filename for the download link
+            locked_filename = os.path.basename(local_save_path)
+            flash(f'Presentation generated but upload failed: File is locked. Please close the file on OneDrive/SharePoint and download the generated version below to upload manually.', 'warning')
+            # Re-render index, passing the filename for the download link
+            # We still use the session data to repopulate the form
+            return render_template('index.html',
+                                   product_urls=session.get('last_product_urls', ''),
+                                   shared_link=session.get('last_shared_link', ''),
+                                   presentation_title=session.get('last_presentation_title', ''),
+                                   available_templates=available_templates, # Need to fetch these again
+                                   selected_template=session.get('last_selected_template', ''),
+                                   selected_layout=session.get('last_selected_layout', ''),
+                                   add_to_catalog=session.get('last_add_to_catalog', False),
+                                   locked_download_filename=locked_filename) # Pass filename for download link
+        # --- Handle Other Failures ---
         else:
-            flash(error_msg or 'Failed to update presentation', 'error')
-            return render_template('index.html', shared_link=shared_link,
-                                presentation_title=presentation_title, 
-                                product_urls=product_urls)
+            flash(status_msg or 'Failed to update presentation', 'error')
+            # Re-render using session data
+            return render_template('index.html',
+                                   product_urls=session.get('last_product_urls', ''),
+                                   shared_link=session.get('last_shared_link', ''),
+                                   presentation_title=session.get('last_presentation_title', ''),
+                                   available_templates=available_templates, # Need to fetch these again
+                                   selected_template=session.get('last_selected_template', ''),
+                                   selected_layout=session.get('last_selected_layout', ''),
+                                   add_to_catalog=session.get('last_add_to_catalog', False))
 
     except Exception as e:
         flash(f'Error generating presentation: {str(e)}', 'error')
@@ -1039,6 +1073,24 @@ def delete_template(template_name):
     else:
         # Return success if at least the JSON was deleted without critical errors
         return jsonify({'message': f"Deleted: {', '.join(deleted_files)}"}), 200
+
+# --- New Download Route for Locked Files ---
+@app.route('/download_generated/<path:filename>')
+@login_required
+def download_generated_file(filename):
+    """Provides download for locally saved files when upload was locked."""
+    # Construct the directory path relative to the app root
+    directory = os.path.join(current_app.root_path, 'temp_generated_files')
+    try:
+        # Use send_from_directory for security
+        return send_from_directory(directory, filename, as_attachment=True)
+    except FileNotFoundError:
+        flash(f"Error: Could not find the generated file '{filename}' for download.", "error")
+        return redirect(url_for('index'))
+    except Exception as e:
+        current_app.logger.error(f"Error sending file {filename}: {e}")
+        flash("An unexpected error occurred while trying to download the file.", "error")
+        return redirect(url_for('index'))
 
 
 if __name__ == '__main__':
