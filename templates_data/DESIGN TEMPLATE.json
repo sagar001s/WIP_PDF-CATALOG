@@ -1,0 +1,645 @@
+{
+    "template_name": "DESIGN TEMPLATE",
+    "file_path": "C:\\Users\\Nikhil\\OneDrive - INDIA Y-NOT DESIGN AND MANUFACTURING PRIVATE\\Documents\\Powerpoint_automate\\templates_data\\DESIGN TEMPLATE.pptx",
+    "description": "Auto-generated configuration for DESIGN TEMPLATE",
+    "layouts": [
+        {
+            "name": "1productwithdetails,images",
+            "product_count": 1,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 14,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 19,
+                    "type": "BODY (2)",
+                    "name": "description1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 20,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 21,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.4",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_0.png"
+        },
+        {
+            "name": "1productwithdetails,image",
+            "product_count": 1,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 19,
+                    "type": "BODY (2)",
+                    "name": "description1",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_1.png"
+        },
+        {
+            "name": "2products,images",
+            "product_count": 2,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 22,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 23,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 24,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 25,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 26,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 27,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 9,
+                    "ph_idx": 28,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.2",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_2.png"
+        },
+        {
+            "name": "2productsimage",
+            "product_count": 2,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 21,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 22,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 23,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 24,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_3.png"
+        },
+        {
+            "name": "3products,attributes",
+            "product_count": 3,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 19,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 20,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 21,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 22,
+                    "type": "PICTURE (18)",
+                    "name": "Picture3.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 23,
+                    "type": "BODY (2)",
+                    "name": "name3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 24,
+                    "type": "BODY (2)",
+                    "name": "attributes3",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_4.png"
+        },
+        {
+            "name": "2products,pricing",
+            "product_count": 3,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "description\\d+",
+                    "data_source": "product.description",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 19,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 20,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 21,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 22,
+                    "type": "PICTURE (18)",
+                    "name": "Picture3.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 23,
+                    "type": "BODY (2)",
+                    "name": "name3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 24,
+                    "type": "BODY (2)",
+                    "name": "attributes3",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_5.png"
+        },
+        {
+            "name": "3productsnopricing",
+            "product_count": 3,
+            "mappings": [
+                {
+                    "placeholder_name_pattern": "name\\d+",
+                    "data_source": "product.name",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "attributes\\d+",
+                    "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+.\\d+",
+                    "data_source": "product.images",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                }
+            ],
+            "placeholders": [
+                {
+                    "index": 0,
+                    "ph_idx": 13,
+                    "type": "PICTURE (18)",
+                    "name": "Picture1.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 1,
+                    "ph_idx": 17,
+                    "type": "BODY (2)",
+                    "name": "name1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 2,
+                    "ph_idx": 18,
+                    "type": "BODY (2)",
+                    "name": "attributes1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 3,
+                    "ph_idx": 19,
+                    "type": "PICTURE (18)",
+                    "name": "Picture2.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 4,
+                    "ph_idx": 20,
+                    "type": "BODY (2)",
+                    "name": "name2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 5,
+                    "ph_idx": 21,
+                    "type": "BODY (2)",
+                    "name": "attributes2",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 6,
+                    "ph_idx": 22,
+                    "type": "PICTURE (18)",
+                    "name": "Picture3.1",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 7,
+                    "ph_idx": 23,
+                    "type": "BODY (2)",
+                    "name": "name3",
+                    "shape_type": "LayoutPlaceholder"
+                },
+                {
+                    "index": 8,
+                    "ph_idx": 24,
+                    "type": "BODY (2)",
+                    "name": "attributes3",
+                    "shape_type": "LayoutPlaceholder"
+                }
+            ],
+            "required_placeholders": [],
+            "preview_url": "/static/temp_layouts/DESIGN TEMPLATE_layout_6.png"
+        }
+    ],
+    "global_mappings": [],
+    "version": "1.0.0"
+}

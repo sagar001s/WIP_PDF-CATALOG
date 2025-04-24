@@ -42,6 +42,7 @@
 - None currently
 
 ## Completed
+- [x] Implement support for multiple images per product using `PictureX.Y` placeholder naming convention (Updated `template_processor.py`, `templates_data/...json`, `DESIGNER_GUIDE.md`) (4/24/2025)
 - [x] Integrate `append_product_data_to_ppt` call into `App_main.py` `/generate` route (Verified existing implementation) (4/21/2025)
 - [x] Review and test templates/templates.html and App_main.py for correctness, integration, and coverage. Add/verify unit tests and update documentation as needed. (4/14/2025)
 - [x] Improve README documentation (4/9/2025)

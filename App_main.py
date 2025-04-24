@@ -107,7 +107,13 @@ def login_required(f):
 @app.route('/', methods=['GET', 'POST'])
 @login_required
 def index():
-    product_urls = request.form.get("product_urls", "").strip()  # Get product URLs if sent via POST
+    # Get form data from session if available (for error recovery)
+    product_urls = session.get('last_product_urls', '')
+    shared_link = session.get('last_shared_link', '')
+    presentation_title = session.get('last_presentation_title', '')
+    selected_template = session.get('last_selected_template', '')
+    selected_layout = session.get('last_selected_layout', '')
+    add_to_catalog = session.get('last_add_to_catalog', False)
     
     # Get available template configuration names
     template_dir = os.path.join(current_app.root_path, "templates_data")
@@ -122,8 +128,13 @@ def index():
                                
     # Pass templates to the template context
     return render_template('index.html', 
-                           product_urls=product_urls, 
-                           available_templates=available_templates) # Pass the list
+                           product_urls=product_urls,
+                           shared_link=shared_link,
+                           presentation_title=presentation_title,
+                           available_templates=available_templates,
+                           selected_template=selected_template,
+                           selected_layout=selected_layout,
+                           add_to_catalog=add_to_catalog)
 
 
 @app.route('/login')
@@ -147,12 +158,21 @@ def callback():
 @app.route('/generate', methods=['POST'])
 def generate_presentation():
     try:
+        # Get form data
         shared_link = request.form.get('shared_link', '').strip()
         presentation_title = request.form.get('presentation_title', '').strip()
         product_urls = request.form.get('product_urls', '').strip()
         template_name = request.form.get('template_name', '')
         layout_name = request.form.get('layout_name', '') # <-- Get selected layout name
         add_to_catalog = request.form.get('add_to_catalog') == 'on'  # Checkbox value
+        
+        # Save form data to session for error recovery
+        session['last_product_urls'] = product_urls
+        session['last_shared_link'] = shared_link
+        session['last_presentation_title'] = presentation_title
+        session['last_selected_template'] = template_name
+        session['last_selected_layout'] = layout_name
+        session['last_add_to_catalog'] = add_to_catalog
 
         if not shared_link or not presentation_title or not product_urls or not template_name or not layout_name: # Added layout_name check
             flash('Please provide shared link, title, product URLs, select a template, and select a layout', 'error')

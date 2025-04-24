@@ -38,6 +38,13 @@ The key to compatibility lies in using **Slide Masters** and **standard Placehol
         *   For the first product: `name1`, `Picture1`, `Table1`, `attributes1`, `link1`
         *   For the second product: `name2`, `Picture2`, `Table2`, `attributes2`, `link2`
         *   ...and so on for `3`, `4`, etc., up to the number of products the layout supports.
+    *   **Multiple Images per Product (New):** If you need to display multiple images for the *same* product, use the format `Picture<ProductIndex>.<ImageIndex>`.
+        *   `ProductIndex`: The product number on the slide (e.g., `1` for the first product).
+        *   `ImageIndex`: Which image to use from the product's image list (e.g., `1` for the first image, `2` for the second).
+        *   **Examples:**
+            *   `Picture1.1`: First image of the first product.
+            *   `Picture1.2`: Second image of the first product.
+            *   `Picture2.1`: First image of the second product.
 *   **How to Name:** Use the **Selection Pane** (Home -> Arrange -> Selection Pane) in the Slide Master view to select and rename each placeholder accurately.
 
 ## 3. Using the Web Application (`/templates` page)

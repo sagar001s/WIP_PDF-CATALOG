@@ -128,8 +128,8 @@ class TemplateProcessor:
                     applies_to_product_index=True
                 ),
                 PlaceholderMapping(
-                    placeholder_name_pattern="Picture",
-                    data_source="product.images[0]",
+                    placeholder_name_pattern="Picture(\\d+)\\.(\\d+)", # Updated pattern
+                    data_source="product.images", # Changed data source
                     applies_to_product_index=True
                 ),
                 PlaceholderMapping(
@@ -284,16 +284,43 @@ class TemplateProcessor:
                 if not ph_name or ph_idx is None or ph_type_str_config == "TITLE": # Skip title and invalid
                     continue
 
-                # Parse base name and item number (e.g., "name", 1 from "name1")
-                match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
-                if not match: continue # Skip non-product placeholders
+                # --- Parse placeholder name for product and image index ---
+                product_index_on_slide = -1
+                image_index_in_name = -1 # 1-based index from name like Picture1.2
+                base_name = ph_name # Default base name
 
-                base_name, item_num_str = match.groups()
-                item_num = int(item_num_str) # 1-based index
+                # Try matching PictureX.Y format first
+                picture_match = re.match(r"Picture(\d+)\.(\d+)$", ph_name)
+                if picture_match:
+                    prod_num_str, img_num_str = picture_match.groups()
+                    item_num = int(prod_num_str) # Product number (1-based)
+                    image_index_in_name = int(img_num_str) # Image number (1-based)
+                    product_index_on_slide = item_num - 1 # 0-based product index
+                    base_name = "Picture" # Set base name for mapping lookup
+                else:
+                    # Try matching old PictureX format
+                    picture_match = re.match(r"Picture(\d+)$", ph_name)
+                    if picture_match:
+                        prod_num_str = picture_match.group(1)
+                        item_num = int(prod_num_str) # Product number (1-based)
+                        image_index_in_name = 1 # Default to first image
+                        product_index_on_slide = item_num - 1 # 0-based product index
+                        base_name = "Picture" # Set base name for mapping lookup
+                    else:
+                        # Fallback to original NameX format for other placeholders
+                        name_match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
+                    if name_match:
+                        base_name, item_num_str = name_match.groups()
+                        item_num = int(item_num_str) # 1-based index
+                        product_index_on_slide = item_num - 1 # 0-based index
+                    else:
+                        continue # Skip if name doesn't match either pattern
 
-                # Check if item number is valid for products on this slide
-                product_index_on_slide = item_num - 1 # 0-based index
-                if not (0 <= product_index_on_slide < len(products_on_this_slide)): continue
+                # Check if product index is valid for products on this slide
+                if not (0 <= product_index_on_slide < len(products_on_this_slide)):
+                    # logger.debug(f"  Skipping '{ph_name}': Product index {product_index_on_slide+1} out of range for this slide.")
+                    continue
+                # --- End Parsing ---
 
                 # Find the corresponding shape on the *added slide* using ph_idx from config
                 shape = slide_placeholders_map_by_idx.get(ph_idx)
@@ -316,36 +343,37 @@ class TemplateProcessor:
                         data_source_expr = mapping["data_source"]
                         break
                 # Fallback to base name match if applies_to_product_index
+                # Use the derived base_name ("Picture" or "name", etc.)
                 if not data_source_expr:
                     for mapping in layout_mappings:
+                        pattern = mapping.get("placeholder_name_pattern", "")
+                        # Check if the base name matches the pattern OR if the full ph_name matches (for PictureX.Y)
                         if (mapping.get("applies_to_product_index", False) and
-                            re.fullmatch(mapping["placeholder_name_pattern"], base_name)):
+                            (re.fullmatch(pattern, base_name) or re.fullmatch(pattern, ph_name))):
                             data_source_expr = mapping["data_source"]
                             break
-                if not data_source_expr: continue # No mapping found
+                if not data_source_expr:
+                    # logger.debug(f"  No mapping found for placeholder '{ph_name}' or base name '{base_name}'.")
+                    continue # No mapping found
 
-                # Get product and evaluate expression
+                # Get product
                 product = products_on_this_slide[product_index_on_slide]
 
-                # --- Add product to catalog data list (if not already added for this slide iteration) ---
-                # We need a way to track if we've added this product to the catalog list *during this slide's processing*
-                # Let's add based on product_index_on_slide relative to the start of products_on_this_slide
-                current_product_global_index = product_idx + product_index_on_slide
-                # Check if this product ID has already been added to the catalog list
+                # --- Add product to catalog data list (if not already added) ---
+                # Only add once per product ID encountered during the entire population process
                 if not any(p.get('id') == str(product.id) for p in catalog_products):
-                     # Construct a dictionary mimicking the raw API data structure expected by create_catalog_product_data
-                     # Note: This might not perfectly replicate the original raw data if ProductModel doesn't store everything (e.g., raw Prices/Categories)
-                     product_dict_for_catalog = product.api_raw_data 
-                     # Call the utility function
-                     catalog_entry = create_catalog_product_data(product_dict_for_catalog)
-                     if catalog_entry:
-                         catalog_products.append(catalog_entry)
-                         logger.debug(f"  Added product {product.id} to catalog data list using create_catalog_product_data.")
-                     else:
-                          logger.warning(f"  create_catalog_product_data returned None for product {product.id}.")
+                    product_dict_for_catalog = product.api_raw_data
+                    catalog_entry = create_catalog_product_data(product_dict_for_catalog)
+                    if catalog_entry:
+                        catalog_products.append(catalog_entry)
+                        logger.debug(f"  Added product {product.id} to catalog data list.")
+                    else:
+                        logger.warning(f"  create_catalog_product_data returned None for product {product.id}.")
                 # --- End Add to Catalog Data ---
 
-                value = self._evaluate_mapping_expression(product, data_source_expr, ph_name)
+                # --- Evaluate Expression ---
+                # Pass the potential image index from the name (e.g., 2 from Picture1.2)
+                value = self._evaluate_mapping_expression(product, data_source_expr, ph_name, image_index_in_name)
 
                 # --- Populate Shape Based on Actual Type on Slide ---
                 try:
@@ -602,20 +630,35 @@ class TemplateProcessor:
                     if not ph_name or ph_idx is None or ph_type_str == "TITLE": # Skip title and invalid entries
                         continue
 
-                    # Attempt to parse base name and item number (e.g., "name", 1 from "name1")
-                    match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
-                    if not match:
-                        # logger.debug(f"Skipping placeholder '{ph_name}' - does not match product pattern.")
-                        continue # Skip placeholders not matching the pattern (like Footer, Date)
+                    # --- Parse placeholder name for product and image index ---
+                    product_index_on_slide = -1
+                    image_index_in_name = -1 # 1-based index from name like Picture1.2
+                    base_name = ph_name # Default base name
 
-                    base_name, item_num_str = match.groups()
-                    item_num = int(item_num_str) # 1-based index
+                    # Try matching PictureX.Y format first
+                    picture_match = re.match(r"Picture(\d+)\.(\d+)$", ph_name)
+                    if picture_match:
+                        prod_num_str, img_num_str = picture_match.groups()
+                        item_num = int(prod_num_str) # Product number (1-based)
+                        image_index_in_name = int(img_num_str) # Image number (1-based)
+                        product_index_on_slide = item_num - 1 # 0-based product index
+                        base_name = "Picture" # Set base name for mapping lookup
+                    else:
+                        # Fallback to original NameX format for other placeholders
+                        name_match = re.match(r"([a-zA-Z_]+)(\d+)$", ph_name)
+                        if name_match:
+                            base_name, item_num_str = name_match.groups()
+                            item_num = int(item_num_str) # 1-based index
+                            product_index_on_slide = item_num - 1 # 0-based index
+                        else:
+                            # logger.debug(f"Skipping placeholder '{ph_name}' - does not match product pattern.")
+                            continue # Skip if name doesn't match either pattern
 
-                    # Check if this item number is valid for the current products on the slide
-                    product_index_on_slide = item_num - 1 # 0-based index
+                    # Check if product index is valid for products on this slide
                     if not (0 <= product_index_on_slide < len(products_on_this_slide)):
-                        # logger.debug(f"Skipping placeholder '{ph_name}' - item number {item_num} out of range for this slide.")
-                        continue # Item number doesn't correspond to a product on this slide
+                        # logger.debug(f"Skipping '{ph_name}': Product index {product_index_on_slide+1} out of range for this slide.")
+                        continue
+                    # --- End Parsing ---
 
                     # Find the corresponding shape on the slide using ph_idx
                     shape = slide_placeholders_map_by_idx.get(ph_idx)
@@ -630,11 +673,13 @@ class TemplateProcessor:
                             data_source_expr = mapping["data_source"]
                             break
                     
+                    # Use the derived base_name ("Picture" or "name", etc.)
                     if not data_source_expr:
-                        # Try matching base name pattern (e.g., "name" for "name1")
                         for mapping in layout_mappings:
-                            if (mapping.get("applies_to_product_index", False) and 
-                                re.fullmatch(mapping["placeholder_name_pattern"], base_name)):
+                            pattern = mapping.get("placeholder_name_pattern", "")
+                            # Check if the base name matches the pattern OR if the full ph_name matches (for PictureX.Y)
+                            if (mapping.get("applies_to_product_index", False) and
+                                (re.fullmatch(pattern, base_name) or re.fullmatch(pattern, ph_name))):
                                 data_source_expr = mapping["data_source"]
                                 break
 
@@ -646,7 +691,8 @@ class TemplateProcessor:
                     product = products_on_this_slide[product_index_on_slide]
 
                     # --- Get Value from Product Data using safer evaluation ---
-                    value = self._evaluate_mapping_expression(product, data_source_expr, ph_name) # Pass ph_name for logging
+                    # Pass the potential image index from the name (e.g., 2 from Picture1.2)
+                    value = self._evaluate_mapping_expression(product, data_source_expr, ph_name, image_index_in_name)
 
                     # --- Populate Shape Based on Type ---
                     # Get the actual placeholder type from the shape on the slide
@@ -779,10 +825,10 @@ class TemplateProcessor:
             logger.exception(f"Unexpected error during presentation generation: {e}") # Log full traceback
             raise RuntimeError(f"Unexpected error during presentation generation: {e}") from e # Raise a generic runtime error
 
-    def _evaluate_mapping_expression(self, product: ProductModel, expression: str, placeholder_name: str) -> Any:
+    def _evaluate_mapping_expression(self, product: ProductModel, expression: str, placeholder_name: str, image_index_from_name: int = -1) -> Any:
         """
         Safely evaluates a mapping expression against a ProductModel instance.
-        Includes special handling for image URLs to ensure they're valid.
+        Includes special handling for image URLs, potentially using an index from the placeholder name.
 
         Args:
             product: The ProductModel instance.
@@ -796,32 +842,36 @@ class TemplateProcessor:
         try:
             if expression.startswith("product."):
                 parts = expression.split("product.")[1]
-                
-                # Handle image URLs specially
-                if parts.startswith("images[") and "Picture" in placeholder_name:
-                    try:
-                        match = re.match(r"images\[(\d+)\]", parts)
-                        if match:
-                            index = int(match.group(1))
-                            if hasattr(product, "images") and isinstance(product.images, list):
-                                if 0 <= index < len(product.images):
-                                    img_url = product.images[index]
-                                    if img_url and isinstance(img_url, str) and img_url.startswith(("http://", "https://")):
-                                        # Verify URL is accessible
-                                        try:
-                                            response = requests.get(img_url)
-                                            if response.status_code == 200:
-                                                return img_url
-                                            logger.warning(f"Image URL returned status {response.status_code} for {placeholder_name}")
-                                        except requests.RequestException as e:
-                                            logger.warning(f"Could not verify image URL for {placeholder_name}: {e}")
-                                    return None
-                    except Exception as img_e:
-                        logger.warning(f"Error processing image URL for {placeholder_name}: {img_e}")
-                        return None
 
-                # Default handling for other expressions
-                if parts.endswith("()"):
+                # --- Handle image URLs with potential index from name ---
+                # Check if the expression is 'product.images' 
+                if parts == "images":
+                    if hasattr(product, "images") and isinstance(product.images, list):
+                        # Default to first image if no specific index provided
+                        target_image_index = 0
+                        if image_index_from_name > 0:
+                            # Convert 1-based index from name to 0-based list index
+                            target_image_index = image_index_from_name - 1
+                        
+                        if 0 <= target_image_index < len(product.images):
+                            img_url = product.images[target_image_index]
+                            # Basic validation: check if it's a string and looks like a URL
+                            if img_url and isinstance(img_url, str) and img_url.startswith(("http://", "https://")):
+                                logger.debug(f"Using image index {target_image_index} for {placeholder_name} -> {img_url}")
+                                return img_url # Return the specific image URL
+                            else:
+                                logger.warning(f"Image at index {target_image_index} for {placeholder_name} is not a valid URL string: {img_url}")
+                                return None # Invalid image URL at the specified index
+                        else:
+                            logger.warning(f"Image index {target_image_index} (from {placeholder_name}) is out of bounds for product {product.id} (has {len(product.images)} images).")
+                            return None # Index out of bounds
+                    else:
+                         logger.warning(f"Product {product.id} does not have a valid 'images' list attribute.")
+                         return None # Product doesn't have images list
+                # --- End Special Image Handling ---
+
+                # --- Default handling for other expressions ---
+                elif parts.endswith("()"): # Method call like product.get_pricing_table_data()
                     method_name = parts[:-2]
                     if hasattr(product, method_name) and callable(getattr(product, method_name)):
                         value = getattr(product, method_name)()
@@ -926,8 +976,9 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
     logger.info("--- Running TemplateProcessor Example ---")
 
-    config_file = os.path.join("templates_data", "PPT TEMPLATE - PROJECT REQUESTS1.json")
+    config_file = os.path.join("templates_data", "Producttemplate.json")
     output_file = "generated_presentation_from_template.pptx"
+
     # Example product IDs
     p_ids = ["551291015"] # Add more as needed
 
@@ -935,8 +986,14 @@ if __name__ == "__main__":
         try:
             processor = TemplateProcessor(config_file)
 
+            # Check if the output file exists; if not, create a new Presentation object
+            if os.path.exists(output_file):
+                prs = Presentation(output_file)
+            else:
+                prs = Presentation()  # Create a new presentation if the file does not exist
+
             # Validate mappings for a specific layout (optional)
-            validation_errors = processor.validate_layout_mapping("4Product")
+            validation_errors = processor.validate_layout_mapping("Custom Layout")
             if validation_errors:
                 logger.warning("\nMapping Validation Errors for '4Product':")
                 for error in validation_errors:
@@ -944,23 +1001,27 @@ if __name__ == "__main__":
             else:
                 logger.info("\nMapping for '4Product' seems valid (basic check).")
 
-
             logger.info(f"\nGenerating presentation for {len(p_ids)} products...")
             # generate_presentation now returns True/False or raises an exception
             try:
-                success = processor.generate_presentation(p_ids, output_file, presentation_title="My Product Showcase")
+                success = processor.populate_presentation_direct(
+                    target_prs=prs,
+                    product_data=p_ids,
+                    presentation_title="My Product Showcase",
+                    selected_layout_name="Custom Layout"
+                )
                 if success:
+                    prs.save(output_file)  # Save the presentation to the output file
                     logger.info(f"\nCheck the generated file: {output_file}")
                 else:
                     # This case might be less likely now with exceptions being raised
                     logger.error("\nPresentation generation indicated failure (returned False).")
             except (FileNotFoundError, ValueError, RuntimeError, Exception) as e:
-                 logger.exception(f"\nPresentation generation failed with an exception: {e}")
+                logger.exception(f"\nPresentation generation failed with an exception: {e}")
 
-
-        except ValueError as e: # Catch initialization errors
+        except ValueError as e:  # Catch initialization errors
             logger.error(f"Initialization Error: {e}")
-        except Exception as e: # Catch other unexpected errors during setup
+        except Exception as e:  # Catch other unexpected errors during setup
             logger.exception(f"An unexpected error occurred during setup: {e}")
     else:
         logger.error(f"Config file not found: {config_file}")

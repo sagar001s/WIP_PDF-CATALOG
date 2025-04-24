@@ -287,8 +287,8 @@ class GraphPowerPointHandler:
             # --- Upload Modified Bytes ---
             print("Attempting to upload modified presentation...")
             # Increase delay significantly to allow SharePoint lock release
-            print("Introducing a 5-second delay before upload...")
-            time.sleep(5)
+            #print("Introducing a 5-second delay before upload...")
+            #time.sleep(5)
             # Pass catalog data through upload_with_retry's return
             upload_success, upload_error_msg = upload_with_retry(pptx_bytes)
             return upload_success, upload_error_msg, catalog_products_result
