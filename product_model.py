@@ -4,6 +4,7 @@ import re
 from datetime import datetime, timezone # Import timezone
 from ppt_utils import fix_image_url
 from supabase_handler import SupabaseHandler
+from Base import fetch_product_data
 
 @dataclass
 class ProductModel:
@@ -113,6 +114,7 @@ class ProductModel:
             "colors": [c.get("Name") for c in attrs.get("Colors", {}).get("Values", []) if c.get("Name")],
             "sizes": [s.get("Name") for s in attrs.get("Sizes", {}).get("Values", []) if s.get("Name")],
             "materials": [m.get("Name") for m in attrs.get("Materials", {}).get("Values", []) if m.get("Name")],
+            "imprint methods": [im.get("Name") for im in api_data.get("Imprinting", {}).get("Methods",{}).get("Values", []) if im.get("Name")],
         }
 
     @staticmethod
@@ -193,3 +195,16 @@ class ProductModel:
     def URL(self) -> str:
         """Alias for get_esp_link() to match template mapping requirements."""
         return self.get_esp_link()
+
+
+def main():
+    # Example usage
+    product_id = "4475122"
+    product = ProductModel.from_api_data(fetch_product_data(product_id))
+    if product:
+        print(product.attributes)
+    else:
+        print("Product not found")
+
+if __name__ == "__main__":
+    main()

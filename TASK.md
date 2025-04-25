@@ -64,6 +64,9 @@
 ## Refactoring & Cleanup (4/21/2025)
 - [x] Remove debug statements and improve error handling in `template_processor.py` (4/21/2025)
 
+## Refactoring & Enhancements (4/24/2025)
+- [x] Revamp `graph_ppt_handler.py`: Improve robustness, use Graph API Upload Sessions, adhere to `.clinerules` (PEP8, docstrings, type hints, modularity). (4/24/2025)
+
 graph TD
     subgraph Backend (App_main.py)
         A[GET /] --> B(Fetch Template Names) --> C(Render index.html);

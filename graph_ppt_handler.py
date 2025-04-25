@@ -2,562 +2,953 @@ import os
 import requests
 import tempfile
 import base64
-import uuid # Added for unique filenames
-from pptx import Presentation
-from pptx.util import Inches, Pt # Import Pt
-# Keep necessary pptx imports if needed by TemplateProcessor indirectly
-from pptx.enum.shapes import MSO_SHAPE_TYPE
-from pptx.shapes.picture import Picture
-from pptx.shapes.graphfrm import GraphicFrame
-from pptx.table import Table
-from pptx.shapes.autoshape import Shape
-
-# Remove create_product_card import if no longer used elsewhere
-# from Main_app import create_product_card
-from Main_app import extract_product_ids # Keep if used in main or elsewhere
-from oauth_login import GraphAuthenticator
-from io import BytesIO
-from dotenv import load_dotenv
+import uuid
 import time
-from requests.exceptions import HTTPError
-from typing import Tuple, Optional, List, Dict, Any # Added List, Dict, Any
 import json
-from flask import current_app # Added to get app context for path
+import math
+import logging # Added logging
+from io import BytesIO
+from typing import Tuple, Optional, List, Dict, Any, Union
 
-# Import TemplateProcessor and related models/functions
+from pptx import Presentation
+from dotenv import load_dotenv
+from requests.exceptions import RequestException, HTTPError
+from flask import current_app # For accessing app context (e.g., root path)
+
+# Local Imports (Ensure these modules exist and are correct)
+from oauth_login import GraphAuthenticator
 from template_processor import TemplateProcessor
 from product_model import ProductModel
-from Base import fetch_product_data # Assuming fetch_product_data returns API dict
+# from Main_app import extract_product_ids # Keep if used elsewhere
+# from Base import fetch_product_data # Keep if used elsewhere
 
-def extract_error_message(response_text):
+# --- Configure Logging ---
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+# --- Constants ---
+# Recommended chunk size for Graph API upload sessions (multiple of 320 KiB)
+UPLOAD_CHUNK_SIZE = 320 * 1024 * 10 # 3.2 MB - Adjust as needed
+DEFAULT_MAX_RETRIES = 3
+DEFAULT_RETRY_DELAY = 5 # Increased delay for potential lock release
+TEMP_SAVE_DIR = "temp_generated_files" # Directory for saving locked files
+
+# --- Helper Functions ---
+
+def extract_graph_error(response: requests.Response) -> str:
+    """
+    Extracts a detailed error message from a Microsoft Graph API error response.
+
+    Args:
+        response (requests.Response): The failed HTTP response object.
+
+    Returns:
+        str: A formatted error message.
+    """
     try:
-        error_data = json.loads(response_text)  # Convert string to dictionary
-        return error_data.get("error", {}).get("message", "Unknown error occurred")
+        error_data = response.json()
+        error_details = error_data.get("error", {})
+        code = error_details.get("code", "UnknownCode")
+        message = error_details.get("message", "No message provided.")
+        inner_error = error_details.get("innerError", {})
+        request_id = inner_error.get("request-id", "N/A")
+        date = inner_error.get("date", "N/A")
+        return f"Graph API Error: Code='{code}', Message='{message}', RequestId='{request_id}', Date='{date}' (HTTP Status: {response.status_code})"
     except json.JSONDecodeError:
-        # If response is not JSON, return the raw text or a generic message
-        return response_text if isinstance(response_text, str) else "Unknown error occurred"
+        # If response is not JSON, return raw text snippet
+        return f"Graph API Error: (HTTP Status: {response.status_code}) Response: {response.text[:500]}"
+    except Exception as e:
+        return f"Graph API Error: (HTTP Status: {response.status_code}) Failed to parse error response: {e}. Raw: {response.text[:500]}"
+
+# --- Main Handler Class ---
 
 class GraphPowerPointHandler:
-    def __init__(self, auth: GraphAuthenticator = None):
-        """Initialize with GraphAuthenticator instance."""
+    """
+    Handles interactions with PowerPoint files stored in SharePoint/OneDrive
+    via the Microsoft Graph API, including downloading, processing with
+    TemplateProcessor, and uploading using resumable upload sessions.
+    """
+
+    def __init__(self, auth: Optional[GraphAuthenticator] = None):
+        """
+        Initializes the handler with an optional GraphAuthenticator.
+
+        Args:
+            auth (Optional[GraphAuthenticator]): An instance of GraphAuthenticator.
+                                                 If None, a new one is created.
+        """
         load_dotenv()
         self.auth = auth or GraphAuthenticator()
+        self.base_url = "https://graph.microsoft.com/v1.0"
+        logger.info("GraphPowerPointHandler initialized.")
+
+    def _make_request(self, method: str, url: str, **kwargs) -> requests.Response:
+        """
+        Internal helper to make authenticated Graph API requests with retry logic
+        for authentication failures.
+
+        Args:
+            method (str): HTTP method (GET, POST, PUT, DELETE, etc.).
+            url (str): The full URL for the API endpoint.
+            **kwargs: Additional arguments passed to requests (headers, data, json, etc.).
+
+        Returns:
+            requests.Response: The response object from the requests library.
+
+        Raises:
+            requests.exceptions.RequestException: If the request fails after retries.
+        """
+        headers = self.auth.headers.copy()
+        if 'headers' in kwargs:
+            headers.update(kwargs.pop('headers'))
+
+        for attempt in range(DEFAULT_MAX_RETRIES):
+            if not self.ensure_authenticated():
+                raise RequestException("Authentication failed and could not be refreshed.")
+
+            try:
+                logger.debug(f"Making Graph API request: {method} {url}")
+                response = requests.request(method, url, headers=headers, **kwargs)
+                response.raise_for_status() # Raise HTTPError for bad responses (4xx or 5xx)
+                logger.debug(f"Graph API request successful: {method} {url} (Status: {response.status_code})")
+                return response
+            except HTTPError as e:
+                response = e.response
+                if response is None: # Should not happen with HTTPError but safety check
+                     logger.error("HTTPError occurred but response object is None.")
+                     raise e
+
+                # Check for common transient or auth errors
+                error_text = response.text.lower() if response.text else ""
+                is_auth_error = "InvalidAuthenticationToken" in response.text or "token is invalid" in error_text or response.status_code == 401
+                is_throttled = response.status_code == 429
+                is_server_error = response.status_code >= 500
+
+                if is_auth_error:
+                    logger.warning(f"Auth error detected (Status {response.status_code}). Attempting token refresh...")
+                    if not self.auth.ensure_valid_token():
+                        logger.error("Auth refresh failed.")
+                        raise e # Re-raise original error if refresh fails
+                    logger.info("Auth refresh successful. Retrying request...")
+                    headers = self.auth.headers.copy() # Update headers with new token
+                    if 'headers' in kwargs: # Re-apply original kwargs headers if any
+                        original_headers = kwargs.get('headers', {})
+                        headers.update(original_headers)
+                    continue # Retry the request
+
+                elif (is_throttled or is_server_error) and attempt < DEFAULT_MAX_RETRIES - 1:
+                    retry_after = int(response.headers.get("Retry-After", DEFAULT_RETRY_DELAY))
+                    logger.warning(f"Request failed (Status {response.status_code}). Retrying after {retry_after} seconds...")
+                    time.sleep(retry_after)
+                    continue # Retry the request
+                else:
+                    # For other client errors or if retries exhausted
+                    err_msg = extract_graph_error(response)
+                    logger.error(f"Request failed permanently: {err_msg}")
+                    raise e # Re-raise the final error
+
+            except RequestException as e:
+                # Catch other network-related errors
+                logger.error(f"Network or request error on attempt {attempt + 1}: {e}")
+                if attempt < DEFAULT_MAX_RETRIES - 1:
+                    time.sleep(DEFAULT_RETRY_DELAY)
+                    continue
+                else:
+                    raise e # Re-raise after final attempt
+
+        # Should not be reached if loop completes without returning/raising
+        logger.critical("Request failed after all retries - loop completed unexpectedly.")
+        raise RequestException("Request failed after all retries.")
+
 
     def ensure_authenticated(self) -> bool:
-        """Ensure we have valid authentication."""
-        print("Checking authentication status...")
+        """
+        Ensures the handler has a valid, non-expired authentication token.
+
+        Returns:
+            bool: True if authentication is valid or refreshed successfully, False otherwise.
+        """
+        logger.info("Checking authentication status...")
         if not self.auth.headers:
-            print("No auth headers found, attempting authentication...")
+            logger.info("No auth headers found, attempting initial authentication...")
             return self.auth.authenticate()
         elif self.auth.is_token_expired():
-            print("Token is expired, attempting refresh...")
+            logger.info("Token is expired, attempting refresh...")
             return self.auth.ensure_valid_token()
-        print("Authentication is valid")
+        logger.debug("Authentication is valid.") # Changed to debug
         return True
 
     def encode_sharing_url(self, sharing_url: str) -> str:
-        """Encode a sharing URL to a base64 string for the /shares/ API."""
-        url_bytes = sharing_url.encode('ascii')
+        """
+        Encodes a sharing URL into the base64 format required by the Graph API /shares endpoint.
+
+        Args:
+            sharing_url (str): The OneDrive/SharePoint sharing URL.
+
+        Returns:
+            str: The encoded URL string suitable for the Graph API.
+        """
+        url_bytes = sharing_url.encode('utf-8') # Use utf-8 for broader compatibility
         base64_bytes = base64.b64encode(url_bytes)
-        base64_string = base64_bytes.decode('ascii')
-        return f"u!{base64_string.rstrip('=').replace('/', '_').replace('+', '-')}"
+        base64_string = base64_bytes.decode('utf-8')
+        # Replace URL-unsafe characters and remove padding
+        encoded = base64_string.replace('+', '-').replace('/', '_').rstrip('=')
+        return f"u!{encoded}"
 
-    def download_shared_file(self, sharing_url: str) -> Optional[str]:
-        """Download a file using a sharing URL."""
-        # Keep the download logic exactly as provided by the user
-        if not self.ensure_authenticated():
-            return None
-
-        try:
-            encoded_url = self.encode_sharing_url(sharing_url)
-            print(f"Encoded sharing URL: {encoded_url}")
-
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-
-            content_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem/content"
-            response = requests.get(content_url, headers=self.auth.headers)
-            response.raise_for_status()
-
-            # Check if content looks like PPTX before saving
-            if not response.content.startswith(b'PK\x03\x04'):
-                 error_preview = response.content[:500].decode('utf-8', errors='ignore')
-                 print(f"Error: Downloaded content does not appear to be a valid PPTX file. Preview: '{error_preview}'")
-                 return None
-
-            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".pptx")
-            temp_file.write(response.content)
-            temp_file.close()
-            print(f"PowerPoint file downloaded successfully to {temp_file.name}")
-            return temp_file.name
-
-        except requests.exceptions.RequestException as e:
-            print(f"Error downloading file: {str(e)}")
-            if hasattr(e, 'response') and e.response is not None:
-                 print(f"Response details: {e.response.text}")
-            return None
-        except Exception as e:
-             print(f"Unexpected error during download: {str(e)}")
-             return None
-
-    # --- Modified function signature and logic ---
-    def append_product_data_to_ppt(self,
-                                   sharing_url: str,
-                                   template_config: dict, # Accept template config dict
-                                   product_data: List[ProductModel], # Accept list of ProductModel
-                                   presentation_title: Optional[str] = None, # Keep optional title
-                                   selected_layout_name: Optional[str] = None # <-- Add selected layout name
-                                   ) -> Tuple[bool, Optional[str], Optional[str], Optional[List[Dict[str, Any]]]]:
+    def _get_drive_item_details(self, encoded_url: str) -> Tuple[Optional[str], Optional[str]]:
         """
-        Downloads a presentation, populates it using TemplateProcessor with a specific layout, and uploads.
-        If upload fails due to lock (423), saves locally and returns the path.
-        Keeps the original download/upload logic provided by the user.
-        Returns success status, error message/status ('locked'), local file path (if locked), and catalog product data.
+        Retrieves the driveId and itemId for a file/folder from its encoded sharing URL.
+
+        Args:
+            encoded_url (str): The base64-encoded sharing URL (from encode_sharing_url).
+
+        Returns:
+            Tuple[Optional[str], Optional[str]]: A tuple containing (driveId, itemId),
+                                                 or (None, None) if retrieval fails.
         """
-        max_retries = 3 # Use retries from user-provided code
-        retry_delay = 2 # Use delay from user-provided code
-        temp_save_dir = "temp_generated_files" # Directory to save locked files
-
-        def refresh_auth():
-            # Keep refresh_auth logic exactly as provided by the user
-            try:
-                return self.auth.authenticate()
-            except Exception:
-                return False
-
-        catalog_products_result: Optional[List[Dict[str, Any]]] = None # Initialize catalog data return value
-
-        if not self.ensure_authenticated():
-            return False, "Initial authentication failed", None
-
         try:
-            encoded_url = self.encode_sharing_url(sharing_url)
-
-            def get_drive_item():
-                # Keep get_drive_item logic exactly as provided by the user
-                for attempt in range(max_retries):
-                    try:
-                        share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-                        response = requests.get(share_api_url, headers=self.auth.headers)
-                        response.raise_for_status()
-                        return response.json()
-                    except requests.exceptions.HTTPError as e:
-                        if "InvalidAuthenticationToken" in str(e.response.text):
-                            if not refresh_auth():
-                                return None
-                            continue
-                        raise
-                return None
-
-            drive_item = get_drive_item()
-            if not drive_item:
-                return False, "Failed to get drive item after retries", None
+            share_api_url = f"{self.base_url}/shares/{encoded_url}/driveItem"
+            logger.info(f"Getting drive item details from: {share_api_url}")
+            response = self._make_request("GET", share_api_url)
+            drive_item = response.json()
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
 
             if not drive_id or not item_id:
-                return False, "Could not determine drive ID or item ID", None
+                logger.error("Could not determine drive ID or item ID from response.")
+                logger.debug(f"Response JSON: {drive_item}")
+                return None, None
 
-            def get_fresh_etag():
-                 # Keep get_fresh_etag logic exactly as provided by the user
-                for attempt in range(max_retries):
-                    try:
-                        content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}"
-                        response = requests.get(content_url, headers=self.auth.headers)
-                        response.raise_for_status()
-                        return response.json().get('eTag', '')
-                    except requests.exceptions.HTTPError as e:
-                        if "InvalidAuthenticationToken" in str(e.response.text):
-                            if not refresh_auth():
-                                return None
-                            continue
-                        raise
+            logger.info(f"Found DriveID: {drive_id}, ItemID: {item_id}")
+            return drive_id, item_id
+
+        except RequestException as e:
+            logger.error(f"Error getting drive item details: {e}")
+            return None, None
+        except Exception as e:
+            logger.exception(f"Unexpected error getting drive item details: {e}") # Use exception for traceback
+            return None, None
+
+    def _get_file_content(self, drive_id: str, item_id: str) -> Optional[bytes]:
+        """
+        Downloads the content of a file from OneDrive/SharePoint.
+
+        Args:
+            drive_id (str): The ID of the drive containing the item.
+            item_id (str): The ID of the file item.
+
+        Returns:
+            Optional[bytes]: The file content as bytes, or None if download fails.
+        """
+        try:
+            content_url = f"{self.base_url}/drives/{drive_id}/items/{item_id}/content"
+            logger.info(f"Downloading file content from: {content_url}")
+            response = self._make_request("GET", content_url)
+            logger.info("File content downloaded successfully.")
+            return response.content
+        except RequestException as e:
+            logger.error(f"Error downloading file content: {e}")
+            return None
+        except Exception as e:
+            logger.exception(f"Unexpected error downloading file content: {e}")
+            return None
+
+    def _create_upload_session(self, drive_id: str, item_id: str) -> Optional[str]:
+        """
+        Creates a Graph API upload session for resumable uploads.
+
+        Args:
+            drive_id (str): The ID of the drive containing the item.
+            item_id (str): The ID of the item to be overwritten.
+
+        Returns:
+            Optional[str]: The upload URL if the session is created successfully, None otherwise.
+        """
+        try:
+            # Use conflictBehavior: "replace" to overwrite the existing file
+            session_url = f"{self.base_url}/drives/{drive_id}/items/{item_id}/createUploadSession"
+            payload = {
+                "item": {
+                    "@microsoft.graph.conflictBehavior": "replace"
+                }
+            }
+            logger.info(f"Creating upload session for item {item_id} in drive {drive_id}...")
+            response = self._make_request("POST", session_url, json=payload)
+            upload_info = response.json()
+            upload_url = upload_info.get("uploadUrl")
+
+            if not upload_url:
+                logger.error("Upload session created but no uploadUrl received.")
+                logger.debug(f"Response JSON: {upload_info}")
                 return None
 
-            def upload_with_retry(pptx_bytes, attempt=1):
-                 # Keep upload_with_retry logic exactly as provided by the user
+            logger.info(f"Upload session created successfully. Upload URL obtained.")
+            return upload_url
+
+        except RequestException as e:
+            logger.error(f"Error creating upload session: {e}")
+            return None
+        except Exception as e:
+            logger.exception(f"Unexpected error creating upload session: {e}")
+            return None
+
+    def _upload_file_via_session(self, upload_url: str, file_bytes: bytes) -> Tuple[bool, Union[dict, str]]:
+        """
+        Uploads file content using a Graph API resumable upload session.
+
+        Args:
+            upload_url (str): The upload URL obtained from _create_upload_session.
+            file_bytes (bytes): The file content as bytes.
+
+        Returns:
+            Tuple[bool, Union[dict, str]]: A tuple containing:
+                - bool: True if upload was successful, False otherwise.
+                - Union[dict, str]: The final JSON response from Graph on success,
+                                    or an error message string on failure.
+        """
+        total_size = len(file_bytes)
+        start_byte = 0
+        max_retries_chunk = DEFAULT_MAX_RETRIES
+        logger.info(f"Starting resumable upload of {total_size} bytes...")
+
+        while start_byte < total_size:
+            end_byte = min(start_byte + UPLOAD_CHUNK_SIZE - 1, total_size - 1)
+            chunk_size = end_byte - start_byte + 1
+            content_range = f"bytes {start_byte}-{end_byte}/{total_size}"
+
+            logger.info(f"Uploading chunk: {content_range} ({chunk_size} bytes)")
+            chunk_data = file_bytes[start_byte : end_byte + 1]
+
+            for attempt in range(max_retries_chunk):
                 try:
-                    etag = get_fresh_etag()
-                    if not etag:
-                        # Changed error message slightly for clarity
-                        return False, "Failed to get fresh ETag before upload"
+                    headers = {
+                        "Content-Length": str(chunk_size),
+                        "Content-Range": content_range
+                    }
+                    # Note: No Authorization header needed here, use the upload_url directly
+                    logger.debug(f"PUT chunk to {upload_url}")
+                    response = requests.put(upload_url, headers=headers, data=chunk_data)
 
-                    headers = self.auth.headers.copy()
-                    headers.update({
-                        "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                        "If-Match": etag
-                    })
-
-                    upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
-                    print(f"Upload attempt {attempt} with ETag: {etag}") # Added log
-                    response = requests.put(upload_url, headers=headers, data=pptx_bytes)
-                    response.raise_for_status()
-                    print(f"Upload successful (Status: {response.status_code}).") # Added log
-                    return True, None, None # Success: no error, no local path
-
-                except requests.exceptions.HTTPError as e:
-                    status_code = e.response.status_code if hasattr(e.response, 'status_code') else 0
-                    response_text = e.response.text if hasattr(e.response, 'text') else str(e)
-
-                    if "InvalidAuthenticationToken" in response_text:
-                        if refresh_auth():
-                            if attempt < 2: # Retry only once on auth failure
-                                print("Retrying upload after auth refresh...")
-                                return upload_with_retry(pptx_bytes, attempt + 1)
-                            else:
-                                return False, "Authentication token expired and refresh failed during upload retry", None
-                        return False, "Authentication token expired and refresh failed", None
-
-                    # Check for retryable errors (including 423 lock) within retry limit
-                    if attempt < max_retries:
-                        if "ETag" in response_text or "locked" in response_text.lower() or status_code in [409, 423]:
-                            print(f"Upload attempt {attempt} failed ({status_code}). Retrying in {retry_delay}s...")
-                            time.sleep(retry_delay)
-                            return upload_with_retry(pptx_bytes, attempt + 1)
-
-                    # --- Final failure after retries ---
-                    error_msg = extract_error_message(response_text)
-                    print(f"Upload failed after {max_retries} attempts. Status: {status_code}, Error: {error_msg}")
-
-                    # *** Check specifically for 423 Lock Error on final attempt ***
-                    if status_code == 423:
+                    if response.status_code in [200, 201]: # Final chunk successful
+                        logger.info("Upload completed successfully.")
                         try:
-                            # Create directory if it doesn't exist relative to app root
-                            save_dir_path = os.path.join(current_app.root_path, temp_save_dir)
-                            os.makedirs(save_dir_path, exist_ok=True)
-
-                            # Generate unique filename
-                            unique_id = uuid.uuid4()
-                            local_filename = f"generated_{unique_id}.pptx"
-                            local_file_path = os.path.join(save_dir_path, local_filename)
-
-                            # Save the bytes to the local file
-                            with open(local_file_path, 'wb') as f:
-                                f.write(pptx_bytes)
-
-                            print(f"File locked (423). Saved generated presentation locally to: {local_file_path}")
-                            # Return specific status and the relative path for download route
-                            return False, "locked", os.path.join(temp_save_dir, local_filename), None # Indicate lock and provide path
-
-                        except Exception as save_local_e:
-                            print(f"Error saving locked file locally: {save_local_e}")
-                            # Fallback to generic upload error if local save fails
-                            return False, f"Upload failed (locked) and local save failed: {save_local_e}", None
+                            return True, response.json()
+                        except json.JSONDecodeError:
+                             logger.warning("Final upload response was not valid JSON, but status was OK.")
+                             return True, response.text # Return raw text if not JSON
+                    elif response.status_code == 202: # Intermediate chunk successful
+                        logger.debug("Chunk uploaded successfully. Continuing...") # Changed to debug
+                        break # Move to the next chunk
                     else:
-                        # Return generic upload failure for other errors
-                        return False, f"Upload failed: {error_msg}", None
+                        # Handle potential errors indicated by non-2xx status
+                        response.raise_for_status() # Raise HTTPError for other errors
 
-                except Exception as upload_e: # Catch other potential upload errors
-                     print(f"Unexpected error during upload: {upload_e}")
-                     return False, f"Unexpected error during upload: {str(upload_e)}", None
+                except HTTPError as e:
+                    response = e.response
+                    err_msg = extract_graph_error(response)
+                    logger.error(f"Error uploading chunk (Status {response.status_code}): {err_msg}")
 
-
-            def get_file_content():
-                 # Keep get_file_content logic exactly as provided by the user
-                for attempt in range(max_retries):
+                    # Check if server indicates expected ranges (suggests resuming)
+                    upload_status_url = upload_url # Can query the upload URL for status
                     try:
-                        content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
-                        response = requests.get(content_url, headers=self.auth.headers)
-                        response.raise_for_status()
-                        return response.content
-                    except requests.exceptions.HTTPError as e:
-                        if "InvalidAuthenticationToken" in str(e.response.text):
-                            if not refresh_auth():
-                                return None
-                            continue
-                        raise # Re-raise other HTTP errors
-                return None
+                        logger.debug(f"Querying upload status: GET {upload_status_url}")
+                        status_response = requests.get(upload_status_url)
+                        if status_response.ok:
+                            status_data = status_response.json()
+                            ranges = status_data.get("nextExpectedRanges")
+                            if ranges:
+                                logger.info(f"Server expects ranges: {ranges}. Adjusting next chunk start.")
+                                start_byte = int(ranges[0].split('-')[0])
+                                # Reset end_byte calculation for the adjusted start_byte in the outer loop
+                                break # Break inner retry loop, outer loop will recalculate end_byte
+                            else:
+                                logger.warning("Upload status query successful but no nextExpectedRanges found.")
+                        else:
+                            logger.warning(f"Failed to query upload status (Status {status_response.status_code}).")
+                    except Exception as status_e:
+                        logger.error(f"Error querying upload status: {status_e}")
 
-            # --- Get File Content ---
-            print("Downloading presentation content...")
-            file_content = get_file_content()
+                    # General retry logic for transient errors
+                    if response.status_code in [429, 500, 502, 503, 504] and attempt < max_retries_chunk - 1:
+                        retry_after = int(response.headers.get("Retry-After", DEFAULT_RETRY_DELAY))
+                        logger.warning(f"Retrying chunk upload after {retry_after} seconds...")
+                        time.sleep(retry_after)
+                        continue # Retry the chunk upload
+                    else:
+                        logger.error("Chunk upload failed permanently or retries exhausted.")
+                        self._cancel_upload_session(upload_url) # Attempt to cancel
+                        return False, err_msg # Return extracted error
+
+                except RequestException as e:
+                    logger.error(f"Network error during chunk upload: {e}")
+                    if attempt < max_retries_chunk - 1:
+                        logger.warning(f"Retrying chunk upload after {DEFAULT_RETRY_DELAY} seconds...")
+                        time.sleep(DEFAULT_RETRY_DELAY)
+                        continue # Retry the chunk upload
+                    else:
+                        logger.error("Chunk upload failed permanently due to network errors.")
+                        self._cancel_upload_session(upload_url) # Attempt to cancel
+                        return False, f"Network error: {e}"
+
+            # If the inner loop finished due to adjusting start_byte, continue outer loop
+            # Need to check response exists before accessing status_code
+            if 'response' in locals() and response and start_byte < total_size and response.status_code != 202:
+                 logger.debug("Continuing outer loop after adjusting start_byte from server.")
+                 continue
+
+            # If the inner loop finished normally (status 202), update start_byte
+            if 'response' in locals() and response and response.status_code == 202:
+                 start_byte = end_byte + 1
+            else:
+                 # If we exited the inner loop due to failure after retries
+                 logger.error("Exiting upload loop due to chunk failure.")
+                 # Ensure err_msg exists or provide a default
+                 final_err_msg = err_msg if 'err_msg' in locals() else "Chunk upload failed after retries."
+                 return False, final_err_msg
+
+
+        # Should only be reached if loop completes unexpectedly
+        logger.warning("Upload loop finished without explicit success.")
+        return False, "Upload loop completed unexpectedly."
+
+    def _cancel_upload_session(self, upload_url: str):
+        """
+        Attempts to cancel an ongoing Graph API upload session.
+
+        Args:
+            upload_url (str): The upload URL of the session to cancel.
+        """
+        try:
+            logger.info(f"Attempting to cancel upload session: {upload_url}")
+            response = requests.delete(upload_url)
+            if response.status_code == 204:
+                logger.info("Upload session cancelled successfully.")
+            else:
+                # Log non-critical error, as the primary operation already failed
+                logger.warning(f"Failed to cancel upload session (Status {response.status_code}): {response.text[:200]}")
+        except RequestException as e:
+            logger.error(f"Error sending cancel request for upload session: {e}")
+        except Exception as e:
+            logger.exception(f"Unexpected error cancelling upload session: {e}")
+
+
+    def append_product_data_to_ppt(self,
+                                   sharing_url: str,
+                                   template_config: dict,
+                                   product_data: List[ProductModel],
+                                   presentation_title: Optional[str] = None,
+                                   selected_layout_name: Optional[str] = None
+                                   ) -> Tuple[bool, Optional[str], Optional[str], Optional[List[Dict[str, Any]]]]:
+        """
+        Downloads a presentation via sharing URL, populates it using TemplateProcessor
+        with a specific layout, and uploads the modified version using a resumable
+        upload session. Saves locally if upload fails persistently (e.g., due to locks).
+
+        Args:
+            sharing_url (str): The OneDrive/SharePoint sharing URL for the target PPTX.
+            template_config (dict): Configuration dictionary for the TemplateProcessor.
+            product_data (List[ProductModel]): List of product data models.
+            presentation_title (Optional[str]): Title for the presentation (used by TemplateProcessor).
+            selected_layout_name (Optional[str]): The specific layout name within the template
+                                                  to use for populating product data.
+
+        Returns:
+            Tuple[bool, Optional[str], Optional[str], Optional[List[Dict[str, Any]]]]:
+                - bool: True if the entire process (download, process, upload) succeeded.
+                - Optional[str]: Status message ('locked', error message, or None on success).
+                - Optional[str]: Relative path to the locally saved file if upload failed due
+                                 to a lock and local save succeeded, otherwise None.
+                - Optional[List[Dict[str, Any]]]: Catalog data generated by TemplateProcessor,
+                                                  or None if processing failed.
+        """
+        catalog_products_result: Optional[List[Dict[str, Any]]] = None
+        local_save_path_relative: Optional[str] = None
+        final_status_msg: Optional[str] = None
+        start_time = time.time()
+        logger.info(f"Starting append_product_data_to_ppt for URL: {sharing_url}")
+
+        try:
+            # 1. Get Drive/Item IDs from Sharing URL
+            encoded_url = self.encode_sharing_url(sharing_url)
+            drive_id, item_id = self._get_drive_item_details(encoded_url)
+            if not drive_id or not item_id:
+                return False, "Failed to get drive/item details from sharing URL", None, None
+
+            # 2. Download Original File Content
+            file_content = self._get_file_content(drive_id, item_id)
             if not file_content:
-                return False, "Failed to retrieve file content", None
+                return False, "Failed to download original presentation content", None, None
 
-            # --- Load Target Presentation ---
-            print("Loading presentation from downloaded content...")
+            # 3. Load Presentation & Verify
+            logger.info("Loading presentation from downloaded content...")
             try:
-                # Check if content looks like PPTX before loading
-                if not file_content.startswith(b'PK\x03\x04'):
-                    error_preview = file_content[:500].decode('utf-8', errors='ignore')
-                    return False, f"Downloaded content does not appear to be a valid PPTX file. Preview: '{error_preview}'", None
+                if not file_content.startswith(b'PK\x03\x04'): # Basic PPTX check
+                    preview = file_content[:200].decode('utf-8', errors='ignore')
+                    logger.error(f"Downloaded content is not a valid PPTX file. Preview: '{preview}'")
+                    return False, f"Downloaded content is not a valid PPTX file. Preview: '{preview}'", None, None
                 prs = Presentation(BytesIO(file_content))
+                logger.info("Presentation loaded successfully.")
             except Exception as load_e:
-                 print(f"Error loading presentation from bytes: {load_e}")
-                 return False, f"Failed to load presentation content: {str(load_e)}", None
+                logger.exception(f"Error loading presentation from bytes: {load_e}")
+                return False, f"Failed to load presentation content: {load_e}", None, None
 
-
-            # --- Populate Slides using TemplateProcessor and capture catalog data ---
-            # --- Populate Slides using TemplateProcessor and capture catalog data ---
+            # 4. Process with TemplateProcessor
             try:
-                print(f"Processing template '{template_config.get('template_name', 'Unknown')}' onto presentation using layout '{selected_layout_name}'...")
+                template_name = template_config.get('template_name', 'Unknown')
+                logger.info(f"Processing template '{template_name}' using layout '{selected_layout_name}'...")
                 processor = TemplateProcessor(template_config_dict=template_config)
-                # Capture the returned catalog data, passing the selected layout name
                 catalog_products_result = processor.populate_presentation_direct(
                     target_prs=prs,
                     product_data=product_data,
                     presentation_title=presentation_title,
-                    selected_layout_name=selected_layout_name # <-- Pass it here
+                    selected_layout_name=selected_layout_name
                 )
-                print(f"Successfully processed template onto presentation. Generated {len(catalog_products_result)} catalog entries.")
+                logger.info(f"Template processing successful. Generated {len(catalog_products_result or [])} catalog entries.")
             except Exception as processing_e:
-                 import traceback
-                 print(f"ERROR during template processing: {processing_e}")
-                 print(traceback.format_exc())
-                 return False, f"Failed during template processing: {processing_e}", None
+                 logger.exception(f"ERROR during template processing: {processing_e}")
+                 return False, f"Template processing failed: {processing_e}", None, None # No catalog data if processing fails
 
-            # --- Save Modified Presentation to Bytes ---
-            print("Saving modified presentation to memory buffer...")
+            # 5. Save Modified Presentation to Bytes
+            logger.info("Saving modified presentation to memory buffer...")
             try:
                 pptx_bytes_io = BytesIO()
                 prs.save(pptx_bytes_io)
-                pptx_bytes = pptx_bytes_io.getvalue() # Get bytes from buffer
+                modified_pptx_bytes = pptx_bytes_io.getvalue()
+                logger.info(f"Modified presentation saved to buffer ({len(modified_pptx_bytes)} bytes).")
             except Exception as save_e:
-                 print(f"Error saving presentation to buffer: {save_e}")
-                 return False, f"Failed to save modified presentation: {str(save_e)}", catalog_products_result # Return catalog data even on save error? Maybe None is better. Let's return None on save error.
-                 # return False, f"Failed to save modified presentation: {str(save_e)}", None
+                 logger.exception(f"Error saving modified presentation to buffer: {save_e}")
+                 # Return catalog data if processing succeeded but save failed? Debatable. Let's return it.
+                 return False, f"Failed to save modified presentation: {save_e}", None, catalog_products_result
 
-            # --- Upload Modified Bytes ---
-            print("Attempting to upload modified presentation...")
-            # Increase delay significantly to allow SharePoint lock release
-            #print("Introducing a 5-second delay before upload...")
-            #time.sleep(5)
-            # Pass catalog data through upload_with_retry's return
-            # upload_with_retry now returns (bool, Optional[str], Optional[str], Optional[Any]) - the last None is unused here but needed for unpacking
-            upload_success, upload_status_msg, local_save_path, _ = upload_with_retry(pptx_bytes) # Unpack 4 values
-            # Return all values: success, status/error, local_path (if any), catalog data
-            return upload_success, upload_status_msg, local_save_path, catalog_products_result
+            # 6. Upload Modified File via Resumable Session
+            logger.info("Attempting to upload modified presentation via resumable session...")
+            upload_url = self._create_upload_session(drive_id, item_id)
+            if not upload_url:
+                # Attempt to save locally if session creation fails (might indicate lock)
+                final_status_msg = "Failed to create upload session"
+                logger.error(f"{final_status_msg}. Attempting local save...")
+                local_save_path_relative = self._save_locally(modified_pptx_bytes)
+                if local_save_path_relative:
+                    final_status_msg = "locked" # Indicate lock if local save works
+                return False, final_status_msg, local_save_path_relative, catalog_products_result
+
+            # Proceed with upload if session URL obtained
+            upload_success, upload_result = self._upload_file_via_session(upload_url, modified_pptx_bytes)
+
+            if upload_success:
+                logger.info("Presentation uploaded successfully via session.")
+                elapsed_time = time.time() - start_time
+                logger.info(f"append_product_data_to_ppt completed successfully in {elapsed_time:.2f} seconds.")
+                return True, None, None, catalog_products_result # Success!
+            else:
+                # Upload failed even with resumable session
+                final_status_msg = f"Upload failed: {upload_result}"
+                logger.error(f"{final_status_msg}. Attempting local save...")
+                local_save_path_relative = self._save_locally(modified_pptx_bytes)
+                if local_save_path_relative:
+                    # Check if the error suggests a lock, even if not exactly 423
+                    if isinstance(upload_result, str) and ("lock" in upload_result.lower() or "conflict" in upload_result.lower()):
+                         final_status_msg = "locked"
+                         logger.warning("Upload failed likely due to lock, but saved locally.")
+                    else:
+                         # Keep the original error but note local save happened
+                         final_status_msg = f"Upload failed ({upload_result}) but saved locally."
+                         logger.error(final_status_msg)
+
+                elapsed_time = time.time() - start_time
+                logger.error(f"append_product_data_to_ppt failed in {elapsed_time:.2f} seconds. Status: {final_status_msg}")
+                return False, final_status_msg, local_save_path_relative, catalog_products_result
 
         except Exception as e:
-            import traceback
-            print(f"Unhandled error in append_product_data_to_ppt: {str(e)}")
-            traceback.print_exc()
-            return False, f"Unhandled error: {str(e)}", None, None # Ensure 4 values are returned
+            elapsed_time = time.time() - start_time
+            logger.exception(f"Unhandled error in append_product_data_to_ppt after {elapsed_time:.2f} seconds: {e}")
+            return False, f"Unhandled error: {e}", None, catalog_products_result # Return catalog data if available before crash
+
+    def _save_locally(self, pptx_bytes: bytes) -> Optional[str]:
+        """
+        Saves presentation bytes to a local temporary file.
+
+        Args:
+            pptx_bytes (bytes): The presentation content.
+
+        Returns:
+            Optional[str]: The relative path to the saved file within TEMP_SAVE_DIR,
+                           or None if saving fails.
+        """
+        try:
+            # Ensure the save directory exists (relative to app root)
+            # Use Flask's app context if available, otherwise assume current dir
+            base_path = getattr(current_app, 'root_path', os.getcwd())
+            save_dir_abs = os.path.join(base_path, TEMP_SAVE_DIR)
+            os.makedirs(save_dir_abs, exist_ok=True)
+
+            unique_id = uuid.uuid4()
+            local_filename = f"generated_{unique_id}.pptx"
+            local_file_path_abs = os.path.join(save_dir_abs, local_filename)
+
+            with open(local_file_path_abs, 'wb') as f:
+                f.write(pptx_bytes)
+
+            logger.info(f"Presentation saved locally to: {local_file_path_abs}")
+            # Return the relative path for use in download routes etc.
+            return os.path.join(TEMP_SAVE_DIR, local_filename)
+
+        except Exception as save_local_e:
+            logger.exception(f"Error saving file locally: {save_local_e}")
+            return None
 
 
-    # --- Keep other methods as provided by user ---
-    def upload_file_to_shared_location(self, local_file_path: str, sharing_url: str) -> bool:
-        """Upload a file back to the shared location."""
-        # (Keep original implementation from user code)
-        if not self.ensure_authenticated():
-            return False
+    # --- Other Methods (Potentially refactor later if needed) ---
 
+    def download_shared_file(self, sharing_url: str) -> Optional[str]:
+        """
+        Downloads a file using a sharing URL and saves it to a temporary local file.
+        Note: Prefer using append_product_data_to_ppt for integrated workflow.
+
+        Args:
+            sharing_url (str): The OneDrive/SharePoint sharing URL.
+
+        Returns:
+            Optional[str]: The absolute path to the temporary downloaded file, or None on failure.
+        """
+        logger.warning("`download_shared_file` called. Consider using the integrated workflow.")
         try:
             encoded_url = self.encode_sharing_url(sharing_url)
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-            drive_item = response.json()
-            item_id = drive_item.get('id')
-            drive_id = drive_item.get('parentReference', {}).get('driveId')
+            drive_id, item_id = self._get_drive_item_details(encoded_url)
             if not drive_id or not item_id:
-                print("Could not determine drive ID or item ID")
-                return False
-            upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/content"
-            with open(local_file_path, 'rb') as file_content:
-                response = requests.put(upload_url, headers=self.auth.headers, data=file_content)
-                response.raise_for_status()
-            return True
-        except requests.exceptions.RequestException as e:
-            print(f"Error uploading file: {str(e)}")
-            if hasattr(e.response, 'text'): print(f"Response details: {e.response.text}")
-            return False
-
-    def upload_file_to_onedrive(self, local_file_path: str, folder_link: str) -> bool:
-        """Upload a file to OneDrive using the Graph API."""
-        # (Keep original implementation from user code)
-        if not self.ensure_authenticated(): return False
-        try:
-            encoded_url = self.encode_sharing_url(folder_link)
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-            drive_item = response.json()
-            item_id = drive_item.get('id')
-            drive_id = drive_item.get('parentReference', {}).get('driveId')
-            if not drive_id or not item_id:
-                print("Could not determine drive ID or item ID")
-                return False
-            upload_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}:/{os.path.basename(local_file_path)}:/content"
-            with open(local_file_path, 'rb') as file_content:
-                response = requests.put(upload_url, headers=self.auth.headers, data=file_content)
-                response.raise_for_status()
-            return True
-        except requests.exceptions.RequestException as e:
-            print(f"Error uploading file: {str(e)}")
-            if hasattr(e.response, 'text'): print(f"Response details: {e.response.text}")
-            return False
-
-    def List_files_in_onedrive(self, folder_link: str) -> list:
-        """ List filenames from a OneDrive shared folder sorted by modification date (oldest to newest). """
-        # (Keep original implementation from user code)
-        if not self.ensure_authenticated():
-            print("Authentication failed.")
-            return []
-        try:
-            encoded_url = self.encode_sharing_url(folder_link)
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-            drive_item = response.json()
-            item_id = drive_item.get('id')
-            drive_id = drive_item.get('parentReference', {}).get('driveId')
-            if not drive_id or not item_id:
-                print("Could not determine drive ID or item ID.")
-                return []
-            files_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{item_id}/children?$orderby=lastModifiedDateTime asc"
-            response = requests.get(files_url, headers=self.auth.headers)
-            response.raise_for_status()
-            files_data = response.json()
-            files_list = [{"name": file["name"], "modified_time": file["lastModifiedDateTime"]} for file in files_data.get("value", [])]
-            if not files_list:
-                print("No files found in the folder.")
-                return []
-            files_list.sort(key=lambda x: x["modified_time"])
-            return [file["name"] for file in files_list]
-        except requests.exceptions.RequestException as e:
-            print(f"Error fetching folder contents: {str(e)}")
-            return []
-
-    def get_file_content_from_onedrive(self, folder_link: str, file_name: str) -> Optional[dict]:
-        """
-        Retrieve JSON data from a file stored in a OneDrive shared folder.
-        """
-        # (Keep original implementation from user code)
-        if not self.ensure_authenticated():
-            print("Authentication failed.")
-            return None
-        try:
-            encoded_url = self.encode_sharing_url(folder_link)
-            share_api_url = f"https://graph.microsoft.com/v1.0/shares/{encoded_url}/driveItem"
-            response = requests.get(share_api_url, headers=self.auth.headers)
-            response.raise_for_status()
-            drive_item = response.json()
-            folder_id = drive_item.get('id')
-            drive_id = drive_item.get('parentReference', {}).get('driveId')
-            if not drive_id or not folder_id:
-                print("Could not determine drive ID or folder ID.")
                 return None
-            files_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{folder_id}/children"
-            response = requests.get(files_url, headers=self.auth.headers)
-            response.raise_for_status()
-            files_data = response.json()
-            file_id = None
-            for file in files_data.get("value", []):
-                if file["name"] == file_name:
-                    file_id = file["id"]
-                    break
-            if not file_id:
-                print(f"File '{file_name}' not found in the folder.")
+
+            file_content = self._get_file_content(drive_id, item_id)
+            if not file_content:
                 return None
-            content_url = f"https://graph.microsoft.com/v1.0/drives/{drive_id}/items/{file_id}/content"
-            response = requests.get(content_url, headers=self.auth.headers)
-            response.raise_for_status()
-            # Ensure content is treated as JSON
-            try:
-                return response.json()
-            except json.JSONDecodeError:
-                 print(f"Error: Content of '{file_name}' is not valid JSON.")
+
+            # Basic PPTX check
+            if not file_content.startswith(b'PK\x03\x04'):
+                 error_preview = file_content[:200].decode('utf-8', errors='ignore')
+                 logger.error(f"Downloaded content does not appear to be a valid PPTX file. Preview: '{error_preview}'")
                  return None
-        except requests.exceptions.RequestException as e:
-            print(f"Error fetching file content: {str(e)}")
+
+            # Save to temp file
+            temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".pptx")
+            temp_file.write(file_content)
+            temp_file.close()
+            logger.info(f"PowerPoint file downloaded successfully to {temp_file.name}")
+            return temp_file.name
+
+        except Exception as e:
+             logger.exception(f"Unexpected error during download_shared_file: {e}")
+             return None
+
+    def upload_file_to_onedrive(self, local_file_path: str, folder_sharing_url: str) -> bool:
+        """
+        Uploads a local file to a specific folder in OneDrive/SharePoint using its sharing URL.
+        Uses resumable upload sessions.
+
+        Args:
+            local_file_path (str): The path to the local file to upload.
+            folder_sharing_url (str): The sharing URL of the destination folder.
+
+        Returns:
+            bool: True if upload is successful, False otherwise.
+        """
+        logger.info(f"Attempting to upload '{local_file_path}' to folder via sharing URL...")
+        try:
+            if not os.path.exists(local_file_path):
+                logger.error(f"Local file not found at '{local_file_path}'")
+                return False
+
+            encoded_url = self.encode_sharing_url(folder_sharing_url)
+            drive_id, folder_id = self._get_drive_item_details(encoded_url)
+            if not drive_id or not folder_id:
+                logger.error("Failed to get drive/item details for the target folder.")
+                return False
+
+            file_name = os.path.basename(local_file_path)
+            # API endpoint for creating upload session within a folder
+            session_url = f"{self.base_url}/drives/{drive_id}/items/{folder_id}:/{file_name}:/createUploadSession"
+            payload = {
+                "item": {
+                    "@microsoft.graph.conflictBehavior": "rename" # Or "replace" or "fail"
+                }
+            }
+            logger.info(f"Creating upload session for new file '{file_name}' in folder {folder_id}...")
+
+            # Use _make_request for session creation
+            response = self._make_request("POST", session_url, json=payload)
+            upload_info = response.json()
+            upload_url = upload_info.get("uploadUrl")
+
+            if not upload_url:
+                logger.error("Upload session created but no uploadUrl received.")
+                return False
+
+            logger.info("Upload session created. Reading local file...")
+            with open(local_file_path, 'rb') as f:
+                file_bytes = f.read()
+
+            logger.info("Starting upload via session...")
+            success, result = self._upload_file_via_session(upload_url, file_bytes)
+
+            if success:
+                logger.info(f"File '{file_name}' uploaded successfully.")
+                return True
+            else:
+                logger.error(f"File upload failed: {result}")
+                return False
+
+        except RequestException as e:
+            logger.error(f"Error during OneDrive upload process: {e}")
+            return False
+        except Exception as e:
+            logger.exception(f"Unexpected error during OneDrive upload: {e}")
+            return False
+
+
+    def List_files_in_onedrive(self, folder_link: str) -> List[str]:
+        """
+        Lists filenames from a OneDrive shared folder, sorted by modification date (oldest first).
+
+        Args:
+            folder_link (str): The sharing URL of the folder.
+
+        Returns:
+            List[str]: A list of filenames, or an empty list on failure.
+        """
+        logger.info(f"Listing files in folder via sharing link: {folder_link}")
+        try:
+            encoded_url = self.encode_sharing_url(folder_link)
+            drive_id, folder_id = self._get_drive_item_details(encoded_url)
+            if not drive_id or not folder_id:
+                logger.error("Failed to get drive/item details for the folder.")
+                return []
+
+            # Get children, ordered by last modified date ascending
+            files_url = f"{self.base_url}/drives/{drive_id}/items/{folder_id}/children?$orderby=lastModifiedDateTime asc"
+            logger.info(f"Fetching children from: {files_url}")
+            response = self._make_request("GET", files_url)
+            files_data = response.json()
+
+            files_list = [
+                {"name": file["name"], "modified_time": file["lastModifiedDateTime"]}
+                for file in files_data.get("value", [])
+                if "folder" not in file # Exclude folders explicitly
+            ]
+
+            if not files_list:
+                logger.info("No files found in the folder.")
+                return []
+
+            # Sorting is already done by $orderby, but we extract names
+            logger.info(f"Found {len(files_list)} files.")
+            return [file["name"] for file in files_list]
+
+        except RequestException as e:
+            logger.error(f"Error fetching folder contents: {e}")
+            return []
+        except Exception as e:
+            logger.exception(f"Unexpected error listing files: {e}")
+            return []
+
+    def get_file_content_from_onedrive(self, folder_link: str, file_name: str) -> Optional[Union[dict, str, bytes]]:
+        """
+        Retrieves content from a specific file within a shared OneDrive folder.
+        Attempts to parse as JSON, falls back to text, then raw bytes.
+
+        Args:
+            folder_link (str): The sharing URL of the folder containing the file.
+            file_name (str): The name of the file to retrieve.
+
+        Returns:
+            Optional[Union[dict, str, bytes]]: The file content (parsed JSON if possible,
+                                               otherwise string, otherwise bytes), or None on failure.
+        """
+        logger.info(f"Getting content for file '{file_name}' in folder via link: {folder_link}")
+        try:
+            encoded_url = self.encode_sharing_url(folder_link)
+            drive_id, folder_id = self._get_drive_item_details(encoded_url)
+            if not drive_id or not folder_id:
+                logger.error("Failed to get drive/item details for the folder.")
+                return None
+
+            # Find the specific file item ID by name
+            # Note: This assumes unique filenames within the folder.
+            # Consider adding pagination if many files are expected.
+            item_url = f"{self.base_url}/drives/{drive_id}/items/{folder_id}:/{file_name}"
+            logger.info(f"Getting item details for file: {item_url}")
+            response = self._make_request("GET", item_url) # Get item metadata first
+            item_data = response.json()
+            file_id = item_data.get("id")
+
+            if not file_id:
+                 logger.warning(f"File '{file_name}' not found directly by path.")
+                 # Could add a fallback to list children and search if needed
+                 return None
+
+            # Get file content using the found file_id
+            content_url = f"{self.base_url}/drives/{drive_id}/items/{file_id}/content"
+            logger.info(f"Fetching content from: {content_url}")
+            content_response = self._make_request("GET", content_url)
+            content_bytes = content_response.content
+            logger.info(f"Retrieved {len(content_bytes)} bytes for '{file_name}'.")
+
+            # Attempt to decode and parse
+            try:
+                # Try decoding as UTF-8 first (common for JSON/text)
+                content_text = content_bytes.decode('utf-8')
+                try:
+                    # Try parsing as JSON
+                    logger.info(f"Content of '{file_name}' parsed successfully as JSON.")
+                    return json.loads(content_text)
+                except json.JSONDecodeError:
+                    # If not JSON, return as text
+                    logger.info(f"Content of '{file_name}' is not JSON, returning as text.")
+                    return content_text
+            except UnicodeDecodeError:
+                # If UTF-8 decoding fails, return raw bytes
+                logger.warning(f"Content of '{file_name}' could not be decoded as UTF-8, returning raw bytes.")
+                return content_bytes
+
+        except HTTPError as e:
+             if e.response.status_code == 404:
+                 logger.warning(f"File '{file_name}' not found in the specified folder.")
+             else:
+                 logger.error(f"HTTP error fetching file content: {e}")
+             return None
+        except RequestException as e:
+            logger.error(f"Request error fetching file content: {e}")
             return None
         except Exception as e:
-             print(f"Unexpected error getting file content: {str(e)}")
+             logger.exception(f"Unexpected error getting file content: {e}")
              return None
 
 
-# --- Updated main function for TemplateProcessor workflow ---
-def main():
-    # Initialize handler
-    handler = GraphPowerPointHandler()
-    print(f"Initial Access Token (might be None): {handler.auth.access_token}")
+# --- Main function (Example Usage / Testing) ---
+# Consider moving this to a separate test script later
 
-    # Ensure authentication
-    if not handler.ensure_authenticated():
-        print("Authentication failed")
+def main_example():
+    """ Example function demonstrating handler usage. """
+    # Setup logging for the example function if run directly
+    example_logger = logging.getLogger("main_example")
+    example_logger.setLevel(logging.INFO)
+    if not example_logger.handlers:
+        handler = logging.StreamHandler()
+        formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+        handler.setFormatter(formatter)
+        example_logger.addHandler(handler)
+
+    example_logger.info("--- Running GraphPowerPointHandler Example ---")
+
+    # Initialize handler (requires environment variables for auth)
+    try:
+        graph_handler = GraphPowerPointHandler()
+    except Exception as init_e:
+        example_logger.exception(f"Failed to initialize handler (check auth setup/env vars): {init_e}")
         return
 
+    # Ensure authentication
+    if not graph_handler.ensure_authenticated():
+        example_logger.error("Authentication failed. Exiting.")
+        return
+    example_logger.info("Authentication successful.")
+
     try:
-        # Get sharing URL
-        print("\nEnter the sharing URL for the PowerPoint file:")
-        sharing_url = input("Sharing URL: ")
+        # --- Example: Append Product Data ---
+        example_logger.info("\n--- Testing append_product_data_to_ppt ---")
+        sharing_url = input("Enter target PowerPoint sharing URL: ")
+        template_config_path = input("Enter path to template config JSON (e.g., templates_data/Producttemplate.json): ")
+        product_ids_input = input("Enter comma-separated product IDs (e.g., P123,P456): ")
+        presentation_title = input("Enter presentation title (optional): ") or None
+        selected_layout = input("Enter layout name to use (e.g., 4Product): ")
 
-        # Get product URLs
-        print("\n Enter product URLs (one per line, press Enter twice when done):")
-        urls = []
-        while True:
-            line = input()
-            if not line: break
-            urls.append(line)
+        if not all([sharing_url, template_config_path, product_ids_input, selected_layout]):
+            example_logger.error("Missing required inputs for append test.")
+            return
 
-        urls_text = "\n".join(urls)
-        product_ids = extract_product_ids(urls_text)
-        print(f"Extracted {len(product_ids)} product IDs: {product_ids}")
+        # Load template config
+        try:
+            with open(template_config_path, 'r') as f:
+                template_config = json.load(f)
+            example_logger.info(f"Loaded template config from '{template_config_path}'")
+        except Exception as e:
+            example_logger.exception(f"Error loading template config '{template_config_path}': {e}")
+            return
 
-        # --- Fetch Product Data as ProductModel objects ---
-        print("Fetching product data...")
+        # Fetch product data (Replace with actual fetching logic if needed)
+        product_ids = [pid.strip() for pid in product_ids_input.split(',')]
         product_models: List[ProductModel] = []
+        example_logger.info(f"Simulating fetch for Product IDs: {product_ids}")
+        # Dummy data for example - replace with actual fetch_product_data calls
         for pid in product_ids:
-            api_data = fetch_product_data(pid) # Fetch raw API data
-            if api_data:
-                try:
-                    # Convert API data to ProductModel
-                    product = ProductModel.from_api_data(api_data)
-                    product_models.append(product)
-                    print(f"Successfully fetched and parsed product {pid}")
-                except Exception as e:
-                    print(f"Warning: Failed to parse product model for {pid}: {e}")
-            else:
-                 print(f"Warning: Failed to fetch data for product {pid}. Skipping.")
-        print(f"Successfully prepared data for {len(product_models)} products.")
-        # --- End Fetch Product Data ---
-
-        # Ask for slide title (presentation title for TemplateProcessor)
-        presentation_title = input("\nEnter a title for the presentation/slides (leave empty for default): ") or None
-
-        # --- Load Template Configuration ---
-        # Assuming the config file is named based on the template
-        template_name = "PPT TEMPLATE - PROJECT REQUESTS1" # Example template name
-        config_file_path = os.path.join("templates_data", f"{template_name}.json")
-        template_config = None
-        if os.path.exists(config_file_path):
+             # Example: Create dummy ProductModel instances
+             # Replace with actual data fetching and ProductModel.from_api_data
+             dummy_api_data = {"id": pid, "name": f"Product {pid}", "description": "Desc", "images": ["url1"], "pricing": [], "attributes": {}}
              try:
-                 with open(config_file_path, "r") as f:
-                     template_config = json.load(f)
-                 print(f"Loaded template configuration from {config_file_path}")
-             except Exception as e:
-                  print(f"Error loading template configuration '{config_file_path}': {e}")
-                  return # Cannot proceed without config
-        else:
-             print(f"Error: Template configuration file not found at {config_file_path}")
-             return # Cannot proceed without config
-        # --- End Load Template Configuration ---
+                 product_models.append(ProductModel.from_api_data(dummy_api_data))
+             except Exception as parse_e:
+                 example_logger.warning(f"Failed to create dummy model for {pid}: {parse_e}")
+        example_logger.info(f"Prepared {len(product_models)} product models.")
 
 
-        # --- Call the modified append function ---
-        success, msg,catalog_data = handler.append_product_data_to_ppt(
+        success, msg, local_path, catalog_data = graph_handler.append_product_data_to_ppt(
             sharing_url=sharing_url,
-            template_config=template_config, # Pass the loaded config dict
-            product_data=product_models,     # Pass the list of ProductModel objects
-            presentation_title=presentation_title, # Pass the catalog data
-            selected_layout_name="4Product"
+            template_config=template_config,
+            product_data=product_models,
+            presentation_title=presentation_title,
+            selected_layout_name=selected_layout
         )
-        # --- End Call ---
 
         if success:
-            print(f"\nSuccessfully updated the shared presentation using template '{template_name}'")
-        elif success and catalog_data:
-            print(f"\nCatalog data generated: {catalog_data}")
+            example_logger.info("\nSUCCESS: Presentation updated successfully.")
+            if catalog_data:
+                example_logger.info(f"Generated Catalog Data: {json.dumps(catalog_data, indent=2)}")
+        elif msg == "locked" and local_path:
+            example_logger.warning(f"\nINFO: Presentation was locked. Modified file saved locally to: {local_path}")
+            if catalog_data:
+                example_logger.info(f"Generated Catalog Data: {json.dumps(catalog_data, indent=2)}")
         else:
-            print(f"\nFailed to update the presentation. Error: {msg}")
+            example_logger.error(f"\nFAILED: Could not update presentation. Status: {msg}")
+            if catalog_data: # Might still have catalog data if processing succeeded but upload failed
+                 example_logger.info(f"Generated Catalog Data (despite failure): {json.dumps(catalog_data, indent=2)}")
+
+
+        # --- Example: List Files ---
+        # example_logger.info("\n--- Testing List_files_in_onedrive ---")
+        # folder_url = input("Enter folder sharing URL to list files: ")
+        # if folder_url:
+        #     files = graph_handler.List_files_in_onedrive(folder_url)
+        #     if files:
+        #         example_logger.info("Files found (oldest first):")
+        #         for f_name in files:
+        #             example_logger.info(f"- {f_name}")
+        #     else:
+        #         example_logger.info("No files listed or error occurred.")
+
+        # --- Example: Get File Content ---
+        # example_logger.info("\n--- Testing get_file_content_from_onedrive ---")
+        # folder_url_get = input("Enter folder sharing URL for getting content: ")
+        # file_name_get = input("Enter filename to get content for: ")
+        # if folder_url_get and file_name_get:
+        #     content = graph_handler.get_file_content_from_onedrive(folder_url_get, file_name_get)
+        #     if content is not None:
+        #         example_logger.info(f"Content retrieved for '{file_name_get}':")
+        #         if isinstance(content, dict):
+        #             example_logger.info(json.dumps(content, indent=2))
+        #         elif isinstance(content, str):
+        #             example_logger.info(content[:500] + "..." if len(content) > 500 else content)
+        #         elif isinstance(content, bytes):
+        #             example_logger.info(f"(Binary content of length {len(content)})")
+        #     else:
+        #         example_logger.warning(f"Could not retrieve content for '{file_name_get}'.")
+
 
     except Exception as e:
-        print(f"An error occurred in main: {str(e)}")
-        import traceback
-        traceback.print_exc()
+        example_logger.exception(f"\nAn error occurred during the example execution: {e}")
 
 if __name__ == "__main__":
-    main()
+    # Note: Running this directly requires proper environment setup for authentication
+    # and user input for URLs/IDs.
+    # Consider using pytest for automated testing instead.
+    # main_example()
+    logger.info("graph_ppt_handler.py loaded. Run main_example() for a demo (requires user input).")
+    logger.info("Ensure necessary environment variables for authentication are set.")

@@ -5,7 +5,7 @@
     "layouts": [
         {
             "name": "Custom Layout",
-            "product_count": 0,
+            "product_count": 1,
             "mappings": [
                 {
                     "placeholder_name_pattern": "Title",
@@ -57,7 +57,7 @@
                     "is_required": false
                 },
                 {
-                    "placeholder_name_pattern": "desciption\\d+",
+                    "placeholder_name_pattern": "description\\d+",
                     "data_source": "product.description",
                     "mapping_type": "expression",
                     "applies_to_product_index": true,
