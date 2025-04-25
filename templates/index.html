@@ -56,14 +56,43 @@
         <button type="submit">Generate Presentation</button>
     </form>
 
-    <!-- Download link for locked file -->
+    <!-- Modal for locked file download -->
     {% if locked_download_filename %}
-    <div class="locked-download-section" style="margin-top: 20px; padding: 15px; border: 1px solid #ffc107; background-color: #fff3cd; border-radius: 4px; text-align: center;">
-        <p style="margin-bottom: 10px; font-weight: bold;">Upload Failed (File Locked)</p>
-        <p style="margin-bottom: 15px;">The generated presentation was saved locally. Download it here and upload manually:</p>
-        <a href="{{ url_for('download_generated_file', filename=locked_download_filename) }}" class="button download-button" style="text-decoration: none; padding: 10px 20px; background-color: #28a745; color: white; border-radius: 4px;">
-            Download Generated File
-        </a>
+    <div id="lockedFileModal" class="modal" style="display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div class="modal-content" style="background-color: #fff; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 500px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+            <span class="close" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+            <h2 style="margin-bottom: 15px; font-weight: bold; color: #dc3545;">Upload Failed (File Locked)</h2>
+            <p style="margin-bottom: 15px;">The generated presentation was saved locally. Download it here and upload manually:</p>
+            <a href="{{ url_for('download_generated_file', filename=locked_download_filename) }}" class="button download-button" style="text-decoration: none; padding: 10px 20px; background-color: #28a745; color: white; border-radius: 4px;">
+                Download Generated File
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Show the modal if locked_download_filename is available
+        document.addEventListener('DOMContentLoaded', function () {
+            const lockedDownloadFilename = "{{ locked_download_filename }}";
+            if (lockedDownloadFilename) {
+                const modal = document.getElementById('lockedFileModal');
+                const closeBtn = modal.querySelector('.close');
+
+                modal.style.display = 'block';
+
+                // Close modal on clicking the close button
+                closeBtn.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+
+                // Close modal on clicking outside the modal content
+                window.addEventListener('click', function (event) {
+                    if (event.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
     </div>
     {% endif %}
     <!-- End download link -->
@@ -112,25 +141,33 @@
         }
     });
 
-    // Existing JavaScript to Extract File Name
+    // Modified JavaScript to Extract File Name and Remove .ppt Extension
     function extractFileName() {
-            let url = document.getElementById("shared_link").value;
-            let fileNameInput = document.getElementById("presentation_title");
-            let fileName = "";
+        let url = document.getElementById("shared_link").value;
+        let fileNameInput = document.getElementById("presentation_title");
+        let fileName = "";
 
-            if (url) {
-                try {
-                    let urlObj = new URL(url);
-                    let params = new URLSearchParams(urlObj.search);
+        if (url) {
+            try {
+                let urlObj = new URL(url);
+                let params = new URLSearchParams(urlObj.search);
 
-                    if (params.has('file')) {
-                        fileName = params.get('file');
+                if (params.has('file')) {
+                    fileName = params.get('file');
+                    fileName = decodeURIComponent(fileName.replace(/\+/g, ' '));
+
+                    // Remove .ppt or .pptx extension if present
+                    fileName = fileName.replace(/\.(ppt|pptx)$/i, '');
+
+                    // Only set the value if the input is empty
+                    if (!fileNameInput.value) {
+                        fileNameInput.value = fileName;
                     }
-                        fileNameInput.value = decodeURIComponent(fileName.replace(/\+/g, ' '));
-                } catch (error) {
-                    console.error("Invalid URL format", error);
+                }
+            } catch (error) {
+                console.error("Invalid URL format", error);
                 fileNameInput.value = "";
-            } 
+            }
         } else {
             fileNameInput.value = "";
         }

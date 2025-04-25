@@ -308,7 +308,7 @@ def generate_presentation():
                 if catalog_created:
                     flash('Presentation updated and catalog created successfully!', 'success')
                 else:
-                    flash('Presentation updated, but catalog creation failed', 'warning')
+                    flash('Presentation updated, but catalog creation failed', 'error')
             else:
                 flash('Presentation updated successfully!', 'success')
             return redirect(url_for('index'))
@@ -316,7 +316,7 @@ def generate_presentation():
         elif not success and status_msg == "locked" and local_save_path:
             # Extract just the filename for the download link
             locked_filename = os.path.basename(local_save_path)
-            flash(f'Presentation generated but upload failed: File is locked. Please close the file on OneDrive/SharePoint and download the generated version below to upload manually.', 'warning')
+            flash(f'Presentation generated but upload failed: File is locked. Please close the file on OneDrive/SharePoint and download the generated version below to upload manually.', 'error')
             # Re-render index, passing the filename for the download link
             # We still use the session data to repopulate the form
             return render_template('index.html',
