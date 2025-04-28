@@ -25,7 +25,7 @@ from scrapper_3 import SCRAPE_STATUS, run_scraper
 from template_models import TemplateConfig, LayoutConfig, PlaceholderInfo, PlaceholderMapping 
 from PIL import Image, ImageDraw
 
-# NEW imports for the “deleted products” feature
+# NEW imports for the "deleted products" feature
 from check_deleted_products import check_products_in_files
 from fetch_deleted_products import fetch_deleted_products, save_deleted_products_to_file
 
@@ -107,8 +107,15 @@ def login_required(f):
 @app.route('/', methods=['GET', 'POST'])
 @login_required
 def index():
-    # Get form data from session if available (for error recovery)
-    product_urls = session.get('last_product_urls', '')
+    if request.method == 'POST':
+        # Get product URLs from the form submission
+        product_urls = request.form.get("product_urls", "").strip()
+        # Save to session for persistence
+        session['last_product_urls'] = product_urls
+    else:
+        # Retrieve product URLs from session if available
+        product_urls = session.get('last_product_urls', '')
+
     shared_link = session.get('last_shared_link', '')
     presentation_title = session.get('last_presentation_title', '')
     selected_template = session.get('last_selected_template', '')
@@ -605,17 +612,40 @@ def upload_template():
         return jsonify({'error': f'Error processing PPT: {str(e)}'}), 500
 
 def cleanup_temp_files(template_name):
-    """Remove temporary layout preview images."""
+    """
+    Remove temporary layout preview images for a specific template.
+    
+    Args:
+        template_name (str): The name of the template whose preview images should be deleted
+        
+    Returns:
+        tuple: (deleted_count, error_count) - Number of files deleted and errors encountered
+    """
+    if not template_name:
+        current_app.logger.warning("No template name provided for cleanup")
+        return 0, 0
+        
     temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
-    if os.path.exists(temp_dir):
-        for filename in os.listdir(temp_dir):
-            if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
-                file_path = os.path.join(temp_dir, filename)
-                try:
-                    os.remove(file_path)
-                    print(f"Deleted temporary file: {filename}")
-                except Exception as e:
-                    print(f"Error deleting temporary file {filename}: {str(e)}")
+    deleted_count = 0
+    error_count = 0
+    
+    if not os.path.exists(temp_dir):
+        current_app.logger.warning(f"Temp directory does not exist: {temp_dir}")
+        return 0, 0
+        
+    for filename in os.listdir(temp_dir):
+        if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
+            file_path = os.path.join(temp_dir, filename)
+            try:
+                os.remove(file_path)
+                deleted_count += 1
+                current_app.logger.info(f"Deleted preview image: {filename}")
+            except Exception as e:
+                error_count += 1
+                current_app.logger.error(f"Error deleting preview image {filename}: {str(e)}")
+                
+    current_app.logger.info(f"Cleanup for template '{template_name}': {deleted_count} files deleted, {error_count} errors")
+    return deleted_count, error_count
 
 @app.route('/templates/save', methods=['POST'])
 @login_required
@@ -1032,7 +1062,8 @@ def cleanup_temp_files(template_name):
 @app.route('/templates/delete/<template_name>', methods=['DELETE'])
 @login_required
 def delete_template(template_name):
-    """Delete template configuration (.json) and associated .pptx file."""
+    """Delete template configuration (.json), associated .pptx file, and related .png files."""
+    
     if not template_name:
         return jsonify({'error': 'Template name required'}), 400
 
@@ -1060,12 +1091,26 @@ def delete_template(template_name):
             deleted_files.append(f"{template_name}.pptx")
         else:
             # It's okay if the pptx doesn't exist, maybe it wasn't saved previously
-            pass 
+            pass
     except Exception as e:
         errors.append(f"Error deleting {template_name}.pptx: {str(e)}")
+    
+    # Attempt to clean up jpg/PNG files
+    try:
+        deleted_count, error_count = cleanup_temp_files(template_name)
+        if deleted_count > 0:
+            deleted_files.append(f"PNG files associated with {template_name}")
+        if error_count > 0:
+            errors.append(f"Error cleaning up some PNG files for {template_name}")
+    except FileNotFoundError:
+        # If the directory doesn't exist, it's okay, just log it
+        current_app.logger.info(f"Temporary directory for {template_name} does not exist.")
+    except Exception as e:
+        errors.append(f"Error cleaning up temporary files: {str(e)}")
 
+    # Return appropriate response based on success or errors
     if errors:
-        # Return error if deletion failed for JSON or encountered issues with PPTX
+        # Return error if deletion failed for JSON or encountered issues with PPTX or PNG files
         return jsonify({'error': '; '.join(errors), 'deleted': deleted_files}), 500
     elif not deleted_files:
          # If neither file existed

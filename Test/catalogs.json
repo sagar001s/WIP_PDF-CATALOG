@@ -623,113 +623,36 @@
     },
     "catalog_6": {
         "id": "catalog_6",
-        "name": "Test Catalog",
-        "description": "Created from presentation on 2025-04-24",
+        "name": "Test Data",
+        "description": "Created from presentation on 2025-04-28",
         "products": [
             {
-                "id": "554805407",
-                "name": "10\" Flashing Star Wand USA",
-                "price": "$3.20 and up",
+                "id": "555181176",
+                "name": "Business Card Box with Peppermint Bark",
+                "price": "$2.57",
                 "image_url": [
-                    "https://media.asicdn.com/images/jpgb/318829506.jpg",
-                    "https://media.asicdn.com/images/jpgb/318829511.jpg",
-                    "https://media.asicdn.com/images/jpgb/318829512.jpg",
-                    "https://media.asicdn.com/images/jpgb/318829518.jpg",
-                    "https://media.asicdn.com/images/jpgb/318829520.jpg"
+                    "https://media.asicdn.com/images/jpgb/325063352.jpg",
+                    "https://media.asicdn.com/images/jpgb/325063353.jpg"
                 ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554805407&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "The 10\" Flashing Star Wand USA is a dazzling and patriotic accessory that combines a star-shaped wand with flashing LED lights, creating a vibrant display of red, white, and blue. This illuminating hand-held toy is 10\" high and features a large light-up star printed with an American flag pattern, blue handle, and light-up prismatic ball on the bottom. Choose from 3 distinct light modes with a simple push of the on/off button: steady strobe, fast flash, and random blinking. Three AG13 batteries are included and installed.",
-                "category": "LED PRODUCTS",
-                "created_at": "2025-04-24T20:08:48.414547"
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555181176&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "The perfect blend of festive cheer & sophisticated presentation.\n\nBusiness card gift box.\nFilled with Peppermint Bark.\nPeppermint Bark features:\nOne layer of rich dark chocolate.\nOne layer of sweet white chocolate.\nTopped with crushed peppermint candies.\nGift Box Available in Silver or Gold.",
+                "category": "Candy-Chocolate",
+                "created_at": "2025-04-28T18:37:11.691424"
             },
             {
-                "id": "5820083",
-                "name": "Flag spinning wand",
-                "price": "$3.23 and up",
+                "id": "554903344",
+                "name": "Storybook Box with Gourmet Cookie (Sugar Cookie with Rainbow",
+                "price": "$2.68 and up",
                 "image_url": [
-                    "https://media.asicdn.com/images/jpgb/45166831.jpg",
-                    "https://media.asicdn.com/images/jpgb/45166832.jpg",
-                    "https://media.asicdn.com/images/jpgb/306921582.jpg"
+                    "https://media.asicdn.com/images/jpgb/310437227.jpg",
+                    "https://media.asicdn.com/images/jpgb/310437221.jpg"
                 ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=5820083&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "This magic spinning flag design wand features a rotating flag with lights. Press the silver button on the handle to activate the LED's and the spinning part. The LED lights will gyrate, making many light formations until you release the button. Great for patriotic events and schools functions, customize this wand with an imprint of your company logo or design and light up your brand name! This product is CPSIA compliant and includes 3 replaceable AAA batteries. It is not suitable for children under 5 years of age. Blank or imprinted.",
-                "category": "GLOW PRODUCTS, Light Up Novelties-General",
-                "created_at": "2025-04-24T20:08:48.447543"
-            },
-            {
-                "id": "5550741",
-                "name": "16\" Patriotic Themed Foam Baton w/ LED Lights",
-                "price": "$2.59 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/316233410.jpg",
-                    "https://media.asicdn.com/images/jpgb/32865572.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=5550741&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Celebrate the country's holidays with the Patriotic 16\" Sleeved Light Up LED Glow Lumiton! This light up baton features a patriotic stock design that glows in multicolor when lit up. The American flag lumiton is perfect to celebrate Independence Day, President's Day and other national holidays. It's a fun and safe alternative to sparklers. Order it in increments of one piece. Let freedom shine with this 16\" American flag lumiton and add some extra fun to your parade, fireworks show or other outdoor activity!",
-                "category": "GLOW PRODUCTS, Cheering Accessories-General",
-                "created_at": "2025-04-24T20:08:48.473065"
-            },
-            {
-                "id": "555553704",
-                "name": "Flashing Sticks Wands",
-                "price": "$0.30 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/326110454.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110444.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110445.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110446.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110449.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110451.jpg",
-                    "https://media.asicdn.com/images/jpgb/326110453.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555553704&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Our fiber optic wands are great props for glow stringing,freehand and light shows,birthday,wedding,annivesary,EDM music festival,outdoor party,just enjoy a fun evening party with your friends\n",
-                "category": "WANDS & SCEPTERS, Lights-Flashing",
-                "created_at": "2025-04-24T20:08:48.487535"
-            },
-            {
-                "id": "555369270",
-                "name": "American Flag Round Folding Handheld Paper Fans    ",
-                "price": "$0.38 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/323655384.jpg",
-                    "https://media.asicdn.com/images/jpgb/323655422.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555369270&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "These American flag folding fans are nice gifts and decorations for patriotic themed party, they will add fun atmosphere to your party and leave good memories to your guests. They are made of quality paper and plastic handle, convenient to carry them for everyday use and easy to store. They are suitable for Independence Day, Memorial Day, Veterans Day or any other patriotic occasion. You can customize them with your design and logo before your next event for brand exposure.        \n        \n        \n",
-                "category": "DECORATIONS, Fans-General",
-                "created_at": "2025-04-24T20:08:48.499551"
-            },
-            {
-                "id": "554506182",
-                "name": "Custom Logo LED Star Shape Glowing Stick",
-                "price": "$0.81 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/304967584.jpg",
-                    "https://media.asicdn.com/images/jpgb/304967582.jpg",
-                    "https://media.asicdn.com/images/jpgb/304967583.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554506182&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Custom Logo LED star shaped Flashing Wand,made of PP plastic,having slow-normal-fast flashing function,5  colors optional.Having battery in 10 hours flashing at least.8 adorable colors to get your party glowing with 3 flashing modes,customized with your logo,logo Can be printed or stickers.",
-                "category": "GLOW PRODUCTS",
-                "created_at": "2025-04-24T20:08:48.515957"
-            },
-            {
-                "id": "554959924",
-                "name": "HAPPY 4TH OF JULY' THEMED PARTY PHOTO FRAME PROP",
-                "price": "$10.80 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/311593831.jpg",
-                    "https://media.asicdn.com/images/jpgb/311593835.jpg",
-                    "https://media.asicdn.com/images/jpgb/311593836.jpg",
-                    "https://media.asicdn.com/images/jpgb/311593837.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554959924&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "MANUFACTURED IN USA: Proudly made in the USA. This '4th of July' Independence Day inspired photo frame prop is 35 x 30 x 3/16\" (approximately 3 ft tall). Made with high quality foam core that doesn't easily bend with movement. We want to make sure that your festive memories remain preserved. The frame comes with a 4 point support on the back to provide support during any movement. Made of Foam Core 3/16\" Frame window measures 24 x 23 inches. 35\" H x 30\" L x 3/16\" W",
-                "category": "Picture Frames-General",
-                "created_at": "2025-04-24T20:08:48.529849"
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554903344&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Looking to tell a story this holiday? Then our storybook is perfect for you! With tons of space to get your message across, this packaging is ideal for those who have an on-site design team combined with creative content writers. Be inspired by our example shown! The storybook has a flap to securely close it and a round window to show off the delicious Cookie inside.  All Cookies are bagged for freshness and have a 2 week shelf life. Item Size: 4\"L x .75\"W x 5\"H (closed), 8\"L x .75\"W x 5\"H (open).",
+                "category": "Food Gifts-Bakery Items",
+                "created_at": "2025-04-28T18:37:11.696304"
             }
         ],
-        "created_at": "2025-04-24T20:08:58.299856"
+        "created_at": "2025-04-28T18:37:52.260717"
     }
 }

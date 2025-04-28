@@ -49,7 +49,7 @@
         },
         {
             "name": "4Product",
-            "product_count": 0,
+            "product_count": 4,
             "mappings": [
                 {
                     "placeholder_name_pattern": "Title",
