@@ -48,6 +48,11 @@
             <button id="viewHistoryBtn" class="btn btn-secondary" style="margin-left: 15px;" title="View History">
                 <i class="fa fa-history"></i>
             </button>
+
+            <!-- NEW: Compare Versions Button -->
+            <button id="compareVersionsBtn" class="btn btn-warning" style="margin-left: 15px;" title="Compare Versions">
+                <i class="fa fa-balance-scale"></i> Compare Versions
+            </button>
         </div>
 
         <div class="product-grid" id="product-container"></div>
@@ -107,8 +112,37 @@
   </div>
 </div>
 
-
-
+<!-- ========================= -->
+<!-- COMPARE VERSIONS MODAL -->
+<div class="modal fade" id="compareVersionsModal" tabindex="-1" aria-labelledby="compareVersionsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="compareVersionsModalLabel">Compare Product Versions</h3>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close">x</button>
+      </div>
+      <div class="modal-body" style="padding: 20px;">
+        <div class="d-flex align-items-center mb-3 gap-2">
+          <select id="compareVersionA" class="form-select w-auto" style="min-width: 120px; border: 2px solid #007bff;"></select>
+          <span style="font-weight: bold; margin: 0 10px;">vs</span>
+          <select id="compareVersionB" class="form-select w-auto" style="min-width: 120px; border: 2px solid #007bff;"></select>
+          <button id="runCompareBtn" class="btn btn-primary btn-sm px-3 py-2" style="border-radius: 8px; font-weight: 600;">Compare</button>
+        </div>
+        <div id="compareTabs" class="compare-tabs mb-3">
+          <button class="tab-btn active" data-tab="added">Added</button>
+          <button class="tab-btn" data-tab="removed">Removed</button>
+          <button class="tab-btn" data-tab="changed">Changed</button>
+        </div>
+        <div id="compareResults">
+          <div id="compare-added" class="compare-tab-content active"><p class="text-muted">No data. Run a comparison.</p></div>
+          <div id="compare-removed" class="compare-tab-content"><p class="text-muted">No data. Run a comparison.</p></div>
+          <div id="compare-changed" class="compare-tab-content"><p class="text-muted">No data. Run a comparison.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ========================= -->
 
 <!-- Existing script reference -->
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
@@ -121,10 +155,18 @@ document.addEventListener('DOMContentLoaded', function() {
   const previewVersionBtn  = document.getElementById('previewVersionBtn');
   const versionPreview     = document.getElementById('versionPreview');
   const gotoVersionBtn     = document.getElementById('gotoVersionBtn');
+  const compareVersionsBtn = document.getElementById('compareVersionsBtn');
+  const compareVersionA    = document.getElementById('compareVersionA');
+  const compareVersionB    = document.getElementById('compareVersionB');
+  const runCompareBtn      = document.getElementById('runCompareBtn');
+  const compareTabs        = document.getElementById('compareTabs');
+  const compareResults     = document.getElementById('compareResults');
 
   // Initialize Bootstrap 5 Modal
   const historyModalElem = document.getElementById('historyModal');
   let historyModal = new bootstrap.Modal(historyModalElem);
+  const compareVersionsModalElem = document.getElementById('compareVersionsModal');
+  let compareVersionsModal = new bootstrap.Modal(compareVersionsModalElem);
 
   // 1️⃣ Fetch and Load History Files into Select Dropdown
   viewHistoryBtn.addEventListener('click', async () => {
@@ -219,6 +261,108 @@ versionSelect.appendChild(opt);
     window.location.href = url.toString();
 });
 
+  // 4️⃣ Fetch and Load History Files into Compare Dropdowns
+  compareVersionsBtn.addEventListener('click', async () => {
+    try {
+      const response = await fetch('/products/history');
+      if (!response.ok) {
+        alert('Error loading history files');
+        return;
+      }
+
+      const data = await response.json();
+      const historyFiles = data.history_files || [];
+
+      // Clear old options
+      compareVersionA.innerHTML = '';
+      compareVersionB.innerHTML = '';
+
+      // Default Option (Current Version)
+      const currentOptionA = document.createElement('option');
+      currentOptionA.value = ''; 
+      currentOptionA.textContent = 'Current Version';
+      compareVersionA.appendChild(currentOptionA);
+
+      const currentOptionB = document.createElement('option');
+      currentOptionB.value = ''; 
+      currentOptionB.textContent = 'Current Version';
+      compareVersionB.appendChild(currentOptionB);
+
+      // Add Versioned Files
+      historyFiles.forEach(fileName => {
+        
+        const rawVersion = fileName.replace('all_products_', '').replace('.json', '');
+
+// Extract date and time
+const year = rawVersion.substring(0, 4);
+const month = rawVersion.substring(4, 6);
+const day = rawVersion.substring(6, 8);
+const hour = rawVersion.substring(9, 11);
+const minute = rawVersion.substring(11, 13);
+
+// Convert to desired format: "23:13, 13-03-25"
+const formattedVersion = `${day}-${month}-${year.slice(2)}, ${hour}:${minute}`;
+
+const optA = document.createElement('option');
+optA.value = rawVersion; // Keep raw value
+optA.textContent = formattedVersion; // Display formatted date
+compareVersionA.appendChild(optA);
+
+const optB = document.createElement('option');
+optB.value = rawVersion; // Keep raw value
+optB.textContent = formattedVersion; // Display formatted date
+compareVersionB.appendChild(optB);
+
+      });
+
+      // Show the modal
+      compareVersionsModal.show();
+    } catch (err) {
+      alert('Error fetching history: ' + err);
+    }
+  });
+
+  // 5️⃣ Run Comparison
+  runCompareBtn.addEventListener('click', async () => {
+    const versionA = compareVersionA.value;
+    const versionB = compareVersionB.value;
+
+    if (!versionA || !versionB) {
+      alert('Please select both versions to compare.');
+      return;
+    }
+
+    try {
+      const response = await fetch(`/products/compare?versionA=${versionA}&versionB=${versionB}`);
+      if (!response.ok) {
+        alert('Error running comparison');
+        return;
+      }
+
+      const data = await response.json();
+      // Always use product card rendering for all tabs
+      renderCompareProductCards(data.added, 'compare-added');
+      renderCompareProductCards(data.removed, 'compare-removed');
+      renderCompareProductCards(data.changed, 'compare-changed');
+    } catch (err) {
+      alert('Error running comparison: ' + err);
+    }
+  });
+
+  // 6️⃣ Tab Navigation
+  compareTabs.addEventListener('click', (e) => {
+    if (e.target.classList.contains('tab-btn')) {
+      const tab = e.target.getAttribute('data-tab');
+
+      // Remove active class from all buttons and contents
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.compare-tab-content').forEach(content => content.classList.remove('active'));
+
+      // Add active class to the clicked button and corresponding content
+      e.target.classList.add('active');
+      document.getElementById(`compare-${tab}`).classList.add('active');
+    }
+  });
 
 });
 

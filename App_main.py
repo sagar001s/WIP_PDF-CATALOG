@@ -875,6 +875,50 @@ def load_history_file():
 
     # Return full data as JSON
     return jsonify(data)
+
+@app.route('/products/compare', methods=['GET'])
+@login_required
+def compare_product_versions():
+    """
+    Compare two product versions and return added, removed, and changed products (with details).
+    Query params: versionA, versionB (use '' for current version)
+    Returns: {added: [...], removed: [...], changed: [...]}
+    """
+    versionA = request.args.get('versionA', '')
+    versionB = request.args.get('versionB', '')
+    
+    def load_products(version):
+        if version:
+            fname = f"all_products_{version}.json"
+        else:
+            fname = "all_products.json"
+        fpath = os.path.join(current_app.root_path, "Test", fname)
+        if not os.path.exists(fpath):
+            return {}
+        with open(fpath, encoding='utf-8') as f:
+            return json.load(f)
+    
+    productsA = load_products(versionA)
+    productsB = load_products(versionB)
+    
+    setA = set(productsA.keys())
+    setB = set(productsB.keys())
+    
+    added_ids = list(setB - setA)
+    removed_ids = list(setA - setB)
+    changed_ids = [pid for pid in setA & setB if productsA[pid] != productsB[pid]]
+    
+    # Return full product details for each category
+    added = [productsB[pid] for pid in added_ids]
+    removed = [productsA[pid] for pid in removed_ids]
+    changed = [productsB[pid] for pid in changed_ids]
+    
+    return jsonify({
+        "added": added,
+        "removed": removed,
+        "changed": changed
+    })
+
 @app.route('/catalogs', methods=['GET', 'POST'])
 @login_required
 def catalogs():
@@ -1139,4 +1183,4 @@ def download_generated_file(filename):
 
 
 if __name__ == '__main__':
-    app.run(debug=False, port=5000)
+    app.run(debug=True, port=5000)

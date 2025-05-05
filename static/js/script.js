@@ -456,5 +456,64 @@ async function checkSyncStatus() {
     }
   }
 }
-// Inside the modal
+
+// ===============================
+// COMPARE VERSIONS MODAL LOGIC
+// ===============================
+
+document.addEventListener('DOMContentLoaded', function() {
+  const compareVersionsBtn = document.getElementById('compareVersionsBtn');
+  const compareVersionA = document.getElementById('compareVersionA');
+  const compareVersionB = document.getElementById('compareVersionB');
+  const runCompareBtn = document.getElementById('runCompareBtn');
+  const compareTabs = document.getElementById('compareTabs');
+  const compareResults = document.getElementById('compareResults');
+
+  // Helper: Render product cards for a list of product objects
+  function renderCompareProductCards(productsArr, containerId) {
+    const container = document.getElementById(containerId);
+    if (!productsArr || !productsArr.length) {
+      container.innerHTML = '<p class="text-muted">No products in this category.</p>';
+      return;
+    }
+    let html = '<div class="product-grid">';
+    productsArr.forEach(product => {
+      html += `<div class="product-card">
+        <img src="${product.image_url && product.image_url.length ? product.image_url[0] : '/images/ImageNotInCatalog.png'}" alt="${product.name}" style="height: 200px; object-fit: cover; width: 100%; border-radius: 5px;">
+        <h3>${product.name}</h3>
+        <p>${product.price ? product.price : ''}</p>
+        <button onclick="window.open('${product.URL}','_blank')">View Product</button>
+      </div>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  // Enhance: Run Comparison and render product cards
+  if (runCompareBtn) {
+    runCompareBtn.addEventListener('click', async () => {
+      const versionA = compareVersionA.value;
+      const versionB = compareVersionB.value;
+      if (!versionA || !versionB) {
+        alert('Please select both versions to compare.');
+        return;
+      }
+      try {
+        const response = await fetch(`/products/compare?versionA=${versionA}&versionB=${versionB}`);
+        if (!response.ok) {
+          alert('Error running comparison');
+          return;
+        }
+        const data = await response.json();
+        // Expecting: { added: [...], removed: [...], changed: [...] }
+        // Each array should be a list of product objects
+        renderCompareProductCards(data.added, 'compare-added');
+        renderCompareProductCards(data.removed, 'compare-removed');
+        renderCompareProductCards(data.changed, 'compare-changed');
+      } catch (err) {
+        alert('Error running comparison: ' + err);
+      }
+    });
+  }
+});
 

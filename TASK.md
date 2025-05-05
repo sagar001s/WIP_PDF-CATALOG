@@ -9,6 +9,14 @@
     - [x] Enhance `_copy_slide` in `graph_ppt_handler.py` to handle Picture, Text, and Table shapes correctly, resolving 'not an auto shape' error (4/16/2025)
 4. [ ] Implement template selection UI
 
+## Planned (4/29/2025)
+- [ ] Implement product version comparison dashboard/modal:
+    - Add a modal to products.html for comparing two product versions.
+    - Allow selection of two versions (dropdowns).
+    - Show results with three dropdowns/tabs: Added, Removed, Changed.
+    - Display product cards for each category when selected.
+    - Integrate with backend comparison endpoint (to be implemented).
+
 ## Template System Implementation (4/14/2025)
 ### 1. Template Data Structure Enhancement
 - [x] **1.1:** Extend Template JSON Schema (dynamic product count, complex placeholders, validation) (4/14/2025)
