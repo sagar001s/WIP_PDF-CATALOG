@@ -43,7 +43,7 @@ This application automatically generates PowerPoint presentations from product d
 ## Usage
 1. Run the main application:
    ```bash
-   python Main_app.py
+   python App_main.py
    ```
 
 2. Follow the prompts to:
@@ -167,11 +167,6 @@ Other tests should cover:
 - If `last_updated` is missing or `None` when creating a product, the system automatically sets it to the current UTC time.
 - This ensures all product records have a consistent timestamp, even if the source data lacks this field.
 
-### Roadmap
-- [ ] Improve template management system
-- [ ] Add batch processing capability
-- [ ] Implement caching for product data
-- [ ] Add support for custom themes
 
 ## Deployment
 - [EC2 Deployment Plan](EC2_DEPLOYMENT.md)
