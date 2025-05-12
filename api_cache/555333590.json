@@ -1,0 +1,340 @@
+{
+    "Id": 555333590,
+    "Name": "Red White And Blue Sequin Cowboy Hat With Led Brim",
+    "Description": "This sequin red, white, and blue cowgirl hat will spice up any outfit with its dazzling design. Made of polyester fabric and glitter, which is light and reliable and not easy to fade and deform. Perfect promo for the 4th of July, summer BBQs and parties, rodeos and cowboy-centric festivals or events, music festivals, and concerts. Imprint your logo and promote your brand.",
+    "ShortDescription": "This sequin red, white, and blue cowgirl hat will spice up any outfit with its dazzling design. Made of polyester fabric and glitt",
+    "Number": "JR077",
+    "Numbers": [
+        "JR077"
+    ],
+    "ImageUrl": "media/323139151",
+    "ProductUrl": "https://promosmartgiftinc.espwebsite.com/ProductDetails/?productid=555333590",
+    "Images": [
+        "media/323139151",
+        "media/323139152",
+        "media/323139153",
+        "media/323139154",
+        "media/323139155",
+        "media/323139156"
+    ],
+    "Supplier": {
+        "Id": 8822079,
+        "Name": "Promosmart Gift Inc",
+        "AsiNumber": "80029",
+        "Phone": {
+            "Work": "(646) 663-1599",
+            "Primary": "(646) 663-1599",
+            "$index": 1
+        },
+        "Email": "info@promosmartgift.com",
+        "Websites": [
+            "https://promosmartgiftinc.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 23,
+            "Transactions": 25
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C01609903",
+            "Name": "General",
+            "Parent": {
+                "Id": "C01560003",
+                "Name": "Caps & Hats"
+            }
+        }
+    ],
+    "Themes": [
+        "Collegiate",
+        "Cultural",
+        "Elections"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "15 business days",
+            "Days": 15
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "14 business days",
+            "Days": 14
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi Color",
+                    "$index": 3
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/323139151"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PCOQ",
+                    "Name": "22.00 \" x 11.00 \" x 14.20 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "0.5\" x 0.2\"s your request",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front or as your request"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "28.60 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 28.6,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 100,
+        "Dimensions": {
+            "Description": "34.00 \" x 16.00 \" x 22.00 \"",
+            "Length": "34.00",
+            "LengthUnit": "Inches",
+            "Width": "16.00",
+            "WidthUnit": "Inches",
+            "Height": "22.00",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 299,
+                "$index": 1
+            },
+            "Price": 11.283,
+            "Cost": 6.77,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 300,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 6.467,
+            "Cost": 3.88,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 6.183,
+            "Cost": 3.71,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2999,
+                "$index": 1
+            },
+            "Price": 5.85,
+            "Cost": 3.51,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 3000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 5.4,
+            "Cost": 3.24,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 5.35,
+            "Cost": 3.21,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "one color one location imprint,full color",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 5000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 5.35,
+        "Cost": 3.21,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 299,
+            "$index": 1
+        },
+        "Price": 11.283,
+        "Cost": 6.77,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "AdditionalInfo": "Pricing does not include shipping, this will be quoted/added once the order is placed.",
+    "UpdateDate": "2024-08-22T17:53:16.000-04:00",
+    "ConfirmThroughDate": "2025-05-13T04:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.29 lbs"
+        ]
+    }
+}

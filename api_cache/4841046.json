@@ -1,0 +1,645 @@
+{
+    "Id": 4841046,
+    "Name": "LogoArt - Viano Bettoni\u00ae Ballpoint Pen",
+    "Description": "This pen features a twist-action mechanism, USA made ballpoint refill, and a two-piece triangular gift box. Free refills.",
+    "ShortDescription": "Twist action  ballpoint pen with two-piece triangular gift box.",
+    "Number": "LM2710",
+    "Numbers": [
+        "LM2710"
+    ],
+    "ImageUrl": "media/306771214",
+    "Images": [
+        "media/306771214",
+        "media/306803200",
+        "media/308443054"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 306771214,
+            "Description": "LM2710_straight.jpg",
+            "ImageUrl": "virtualsample/306771214",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2240,
+        "Name": "Logomark/Valumark",
+        "AsiNumber": "67866",
+        "Phone": {
+            "Work": "(714) 675-6100",
+            "TollFree": "(800) 789-4438",
+            "Primary": "(714) 675-6100",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(714) 675-6111",
+            "Primary": "(714) 675-6111",
+            "$index": 1
+        },
+        "Email": "sales@logomark.com",
+        "Emails": [
+            "sales@logomark.com",
+            "orders@logomark.com"
+        ],
+        "Websites": [
+            "http://www.logomark.com",
+            "https://facebook.com/logomark",
+            "https://youtube.com/channel/UCUDfCO4mF5Xr4D7GWpjuk_w",
+            "https://instagram.com/logomarkinc",
+            "https://linkedin.com/company/logomark",
+            "https://x.com/logomark"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P02940303",
+            "Name": "Ballpoint-twist Action",
+            "Parent": {
+                "Id": "P02930003",
+                "Name": "Pens"
+            }
+        }
+    ],
+    "Origin": [
+        "TAIWAN"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7 business days",
+            "Days": 7
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/306771214",
+                    "VendorCode": "Black",
+                    "SKU": "LM2710",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NJZM",
+                    "Name": "0.5 \" x 5.5 \" x 0.62 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02O",
+                    "Name": "Brass",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "BLCK",
+                                    "Name": "Black",
+                                    "ImageUrl": "media/306771214",
+                                    "VendorCode": "Black",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TT",
+                    "Name": "Laser Engraving",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "BLCK",
+                                    "Name": "Black",
+                                    "ImageUrl": "media/306771214",
+                                    "VendorCode": "Black",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "0.3125\"H x 1.375\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "1"
+                },
+                {
+                    "Code": "$0TU",
+                    "Name": "Custom Mold",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "BLCK",
+                                    "Name": "Black",
+                                    "ImageUrl": "media/306771214",
+                                    "VendorCode": "Black",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.0\"H x 1.3125\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Custom Mold",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 280.0,
+                                    "Cost": 224.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "28",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "20"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "0.3125\"H x 1.375\"W",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.0\"H x 1.3125\"W"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "Right Read - Side Below Clip",
+                    "VendorCode": "32",
+                    "$index": 3
+                },
+                {
+                    "Name": "Barrel",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Custom Mold",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 280.0,
+                                    "Cost": 224.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "28",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "15"
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Triangular Gift Box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Tustin, CA 92780 USA",
+                    "VendorCode": "1",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "35.00 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 35.0,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 200,
+        "Dimensions": {
+            "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+            "Length": "14.00",
+            "LengthUnit": "Inches",
+            "Width": "10.00",
+            "WidthUnit": "Inches",
+            "Height": "10.00",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 853655040,
+            "Name": "Black,Laser Engraving,Custom Mold",
+            "Description": "Imprint Method: Laser Engraving, Imprint Method: Custom Mold",
+            "ImageUrl": "media/306771214",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "BLCK",
+                            "Name": "Black",
+                            "ImageUrl": "media/306771214",
+                            "VendorCode": "Black",
+                            "SKU": "LM2710",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TT",
+                            "Name": "Laser Engraving",
+                            "Options": [
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "BLCK",
+                                            "Name": "Black",
+                                            "ImageUrl": "media/306771214",
+                                            "VendorCode": "Black",
+                                            "$index": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Type": "Imprint Size",
+                                    "Values": [
+                                        {
+                                            "Code": "$2HQ",
+                                            "Name": "0.3125\"H x 1.375\"W",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "1",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "$0TU",
+                            "Name": "Custom Mold",
+                            "Options": [
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "BLCK",
+                                            "Name": "Black",
+                                            "ImageUrl": "media/306771214",
+                                            "VendorCode": "Black",
+                                            "$index": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Type": "Imprint Size",
+                                    "Values": [
+                                        {
+                                            "Code": "$2HQ",
+                                            "Name": "2.0\"H x 1.3125\"W",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "Charges": [
+                                {
+                                    "TypeCode": "STCH",
+                                    "Type": "Set-up Charge",
+                                    "Description": "Custom Mold",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 280.0,
+                                            "Cost": 224.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "28",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "VendorCode": "20"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "$2HQ",
+                            "Name": "0.3125\"H x 1.375\"W",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "$2HQ",
+                            "Name": "2.0\"H x 1.3125\"W"
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 35.0,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 200,
+                "Dimensions": {
+                    "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+                    "Length": "14.00",
+                    "LengthUnit": "Inches",
+                    "Width": "10.00",
+                    "WidthUnit": "Inches",
+                    "Height": "10.00",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 28.99,
+                    "Cost": 17.394,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES CUSTOM MOLDED BARREL; INDIVIDUALLY BOXED"
+        },
+        {
+            "Id": 853655042,
+            "Name": "Black,UNIMPRINTED",
+            "Description": "Imprint Method: Unimprinted",
+            "ImageUrl": "media/306771214",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "BLCK",
+                            "Name": "Black",
+                            "ImageUrl": "media/306771214",
+                            "VendorCode": "Black",
+                            "SKU": "LM2710",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$UNI",
+                            "Name": "Unimprinted",
+                            "Options": [
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "BLCK",
+                                            "Name": "Black",
+                                            "ImageUrl": "media/306771214",
+                                            "VendorCode": "Black",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 35.0,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 200,
+                "Dimensions": {
+                    "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+                    "Length": "14.00",
+                    "LengthUnit": "Inches",
+                    "Width": "10.00",
+                    "WidthUnit": "Inches",
+                    "Height": "10.00",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.09,
+                    "Cost": 15.654,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES CUSTOM MOLDED BARREL; INDIVIDUALLY BOXED"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 26.09,
+        "Cost": 15.654,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 28.99,
+        "Cost": 17.394,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "NOTE: Shipping charges are based on the FOB Point listed on the product. We reserve the right to ship up to 3% over or under the quantity ordered unless \"Exact Quantity\" is specified on original purchase order. Art Proof - first proof is free.",
+    "UpdateDate": "2025-04-13T05:14:28.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "LM2710",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "LM2710",
+    "Weight": {
+        "Values": [
+            "0.18 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "HasVideo": true,
+    "Services": [
+        {
+            "Id": 550005227,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006596,
+            "Name": "Product API",
+            "Code": "PAPI"
+        }
+    ]
+}

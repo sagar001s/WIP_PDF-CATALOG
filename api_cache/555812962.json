@@ -1,0 +1,453 @@
+{
+    "Id": 555812962,
+    "Name": "Nike Dri-FIT Polo & RejuVe\u00ae Executive Laptop Bag Gift Set",
+    "Description": "The Nike Dri-FIT Vertical Mesh Polo is crafted from 4.4 oz. Dri-FIT moisture-wicking fabric, ensuring all-day comfort and breathability. Designed with a self-fabric collar and a 3-button placket, this stylish polo is perfect for both casual and professional settings. Customize with an imprint on the left or right chest, and enjoy the premium embroidered Nike swoosh on the left sleeve.\n\nThe RejuVe\u00ae Milano Recycled Executive Business 16\" Laptop Bag is made from durable RPET 600D with a PU coating and 150D lining, offering an eco-friendly, professional look. It fits 15.6\"/16\" laptops with a padded sleeve, features multiple organizer pockets, and includes a luggage trolley attachment for easy travel.",
+    "ShortDescription": "Gift Set: Nike Dri-FIT Vertical Mesh Polo & RejuVe\u00ae Milano Recycled Executive Business 16\" Laptop Bag",
+    "Number": "XAB407",
+    "Numbers": [
+        "XAB407"
+    ],
+    "ImageUrl": "media/330606462",
+    "Images": [
+        "media/330606462",
+        "media/330606459",
+        "media/330606460",
+        "media/330606463"
+    ],
+    "Supplier": {
+        "Id": 5732278,
+        "Name": "imprintID",
+        "AsiNumber": "73651",
+        "Phone": {
+            "TollFree": "(877) 385-7785",
+            "Primary": "(877) 385-7785",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(703) 991-8087",
+            "Primary": "(703) 991-8087",
+            "$index": 1
+        },
+        "Email": "sales@imprintid.com",
+        "Websites": [
+            "http://www.imprintID.com",
+            "https://x.com/ShopImprintID",
+            "https://www.pinterest.com/imprintid/?autologin=true",
+            "https://www.instagram.com/shopimprintid/",
+            "https://www.youtube.com/channel/UCEuqpiNTPEZRbzbZMPmsyTg",
+            "https://www.facebook.com/ShopImprintID/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 722,
+            "Transactions": 2748
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "Comments": "On Transactins of  $1,500 or more. No Fee for ACH payments.",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "G02910003",
+            "Name": "Gift Sets"
+        },
+        {
+            "Id": "G06035503",
+            "Name": "Unisex",
+            "Parent": {
+                "Id": "G06035003",
+                "Name": "Golf/polo Shirts"
+            }
+        }
+    ],
+    "Themes": [
+        "Company Picnic",
+        "Award Programs",
+        "Trade Show",
+        "Employee Recognition",
+        "Corporate"
+    ],
+    "TradeNames": [
+        "Nike"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3-5 business days",
+            "Description": "Plus applicable transit time.",
+            "Days": {
+                "From": 3,
+                "To": 5,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2-3 business days",
+            "Description": "Plus applicable transit time.",
+            "Days": {
+                "From": 2,
+                "To": 3,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Blacktop",
+                    "ImageUrl": "media/330606463",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Enzyme Blue",
+                    "ImageUrl": "media/330606459"
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/330606460"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "XS",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "S"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "4XL"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Polo: 7.41 Oz., 100% Polyester, Laptop Bag: 100% Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidered",
+                    "Charges": [
+                        {
+                            "TypeCode": "COCH",
+                            "Type": "Add. Color Charge",
+                            "Description": "Additional color thread",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.56,
+                                    "Cost": 2.848,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Embroidery - Additional color thread Run charge",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Additional 1000 stitch",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per additional 1000 stitch Run charge For Embroidery",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Embroidery Setup",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 85.0,
+                                    "Cost": 68.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Embroidery one location 8000 stitch count with 8 colors",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Artwork Proof is shared next business day",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "Polo - Embroidery: 4\" H x 4\" W",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "Laptop Bag: 4\"W x 3.5\"H"
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": true,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Gift Boxes",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "FED2",
+                    "Name": "FedEx 2Day",
+                    "$index": 3
+                },
+                {
+                    "Code": "FEDC",
+                    "Name": "FedEx Ground"
+                },
+                {
+                    "Code": "FEDO",
+                    "Name": "FedEx Priority Overnight"
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Manassas, VA 20109 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                "Please call us for the RUSH shipping Quote. We only offer FedEx services: Priority Overnight, Overnight, 3 Day, 2 Day, Ground and Residential. 3rd party shipping is not available."
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 109.13,
+            "Cost": 65.478,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 105.27,
+            "Cost": 63.162,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 101.2,
+            "Cost": 60.72,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 98.37,
+            "Cost": 59.022,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Decoration on One Location",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 98.37,
+        "Cost": 59.022,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 109.13,
+        "Cost": 65.478,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-03-07T11:22:08.000-05:00",
+    "ConfirmThroughDate": "2026-03-07T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "XAB407"
+        }
+    ],
+    "Upc": "9467832051",
+    "WarrantyInfo": {
+        "Values": [
+            "Warranty Available",
+            "Please call us within 15 Business days from receiving if product found faulty"
+        ]
+    },
+    "Services": [
+        {
+            "Id": 550007019,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

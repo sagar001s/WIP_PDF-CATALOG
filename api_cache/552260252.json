@@ -1,0 +1,265 @@
+{
+    "Id": 552260252,
+    "Name": "American Flag Sunglasses",
+    "Description": "It is made of PC+AC. Suitable for adults and children. You will look so cool with this sun glasses.",
+    "ShortDescription": "American Flag Sunglasses",
+    "Number": "NW04288",
+    "Numbers": [
+        "NW04288"
+    ],
+    "ImageUrl": "media/35202023",
+    "Images": [
+        "media/35202023",
+        "media/35202027"
+    ],
+    "Supplier": {
+        "Id": 7972625,
+        "Name": "FL Newill Resource LLC",
+        "AsiNumber": "54467",
+        "Phone": {
+            "Work": "(813) 389-4345",
+            "Primary": "(813) 389-4345",
+            "$index": 1
+        },
+        "Email": "newillresource@gmail.com",
+        "Websites": [
+            "http://www.flnewill.com"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Woman"
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        },
+        {
+            "Id": "S09400003",
+            "Name": "Sunglasses"
+        }
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "20 business days",
+            "Description": "depends on order quantity",
+            "Days": 20
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "Standard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03E",
+                    "Name": "Polycarbonate (PC)",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TU",
+                    "Name": "Sticker"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2'' x 2''",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "frame"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "stock",
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "14 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 14,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 144,
+        "Dimensions": {
+            "Description": "18 \" x 10 \" x 17 \"",
+            "Length": "18",
+            "LengthUnit": "Inches",
+            "Width": "10",
+            "WidthUnit": "Inches",
+            "Height": "17",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 2000,
+                "To": 2999,
+                "$index": 1
+            },
+            "Price": 3.429,
+            "Cost": 2.4,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 3000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 3.343,
+            "Cost": 2.34,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 3.014,
+            "Cost": 2.11,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 5000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 3.014,
+        "Cost": 2.11,
+        "DiscountCode": "T",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 2000,
+            "To": 2999,
+            "$index": 1
+        },
+        "Price": 3.429,
+        "Cost": 2.4,
+        "DiscountCode": "T",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2024-12-10T03:48:49.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z"
+}

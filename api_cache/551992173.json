@@ -1,0 +1,305 @@
+{
+    "Id": 551992173,
+    "Name": "The North Face Fall Line Backpack.",
+    "Description": "The North Face Fall Line Backpack. 210D Cordura nylon mini-ripstop 1680D ballistic nylon trim FlexVent suspension system Padded, fleece-lined tablet sleeve Front stash pocket with stretch side panels Fleece-lined media pocket, secure zippered pocket and elastic webbing External fleece-lined pocket Stretch-mesh side pockets Comfortable, padded top haul handle Sternum strap with whistle buckle Removable waist belt Contrast embroidered The North Face logo on front Average weight: 2 lbs. 5 oz. (1049 g) Volume: 1709 inA (28 liters) Laptop sleeve: 12\"h x 12.5\"d Dimensions: 19.75\"h x 12.2\"w x 6.75\"d Note: Bags not intended for use by children 12 and under.",
+    "ShortDescription": "The North Face Fall Line Backpack.",
+    "Number": "NF0A3KX7",
+    "Numbers": [
+        "NF0A3KX7"
+    ],
+    "ImageUrl": "media/308340759",
+    "Images": [
+        "media/308340759",
+        "media/308340760",
+        "media/308340761",
+        "media/308340762",
+        "media/308340763",
+        "media/308340764",
+        "media/308340765",
+        "media/310574922",
+        "media/326294918",
+        "media/326294919"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 326294918,
+            "Description": "NF0A3KX7_tnfblackheather_bag_front.jpg",
+            "ImageUrl": "virtualsample/326294918",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 326294919,
+            "Description": "NF0A3KX7_cosmicblueasphaltgrey_bag_front.jpg",
+            "ImageUrl": "virtualsample/326294919",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "ziOLYp9gO",
+            "Name": "General",
+            "Parent": {
+                "Id": "B00600003",
+                "Name": "Backpacks"
+            }
+        }
+    ],
+    "TradeNames": [
+        "The North Face"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "TNF Black",
+                    "ImageUrl": "media/308340759",
+                    "VendorCode": "TNF Black",
+                    "SKU": "1281403",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "TNF Black Heather",
+                    "ImageUrl": "media/308340761",
+                    "VendorCode": "TNF Black Hthr",
+                    "SKU": "1281413"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Cosmic Blue/ Asphalt Grey",
+                    "ImageUrl": "media/308340764",
+                    "VendorCode": "Cosm Bl/As Gry",
+                    "SKU": "1281433"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "OSFA",
+                    "SKU": "1281403",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 124.167,
+            "Cost": 74.5,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 117.5,
+            "Cost": 70.5,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product only",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 117.5,
+        "Cost": 70.5,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 124.167,
+        "Cost": 74.5,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-09T08:02:28.000-04:00",
+    "ConfirmThroughDate": "2025-09-19T02:43:18.000Z",
+    "SKU": [
+        {
+            "SKU": "1281403",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1281413",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black Heather",
+                    "VendorCode": "TNF Black Hthr"
+                }
+            ]
+        },
+        {
+            "SKU": "1281433",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Cosmic Blue/ Asphalt Grey",
+                    "VendorCode": "Cosm Bl/As Gry"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "NF0A3KX7",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/NF0A3KX7_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_NF0A3KX7.pdf",
+            "DisplayName": "NF0A3KX7"
+        }
+    ]
+}

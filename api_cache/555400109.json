@@ -1,0 +1,391 @@
+{
+    "Id": 555400109,
+    "Name": "July 4 Tattoo sticker 6-Piece",
+    "Description": "The July 4th Tattoo stickers 6-Piece/ Set are effortlessly applied and long-lasting! Simply use a bit of soap and water whenever you're ready to remove one. These patriotic accessories are ideal for filling up goodie bags or handing out as giveaways during any parade, holiday, gaming day, and political rally. You're welcome to customize your logo on the strap!",
+    "ShortDescription": "Other holiday themes or brands, as well as designs, can also be customized!",
+    "Number": "99300",
+    "Numbers": [
+        "99300"
+    ],
+    "ImageUrl": "media/324174227",
+    "Images": [
+        "media/324174227",
+        "media/324174223",
+        "media/324174225"
+    ],
+    "Supplier": {
+        "Id": 9443394,
+        "Name": "Avalon Promo Inc",
+        "AsiNumber": "37596",
+        "Phone": {
+            "Work": "(206) 261-5805",
+            "Primary": "(206) 261-5805",
+            "$index": 1
+        },
+        "Email": "info@avalonpromoinc.com",
+        "Websites": [
+            "www.avalonpromoinc.com",
+            "https://www.linkedin.com/in/jeff-w-Avalonpromo"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through retail locations",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        },
+        {
+            "Id": "T02000003",
+            "Name": "Tattoos"
+        }
+    ],
+    "Themes": [
+        "July 4th",
+        "USA",
+        "Patriotic",
+        "Political",
+        "Elections"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3 business days",
+            "Days": 3
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "1 business days",
+            "Days": 1
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "ASCL",
+                    "Name": "Assorted",
+                    "$index": 3
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi Color"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "Standard",
+                    "$index": 3
+                },
+                {
+                    "Code": "OTHE",
+                    "Name": "1.8 \" x 1.4 \""
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03O",
+                    "Name": "Paper",
+                    "$index": 3
+                }
+            ]
+        },
+        "Shapes": {
+            "Values": [
+                {
+                    "Code": "CUST",
+                    "Name": "Custom Shapes",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Full Color",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 65.0,
+                                    "Cost": 65.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free & Available in 12 Hours",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free & Available in 12 Hours"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1\" x 1\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Individual Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Product Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 20.0,
+                                "Cost": 20.0,
+                                "DiscountCode": "Z",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 5000,
+        "Dimensions": {
+            "Description": "5 \" x 8 \" x 6 \"",
+            "Length": "5",
+            "LengthUnit": "Inches",
+            "Width": "8",
+            "WidthUnit": "Inches",
+            "Height": "6",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "HasHazardMaterial": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 0.27,
+            "Cost": 0.162,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 2499,
+                "$index": 1
+            },
+            "Price": 0.23,
+            "Cost": 0.138,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2500,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 0.18,
+            "Cost": 0.108,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 0.15,
+            "Cost": 0.09,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.115,
+            "Cost": 0.069,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "1 Color 1 Location & Shipping fee",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.115,
+        "Cost": 0.069,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 0.27,
+        "Cost": 0.162,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "UpdateDate": "2024-12-23T09:08:51.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.1 lbs"
+        ]
+    }
+}

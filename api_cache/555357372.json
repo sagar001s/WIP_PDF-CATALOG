@@ -1,0 +1,374 @@
+{
+    "Id": 555357372,
+    "Name": "USA Flag LED Necklace",
+    "Description": "This listing includes Patriotic LED Light up star necklaces party supplies with white red and blue,  july 4th necklace have 20 glowing stars and 8 USA flags.   The symmetrical design concept makes fourth of july light up necklace more beautiful.",
+    "ShortDescription": "Party Supplies Flashing Jewelry Light Up USA Flag Colour LED Necklace ST Patrick Day Festval",
+    "Number": "WZLV252",
+    "Numbers": [
+        "WZLV252"
+    ],
+    "ImageUrl": "media/323533815",
+    "Images": [
+        "media/323533815",
+        "media/323533816",
+        "media/323533817",
+        "media/323533818",
+        "media/323533819"
+    ],
+    "Supplier": {
+        "Id": 8662337,
+        "Name": "Wegzon Inc",
+        "AsiNumber": "95747",
+        "Phone": {
+            "Work": "(806) 620-6542",
+            "Primary": "(806) 620-6542",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(806) 620-6542",
+            "Primary": "(806) 620-6542",
+            "$index": 1
+        },
+        "Email": "info@wegzon.com",
+        "Websites": [
+            "www.wegzon.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 1
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Asian"
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        }
+    ],
+    "Themes": [
+        "Beach",
+        "USA",
+        "Anniversary",
+        "Recycled",
+        "Beauty"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "15-25 business days",
+            "Description": "After approval of artwork",
+            "Days": {
+                "From": 15,
+                "To": 25,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Description": "depend on the order quantity",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "UNCL",
+                    "Name": "Custom",
+                    "ImageUrl": "media/323533815",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "15.75  \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1.18\"x1.18\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Surface"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "Additional Colors Available"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "Additional Location Available"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Individual Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "blank sample",
+                "$index": 3
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "26.46  lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 26.46,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 500,
+        "Dimensions": {
+            "Description": "22.83  \" x 22.83  \" x 19.69  \"",
+            "Length": "22.83 ",
+            "LengthUnit": "Inches",
+            "Width": "22.83 ",
+            "WidthUnit": "Inches",
+            "Height": "19.69 ",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 4.931,
+            "Cost": 2.959,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 4.425,
+            "Cost": 2.655,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 4.099,
+            "Cost": 2.459,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 49999,
+                "$index": 1
+            },
+            "Price": 3.786,
+            "Cost": 2.272,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 3.485,
+            "Cost": 2.091,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "1 color imprint on 1 location and shipping cost",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 50000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 3.485,
+        "Cost": 2.091,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 999,
+            "$index": 1
+        },
+        "Price": 4.931,
+        "Cost": 2.959,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-01-14T07:55:20.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "WZLV252"
+        }
+    ]
+}

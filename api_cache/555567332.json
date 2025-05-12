@@ -1,0 +1,967 @@
+{
+    "Id": 555567332,
+    "Name": "The North Face\u00ae Men's 1/4-Zip Fleece Pullover",
+    "Description": "The Glacier Fleece is a versatile, lightweight microfleece perfect for daily wear in various conditions. Made from 100% recycled polyester, it offers stretch for enhanced mobility and comfort, with a brushed interior and micro-elastic binding at the cuffs and hem. Available in colorblocked or solid styles, this fleece acts as an insulating layer for cooler temperatures. It features a stand collar, set-in sleeves, and a reverse-coil center front zipper. The North Face logo is embroidered on the left chest, and its recycled content benefits both the environment and your wardrobe, providing comfort and sustainability.",
+    "ShortDescription": "1/4-Zip Fleece Pullover with stand collar, set-in sleeves, micro-elastic binding at cuffs and hem.",
+    "Number": "MWSNF408",
+    "Numbers": [
+        "MWSNF408"
+    ],
+    "ImageUrl": "media/326367633",
+    "ProductUrl": "https://www.imprintid.com/product/the-north-face-men-s-1-4-zip-fleece/mwsnf408",
+    "Images": [
+        "media/326367633",
+        "media/326367634",
+        "media/326367635",
+        "media/326367636",
+        "media/326367637",
+        "media/326367638",
+        "media/326367639",
+        "media/326367640",
+        "media/326367641",
+        "media/326367642",
+        "media/326367643",
+        "media/326367644"
+    ],
+    "Supplier": {
+        "Id": 5732278,
+        "Name": "imprintID",
+        "AsiNumber": "73651",
+        "Phone": {
+            "TollFree": "(877) 385-7785",
+            "Primary": "(877) 385-7785",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(703) 991-8087",
+            "Primary": "(703) 991-8087",
+            "$index": 1
+        },
+        "Email": "sales@imprintid.com",
+        "Websites": [
+            "http://www.imprintID.com",
+            "https://x.com/ShopImprintID",
+            "https://www.pinterest.com/imprintid/?autologin=true",
+            "https://www.instagram.com/shopimprintid/",
+            "https://www.youtube.com/channel/UCEuqpiNTPEZRbzbZMPmsyTg",
+            "https://www.facebook.com/ShopImprintID/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 720,
+            "Transactions": 2736
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "Comments": "On Transactins of  $1,500 or more. No Fee for ACH payments.",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00437003",
+            "Name": "Pullover",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        },
+        {
+            "Id": "J00439003",
+            "Name": "Windbreaker",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        }
+    ],
+    "Themes": [
+        "Vacations",
+        "Camping",
+        "Holidays",
+        "Travel",
+        "Christmas"
+    ],
+    "TradeNames": [
+        "NORTH FACE"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3-5 business days",
+            "Description": "Standard Production",
+            "Days": {
+                "From": 3,
+                "To": 5,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2-3 business days",
+            "Description": "Contact us for details",
+            "Days": {
+                "From": 2,
+                "To": 3,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Tnf Black",
+                    "ImageUrl": "media/326367636",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Asphalt Grey/ Tnf Black"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "New Taupe Green/ Tnf Black"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Hero Blue/ Tnf Black",
+                    "ImageUrl": "media/326367644"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Rage Red/ Tnf Black"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Shady Blue/ Tnf Black"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Tnf Medium Grey Heather"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "XS",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "S"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "Charges": [
+                        {
+                            "TypeCode": "SZCH",
+                            "Type": "Product Size Charge",
+                            "Description": "2XL",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Additional Run Charge",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "155 G/M2 100% Recycled Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors",
+                    "Charges": [
+                        {
+                            "TypeCode": "PMCH",
+                            "Type": "PMS Matching Charge",
+                            "Description": "PMS color Matching Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "PMS color matching Charge",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Forest Green 3425C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Br Blue 3005U"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Br Gold 1235C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dallas Green 347C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dk Brown 462"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dk Navy 296C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gold 137C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Br Orange 172"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Burgundy 504C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Cardinal 201C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Peach 7513C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Grey 423C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lt Green 360C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple 7672C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Violet 7676C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Spice Brown 7525C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Team Orange 7580C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Vegas Gold 5855C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lt Blue 298C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lt Navy 2768C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red 1795C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lt Royal 2726C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal 2945C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Scarlet 186C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Turquoise 3155C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow 012C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow RS 1225C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lt Orange 165C"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pink 1767C."
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidered",
+                    "Charges": [
+                        {
+                            "TypeCode": "ISLO",
+                            "Type": "Imprint Location Charge",
+                            "Description": "2nd Location",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 4.5,
+                                    "Cost": 3.6,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "2nd location Run charge for Embroidery",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Embroidered",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 56.0,
+                                    "Cost": 44.8,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "COCH",
+                            "Type": "Add. Color Charge",
+                            "Description": "Additional color thread",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.56,
+                                    "Cost": 0.448,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Per additional 1000 stitch",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.5,
+                                    "Cost": 0.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Setup Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Full Color Transfer Setup Charge",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "ISLO",
+                            "Type": "Imprint Location Charge",
+                            "Description": "2nd Location",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.5,
+                                    "Cost": 1.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "2nd Location Run charge:",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Included in price",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "4\"H X 4\"W",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "Left/Right Chest",
+                    "$index": 3
+                },
+                {
+                    "Name": "2nd Location",
+                    "Charges": [
+                        {
+                            "TypeCode": "ISLO",
+                            "Type": "Imprint Location Charge",
+                            "Description": "2nd Location",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 4.5,
+                                    "Cost": 3.6,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "2nd location Run charge for Embroidery",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Imprint Methods",
+                "Type": "Imprint Option",
+                "Values": [
+                    "Embroidery",
+                    "Full Color Transfer",
+                    "Screen Print"
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Box",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk"
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            "Spec Sample"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Manassas, VA 20109 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                "Standard Shipping Charges apply. Please contact us for Rush Shipping availability."
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": true
+    },
+    "Variants": [
+        {
+            "Id": 860567449,
+            "Name": "Full Color Transfer",
+            "Description": "Imprint Method: Full Color Transfer",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TQ",
+                            "Name": "Full Color Transfer",
+                            "Charges": [
+                                {
+                                    "TypeCode": "IMCH",
+                                    "Type": "Imprint Method Charge",
+                                    "Description": "Setup Charge",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 60.0,
+                                            "Cost": 48.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "PriceIncludes": "Full Color Transfer Setup Charge",
+                                    "IsRequired": true
+                                },
+                                {
+                                    "TypeCode": "ISLO",
+                                    "Type": "Imprint Location Charge",
+                                    "Description": "2nd Location",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 1.5,
+                                            "Cost": 1.2,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "PriceIncludes": "2nd Location Run charge:",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 24,
+                        "$index": 1
+                    },
+                    "Price": 131.93,
+                    "Cost": 79.158,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 25,
+                        "To": 49,
+                        "$index": 1
+                    },
+                    "Price": 113.09,
+                    "Cost": 67.854,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 50,
+                        "To": 99,
+                        "$index": 1
+                    },
+                    "Price": 108.29,
+                    "Cost": 64.974,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 100,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 104.02,
+                    "Cost": 62.412,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 101.67,
+                    "Cost": 61.002,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Decoration on One Location"
+        },
+        {
+            "Id": 860567441,
+            "Name": "Embroidered",
+            "Description": "Imprint Method: Embroidered",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TM",
+                            "Name": "Embroidered",
+                            "Charges": [
+                                {
+                                    "TypeCode": "STCH",
+                                    "Type": "Set-up Charge",
+                                    "Description": "Embroidered",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 56.0,
+                                            "Cost": 44.8,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "UsageLevelCode": "PORD",
+                                    "UsageLevel": "Per Order",
+                                    "IsRequired": true
+                                },
+                                {
+                                    "TypeCode": "COCH",
+                                    "Type": "Add. Color Charge",
+                                    "Description": "Additional color thread",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 0.56,
+                                            "Cost": 0.448,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "IsRequired": false
+                                },
+                                {
+                                    "TypeCode": "RNCH",
+                                    "Type": "Run Charge",
+                                    "Description": "Per additional 1000 stitch",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 0.5,
+                                            "Cost": 0.4,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "IsRequired": true
+                                }
+                            ],
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 24,
+                        "$index": 1
+                    },
+                    "Price": 134.77,
+                    "Cost": 80.862,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 25,
+                        "To": 49,
+                        "$index": 1
+                    },
+                    "Price": 115.51,
+                    "Cost": 69.306,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 50,
+                        "To": 99,
+                        "$index": 1
+                    },
+                    "Price": 111.8,
+                    "Cost": 67.08,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 100,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 108.15,
+                    "Cost": 64.89,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 105.49,
+                    "Cost": 63.294,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Embroidery one location 8000 stitch count with 8 colors thread"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "Actual Imprint PMS color may vary within acceptable limits of original artwork",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 101.67,
+        "Cost": 61.002,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 24,
+            "$index": 1
+        },
+        "Price": 134.77,
+        "Cost": 80.862,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "DistributorComments": "3rd Party Shipping Allowed",
+    "AdditionalInfo": "Repeat Orders: Subject to another setup charge for 1/2 original setup as long as there are no changes to artwork. Please refer to your previous PO or our sales order number. Over/Under Runs: We will ship exact quantities.",
+    "UpdateDate": "2025-04-24T17:39:15.000-04:00",
+    "ConfirmThroughDate": "2025-09-23T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "MWSNF408"
+        }
+    ],
+    "VendorProductId": "MWSNF408",
+    "Upc": "9048157420",
+    "WarrantyInfo": {
+        "Values": [
+            "Warranty Available",
+            "Please call us within 15 business days of receiving if product found faulty"
+        ]
+    },
+    "Services": [
+        {
+            "Id": 550007019,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

@@ -1,0 +1,296 @@
+{
+    "Id": 555562225,
+    "Name": "Brooks Brothers Heritage Blanket",
+    "Description": "Brooks Brothers Heritage Blanket A heritage of quality and craftsmanship is woven into this distinguished, machine washable blanket, featuring stripes that pay homage to the iconic Brooks Brothers tie stripe. 15.3-ounce, 80/20 polyester/wool Machine washable for easy care Tasseled ends Woven Brooks Brothers logo label at bottom right corner Dimensions: 50\" x 60\"",
+    "ShortDescription": "Brooks Brothers Heritage Blanket",
+    "Number": "BB19000",
+    "Numbers": [
+        "BB19000"
+    ],
+    "ImageUrl": "media/326291238",
+    "Images": [
+        "media/326291238",
+        "media/326291240",
+        "media/326291241",
+        "media/326291242",
+        "media/326291243"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 326291238,
+            "Description": "BB19000_windsorgreyshadowgreyblanc_flat_front.jpg",
+            "ImageUrl": "virtualsample/326291238",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 326291240,
+            "Description": "BB19000_navyblazer_rubywine_camel_flat_front.jpg",
+            "ImageUrl": "virtualsample/326291240",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 326291243,
+            "Description": "BB19000_shadgrymarshmallowtan_blanket_folded.jpg",
+            "ImageUrl": "virtualsample/326291243",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "B04550003",
+            "Name": "Blankets"
+        }
+    ],
+    "TradeNames": [
+        "Brooks Brothers"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MLTI",
+                    "Name": "Windsor Grey/ Shadow Grey/ Blanc",
+                    "ImageUrl": "media/326291238",
+                    "VendorCode": "WrG/ShG/Bc",
+                    "SKU": "2123251",
+                    "$index": 3
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Navy Blazer / Ruby Wine/ Camel",
+                    "ImageUrl": "media/326291240",
+                    "VendorCode": "NBz/RuW/Cm",
+                    "SKU": "2179601"
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "Shadow Grey/ Marshmallow/ Tan",
+                    "ImageUrl": "media/326291242",
+                    "VendorCode": "SG/Msh/Tan",
+                    "SKU": "2229601"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "OSFA",
+                    "SKU": "2123251",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 81.667,
+            "Cost": 49.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 75.0,
+            "Cost": 45.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product only",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 75.0,
+        "Cost": 45.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 81.667,
+        "Cost": 49.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T14:16:39.000-05:00",
+    "ConfirmThroughDate": "2025-09-18T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "2123251",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Windsor Grey/ Shadow Grey/ Blanc",
+                    "VendorCode": "WrG/ShG/Bc"
+                }
+            ]
+        },
+        {
+            "SKU": "2179601",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy Blazer / Ruby Wine/ Camel",
+                    "VendorCode": "NBz/RuW/Cm"
+                }
+            ]
+        },
+        {
+            "SKU": "2229601",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shadow Grey/ Marshmallow/ Tan",
+                    "VendorCode": "SG/Msh/Tan"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "BB19000",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/BB19000_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ]
+}

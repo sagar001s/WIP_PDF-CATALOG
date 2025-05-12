@@ -1,0 +1,1010 @@
+{
+    "Id": 552159693,
+    "Name": "Carhartt Rain Defender Paxton Heavyweight Hooded Zip Mock...",
+    "Description": "Carhartt Rain Defender Paxton Heavyweight Hooded Zip Mock Sweatshirt. Rain Defender durable water-repellent technology has your back all day, every day in this rugged mock sweatshirt that stands up to weather and tough jobs. 13-ounce, 75/25 cotton/poly blend or 55/45 cotton/poly blend with Rain Defender durable water-repellent finish (Black, New Navy)* 55/45 cotton/poly blend with Rain Defender durable water-repellent finish (Carbon Heather) Attached jersey-lined three-piece hood with drawcord closure Mock neck collar with 8-inch antique-finish brass zipper Front hand warmer pocket with hidden security pocket inside Stretchable, spandex-reinforced, rib knit cuffs and waistband Carhartt label sewn on hand warmer pocket *Please note: Select colors in Carhartt fleece are currently transiti...",
+    "ShortDescription": "Carhartt Rain Defender Paxton Heavyweight Hooded Zip Mock...",
+    "Number": "CT100617",
+    "Numbers": [
+        "CT100617"
+    ],
+    "ImageUrl": "media/308307779",
+    "Images": [
+        "media/308307779",
+        "media/48961977",
+        "media/48961978",
+        "media/48961979",
+        "media/308307780",
+        "media/308307782",
+        "media/308307783",
+        "media/308307785",
+        "media/308307787",
+        "media/308307788",
+        "media/308307789",
+        "media/308307790",
+        "media/308307792",
+        "media/308307793",
+        "media/308307794",
+        "media/308307795"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00437003",
+            "Name": "Pullover",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        },
+        {
+            "Id": "S09523003",
+            "Name": "Unisex",
+            "Parent": {
+                "Id": "S09520003",
+                "Name": "Sweat Shirts"
+            }
+        }
+    ],
+    "TradeNames": [
+        "Carhartt"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DLHF",
+                    "Name": "Black",
+                    "ImageUrl": "media/308307779",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Black",
+                    "SKU": "1366382",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Carbon Heather",
+                    "ImageUrl": "media/48961978",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Carbon Heather",
+                    "SKU": "1366452"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "New Navy",
+                    "ImageUrl": "media/48961979",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "New Navy",
+                    "SKU": "1366522"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "1366382",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "1366393"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "1366404"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "1366415"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "1366421"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "1366432"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "4XL",
+                    "SKU": "1366443"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Variants": [
+        {
+            "Id": 840003565,
+            "Name": "S,M,L,Carbon Heather,New Navy,Black",
+            "Description": "Product Color: Black, Product Color: Carbon Heather, Product Color: New Navy",
+            "ImageUrl": "media/308307779",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/308307779",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "1366382",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Carbon Heather",
+                            "ImageUrl": "media/48961978",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Carbon Heather",
+                            "SKU": "1366452"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "New Navy",
+                            "ImageUrl": "media/48961979",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "New Navy",
+                            "SKU": "1366522"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "S",
+                            "SKU": "1366382",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "M",
+                            "SKU": "1366393"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "L",
+                            "SKU": "1366404"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 6,
+                        "$index": 1
+                    },
+                    "Price": 70.714,
+                    "Cost": 49.5,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 7,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 65.0,
+                    "Cost": 45.5,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 840003566,
+            "Name": "XL,2XL,Carbon Heather,New Navy,Black",
+            "Description": "Product Color: Black, Product Color: Carbon Heather, Product Color: New Navy",
+            "ImageUrl": "media/308307779",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/308307779",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "1366382",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Carbon Heather",
+                            "ImageUrl": "media/48961978",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Carbon Heather",
+                            "SKU": "1366452"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "New Navy",
+                            "ImageUrl": "media/48961979",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "New Navy",
+                            "SKU": "1366522"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "XL",
+                            "SKU": "1366415",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "1366421"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 5,
+                        "$index": 1
+                    },
+                    "Price": 70.714,
+                    "Cost": 49.5,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 6,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 65.0,
+                    "Cost": 45.5,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 840003567,
+            "Name": "3XL,4XL,Carbon Heather,New Navy,Black",
+            "Description": "Product Color: Black, Product Color: Carbon Heather, Product Color: New Navy",
+            "ImageUrl": "media/308307779",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/308307779",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "1366382",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Carbon Heather",
+                            "ImageUrl": "media/48961978",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Carbon Heather",
+                            "SKU": "1366452"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "New Navy",
+                            "ImageUrl": "media/48961979",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "New Navy",
+                            "SKU": "1366522"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "3XL",
+                            "SKU": "1366432",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "BBOB",
+                            "Name": "4XL",
+                            "SKU": "1366443"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 5,
+                        "$index": 1
+                    },
+                    "Price": 75.714,
+                    "Cost": 53.0,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 6,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 70.0,
+                    "Cost": 49.0,
+                    "DiscountCode": "T",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 7,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 65.0,
+        "Cost": 45.5,
+        "DiscountCode": "T",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 5,
+            "$index": 1
+        },
+        "Price": 75.714,
+        "Cost": 53.0,
+        "DiscountCode": "T",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T16:54:11.000-05:00",
+    "ConfirmThroughDate": "2026-03-01T20:59:31.000Z",
+    "SKU": [
+        {
+            "SKU": "1366382",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366393",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366404",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366415",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366421",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366432",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366443",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1366452",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366463",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366474",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366485",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366491",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366502",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366513",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carbon Heather",
+                    "VendorCode": "Carbon Heather"
+                }
+            ]
+        },
+        {
+            "SKU": "1366522",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366533",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366544",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366555",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366561",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366572",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "1366583",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "New Navy",
+                    "VendorCode": "New Navy"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "CT100617",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/CT100617_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_CT100617.pdf",
+            "DisplayName": "CT100617"
+        }
+    ]
+}

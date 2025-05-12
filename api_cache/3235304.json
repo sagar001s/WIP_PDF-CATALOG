@@ -1,0 +1,716 @@
+{
+    "Id": 3235304,
+    "Name": "Executive 3 Pen Stationary Set - Silver",
+    "Description": "Executive three piece set includes one silver ballpoint, roller ball, and pencil with chrome accents. Pens and pencil feature solid brass caps and parts that provide it with a quality feel. Ballpoint pen and pencil utilize a twist-action mechanism, while roller ball is cap-action. The pencil and pens are placed within a beautifully designed curved wooden gift box. Pencil and pens are both refillable. Available in two colors.",
+    "ShortDescription": "Executive ball pen, roller ball pen and pencil set.",
+    "Number": "S61103-S",
+    "Numbers": [
+        "S61103-S"
+    ],
+    "ImageUrl": "media/4293802",
+    "ProductUrl": "https://www.woodmax.com/product/S61103-S/Executive-3-Piece-Pen-and-Pencil-Set-in-Satin-Chrome-Finish.html?cid=",
+    "Supplier": {
+        "Id": 2364,
+        "Name": "Maxplus International Inc",
+        "AsiNumber": "69718",
+        "Phone": {
+            "Work": "(909) 596-2888",
+            "TollFree": "(800) 688-5499",
+            "Primary": "(909) 596-2888",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(909) 596-5596",
+            "Primary": "(909) 596-5596",
+            "$index": 1
+        },
+        "Email": "mark@woodmax.com",
+        "Websites": [
+            "https://www.woodmax.com/"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Asian"
+        ]
+    },
+    "LineNames": [
+        "Woodmax\u00ae"
+    ],
+    "Categories": [
+        {
+            "Id": "P02280003",
+            "Name": "Pen & Pencil Sets"
+        }
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7 business days",
+            "Description": "7 working days",
+            "Days": 7
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        },
+        {
+            "Name": "1 business days",
+            "Days": 1
+        },
+        {
+            "Name": "2 business days",
+            "Description": "2 working days",
+            "Days": 2
+        },
+        {
+            "Name": "3 business days",
+            "Days": 3
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "SLVR",
+                    "Name": "Silver",
+                    "ImageUrl": "media/4293802",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "JMGE",
+                    "Name": "6 7/8 \" x 5 5/8 \" x 1 1/2 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02O",
+                    "Name": "Brass",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TT",
+                    "Name": "Laser Engraving",
+                    "Options": [
+                        {
+                            "Name": "Upcharge on pen and box",
+                            "Type": "Imprint Option",
+                            "Values": [
+                                {
+                                    "Name": "Box Engraving",
+                                    "Charges": [
+                                        {
+                                            "TypeCode": "IOCH",
+                                            "Type": "Imprint Option Charge",
+                                            "Description": "Box Engraving, Laser Engraving",
+                                            "Prices": [
+                                                {
+                                                    "Quantity": {
+                                                        "From": 1,
+                                                        "To": 2147483647,
+                                                        "$index": 1
+                                                    },
+                                                    "Price": 2.5,
+                                                    "Cost": 2.0,
+                                                    "DiscountCode": "V",
+                                                    "CurrencyCode": "USD",
+                                                    "IsQUR": false
+                                                }
+                                            ],
+                                            "IsRequired": false
+                                        }
+                                    ],
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "Color Fill (Box Engraving)",
+                                    "Charges": [
+                                        {
+                                            "TypeCode": "IOCH",
+                                            "Type": "Imprint Option Charge",
+                                            "Description": "Color Fill (Box Engraving), Laser Engraving",
+                                            "Prices": [
+                                                {
+                                                    "Quantity": {
+                                                        "From": 1,
+                                                        "To": 2147483647,
+                                                        "$index": 1
+                                                    },
+                                                    "Price": 2.0,
+                                                    "Cost": 1.6,
+                                                    "DiscountCode": "V",
+                                                    "CurrencyCode": "USD",
+                                                    "IsQUR": false
+                                                }
+                                            ],
+                                            "PriceIncludes": "Color fill after engraving in either gold, silver, or black. Optional.",
+                                            "IsRequired": false
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Name": "Oxidation - All Pens",
+                                    "Charges": [
+                                        {
+                                            "TypeCode": "IOCH",
+                                            "Type": "Imprint Option Charge",
+                                            "Description": "Laser Engraving, Oxidation",
+                                            "Prices": [
+                                                {
+                                                    "Quantity": {
+                                                        "From": 1,
+                                                        "To": 2147483647,
+                                                        "$index": 1
+                                                    },
+                                                    "Price": 0.9,
+                                                    "Cost": 0.72,
+                                                    "DiscountCode": "V",
+                                                    "CurrencyCode": "USD",
+                                                    "IsQUR": false
+                                                }
+                                            ],
+                                            "IsRequired": false
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Name": "Oxidation - One Pen"
+                                },
+                                {
+                                    "Name": "Pen Engraving",
+                                    "Charges": [
+                                        {
+                                            "TypeCode": "IOCH",
+                                            "Type": "Imprint Option Charge",
+                                            "Description": "Laser Engraving, Pen Engraving",
+                                            "Prices": [
+                                                {
+                                                    "Quantity": {
+                                                        "From": 1,
+                                                        "To": 2147483647,
+                                                        "$index": 1
+                                                    },
+                                                    "Price": 1.2,
+                                                    "Cost": 0.96,
+                                                    "DiscountCode": "V",
+                                                    "CurrencyCode": "USD",
+                                                    "IsQUR": false
+                                                }
+                                            ],
+                                            "IsRequired": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "Name": "Single Option 1",
+                            "Type": "Imprint Option",
+                            "Values": [
+                                {
+                                    "Name": "Repeat Setup Charge",
+                                    "Charges": [
+                                        {
+                                            "TypeCode": "IOCH",
+                                            "Type": "Imprint Option Charge",
+                                            "Description": "Laser Engraving, Repeat Setup Charge",
+                                            "Prices": [
+                                                {
+                                                    "Quantity": {
+                                                        "From": 1,
+                                                        "To": 2147483647,
+                                                        "$index": 1
+                                                    },
+                                                    "Price": 25.0,
+                                                    "Cost": 20.0,
+                                                    "DiscountCode": "V",
+                                                    "CurrencyCode": "USD",
+                                                    "IsQUR": false
+                                                }
+                                            ],
+                                            "IsRequired": false
+                                        }
+                                    ],
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Laser Engraving",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 45.0,
+                                    "Cost": 36.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Each logo or copy, Imprint charge",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "IOCH",
+                            "Type": "Imprint Option Charge",
+                            "Description": "Laser Engraving, Repeat Setup Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 25.0,
+                                    "Cost": 20.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "IOCH",
+                            "Type": "Imprint Option Charge",
+                            "Description": "Laser Engraving, Pen Engraving",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.2,
+                                    "Cost": 0.96,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "IOCH",
+                            "Type": "Imprint Option Charge",
+                            "Description": "Laser Engraving, Oxidation",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.9,
+                                    "Cost": 0.72,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "IOCH",
+                            "Type": "Imprint Option Charge",
+                            "Description": "Box Engraving, Laser Engraving",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "IOCH",
+                            "Type": "Imprint Option Charge",
+                            "Description": "Color Fill (Box Engraving), Laser Engraving",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.0,
+                                    "Cost": 1.6,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Color fill after engraving in either gold, silver, or black. Optional.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "Options": [
+                        {
+                            "Name": "Upcharge on pen and box",
+                            "Type": "Imprint Option",
+                            "Values": [
+                                "Oxidation - One Pen"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1-1/2\" x 1/4\"",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "3\" x 1-1/2\""
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "Box imprint area: 3\" x 1-1/2\"",
+                    "Pen imprint area: 1-1/2\" x 1/4",
+                    "Pen imprint area: 1-1/2\" x 1/4\""
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "LOCH",
+                        "Type": "Add. Location Charge",
+                        "Description": "Second pen location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.4,
+                                "Cost": 0.32,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Second pen location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": true,
+        "SoldUnimprinted": true
+    },
+    "Options": [
+        {
+            "Name": "Rush Service Up Charge",
+            "Groups": [
+                {
+                    "Name": "2 Day Service",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "2 Day Service",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 75.0,
+                                    "Cost": 60.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ]
+                },
+                {
+                    "Name": "3 Day Service",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "3 Day Service",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ]
+                },
+                {
+                    "Name": "Next Day Service",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Next Day Service",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 100.0,
+                                    "Cost": 80.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Individual white gift box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 25.0,
+                                "Cost": 20.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "La Verne, CA 91750 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                "20 pieces / 30 lbs"
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "Warning on the immediate container or wrapper of the product",
+            "Description": "Warning- Cancer and Reproductive Harm - www.P65Warnings.ca.gov",
+            "Warning": "Warning on the immediate container or wrapper of the product",
+            "Type": "PROP"
+        },
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": true,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 70.0,
+            "Cost": 42.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 69.0,
+            "Cost": 41.4,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 68.5,
+            "Cost": 41.1,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 68.0,
+            "Cost": 40.8,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 67.0,
+            "Cost": 40.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank Item Only",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 67.0,
+        "Cost": 40.2,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 70.0,
+        "Cost": 42.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2024-10-02T10:32:59.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z"
+}

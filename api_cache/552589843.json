@@ -1,0 +1,748 @@
+{
+    "Id": 552589843,
+    "Name": "Moleskine\u00ae Large Notebook and Pen Gift box",
+    "Description": "Make a lasting impression with the addition of gift packaging. Pair your favorite large Moleskine notebook and Moleskine pen into this two-piece Moleskine gift box. Gift box dimensions: 7.25L 8.625H 0.875W.",
+    "ShortDescription": "Make a lasting impression with the addition of gift packaging",
+    "Number": "P341",
+    "Numbers": [
+        "P341"
+    ],
+    "ImageUrl": "media/39319258",
+    "ProductUrl": "https://www.gemline.com/s/product/moleskine-large-notebook-and-pen-gift-box/01t3t00000582EZAAY",
+    "VirtualSampleImages": [
+        {
+            "Id": 39319258,
+            "Description": "h_341.jpg",
+            "ImageUrl": "virtualsample/39319258",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1560,
+        "Name": "Gemline",
+        "AsiNumber": "56070",
+        "Phone": {
+            "Work": "(978) 691-2000",
+            "TollFree": "(800) 800-3200",
+            "Primary": "(978) 691-2000",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(978) 691-2085",
+            "Primary": "(978) 691-2085",
+            "$index": 1
+        },
+        "Email": "maildesk@gemline.com",
+        "Websites": [
+            "https://www.gemline.com",
+            "https://facebook.com/GemlineProducts",
+            "https://youtube.com/user/GemlineProducts/",
+            "https://instagram.com/gemlineproducts",
+            "https://linkedin.com/company/gemline"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 22,
+            "Transactions": 195
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "Gemline\u00ae"
+    ],
+    "Categories": [
+        {
+            "Id": "B07449903",
+            "Name": "General",
+            "Parent": {
+                "Id": "B07440003",
+                "Name": "Boxes"
+            }
+        },
+        {
+            "Id": "J06970003",
+            "Name": "Journals & Diaries"
+        },
+        {
+            "Id": "N08030003",
+            "Name": "Notebooks"
+        }
+    ],
+    "Themes": [
+        "Wellness"
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "TradeNames": [
+        "Moleskine"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/39319258",
+                    "SKU": "341",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "7.25 \" x 0.875 \" x 8.625 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03O",
+                    "Name": ".040 Thick Chipboard",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Print",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.5W X 2.5H",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.5W X 2H"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "One Color Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 25,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 65.0,
+                                    "Cost": 52.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "VendorCode": "Print",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TT",
+                    "Name": "Laser Engraving",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.5W X 1.75H",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Set-Up Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 25,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 65.0,
+                                    "Cost": 52.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "VendorCode": "LaserEngraving"
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.5W X 2.5H",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.5W X 1.75H"
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.5W X 2H"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Print Top Lid Center",
+                "Laser Engraving Top Lid Center",
+                "Print Top Lid Lower Center",
+                "Laser Engraving Top Lid Lower Center",
+                "Print Top Lid Upper Center",
+                "Laser Engraving Top Lid Upper Center"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "LOCH",
+                        "Type": "Add. Location Charge",
+                        "Description": "Each Additional Location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 25,
+                                    "To": 99,
+                                    "$index": 1
+                                },
+                                "Price": 1.08,
+                                "Cost": 0.864,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 100,
+                                    "To": 299,
+                                    "$index": 1
+                                },
+                                "Price": 0.86,
+                                "Cost": 0.688,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 300,
+                                    "To": 999,
+                                    "$index": 1
+                                },
+                                "Price": 0.65,
+                                "Cost": 0.52,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 1000,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.49,
+                                "Cost": 0.392,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Each Additional Location"
+                ]
+            },
+            {
+                "Name": "Additional Colors",
+                "Groups": [
+                    {
+                        "Name": "Multi-Color Set-Up",
+                        "Charges": [
+                            {
+                                "TypeCode": "STCH",
+                                "Type": "Set-up Charge",
+                                "Description": "Multi-Color Set-Up",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 25,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 110.0,
+                                        "Cost": 88.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PORD",
+                                "UsageLevel": "Per Order",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Run Charge - 2 Colors",
+                        "Charges": [
+                            {
+                                "TypeCode": "COCH",
+                                "Type": "Add. Color Charge",
+                                "Description": "Run Charge - 2 Colors",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 25,
+                                            "To": 99,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.08,
+                                        "Cost": 0.864,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 100,
+                                            "To": 299,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.86,
+                                        "Cost": 0.688,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 300,
+                                            "To": 999,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.65,
+                                        "Cost": 0.52,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 1000,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.49,
+                                        "Cost": 0.392,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Run Charge - 3 Colors",
+                        "Charges": [
+                            {
+                                "TypeCode": "COCH",
+                                "Type": "Add. Color Charge",
+                                "Description": "Run Charge - 3 Colors",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 25,
+                                            "To": 99,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.54,
+                                        "Cost": 1.232,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 100,
+                                            "To": 299,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.25,
+                                        "Cost": 1.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 300,
+                                            "To": 999,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.99,
+                                        "Cost": 0.792,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 1000,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.79,
+                                        "Cost": 0.632,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Run Charge - 4+ Colors",
+                        "Charges": [
+                            {
+                                "TypeCode": "COCH",
+                                "Type": "Add. Color Charge",
+                                "Description": "Run Charge - 4+ Colors",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 25,
+                                            "To": 99,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.93,
+                                        "Cost": 1.544,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 100,
+                                            "To": 299,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.55,
+                                        "Cost": 1.24,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 300,
+                                            "To": 999,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.24,
+                                        "Cost": 0.992,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    },
+                                    {
+                                        "Quantity": {
+                                            "From": 1000,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.99,
+                                        "Cost": 0.792,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Samples are available. Limit of 3 per any one style. See our website for additional details.",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "See our website for details."
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Lawrence, MA 01843 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "11 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 11,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 28,
+        "Dimensions": {
+            "Description": "17 \" x 14 \" x 14 \"",
+            "Length": "17",
+            "LengthUnit": "Inches",
+            "Width": "14",
+            "WidthUnit": "Inches",
+            "Height": "14",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 6.93,
+            "Cost": 5.544,
+            "DiscountCode": "V",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 6.54,
+            "Cost": 5.232,
+            "DiscountCode": "V",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 299,
+                "$index": 1
+            },
+            "Price": 6.23,
+            "Cost": 4.984,
+            "DiscountCode": "V",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 300,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 5.99,
+            "Cost": 4.792,
+            "DiscountCode": "V",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "1 color/1 location print or 1 location laser engraving",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 300,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 5.99,
+        "Cost": 4.792,
+        "DiscountCode": "V",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 6.93,
+        "Cost": 5.544,
+        "DiscountCode": "V",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "Effective June 27, 2023, Gemline will begin implementing a 2.99% fee in the US and 2.4% fee in Canada on the total payment amount for all invoices paid by credit card.",
+    "UpdateDate": "2025-04-23T01:34:14.000-04:00",
+    "ConfirmThroughDate": "2025-04-30T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "341",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "P341",
+    "Weight": {
+        "Values": [
+            "0.37 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005842,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006049,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005880,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.gemline.com/s/item?id=P341",
+            "Code": "LINK"
+        }
+    ]
+}

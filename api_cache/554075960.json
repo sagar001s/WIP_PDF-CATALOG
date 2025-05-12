@@ -1,0 +1,586 @@
+{
+    "Id": 554075960,
+    "Name": "YETI Hopper Flip 8 Soft Cooler",
+    "Description": "The soft cooler ready for your next outdoor adventure, the YETI Hopper Flip will keep your food and drinks fresh for your solo trip. The closed-cell rubber foam insulation will keep your drinks and snacks cool until you're ready for your lunch break. The high-density DryHide\u2122 Shell and leakproof zipper are tough against the elements and will keep out exterior moisture and dust. The wide mouth opening allows for easy access and quick visibility of your contacts without having to dig around.",
+    "ShortDescription": "The YETI Hopper Flip will keep your food and drinks fresh for your solo trip",
+    "Number": "YETI-CS8",
+    "Numbers": [
+        "YETI-CS8"
+    ],
+    "ImageUrl": "media/315588513",
+    "Images": [
+        "media/315588513",
+        "media/311715584",
+        "media/311715585",
+        "media/311715587",
+        "media/311715589",
+        "media/311715595",
+        "media/311715598",
+        "media/311715600",
+        "media/311715601",
+        "media/311715603",
+        "media/311715604",
+        "media/311715611",
+        "media/316939390",
+        "media/316939396",
+        "media/316939400",
+        "media/316939401",
+        "media/316939406",
+        "media/326095643",
+        "media/327138633"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 315588513,
+            "Description": "YETI-CS8-charcoal.png",
+            "ImageUrl": "virtualsample/315588513",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 311715584,
+            "Description": "YETI-CS8-014-without strap.png",
+            "ImageUrl": "virtualsample/311715584",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 311715585,
+            "Description": "YETI-CS8-414-without strap.png",
+            "ImageUrl": "virtualsample/311715585",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 311715587,
+            "Description": "YETI-CS8-014-strap.png",
+            "ImageUrl": "virtualsample/311715587",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 311715589,
+            "Description": "YETI-CS8-414-with strap.png",
+            "ImageUrl": "virtualsample/311715589",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 316939390,
+            "Description": "YETI-CS8-000-front with strap.png",
+            "ImageUrl": "virtualsample/316939390",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 316939396,
+            "Description": "YETI-CS8-000-back.png",
+            "ImageUrl": "virtualsample/316939396",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 326095643,
+            "Description": "YETI-CS8-316-front.png",
+            "ImageUrl": "virtualsample/326095643",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 327138633,
+            "Description": "YETI-CS8-specs.png",
+            "ImageUrl": "virtualsample/327138633",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 8029529,
+        "Name": "Diamondback Branding",
+        "AsiNumber": "49546",
+        "Phone": {
+            "Work": "(512) 800-4555",
+            "Primary": "(512) 800-4555",
+            "$index": 1
+        },
+        "Email": "Orders@Diamondbackbranding.com",
+        "Websites": [
+            "https://diamondbackbranding.com",
+            "https://www.linkedin.com/company/diamondbackbrandingllc",
+            "https://youtube.com/channel/UCYDz0NVM_7IlLgrtAt55nRg",
+            "https://www.facebook.com/diamondbackbranding",
+            "https://www.instagram.com/diamondbackbranding"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 24,
+            "Transactions": 153
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "B00864003",
+            "Name": "Food",
+            "Parent": {
+                "Id": "B00850003",
+                "Name": "Bags"
+            }
+        },
+        {
+            "Id": "B00875503",
+            "Name": "Lunch",
+            "Parent": {
+                "Id": "B00850003",
+                "Name": "Bags"
+            }
+        }
+    ],
+    "Themes": [
+        "Beach",
+        "Camping",
+        "Sports",
+        "Trade Show",
+        "Travel"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "TradeNames": [
+        "Yeti",
+        "YETI Hopper"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "20 business days",
+            "Description": "3-4 Weeks",
+            "Days": 20
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEGR",
+                    "Name": "Charcoal",
+                    "ImageUrl": "media/315588513",
+                    "SKU": "YETI-CS8-014",
+                    "$index": 3
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy",
+                    "ImageUrl": "media/311715585",
+                    "SKU": "YETI-CS8-414"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/316939390",
+                    "SKU": "YETI-CS18-000"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Olive",
+                    "ImageUrl": "media/326095643",
+                    "SKU": "YETI-CS8-316"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "8 can",
+                    "Options": [
+                        {
+                            "Type": "Item Weight",
+                            "Values": [
+                                "2.6 lbs"
+                            ]
+                        },
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "MEGN",
+                                    "Name": "Olive",
+                                    "ImageUrl": "media/326095643",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "20 business days",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Location",
+                            "Values": [
+                                "Front"
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "4\" (W) x 3.5\" (H)",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "SKU": "YETI-CS8-014",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02A",
+                    "Name": "Waterproof High-Density Fabric",
+                    "$index": 3
+                }
+            ]
+        },
+        "Shapes": {
+            "Values": [
+                {
+                    "Code": "TOOL",
+                    "Name": "Luggage",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "All Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "CMYK"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pantone"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color",
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "4\" (W) x 3.5\" (H)",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "FullColorProcess": true,
+        "Personalization": true,
+        "SoldUnimprinted": false,
+        "AdditionalInfo": "Additional Location Fees:\n\nlowered to $5 on drinkware for additional imprint\nlowered to $15 on coolers for additional imprint\nlowered to $6 for full wraps on drinkware (only available on certain units)"
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Box",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk"
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "UPS2",
+                    "Name": "UPS 2nd Day Air",
+                    "$index": 3
+                },
+                {
+                    "Code": "UPSC",
+                    "Name": "UPS Ground"
+                },
+                {
+                    "Code": "UPSO",
+                    "Name": "UPS Next Day Air"
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "4.2 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Holding Fees:\n\n$50 per pallet per month\n$25 less than pallet per month\n\n3rd Party Handling Fees:\n\n$5 fee on orders less than $500\n$10 fee on orders more than $500\n$25 fee per pallet for LTL orders"
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 4.2,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 1,
+        "Dimensions": {
+            "Description": "13 \" x 10 \" x 12 \"",
+            "Length": "13",
+            "LengthUnit": "Inches",
+            "Width": "10",
+            "WidthUnit": "Inches",
+            "Height": "12",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 266.653,
+            "Cost": 199.99,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 47,
+                "$index": 1
+            },
+            "Price": 263.987,
+            "Cost": 197.99,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 48,
+                "To": 119,
+                "$index": 1
+            },
+            "Price": 261.32,
+            "Cost": 195.99,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 120,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 258.653,
+            "Cost": 193.99,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Single Location Imprint",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 120,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 258.653,
+        "Cost": 193.99,
+        "DiscountCode": "U",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 266.653,
+        "Cost": 199.99,
+        "DiscountCode": "U",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": true,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": false,
+    "AdditionalInfo": "Holds 11 Cans",
+    "UpdateDate": "2025-04-15T10:59:11.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "YETI-CS8"
+        },
+        {
+            "SKU": "YETI-CS8-014",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "8 can"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Charcoal"
+                }
+            ]
+        },
+        {
+            "SKU": "YETI-CS8-414",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "8 can"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "YETI-CS18-000",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "8 can"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "YETI-CS8-316",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "8 can"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Olive"
+                }
+            ]
+        }
+    ],
+    "Weight": {
+        "Values": [
+            "2.6 lbs"
+        ]
+    },
+    "WarrantyInfo": {
+        "Values": [
+            {
+                "Name": "Warranty Available",
+                "$index": 3
+            },
+            {
+                "Name": "Warranty Length",
+                "Description": "Limited Warranty"
+            },
+            {
+                "Name": "See Manufacturer Warranty:"
+            },
+            {
+                "Name": "https://www.yeti.com/en_US/warranty-information.html"
+            }
+        ]
+    }
+}

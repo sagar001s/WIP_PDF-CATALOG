@@ -1,0 +1,149 @@
+{
+    "Id": 554795153,
+    "Name": "Bulk Plastic Patriotic Flower Leis ",
+    "Description": "These patriotic flower leis will put your 4th of July festivities in paradise. Made of plastic and is approximately 34\". FX Exclusive. Sold 50 pieces per unit, 6 units per case. ",
+    "ShortDescription": "Plastic red-white-blue patriotic flower leis. ",
+    "Number": "35/875",
+    "Numbers": [
+        "35/875"
+    ],
+    "ImageUrl": "media/308483926",
+    "Supplier": {
+        "Id": 9362695,
+        "Name": "Fun Express A Division of Oriental Trading Company Inc",
+        "AsiNumber": "75247",
+        "Phone": {
+            "Work": "(402) 939-3013",
+            "TollFree": "(800) 228-0122",
+            "Primary": "(402) 939-3013",
+            "$index": 1
+        },
+        "Email": "smccartney@funexpress.com",
+        "Emails": [
+            "smccartney@funexpress.com",
+            "tchin@funexpress.com"
+        ],
+        "Websites": [
+            "http://www.funexpress.com/"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce, direct marketing efforts, retail locations",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "L01810003",
+            "Name": "Leis"
+        }
+    ],
+    "Themes": [
+        "Patriotic",
+        "July 4th"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Red-White-Blue",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PNFJ",
+                    "Name": "34 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "Choking Hazard - Small Parts",
+            "Description": "WARNING: CHOKING HAZARD - Small parts.  Not for children under 3 yrs.",
+            "Warning": "Not for under 3 yrs",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 300,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.482,
+            "Cost": 0.241,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 300,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.482,
+        "Cost": 0.241,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 300,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.482,
+        "Cost": 0.241,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-24T12:55:11.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Upc": "887600981966",
+    "HasVideo": true
+}

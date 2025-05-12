@@ -1,0 +1,965 @@
+{
+    "Id": 7136212,
+    "Name": "Gift Box with Nuts, Popcorn and Pretzels",
+    "Description": "Sweet & salty combo elegant gift box filled with 5.5 oz. sweet honey roasted peanuts, 2.2 oz. white & dark chocolate swirl popcorn, 7.5 oz. milk chocolate covered almonds and 4 oz. chocolate covered sprinkled pretzels. 7.75\"L x 7.75\"W x 2.25\"H.  Product is bagged inside box to maintain freshness.",
+    "ShortDescription": "Sweet & salty combo with nuts, popcorn and pretzels.",
+    "Number": "SWS",
+    "Numbers": [
+        "SWS"
+    ],
+    "ImageUrl": "media/37856008",
+    "Supplier": {
+        "Id": 2438,
+        "Name": "Midnite Snax\u00ae",
+        "AsiNumber": "71685",
+        "Phone": {
+            "Work": "(516) 746-3115",
+            "TollFree": "(800) 877-7629",
+            "Primary": "(800) 877-7629",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(516) 746-3117",
+            "Primary": "(516) 746-3117",
+            "$index": 1
+        },
+        "Email": "orders@midnitesnax.com",
+        "Emails": [
+            "orders@midnitesnax.com",
+            "quotes@midnitesnax.com"
+        ],
+        "Websites": [
+            "https://midnitesnax.com/",
+            "https://www.facebook.com/midnitesnax/",
+            "http://instagram.com/midnite_snax",
+            "https://promorevo.com/",
+            "https://www.linkedin.com/company/midnite-snax/",
+            "https://www.youtube.com/@Midnite_Snax"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 10
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Woman"
+        ],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 4.0,
+                "Comments": "On orders over $1,000.",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "C01171003",
+            "Name": "Chocolate",
+            "Parent": {
+                "Id": "C01170003",
+                "Name": "Candy"
+            }
+        },
+        {
+            "Id": "995zFKJfM",
+            "Name": "Popcorn",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        },
+        {
+            "Id": "F06765203",
+            "Name": "Nuts",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        },
+        {
+            "Id": "Ie9afbFWL",
+            "Name": "Pretzels",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        }
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Description": "After art approval unless otherwise noted.",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2 business days",
+            "Description": "48 hours. No substitutions allowed. Digital proofs will not be sent.",
+            "Days": 2
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Silver"
+                },
+                {
+                    "Code": "DRYE",
+                    "Name": "Gold"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/37856008"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "JMGE",
+                    "Name": "7.75 \" x 7.75 \" x 2.25 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "PMCH",
+                            "Type": "PMS Matching Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Digital Proof",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROF",
+                            "Type": "Proof Charge",
+                            "Description": "Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 5.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per artwork",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 62.5,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per hour; February - September",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "OTCH",
+                            "Type": "Other Charge",
+                            "Description": "Art Services",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 93.75,
+                                    "Cost": 75.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per hour; October - January",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "3\" x 3\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Lid"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Options": [
+        {
+            "Name": "Bow Color Choice",
+            "Type": "Product Option",
+            "Values": [
+                "Black",
+                "Gold Shimmer",
+                "Green",
+                "Maroon",
+                "Platinum",
+                "Red",
+                "Royal Blue",
+                "Silver Shimmer",
+                "White"
+            ]
+        },
+        {
+            "Name": "Fulfillment Services Available",
+            "Charges": [
+                {
+                    "TypeCode": "PROP",
+                    "Type": "Product Option Charge",
+                    "Description": "Release Charge",
+                    "Prices": [
+                        {
+                            "Quantity": {
+                                "From": 1,
+                                "To": 2147483647,
+                                "$index": 1
+                            },
+                            "Price": 15.0,
+                            "Cost": 15.0,
+                            "DiscountCode": "Z",
+                            "CurrencyCode": "USD",
+                            "IsQUR": false
+                        }
+                    ],
+                    "IsRequired": false
+                }
+            ],
+            "Values": [
+                "Release Charge"
+            ]
+        },
+        {
+            "Name": "Gift Card Available",
+            "Groups": [
+                {
+                    "Name": "Factory-Made Gift Card",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Factory-Made Gift Card",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Factory-Made Gift Card",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.25,
+                                    "Cost": 1.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Match to Specific Card",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Match to Specific Card",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Supply Your Own Gift Card",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Supply Your Own Gift Card",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.25,
+                                    "Cost": 0.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per piece if the customer supplies them and they are all the same.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Individual Mailer Options",
+            "Groups": [
+                {
+                    "Name": "Individual Mailers",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Individual Mailers",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.0,
+                                    "Cost": 1.6,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "for a standard, non-custom individual brown, corrugated mailer.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Mailer Gift Insertion",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Mailer Gift Insertion",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.3,
+                                    "Cost": 0.24,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per piece. Drop ship and freight charges are additional.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Other flavors available",
+            "Type": "Product Option",
+            "Values": [
+                "Gourmet Delights: Chocolate Covered Almonds; Mixed Nuts; Midnite Snax Munch (Caramel Coated Popcorn; Glazed Pecans; Almonds; Cashews; White; Milk & Dark Chocolate Drizzled Popcorn); Milk Chocolate Covered Sprinkled Pretzels (1 lb. 5.4 oz.)",
+                "Nut Quartet: Cashews; Pistachios; Mixed Nuts; Honey Roasted Peanuts (1 lb. 8.5 oz.)"
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Spec Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 100.0,
+                                "Cost": 80.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            },
+            {
+                "Name": "Product Sample",
+                "Description": "Pre-Production Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Pre-Production Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 40.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "plus all applicable setup and run charges",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ]
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 60.0,
+                                "Cost": 48.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Bethpage, NY 11714 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Drop Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.8,
+                                    "Cost": 1.44,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "drop shipping individual mailers",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "PRCH",
+                            "Type": "Prep Charge",
+                            "Description": "Drop Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.0,
+                                    "Cost": 2.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per location for addresses submitted not using supplied excel template.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "If this item is made of chocolate or contains chocolate; and the outside temperature exceeds 70 degrees F; then shipping coolers and expedited shipping may apply.",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "If this item is made of chocolate or contains chocolate; and the outside temperature exceeds 70 degr",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 15.0,
+                                    "Cost": 12.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Split Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Split Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 12.5,
+                                    "Cost": 10.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Warm weather drop shipping",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Warm weather drop shipping",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 5.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per cooler, per location",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Foreign Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Foreign Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "Prices are subject to change. Website pricing supersedes catalog pricing. Factory cannot guarantee continuity of exact shade, color, size, weight or texture of finished goods. If a product is not available at time of shipment, a product of equal or greater value may be substituted.",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 74,
+                "$index": 1
+            },
+            "Price": 37.61,
+            "Cost": 22.566,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 75,
+                "To": 149,
+                "$index": 1
+            },
+            "Price": 37.37,
+            "Cost": 22.422,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 150,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 37.13,
+            "Cost": 22.278,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 36.72,
+            "Cost": 22.032,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "1 color screen print on lid",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 36.72,
+        "Cost": 22.032,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 74,
+            "$index": 1
+        },
+        "Price": 37.61,
+        "Cost": 22.566,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "International Shipments will be accessed a $20 (V) fee per shipping address/location with the exception of Canada. Canadian shipments will be accessed a $2.50 (V) fee per shipping address/location. This fee applies to bulk shipments to 1 location, and split shipments or drop shipments to multiple locations. As a reminder, due to federal regulations, we cannot ship to the following countries: Mexico, Brazil, Norway, Nigeria, Bahamas. Factory has a minimum order value requirement of $100 (Z).\nOverruns/Underruns: Factory reserves the right to ship within 5% over or under the original order quantity.\nRandom samples: Sample orders totaling less than $15 (Z) will be billed at no charge; however we will require your UPS or FedEx shipper number for freight.\nPMS match available as close as possible at no charge.\nContact factory for template.",
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. ** Random samples available.",
+    "UpdateDate": "2025-04-15T12:25:48.000-04:00",
+    "ConfirmThroughDate": "2026-01-01T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "SWS"
+        },
+        {
+            "SKU": "GDB",
+            "Values": [
+                {
+                    "Code": "PROP",
+                    "Name": "Gourmet Delights: Chocolate Covered Almonds; Mixed Nuts; Midnite Snax Munch (Caramel Coated Popcorn; Glazed Pecans; Almonds; Cashews; White; Milk & Dark Chocolate Drizzled Popcorn); Milk Chocolate Covered Sprinkled Pretzels (1 lb. 5.4 oz.)"
+                }
+            ]
+        },
+        {
+            "SKU": "BON",
+            "Values": [
+                {
+                    "Code": "PROP",
+                    "Name": "Nut Quartet: Cashews; Pistachios; Mixed Nuts; Honey Roasted Peanuts (1 lb. 8.5 oz.)"
+                }
+            ]
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "FDA",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "SQF",
+            "Code": "NOTE"
+        }
+    ]
+}

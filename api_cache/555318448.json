@@ -1,0 +1,311 @@
+{
+    "Id": 555318448,
+    "Name": "Triple Star Wand",
+    "Description": "Searching for the perfect prize, party favor, or vending item? Illuminate any event with our Triple Star Wand. This eye-catching wand measures 13 1/2 inches and features flashing stars in red, white, and blue. It's user-friendly with a multi-function setting, and comes with pre-installed, replaceable batteries. Ideal for adding a sparkle to celebrations!",
+    "ShortDescription": "13.5\" triple star wand.",
+    "Number": "LIT1166",
+    "Numbers": [
+        "LIT1166"
+    ],
+    "ImageUrl": "media/322514636",
+    "ProductUrl": "https://brighterpromotions.com/lit1166.html",
+    "Images": [
+        "media/322514636",
+        "media/322514644",
+        "media/322514648",
+        "media/322514653",
+        "media/322514657"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 322514657,
+            "Description": "lit1166.1.jpg",
+            "ImageUrl": "virtualsample/322514657",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 866,
+        "Name": "Brighter Promotions Inc",
+        "AsiNumber": "42016",
+        "Phone": {
+            "TollFree": "(800) 446-3200",
+            "Primary": "(800) 446-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(847) 680-9250",
+            "Primary": "(847) 680-9250",
+            "$index": 1
+        },
+        "Email": "sales@brighterpromotions.com",
+        "Websites": [
+            "http://www.brighterpromotions.com",
+            "https://www.facebook.com/brighterpromotions",
+            "https://www.linkedin.com/company/brighterpromotions",
+            "https://www.instagram.com/brighterpromotions/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "W01800003",
+            "Name": "Wands & Scepters"
+        }
+    ],
+    "Themes": [
+        "Entertainment",
+        "Birthday",
+        "Golf",
+        "Halloween",
+        "July 4th",
+        "Patriotic"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-10 business days",
+            "Days": {
+                "From": 5,
+                "To": 10,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "$index": 3
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "13.5 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "any",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print",
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2 3/4\" x 1/2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "handle"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Vernon Hills, IL 60061 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "26 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 26,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 144,
+        "Dimensions": {
+            "Description": "22 \" x 14 \" x 20 \"",
+            "Length": "22",
+            "LengthUnit": "Inches",
+            "Width": "14",
+            "WidthUnit": "Inches",
+            "Height": "20",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 144,
+                "To": 287,
+                "$index": 1
+            },
+            "Price": 5.21,
+            "Cost": 3.13,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 288,
+                "To": 575,
+                "$index": 1
+            },
+            "Price": 5.11,
+            "Cost": 3.07,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 576,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.84,
+            "Cost": 2.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 576,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.84,
+        "Cost": 2.9,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 287,
+            "$index": 1
+        },
+        "Price": 5.21,
+        "Cost": 3.13,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-04-07T12:00:10.000-04:00",
+    "ConfirmThroughDate": "2025-12-26T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "LIT1166"
+        }
+    ],
+    "VendorProductId": "LIT1166",
+    "Services": [
+        {
+            "Id": 550005966,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

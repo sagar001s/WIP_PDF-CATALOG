@@ -1,0 +1,348 @@
+{
+    "Id": 552738269,
+    "Name": "head boppers patriotic 4th of july ",
+    "Description": "This is a perfect handout for the up coming 4th of July!A head bopper is an easy Holliday costume accessory. The flashing head boppers are easy and comfortable to wear.",
+    "ShortDescription": "party head boppers patriotic 4th of july American flag headband ",
+    "Number": "GMDY128",
+    "Numbers": [
+        "GMDY128"
+    ],
+    "ImageUrl": "media/41371203",
+    "ProductUrl": "https://giftmasterpromos.espwebsite.com/ProductDetails/?productid=552738269",
+    "Images": [
+        "media/41371203",
+        "media/41371204",
+        "media/41371205",
+        "media/41371206",
+        "media/41371210"
+    ],
+    "Supplier": {
+        "Id": 8805378,
+        "Name": "Gift Master Promos Inc",
+        "AsiNumber": "56755",
+        "Phone": {
+            "Work": "(347) 446-0421",
+            "Primary": "(347) 446-0421",
+            "$index": 1
+        },
+        "Email": "sales@giftmasterpromos.com",
+        "Websites": [
+            "https://giftmasterpromos.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C08550003",
+            "Name": "Costumes & Accessories"
+        },
+        {
+            "Id": "H04900003",
+            "Name": "Headbands"
+        }
+    ],
+    "Themes": [
+        "Holidays"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7-10 business days",
+            "Days": {
+                "From": 7,
+                "To": 10,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "$index": 3
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/41371203"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02A",
+                    "Name": "cloth & plastic headband",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "White",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Unimprinted",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 35.0,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "FREE",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "FREE"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "According to customer's requirement",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "According to customer's requirement"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "One color one size one location"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "One color one size one location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag"
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "17 kg",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Kilograms",
+        "WeightPerPackage": 17,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 1000,
+        "Dimensions": {
+            "Description": "50 cm x 40 cm x 30 cm",
+            "Length": "50",
+            "LengthUnit": "Centimeters",
+            "Width": "40",
+            "WidthUnit": "Centimeters",
+            "Height": "30",
+            "HeightUnit": "Centimeters"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 3.323,
+            "Cost": 1.994,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 1999,
+                "$index": 1
+            },
+            "Price": 3.203,
+            "Cost": 1.922,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 3.087,
+            "Cost": 1.852,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 2.969,
+            "Cost": 1.781,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "One color one size one location, price subjects to change without notice, pls verify with supplier",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 5000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 2.969,
+        "Cost": 1.781,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 999,
+            "$index": 1
+        },
+        "Price": 3.323,
+        "Cost": 1.994,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-02-21T03:55:26.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.05 kg"
+        ]
+    }
+}

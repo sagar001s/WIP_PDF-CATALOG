@@ -1,0 +1,492 @@
+{
+    "Id": 553390237,
+    "Name": "Light Up Stars Headband Red, White & Blue",
+    "Description": "Embody the spirit of American Lady Liberty with Patriotic Light UP Stars Headband! The comfortable Black plastic headpiece comes with 5 stars that light up to represent the colors of freedom - Red, White & Blue. Add an imprint to a star or battery housing for a great promotional accessory. Perfect headwear for Festivals and 4th of July. To activate your USA Light Up Star Headband, remove pull tab and press ON/OFF button. Cycle through 3 LED functions. Comes ready to use with 3 replaceable AG13.",
+    "ShortDescription": "Light Up Stars Headband Red, White & Blue; BLANK & IMPRINT PRICING",
+    "Number": "12544-RWB",
+    "Numbers": [
+        "12544-RWB"
+    ],
+    "ImageUrl": "media/303179446",
+    "ProductUrl": "https://www.alightpromos.com/light-up-stars-headband-red-white-blue.html",
+    "Images": [
+        "media/303179446",
+        "media/49191762",
+        "media/303179447"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 49191762,
+            "Description": "12544_RWB_stars_headband_modelv1_1200.jpg",
+            "ImageUrl": "virtualsample/49191762",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 303179447,
+            "Description": "12544_RWB_stars_headband_frontv1_blank_1200.jpg",
+            "ImageUrl": "virtualsample/303179447",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 8773,
+        "Name": "ALightPromos",
+        "AsiNumber": "34194",
+        "Phone": {
+            "Work": "(818) 683-1180",
+            "TollFree": "(888) 217-8800",
+            "Primary": "(888) 217-8800",
+            "$index": 1
+        },
+        "Email": "esp@ALightPromos.com",
+        "Websites": [
+            "http://www.ALightPromos.com",
+            "https://www.youtube.com/channel/UC3-K26H47daxpSF9Xcx8E-A",
+            "https://www.instagram.com/alightpromos/",
+            "https://x.com/alightpromos",
+            "https://www.facebook.com/alightpromos/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 8,
+            "Transactions": 18
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "H04900003",
+            "Name": "Headbands"
+        },
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        }
+    ],
+    "Themes": [
+        "USA",
+        "Patriotic"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "1-2 business days",
+            "Description": "Blank Stock",
+            "Days": {
+                "From": 1,
+                "To": 2,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "5 business days",
+            "Description": "Domestic Imprint after approval of artwork.",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Red-White-Blue",
+                    "ImageUrl": "media/303179446",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "9.5 \" x 8 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Shapes": {
+            "Values": [
+                {
+                    "Code": "STAR",
+                    "Name": "Star",
+                    "ImageUrl": "media/303179446",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "0.79\" x 0.42\"",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "0.79\" x 0.33\""
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Stars",
+                "Battery House"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Sun Valley, CA 91352 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "17 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 17,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 72,
+        "Dimensions": {
+            "Description": "21 \" x 13 \" x 21 \"",
+            "Length": "21",
+            "LengthUnit": "Inches",
+            "Width": "13",
+            "WidthUnit": "Inches",
+            "Height": "21",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 855001600,
+            "Name": "5 business days",
+            "Description": "Production Time: 5 business days",
+            "ProductionTime": [
+                {
+                    "Name": "5 business days",
+                    "Description": "Domestic Imprint after approval of artwork.",
+                    "Days": 5
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 17,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 72,
+                "Dimensions": {
+                    "Description": "21 \" x 13 \" x 21 \"",
+                    "Length": "21",
+                    "LengthUnit": "Inches",
+                    "Width": "13",
+                    "WidthUnit": "Inches",
+                    "Height": "21",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 287,
+                        "$index": 1
+                    },
+                    "Price": 5.15,
+                    "Cost": 3.09,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 288,
+                        "To": 575,
+                        "$index": 1
+                    },
+                    "Price": 5.07,
+                    "Cost": 3.042,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 576,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 4.98,
+                    "Cost": 2.988,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 Color, 1 Location Imprint"
+        },
+        {
+            "Id": 847604107,
+            "Name": "1-2 business days",
+            "Description": "Production Time: 1-2 business days",
+            "ProductionTime": [
+                {
+                    "Name": "1-2 business days",
+                    "Description": "Blank Stock",
+                    "Days": {
+                        "From": 1,
+                        "To": 2,
+                        "$index": 1
+                    }
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 17,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 72,
+                "Dimensions": {
+                    "Description": "21 \" x 13 \" x 21 \"",
+                    "Length": "21",
+                    "LengthUnit": "Inches",
+                    "Width": "13",
+                    "WidthUnit": "Inches",
+                    "Height": "21",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 71,
+                        "$index": 1
+                    },
+                    "Price": 4.27,
+                    "Cost": 2.562,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 72,
+                        "To": 143,
+                        "$index": 1
+                    },
+                    "Price": 4.18,
+                    "Cost": 2.508,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 287,
+                        "$index": 1
+                    },
+                    "Price": 4.15,
+                    "Cost": 2.49,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 288,
+                        "To": 575,
+                        "$index": 1
+                    },
+                    "Price": 4.12,
+                    "Cost": 2.472,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 576,
+                        "To": 1151,
+                        "$index": 1
+                    },
+                    "Price": 4.1,
+                    "Cost": 2.46,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1152,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 4.05,
+                    "Cost": 2.43,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank Stock"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1152,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.05,
+        "Cost": 2.43,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 287,
+            "$index": 1
+        },
+        "Price": 5.15,
+        "Cost": 3.09,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2024-12-09T07:04:12.000-05:00",
+    "ConfirmThroughDate": "2026-01-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "12544-RWB"
+        }
+    ],
+    "VendorProductId": "12544-RWB",
+    "Weight": {
+        "Values": [
+            "0.24 lbs"
+        ]
+    },
+    "BatteryInfo": {
+        "Values": [
+            {
+                "Name": "Batteries Required",
+                "$index": 3
+            },
+            {
+                "Name": "Batteries Included"
+            },
+            {
+                "Name": "Battery Size",
+                "Description": "AG13"
+            },
+            {
+                "Name": "Number of Batteries",
+                "Description": "3"
+            }
+        ]
+    },
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006696,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006727,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

@@ -1,0 +1,388 @@
+{
+    "Id": 555181176,
+    "Name": "Business Card Box with Peppermint Bark",
+    "Description": "The perfect blend of festive cheer & sophisticated presentation.\n\nBusiness card gift box.\nFilled with Peppermint Bark.\nPeppermint Bark features:\nOne layer of rich dark chocolate.\nOne layer of sweet white chocolate.\nTopped with crushed peppermint candies.\nGift Box Available in Silver or Gold.",
+    "ShortDescription": "Business Card Box with Peppermint Bark",
+    "Number": "PB-INV-E",
+    "Numbers": [
+        "PB-INV-E"
+    ],
+    "ImageUrl": "media/325063352",
+    "Images": [
+        "media/325063352",
+        "media/325063353"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 325063352,
+            "Description": "pb-inv_gold.jpg",
+            "ImageUrl": "virtualsample/325063352",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 325063353,
+            "Description": "pb-inv_silver.jpg",
+            "ImageUrl": "virtualsample/325063353",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 871,
+        "Name": "NC Custom (CI/Lanco)",
+        "AsiNumber": "44900",
+        "Phone": {
+            "Work": "(516) 377-8370",
+            "TollFree": "(800) 526-3437",
+            "Primary": "(516) 377-8370",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(516) 377-7190",
+            "Primary": "(516) 377-7190",
+            "$index": 1
+        },
+        "Email": "orders@chocolateinn.net",
+        "Websites": [
+            "https://nccustom.com/",
+            "http://www.lancopromo.com",
+            "https://www.facebook.com/ChocolateInnLanco/",
+            "https://www.instagram.com/nc_custom_get_ahead/",
+            "https://www.linkedin.com/in/nc-custom-280b2462/",
+            "https://www.youtube.com/channel/UCzExImHZK9VZ5atr6J6vijA",
+            "https://x.com/nc_custom"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 10,
+            "Transactions": 56
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Chocolate Inn"
+    ],
+    "Categories": [
+        {
+            "Id": "C01171003",
+            "Name": "Chocolate",
+            "Parent": {
+                "Id": "C01170003",
+                "Name": "Candy"
+            }
+        },
+        {
+            "Id": "C01177003",
+            "Name": "Mints",
+            "Parent": {
+                "Id": "C01170003",
+                "Name": "Candy"
+            }
+        }
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DRYE",
+                    "Name": "Gold",
+                    "ImageUrl": "media/325063352",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Silver",
+                    "ImageUrl": "media/325063353"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NJZM",
+                    "Name": "3 1/4 \" x 2 3/4 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Charges": [
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.33,
+                                    "Cost": 0.264,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per lid",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "Varies by Item",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "See Art Templates"
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Options": [
+        {
+            "Name": "Business Card Print and Insertion",
+            "Groups": [
+                {
+                    "Name": "Print and Insert",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Print and Insert",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.25,
+                                    "Cost": 0.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Card Print and Insert",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Supplied Card Insert",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Supplied Card Insert",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.1,
+                                    "Cost": 0.08,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Customer Supplied Card Insertion Charge",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Hicksville, NY 11801 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD",
+        "CAD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.28,
+            "Cost": 2.568,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.28,
+        "Cost": 2.568,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.28,
+        "Cost": 2.568,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-25T08:43:50.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "VendorProductId": "PB-INV-E",
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006756,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006803,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

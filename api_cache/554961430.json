@@ -1,0 +1,437 @@
+{
+    "Id": 554961430,
+    "Name": "Office Kit Gift Set",
+    "Description": "Welcome new employees to your company, show some appreciation or promote your brand with this Office Kit Gift Set! Each kit features our Soft Touch Journal (JK-1852), an insulated mug (JK-5860) and Air plant (JK-1505). Pricing includes a one color imprint on each product. All three are packaged in a mailer box with shred.",
+    "ShortDescription": "Office gift set with a soft touch journal, insulated mug and Air plant.",
+    "Number": "JK-5883",
+    "Numbers": [
+        "JK-5883"
+    ],
+    "ImageUrl": "media/316061427",
+    "Images": [
+        "media/316061427",
+        "media/314483753",
+        "media/314483754",
+        "media/314483757"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 314483753,
+            "Description": "jk-5883_black.jpg",
+            "ImageUrl": "virtualsample/314483753",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 314483754,
+            "Description": "jk-5883_blue2.jpg",
+            "ImageUrl": "virtualsample/314483754",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 314483757,
+            "Description": "jk-5883_white.jpg",
+            "ImageUrl": "virtualsample/314483757",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1997,
+        "Name": "Jornik Manufacturing",
+        "AsiNumber": "63549",
+        "Phone": {
+            "Work": "(203) 969-0500",
+            "TollFree": "(800) 656-7645",
+            "Primary": "(203) 969-0500",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(203) 358-8623",
+            "Primary": "(203) 358-8623",
+            "$index": 1
+        },
+        "Email": "sales@jornik.com",
+        "Websites": [
+            "http://www.jornik.com",
+            "https://www.instagram.com/jornikmfg/?hl=en",
+            "https://www.facebook.com/jornik.mfg/",
+            "https://www.youtube.com/channel/UCsh1gNdb3LsbthgA9lSVeWw?view_as=subscriber"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 132,
+            "Transactions": 894
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Catalog": {
+        "Id": 243713,
+        "Name": "2025 New and Favorites",
+        "Year": "2025",
+        "Asset": "ASI/63549 2025 New and Favorites Catalog",
+        "CompanyId": 0,
+        "ProductCount": 0,
+        "EndUserSafe": false,
+        "Pages": [
+            {
+                "Id": 751182073,
+                "Number": "9",
+                "SequenceNumber": "10",
+                "SpreadNumber": "6"
+            }
+        ]
+    },
+    "Catalogs": [
+        {
+            "Id": 243713,
+            "Name": "2025 New and Favorites",
+            "Year": "2025",
+            "Asset": "ASI/63549 2025 New and Favorites Catalog",
+            "CompanyId": 0,
+            "ProductCount": 0,
+            "EndUserSafe": false,
+            "Pages": [
+                {
+                    "Id": 751182073,
+                    "Number": "9",
+                    "SequenceNumber": "10",
+                    "SpreadNumber": "6"
+                }
+            ]
+        },
+        {
+            "Id": 243225,
+            "Name": "Jornik 2024 Gift",
+            "Year": "2025",
+            "Asset": "ASI/63549 2024 Jornik 2024 Gift",
+            "CompanyId": 0,
+            "ProductCount": 0,
+            "EndUserSafe": false,
+            "Pages": [
+                {
+                    "Id": 751155684,
+                    "Number": "8",
+                    "SequenceNumber": "8",
+                    "SpreadNumber": "5"
+                }
+            ]
+        }
+    ],
+    "Categories": [
+        {
+            "Id": "G02910003",
+            "Name": "Gift Sets"
+        },
+        {
+            "Id": "J06970003",
+            "Name": "Journals & Diaries"
+        },
+        {
+            "Id": "M09315103",
+            "Name": "Insulated",
+            "Parent": {
+                "Id": "M09310003",
+                "Name": "Mugs & Steins"
+            }
+        },
+        {
+            "Id": "S02030003",
+            "Name": "Plants & Seeds & Flowers"
+        }
+    ],
+    "Themes": [
+        "Corporate"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/316061427",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/316061427"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/316061427"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "One Color",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 118.0,
+                                    "Cost": 94.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "Mug: 1.7\" x 1.7\"; Air plant:1.5\" w x 1.5\" h; Journal: 3\" w x 5\" h",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "On side of mug, Air Plant, Journal"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Mailer",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Stamford, CT 06902 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "22 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 22,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 10,
+        "Dimensions": {
+            "Description": "18 \" x 18 \" x 18 \"",
+            "Length": "18",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "18",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 28.95,
+            "Cost": 17.37,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 27.75,
+            "Cost": 16.65,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 25.98,
+            "Cost": 15.588,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 24.85,
+            "Cost": 14.91,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 23.95,
+            "Cost": 14.37,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 23.95,
+        "Cost": 14.37,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 28.95,
+        "Cost": 17.37,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-04-08T10:33:56.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550007040,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550007037,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

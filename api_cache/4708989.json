@@ -1,0 +1,1086 @@
+{
+    "Id": 4708989,
+    "Name": "Custom Woven Organic Cotton Ski Boot Socks",
+    "Description": "Hit those black diamond hills with these high-performance ski socks on your feet! These organic cotton, polyester, nylon and spandex socks will keep you warm for all those cold weather activities. Provides moisture-wicking performance that socially-conscious worldwide adventurers demand. High-performance, fully-cushioned comfort. Available in a wide array of men's, women's and youth sizes in a host of cool colors. Looks great with your imprinted logo.",
+    "ShortDescription": "Organic cotton, polyester, nylon and spandex cold weather socks in men's, women's and youth sizes.",
+    "Numbers": [
+        "OWPS",
+        "OWPSI"
+    ],
+    "ImageUrl": "media/40987344",
+    "Images": [
+        "media/40987344",
+        "media/40987084",
+        "media/40987085",
+        "media/40987342"
+    ],
+    "Supplier": {
+        "Id": 1458,
+        "Name": "Flagpin Custom Socks",
+        "AsiNumber": "54520",
+        "Phone": {
+            "Work": "(909) 949-9779",
+            "Primary": "(909) 949-9779",
+            "$index": 1
+        },
+        "Email": "Flagpin@gmail.com",
+        "Websites": [
+            "https://flagpin.com/"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": true,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "Flagpin Products",
+        "Custom Sock Source"
+    ],
+    "Categories": [
+        {
+            "Id": "S05550003",
+            "Name": "Socks"
+        }
+    ],
+    "Themes": [
+        "Eco & Environmentally Friendly",
+        "Organic",
+        "Skiing",
+        "Sports",
+        "Trade Show"
+    ],
+    "Origin": [
+        "U.S.A.",
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "12-15 business days",
+            "Description": "For domestic orders once a spec sample is approved.",
+            "Days": {
+                "From": 12,
+                "To": 15,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "20 business days",
+            "Description": "4 weeks for imported orders once a spec sample is approved.",
+            "Days": 20
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "7-10 business days",
+            "Description": "once a spec sample is approved. Available for USA made products only.",
+            "Days": {
+                "From": 7,
+                "To": 10,
+                "$index": 1
+            },
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "7-10 business days",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "CurrencyCode": "USD",
+                        "IsQUR": true
+                    }
+                ],
+                "UsageLevelCode": "PORD",
+                "UsageLevel": "Per Order",
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "UNCL",
+                    "Name": "Custom",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/40987085"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Army Green"
+                },
+                {
+                    "Code": "MDBR",
+                    "Name": "Bamboo"
+                },
+                {
+                    "Code": "LIBR",
+                    "Name": "Beige"
+                },
+                {
+                    "Code": "DRYE",
+                    "Name": "Bronze"
+                },
+                {
+                    "Code": "LTYE",
+                    "Name": "Butter"
+                },
+                {
+                    "Code": "DRBR",
+                    "Name": "Chocolate Brown"
+                },
+                {
+                    "Code": "LIBL",
+                    "Name": "Cyan Blue"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Dark Blue"
+                },
+                {
+                    "Code": "DRBR",
+                    "Name": "Dark Brown"
+                },
+                {
+                    "Code": "DRGN",
+                    "Name": "Dark Green"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Dark Navy Blue"
+                },
+                {
+                    "Code": "DRYE",
+                    "Name": "Gold"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Heather Gray"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Hunter Green"
+                },
+                {
+                    "Code": "LACT",
+                    "Name": "Ivory"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Kelly Green"
+                },
+                {
+                    "Code": "LIPK",
+                    "Name": "Korean Pink"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Korean Red"
+                },
+                {
+                    "Code": "LIBL",
+                    "Name": "Light Blue"
+                },
+                {
+                    "Code": "LIBL",
+                    "Name": "Light Sky Blue"
+                },
+                {
+                    "Code": "LIPK",
+                    "Name": "LIGHT Pink"
+                },
+                {
+                    "Code": "LTGR",
+                    "Name": "Lime Green"
+                },
+                {
+                    "Code": "LTGR",
+                    "Name": "Light Teal"
+                },
+                {
+                    "Code": "DRRD",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy Blue"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Olive Green"
+                },
+                {
+                    "Code": "MEOG",
+                    "Name": "Orange",
+                    "ImageUrl": "media/40987342"
+                },
+                {
+                    "Code": "MDBR",
+                    "Name": "Orange Brown"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Pale Blue"
+                },
+                {
+                    "Code": "MEPK",
+                    "Name": "Peach"
+                },
+                {
+                    "Code": "LIPL",
+                    "Name": "Periwinkle"
+                },
+                {
+                    "Code": "MEPK",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "DRPL",
+                    "Name": "Purple"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/40987084"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Reflex Blue"
+                },
+                {
+                    "Code": "FLBL",
+                    "Name": "Royal Blue",
+                    "ImageUrl": "media/40987344"
+                },
+                {
+                    "Code": "FLBL",
+                    "Name": "Steel Blue Denim"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Taupe"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Tan"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Teal"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Warm Gray 4"
+                },
+                {
+                    "Code": "CLER",
+                    "Name": "White"
+                },
+                {
+                    "Code": "MEYE",
+                    "Name": "Yellow"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Charcoal"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "Custom",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$0XM",
+                    "Name": "Blend: Cotton/Nylon/Spandex (98/1/1)",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Army Green",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Bamboo"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Beige"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Any Color"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Bronze"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Butter"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Chocolate Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Cyan Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dark Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dark Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dark Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dark Navy"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gold"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Heather Gray"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Hunter Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Ivory"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Kelly Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Korean Pink"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Korean Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Light Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Light Blue Sky"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Light Pink"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lime Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Light Teal"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Olive"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pale Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Peach"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Periwinkle"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Reflex Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Steel Blue Denim"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Taupe"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "standard colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Teal"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Warm Gray 4"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TU",
+                    "Name": "Woven",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidery",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Embroidery, CHINA",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.84,
+                                    "Cost": 0.504,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Mockup designs available"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "New Designs - one time charge",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "New Designs",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 150.0,
+                                    "Cost": 90.0,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "This covers the costs of art preparation and getting manufacturing ready to produce your order.",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "Full Customization",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Full Customization"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Options": [
+        {
+            "Description": "Full Cushion",
+            "Type": "Product Option"
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Groups": [
+                {
+                    "Name": "Belly Band",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Belly Band",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 60,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.55,
+                                    "Cost": 0.93,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "60 pair minimum required.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Hang Tag",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Hang Tag",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 60,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.55,
+                                    "Cost": 0.93,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "60 pair minimum required.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "UPC Barcode",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "UPC Barcode",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.35,
+                                    "Cost": 0.21,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ],
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Individual Cello Wrap",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Spec Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 250.0,
+                                "Cost": 150.0,
+                                "DiscountCode": "R",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            },
+            {
+                "Name": "Product Sample"
+            }
+        ]
+    },
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "FEDC",
+                    "Name": "FedEx Ground",
+                    "$index": 3
+                },
+                {
+                    "Code": "UPSC",
+                    "Name": "UPS Ground"
+                },
+                {
+                    "Code": "USPM",
+                    "Name": "USPS Priority Mail"
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "15 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 15,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 125,
+        "Dimensions": {
+            "Description": "24 \" x 18 \" x 10 \"",
+            "Length": "24",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "10",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": true
+    },
+    "Variants": [
+        {
+            "Id": 844861386,
+            "Name": "U.S.A.",
+            "Description": "Origin: U.S.A.",
+            "Number": "OWPS",
+            "Origin": [
+                "U.S.A."
+            ],
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TU",
+                            "Name": "Woven",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 15,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 125,
+                "Dimensions": {
+                    "Description": "24 \" x 18 \" x 10 \"",
+                    "Length": "24",
+                    "LengthUnit": "Inches",
+                    "Width": "18",
+                    "WidthUnit": "Inches",
+                    "Height": "10",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 30,
+                        "To": 59,
+                        "$index": 1
+                    },
+                    "Price": 22.2,
+                    "Cost": 13.32,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 60,
+                        "To": 124,
+                        "$index": 1
+                    },
+                    "Price": 18.85,
+                    "Cost": 11.31,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 125,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 17.0,
+                    "Cost": 10.2,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 499,
+                        "$index": 1
+                    },
+                    "Price": 16.35,
+                    "Cost": 9.81,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 999,
+                        "$index": 1
+                    },
+                    "Price": 15.7,
+                    "Cost": 9.42,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1000,
+                        "To": 1999,
+                        "$index": 1
+                    },
+                    "Price": 15.2,
+                    "Cost": 9.12,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 2000,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 14.7,
+                    "Cost": 8.82,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "individual cello wrap packaging."
+        },
+        {
+            "Id": 844861387,
+            "Name": "CHINA",
+            "Description": "Origin: CHINA",
+            "Number": "OWPSI",
+            "Origin": [
+                "CHINA"
+            ],
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TU",
+                            "Name": "Woven",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "$0TM",
+                            "Name": "Embroidery"
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 15,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 125,
+                "Dimensions": {
+                    "Description": "24 \" x 18 \" x 10 \"",
+                    "Length": "24",
+                    "LengthUnit": "Inches",
+                    "Width": "18",
+                    "WidthUnit": "Inches",
+                    "Height": "10",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 125,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 14.93,
+                    "Cost": 8.958,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 499,
+                        "$index": 1
+                    },
+                    "Price": 11.17,
+                    "Cost": 6.702,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 999,
+                        "$index": 1
+                    },
+                    "Price": 11.05,
+                    "Cost": 6.63,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1000,
+                        "To": 1999,
+                        "$index": 1
+                    },
+                    "Price": 10.9,
+                    "Cost": 6.54,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 2000,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 10.5,
+                    "Cost": 6.3,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "individual cello wrap packaging."
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 2000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 10.5,
+        "Cost": 6.3,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 30,
+            "To": 59,
+            "$index": 1
+        },
+        "Price": 22.2,
+        "Cost": 13.32,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Artwork - Free mockup designs. Domestic Standard Minimum: 30 pair\nImported Standard Minimum: 125 pair",
+    "AdditionalInfo": "We make ordering custom socks simple and fast. Our simple 3-step process helps you get the high-quality custom socks you need without all the hassle. \n1. Send Us Your Artwork. 2. Choose Your Custom Sock Design. You will receive a custom mockup from us via email within 2 business days to review, revise, or approve before production. 3. Get Your Custom Socks. Production begins on your custom sock order! Sit back and we'll take it from here. You will receive an email notification once your order ships. Payment Terms: Our made-to-order process requires full payment before we begin production on your\norder.",
+    "UpdateDate": "2025-04-04T11:22:20.000-04:00",
+    "Weight": {
+        "Values": [
+            "3 oz"
+        ]
+    },
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1458/ArtworkTemplates/Hang_Tag_Template.pdf",
+            "DisplayName": "Hangtag"
+        },
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1458/ArtworkTemplates/Belly_Band_Large_Template.pdf",
+            "DisplayName": "BB-large"
+        },
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1458/ArtworkTemplates/Belly_Band_Small_Template.pdf",
+            "DisplayName": "BB-small"
+        },
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1458/ArtworkTemplates/Deadlift (Gym), Knee High, and Ski Boot Template.pdf",
+            "DisplayName": "Ski Boot"
+        }
+    ]
+}

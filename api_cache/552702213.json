@@ -1,0 +1,375 @@
+{
+    "Id": 552702213,
+    "Name": "July 4th Light Up Necklace",
+    "Description": "It certainly will when you put on our 4th of July Red White and Blue Flashing Star Necklace. You might not always have a chance to wave the flag, but you can wear this bright necklace chain for men and women.",
+    "ShortDescription": "July 4th Light Up Necklace is a great gift to promote your brand.",
+    "Number": "FYKT142",
+    "Numbers": [
+        "FYKT142"
+    ],
+    "ImageUrl": "media/40969710",
+    "ProductUrl": "https://flyersourcing.espwebsite.com/ProductDetails/?productId=552702213&imageId=40969710&tab=Tile&referrerPage=ProductResults&refPgId=521990541&referrerModule=PRDREB",
+    "Images": [
+        "media/40969710",
+        "media/40969708",
+        "media/40969709"
+    ],
+    "Supplier": {
+        "Id": 9067427,
+        "Name": "Flyer Sourcing Inc",
+        "AsiNumber": "54871",
+        "Phone": {
+            "Work": "(516) 513-4264",
+            "Primary": "(516) 513-4264",
+            "$index": 1
+        },
+        "Email": "info@flyersourcing.com",
+        "Websites": [
+            "https://flyersourcing.espwebsite.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 168,
+            "Transactions": 414
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        }
+    ],
+    "Themes": [
+        "Anniversary",
+        "Entertainment",
+        "Grand Opening",
+        "Holidays",
+        "July 4th"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7-12 business days",
+            "Days": {
+                "From": 7,
+                "To": 12,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "UNCL",
+                    "Name": "Standard",
+                    "ImageUrl": "media/40969710",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PNFJ",
+                    "Name": "32 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "as required",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "as required"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "1 color 1 side 1 location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 35.0,
+                                "DiscountCode": "T",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "1 color 1 side 1 location",
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": true
+                    }
+                ],
+                "Values": [
+                    "1 C logo in 1 location"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "1 C logo in 1 location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag"
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "35 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 35,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 200,
+        "Dimensions": {
+            "Description": "16 \" x 18 \" x 20 \"",
+            "Length": "16",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "20",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 8.897,
+            "Cost": 5.338,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 8.775,
+            "Cost": 5.265,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 8.647,
+            "Cost": 5.188,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 99999,
+                "$index": 1
+            },
+            "Price": 8.523,
+            "Cost": 5.114,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.695,
+            "Cost": 2.817,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "one color one location logo. Price subject to change without notice,please verify with supplier.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 100000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.695,
+        "Cost": 2.817,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 999,
+            "$index": 1
+        },
+        "Price": 8.897,
+        "Cost": 5.338,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Shipping charges change daily. Please call for current pricing.",
+    "UpdateDate": "2025-02-27T15:18:49.000-05:00",
+    "ConfirmThroughDate": "2026-02-28T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.15 lbs"
+        ]
+    }
+}

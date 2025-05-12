@@ -1,0 +1,722 @@
+{
+    "Id": 4716002,
+    "Name": "BEACH TOTE/COOLER BAG",
+    "Description": "This insulated cooler bag would make a fantastic promotional item for your next fundraiser! Made of 600 Denier polyester, this beach tote features an adjustable shoulder strap, drawstring closure with closure and a bottom zippered compartment. Fill with beverages to take to the beach or use it as a cooler to keep your food fresh in the summer heat. Measures and makes for a great way to carry your belongings in style!",
+    "ShortDescription": "Beach tote/cooler bag. Adjustable/non-detachable shoulder strap.",
+    "Number": "CB290",
+    "Numbers": [
+        "CB290"
+    ],
+    "ImageUrl": "media/33773242",
+    "ProductUrl": "https://hpgbrands.com/bags-totes/beach-tote-cooler-bag/",
+    "VirtualSampleImages": [
+        {
+            "Id": 33773242,
+            "Description": "CB290_Black_Large.jpg",
+            "ImageUrl": "virtualsample/33773242",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1808,
+        "Name": "HPG",
+        "AsiNumber": "61966",
+        "Phone": {
+            "Work": "(781) 535-5569",
+            "Primary": "(781) 535-5569",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(781) 535-5050",
+            "Primary": "(781) 535-5050",
+            "$index": 1
+        },
+        "Email": "esp@hpgbrands.com",
+        "Websites": [
+            "https://hpgbrands.com/",
+            "https://www.youtube.com/channel/UCOLNcjCwaVZLXb5jaUrOxNg",
+            "https://www.instagram.com/hpgbrands/",
+            "https://www.facebook.com/hpgbrands",
+            "https://www.linkedin.com/company/hpgbrands/",
+            "https://x.com/hpgbrands"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 37,
+            "Transactions": 166
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "Debco"
+    ],
+    "Categories": [
+        {
+            "Id": "B00858403",
+            "Name": "Drawstring",
+            "Parent": {
+                "Id": "B00850003",
+                "Name": "Bags"
+            }
+        },
+        {
+            "Id": "C07900003",
+            "Name": "Coolers"
+        }
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Description": "after proof approval if proof is requested or required",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "12-15 business days",
+            "Description": "For Perma Press, after artwork approval.",
+            "Days": {
+                "From": 12,
+                "To": 15,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2 business days",
+            "Description": "No Proof, artwork and PO must be received by 12pm. Restrictions apply.",
+            "Days": 2,
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "2 business days",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "Price": 60.0,
+                        "Cost": 48.0,
+                        "DiscountCode": "V",
+                        "CurrencyCode": "USD",
+                        "IsQUR": false
+                    }
+                ],
+                "PriceIncludes": "Restrictions Apply",
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/33773242",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PCOQ",
+                    "Name": "18 \" x 9.25 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Polyester/Mesh",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Screen Print",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "5\" W x 6\" H",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Standard Repeat Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Standard Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TR",
+                    "Name": "Transfer Print",
+                    "Charges": [
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Standard Repeat Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Standard Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Standard Repeat Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Standard Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Full Color Transfer 0-40 square inches",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.3,
+                                    "Cost": 0.91,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Permapress",
+                    "Charges": [
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Perma Press up to 40 square inches",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 150,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.05,
+                                    "Cost": 0.735,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Standard Repeat Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Standard Set-Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Description": "Charged at the unit cost of product plus applicable running, set-up, and freight charges."
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "5\" W x 6\" H",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.5\" W x 1.25\" H"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front Pocket Centered",
+                "Bottom Area"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Ink Color Change",
+                "Charges": [
+                    {
+                        "TypeCode": "INCH",
+                        "Type": "Change of Ink/Thread",
+                        "Description": "Ink Change Charge",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 35.0,
+                                "Cost": 24.5,
+                                "DiscountCode": "T",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Ink Change Charge"
+                ]
+            },
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "COCH",
+                        "Type": "Add. Color Charge",
+                        "Description": "Additional Color",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.6,
+                                "Cost": 0.42,
+                                "DiscountCode": "T",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per unit",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Color"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "LOCH",
+                        "Type": "Add. Location Charge",
+                        "Description": "Additional Location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.75,
+                                "Cost": 0.525,
+                                "DiscountCode": "T",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per unit",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Location"
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            "Spec Sample"
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Depew, NY 14043-2917 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                "Multiple Addresses"
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "25.3 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Delivery will be made by ground transportation unless otherwise specified."
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 25.3,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 40,
+        "Dimensions": {
+            "Description": "21.26 \" x 10.63 \" x 23.2 \"",
+            "Length": "21.26",
+            "LengthUnit": "Inches",
+            "Width": "10.63",
+            "WidthUnit": "Inches",
+            "Height": "23.2",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 31.72,
+            "Cost": 15.86,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 29.08,
+            "Cost": 14.54,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 24.33,
+            "Cost": 13.382,
+            "DiscountCode": "Q",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 749,
+                "$index": 1
+            },
+            "Price": 21.42,
+            "Cost": 12.852,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 750,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 20.62,
+            "Cost": 12.372,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "One color imprint in one location",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 750,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 20.62,
+        "Cost": 12.372,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 31.72,
+        "Cost": 15.86,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "DistributorComments": "While every effort is made to ship the exact quantity, we shall be entitled to ship over or under the quantity per product of the same imprint by 5% and invoice accordingly.  Also, please note, there is no charge for PMS color matching.  Colors are matched as closely as possible. Pricing expires May 31st 2019",
+    "UpdateDate": "2025-03-05T09:55:04.000-05:00",
+    "ConfirmThroughDate": "2026-01-01T05:00:00.000Z",
+    "VendorProductId": "CB290",
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005816,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1808/ArtworkTemplates/CB290.pdf",
+            "DisplayName": "CB290"
+        }
+    ]
+}

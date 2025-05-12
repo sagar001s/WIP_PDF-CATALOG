@@ -1,0 +1,786 @@
+{
+    "Id": 551668343,
+    "Name": "The North Face Ridgewall Soft Shell Vest.",
+    "Description": "The North Face Ridgewall Soft Shell Vest. 306 g/m2 WindWall 100% recycled post-consumer polyester with non-PFC DWR finish (solid) 316 g/m2 WindWall 100% polyester with non-PFC DWR finish (heather) Highly wind-resistant with wind permeability at less than 10 CFM (0 CFM is 100% windproof) Brushed micro-gridded fleece interior Reverse-coil center front zipper and hand pockets Interior hem cinch-cord Contrast embroidered The North Face logo on left hem and right back shoulder BENEFITS DURABLE WATER-REPELLENT: DWR is applied to the face of the fabric to protect against wet weather. WIND PROTECTION: WindWall fabrics greatly reduce the effects of wind chill while providing flexibility and breathability.",
+    "ShortDescription": "The North Face Ridgeline Soft Shell Vest.",
+    "Number": "NF0A3LGZ",
+    "Numbers": [
+        "NF0A3LGZ"
+    ],
+    "ImageUrl": "media/308340869",
+    "Images": [
+        "media/308340869",
+        "media/44183393",
+        "media/308340870",
+        "media/308340871",
+        "media/308340872",
+        "media/308340873",
+        "media/308340875",
+        "media/308340876",
+        "media/308340877",
+        "media/308340878",
+        "media/308340879"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P03110003",
+            "Name": "Performance Apparel"
+        },
+        {
+            "Id": "V04592003",
+            "Name": "Insulated",
+            "Parent": {
+                "Id": "V04590003",
+                "Name": "Vests"
+            }
+        }
+    ],
+    "TradeNames": [
+        "The North Face"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "TNF Black",
+                    "ImageUrl": "media/308340869",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "2XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "TNF Black",
+                    "SKU": "1225982",
+                    "$index": 3
+                },
+                {
+                    "Code": "DRGR",
+                    "Name": "TNF Dark Grey Heather",
+                    "ImageUrl": "media/308340875",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "2XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "TNF Dk Grey He",
+                    "SKU": "1226012"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "1225982",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "1225983"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "1225984"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "1225985"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "1225991"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "1226002"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Polyester Fleece",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Variants": [
+        {
+            "Id": 835966130,
+            "Name": "S,M,L,XL,TNF Dark Grey Heather,TNF Black",
+            "Description": "Product Color: TNF Black, Product Color: TNF Dark Grey Heather",
+            "ImageUrl": "media/308340869",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "BLCK",
+                            "Name": "TNF Black",
+                            "ImageUrl": "media/308340869",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Black",
+                            "SKU": "1225982",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "TNF Dark Grey Heather",
+                            "ImageUrl": "media/308340875",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Dk Grey He",
+                            "SKU": "1226012"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "S",
+                            "SKU": "1225982",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "M",
+                            "SKU": "1225983"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "L",
+                            "SKU": "1225984"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "XL",
+                            "SKU": "1225985"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 101.667,
+                    "Cost": 61.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 19,
+                        "$index": 1
+                    },
+                    "Price": 101.667,
+                    "Cost": 61.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 20,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 95.0,
+                    "Cost": 57.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 835966131,
+            "Name": "2XL,TNF Dark Grey Heather,TNF Black",
+            "Description": "Product Color: TNF Black, Product Color: TNF Dark Grey Heather",
+            "ImageUrl": "media/308340869",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "BLCK",
+                            "Name": "TNF Black",
+                            "ImageUrl": "media/308340869",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Black",
+                            "SKU": "1225982",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "TNF Dark Grey Heather",
+                            "ImageUrl": "media/308340875",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Dk Grey He",
+                            "SKU": "1226012"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "1225991",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 103.333,
+                    "Cost": 62.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 19,
+                        "$index": 1
+                    },
+                    "Price": 103.333,
+                    "Cost": 62.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 20,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 96.667,
+                    "Cost": 58.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 835966132,
+            "Name": "3XL,TNF Dark Grey Heather,TNF Black",
+            "Description": "Product Color: TNF Black, Product Color: TNF Dark Grey Heather",
+            "ImageUrl": "media/308340869",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "BLCK",
+                            "Name": "TNF Black",
+                            "ImageUrl": "media/308340869",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Black",
+                            "SKU": "1225982",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "TNF Dark Grey Heather",
+                            "ImageUrl": "media/308340875",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNF Dk Grey He",
+                            "SKU": "1226012"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "3XL",
+                            "SKU": "1226002",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 106.667,
+                    "Cost": 64.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 19,
+                        "$index": 1
+                    },
+                    "Price": 106.667,
+                    "Cost": 64.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 20,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 100.0,
+                    "Cost": 60.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 20,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 95.0,
+        "Cost": 57.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 106.667,
+        "Cost": 64.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T22:50:11.000-05:00",
+    "ConfirmThroughDate": "2026-03-02T01:22:08.000Z",
+    "SKU": [
+        {
+            "SKU": "1225982",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1225983",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1225984",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1225985",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1225991",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1226002",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Black",
+                    "VendorCode": "TNF Black"
+                }
+            ]
+        },
+        {
+            "SKU": "1226012",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        },
+        {
+            "SKU": "1226013",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        },
+        {
+            "SKU": "1226014",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        },
+        {
+            "SKU": "1226015",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        },
+        {
+            "SKU": "1226021",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        },
+        {
+            "SKU": "1226032",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "TNF Dark Grey Heather",
+                    "VendorCode": "TNF Dk Grey He"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "NF0A3LGZ",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/NF0A3LGZ_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_NF0A3LGZ.pdf",
+            "DisplayName": "NF0A3LGZ"
+        }
+    ]
+}

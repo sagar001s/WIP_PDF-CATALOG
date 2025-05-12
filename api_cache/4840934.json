@@ -1,0 +1,1153 @@
+{
+    "Id": 4840934,
+    "Name": "Coolio 16-Can Backpack Cooler",
+    "Description": "This backpack cooler keeps up to 16 cans cold and is made from durable 600D material. It features a main compartment with heat-sealed PEVA lining, adjustable padded backpack straps, carry handle, zippered top flap pocket, two zippered side pockets and a mesh front water bottle pocket.",
+    "ShortDescription": "5.12\" x 15.19\" x 12\" Coolio 12-can backpack cooler with heat-sealed PEVA lining.",
+    "Number": "GR4502",
+    "Numbers": [
+        "GR4502"
+    ],
+    "ImageUrl": "media/6701326",
+    "ProductUrl": "https://logomark.com/product/GR4502",
+    "Images": [
+        "media/6701326",
+        "media/45704436",
+        "media/303143615",
+        "media/303143616"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 6701326,
+            "ImageUrl": "virtualsample/6701326",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 303143615,
+            "Description": "GR4502N.jpg",
+            "ImageUrl": "virtualsample/303143615",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 303143616,
+            "Description": "GR4502S.jpg",
+            "ImageUrl": "virtualsample/303143616",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2240,
+        "Name": "Logomark/Valumark",
+        "AsiNumber": "67866",
+        "Phone": {
+            "Work": "(714) 675-6100",
+            "TollFree": "(800) 789-4438",
+            "Primary": "(714) 675-6100",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(714) 675-6111",
+            "Primary": "(714) 675-6111",
+            "$index": 1
+        },
+        "Email": "sales@logomark.com",
+        "Emails": [
+            "sales@logomark.com",
+            "orders@logomark.com"
+        ],
+        "Websites": [
+            "http://www.logomark.com",
+            "https://facebook.com/logomark",
+            "https://youtube.com/channel/UCUDfCO4mF5Xr4D7GWpjuk_w",
+            "https://instagram.com/logomarkinc",
+            "https://linkedin.com/company/logomark",
+            "https://x.com/logomark"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "ziOLYp9gO",
+            "Name": "General",
+            "Parent": {
+                "Id": "B00600003",
+                "Name": "Backpacks"
+            }
+        },
+        {
+            "Id": "C07900003",
+            "Name": "Coolers"
+        }
+    ],
+    "Themes": [
+        "Travel"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "6 business days",
+            "Days": 6
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/303143615",
+                    "VendorCode": "N",
+                    "SKU": "GR4502N",
+                    "$index": 3
+                },
+                {
+                    "Code": "UNCL",
+                    "Name": "Grey",
+                    "ImageUrl": "media/303143616",
+                    "VendorCode": "S",
+                    "SKU": "GR4502S"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "5.12 \" x 15.19 \" x 12.0 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$033",
+                    "Name": "600D Poly",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Any",
+                    "VendorCode": "0",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "MEBL",
+                                    "Name": "Blue",
+                                    "ImageUrl": "media/303143615",
+                                    "VendorCode": "N",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "UNCL",
+                                    "Name": "Grey",
+                                    "ImageUrl": "media/303143616",
+                                    "VendorCode": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Screen Printing",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "3.0\"H x 5.0\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "MEBL",
+                                    "Name": "Blue",
+                                    "ImageUrl": "media/303143615",
+                                    "VendorCode": "N",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "UNCL",
+                                    "Name": "Grey",
+                                    "ImageUrl": "media/303143616",
+                                    "VendorCode": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.45,
+                                    "Cost": 0.36,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "9",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 62.5,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "96",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "2"
+                },
+                {
+                    "Code": "$0TR",
+                    "Name": "Full Color Transfer",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "3.0\"H x 5.0\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "MEBL",
+                                    "Name": "Blue",
+                                    "ImageUrl": "media/303143615",
+                                    "VendorCode": "N",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "UNCL",
+                                    "Name": "Grey",
+                                    "ImageUrl": "media/303143616",
+                                    "VendorCode": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "LMCH",
+                            "Type": "Less than Minimum Charge",
+                            "Description": "Full Color Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 100.0,
+                                    "Cost": 80.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "3",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "13"
+                },
+                {
+                    "Code": "$0TU",
+                    "Name": "Badgeworx",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "1.875\"H x 1.875\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "MEBL",
+                                    "Name": "Blue",
+                                    "ImageUrl": "media/303143615",
+                                    "VendorCode": "N",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "UNCL",
+                                    "Name": "Grey",
+                                    "ImageUrl": "media/303143616",
+                                    "VendorCode": "S"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Badgeworx",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 100.0,
+                                    "Cost": 80.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "983",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Badgeworx",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.25,
+                                    "Cost": 1.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "985",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "32"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "3.0\"H x 5.0\"W",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "1.875\"H x 1.875\"W"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "Top Pocket",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 62.5,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "96",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Badgeworx",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 100.0,
+                                    "Cost": 80.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "983",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Badgeworx",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.25,
+                                    "Cost": 1.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "985",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "LMCH",
+                            "Type": "Less than Minimum Charge",
+                            "Description": "Full Color Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 100.0,
+                                    "Cost": 80.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "3",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.45,
+                                    "Cost": 0.36,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "9",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "132",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk Packaging",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Tustin, CA 92780 USA",
+                    "VendorCode": "1",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "43 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 43,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 45,
+        "Dimensions": {
+            "Description": "24 \" x 24 \" x 18 \"",
+            "Length": "24",
+            "LengthUnit": "Inches",
+            "Width": "24",
+            "WidthUnit": "Inches",
+            "Height": "18",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 853650716,
+            "Name": "Grey,Blue,Screen Printing,Full Color Transfer,Badgeworx",
+            "Description": "Imprint Method: Screen Printing, Imprint Method: Full Color Transfer, Imprint Method: Badgeworx",
+            "ImageUrl": "media/303143615",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MEBL",
+                            "Name": "Blue",
+                            "ImageUrl": "media/303143615",
+                            "VendorCode": "N",
+                            "SKU": "GR4502N",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "UNCL",
+                            "Name": "Grey",
+                            "ImageUrl": "media/303143616",
+                            "VendorCode": "S",
+                            "SKU": "GR4502S"
+                        }
+                    ]
+                }
+            },
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TW",
+                            "Name": "Screen Printing",
+                            "Options": [
+                                {
+                                    "Type": "Imprint Size",
+                                    "Values": [
+                                        {
+                                            "Code": "$2HQ",
+                                            "Name": "3.0\"H x 5.0\"W",
+                                            "$index": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "MEBL",
+                                            "Name": "Blue",
+                                            "ImageUrl": "media/303143615",
+                                            "VendorCode": "N",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "UNCL",
+                                            "Name": "Grey",
+                                            "ImageUrl": "media/303143616",
+                                            "VendorCode": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "Charges": [
+                                {
+                                    "TypeCode": "RNCH",
+                                    "Type": "Run Charge",
+                                    "Description": "Screen Printing",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 0.45,
+                                            "Cost": 0.36,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "9",
+                                    "IsRequired": false
+                                },
+                                {
+                                    "TypeCode": "STCH",
+                                    "Type": "Set-up Charge",
+                                    "Description": "Screen Printing",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 62.5,
+                                            "Cost": 50.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "96",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "VendorCode": "2",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "$0TR",
+                            "Name": "Full Color Transfer",
+                            "Options": [
+                                {
+                                    "Type": "Imprint Size",
+                                    "Values": [
+                                        {
+                                            "Code": "$2HQ",
+                                            "Name": "3.0\"H x 5.0\"W",
+                                            "$index": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "MEBL",
+                                            "Name": "Blue",
+                                            "ImageUrl": "media/303143615",
+                                            "VendorCode": "N",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "UNCL",
+                                            "Name": "Grey",
+                                            "ImageUrl": "media/303143616",
+                                            "VendorCode": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "Charges": [
+                                {
+                                    "TypeCode": "LMCH",
+                                    "Type": "Less than Minimum Charge",
+                                    "Description": "Full Color Transfer",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 100.0,
+                                            "Cost": 80.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "3",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "VendorCode": "13"
+                        },
+                        {
+                            "Code": "$0TU",
+                            "Name": "Badgeworx",
+                            "Options": [
+                                {
+                                    "Type": "Imprint Size",
+                                    "Values": [
+                                        {
+                                            "Code": "$2HQ",
+                                            "Name": "1.875\"H x 1.875\"W",
+                                            "$index": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "MEBL",
+                                            "Name": "Blue",
+                                            "ImageUrl": "media/303143615",
+                                            "VendorCode": "N",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "UNCL",
+                                            "Name": "Grey",
+                                            "ImageUrl": "media/303143616",
+                                            "VendorCode": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "Charges": [
+                                {
+                                    "TypeCode": "STCH",
+                                    "Type": "Set-up Charge",
+                                    "Description": "Badgeworx",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 100.0,
+                                            "Cost": 80.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "983",
+                                    "IsRequired": false
+                                },
+                                {
+                                    "TypeCode": "RNCH",
+                                    "Type": "Run Charge",
+                                    "Description": "Badgeworx",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 1.25,
+                                            "Cost": 1.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "VendorCode": "985",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "VendorCode": "32"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "$2HQ",
+                            "Name": "3.0\"H x 5.0\"W",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "$2HQ",
+                            "Name": "1.875\"H x 1.875\"W"
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 43,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 45,
+                "Dimensions": {
+                    "Description": "24 \" x 24 \" x 18 \"",
+                    "Length": "24",
+                    "LengthUnit": "Inches",
+                    "Width": "24",
+                    "WidthUnit": "Inches",
+                    "Height": "18",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 25,
+                        "To": 49,
+                        "$index": 1
+                    },
+                    "Price": 25.99,
+                    "Cost": 15.594,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 50,
+                        "To": 99,
+                        "$index": 1
+                    },
+                    "Price": 24.99,
+                    "Cost": 14.994,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 100,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 23.99,
+                    "Cost": 14.394,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 22.99,
+                    "Cost": 13.794,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES ONE LOGO/LOCATION/COLOR PRINT,BULK PACKED"
+        },
+        {
+            "Id": 853650717,
+            "Name": "Grey,Blue,UNIMPRINTED",
+            "Description": "Imprint Method: Unimprinted",
+            "ImageUrl": "media/303143615",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MEBL",
+                            "Name": "Blue",
+                            "ImageUrl": "media/303143615",
+                            "VendorCode": "N",
+                            "SKU": "GR4502N",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "UNCL",
+                            "Name": "Grey",
+                            "ImageUrl": "media/303143616",
+                            "VendorCode": "S",
+                            "SKU": "GR4502S"
+                        }
+                    ]
+                }
+            },
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$UNI",
+                            "Name": "Unimprinted",
+                            "Options": [
+                                {
+                                    "Type": "Color",
+                                    "Values": [
+                                        {
+                                            "Code": "MEBL",
+                                            "Name": "Blue",
+                                            "ImageUrl": "media/303143615",
+                                            "VendorCode": "N",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "UNCL",
+                                            "Name": "Grey",
+                                            "ImageUrl": "media/303143616",
+                                            "VendorCode": "S"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 43,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 45,
+                "Dimensions": {
+                    "Description": "24 \" x 24 \" x 18 \"",
+                    "Length": "24",
+                    "LengthUnit": "Inches",
+                    "Width": "24",
+                    "WidthUnit": "Inches",
+                    "Height": "18",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 25,
+                        "To": 49,
+                        "$index": 1
+                    },
+                    "Price": 22.99,
+                    "Cost": 13.794,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 50,
+                        "To": 99,
+                        "$index": 1
+                    },
+                    "Price": 22.49,
+                    "Cost": 13.494,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 100,
+                        "To": 249,
+                        "$index": 1
+                    },
+                    "Price": 21.59,
+                    "Cost": 12.954,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 250,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 20.69,
+                    "Cost": 12.414,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES ONE LOGO/LOCATION/COLOR PRINT,BULK PACKED"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 20.69,
+        "Cost": 12.414,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 25.99,
+        "Cost": 15.594,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "NOTE: Shipping charges are based on the FOB Point listed on the product. We reserve the right to ship up to 3% over or under the quantity ordered unless \"Exact Quantity\" is specified on original purchase order. Art Proof - first proof is free.",
+    "UpdateDate": "2025-04-15T22:07:24.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "GR4502N",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue",
+                    "VendorCode": "N"
+                }
+            ]
+        },
+        {
+            "SKU": "GR4502S",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Grey",
+                    "VendorCode": "S"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "GR4502",
+    "Weight": {
+        "Values": [
+            "0.96 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "HasVideo": true,
+    "Services": [
+        {
+            "Id": 550005227,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006596,
+            "Name": "Product API",
+            "Code": "PAPI"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://logomark.com/EPSShare/GR4502.eps",
+            "DisplayName": "GR4502 Artwork Template"
+        }
+    ]
+}

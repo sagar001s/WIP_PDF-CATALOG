@@ -1,0 +1,393 @@
+{
+    "Id": 555553704,
+    "Name": "Flashing Sticks Wands",
+    "Description": "Our fiber optic wands are great props for glow stringing,freehand and light shows,birthday,wedding,annivesary,EDM music festival,outdoor party,just enjoy a fun evening party with your friends\n",
+    "ShortDescription": "Our glow fiber sticks are made of great plastic,grab handles are quality acrylic,glow sticks are made with odorless, water-proof m",
+    "Number": "TIAH627",
+    "Numbers": [
+        "TIAH627"
+    ],
+    "ImageUrl": "media/326110454",
+    "ProductUrl": "https://tochispaimprint.espwebsite.com/ProductDetails/?productid=555553704",
+    "Images": [
+        "media/326110454",
+        "media/326110444",
+        "media/326110445",
+        "media/326110446",
+        "media/326110449",
+        "media/326110451",
+        "media/326110453"
+    ],
+    "Supplier": {
+        "Id": 9364730,
+        "Name": "Tochispa Imprint Inc",
+        "AsiNumber": "91421",
+        "Phone": {
+            "Work": "(909) 718-7881",
+            "Primary": "(909) 718-7881",
+            "$index": 1
+        },
+        "Email": "samu@tochispaimprint.com",
+        "Websites": [
+            "https://tochispaimprint.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 21,
+            "Transactions": 28
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "L04702003",
+            "Name": "Flashing",
+            "Parent": {
+                "Id": "L04700003",
+                "Name": "Lights"
+            }
+        },
+        {
+            "Id": "W01800003",
+            "Name": "Wands & Scepters"
+        }
+    ],
+    "Themes": [
+        "Beach",
+        "Beauty",
+        "Birthday",
+        "Camping",
+        "Cheerleading"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3-5 business days",
+            "Days": {
+                "From": 3,
+                "To": 5,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2-3 business days",
+            "Days": {
+                "From": 2,
+                "To": 3,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/326110453",
+                    "$index": 3
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/326110449"
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/326110445"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Green",
+                    "ImageUrl": "media/326110451"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "13.3 \" x 3/5 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 35.0,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2/5''W*2''L",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "One Color One Side One Location"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "One Color One Side One Location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "32 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 32,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 720,
+        "Dimensions": {
+            "Description": "24 \" x 16 \" x 16 \"",
+            "Length": "24",
+            "LengthUnit": "Inches",
+            "Width": "16",
+            "WidthUnit": "Inches",
+            "Height": "16",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 200,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 1.5,
+            "Cost": 0.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 1.2,
+            "Cost": 0.72,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2999,
+                "$index": 1
+            },
+            "Price": 1.1,
+            "Cost": 0.66,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 3000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 0.9,
+            "Cost": 0.54,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 0.8,
+            "Cost": 0.48,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.5,
+            "Cost": 0.3,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "One Color One Side One Location",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.5,
+        "Cost": 0.3,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 200,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 1.5,
+        "Cost": 0.9,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-04-03T04:51:44.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.56 oz"
+        ]
+    }
+}

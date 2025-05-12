@@ -1,0 +1,766 @@
+{
+    "Id": 5453374,
+    "Name": "Sports Professional Kit",
+    "Description": "Sports professional kit. With a chest expander, 2 grippers and jump rope included in our convenient 13\" x 18\" Cinch Bag, you'll be able to carry your on-the-go work out set everywhere you run. The rubber and foam grips on the jump rope and grippers along with thick layered bands on the chest expander offer extra ergonomic comfort make each piece of equipment flexible: vital features for a fast fitness regimen.",
+    "ShortDescription": "Sports professional kit with chest expander, 2 grippers, and jump rope.",
+    "Number": "HR-51",
+    "Numbers": [
+        "HR-51"
+    ],
+    "ImageUrl": "media/49241161",
+    "ProductUrl": "https://cosmopromos.com/product/sports-professional-kit/",
+    "Images": [
+        "media/49241161",
+        "media/47085833",
+        "media/47085834",
+        "media/47085835",
+        "media/49241160"
+    ],
+    "Supplier": {
+        "Id": 999,
+        "Name": "Cosmo Promos",
+        "AsiNumber": "46755",
+        "Phone": {
+            "Work": "(626) 256-6098",
+            "TollFree": "(800) 366-1600",
+            "Primary": "(626) 256-6098",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(626) 256-6298",
+            "Primary": "(626) 256-6298",
+            "$index": 1
+        },
+        "Email": "sales@cosmopromos.com",
+        "Websites": [
+            "http://www.CosmoPromos.com",
+            "https://www.facebook.com/Cosmo-Promos-106311334445362",
+            "https://www.linkedin.com/company/65751739/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 6,
+            "Transactions": 9
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Asian"
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "MuUZDCugQ",
+            "Name": "Drawstring",
+            "Parent": {
+                "Id": "B00600003",
+                "Name": "Backpacks"
+            }
+        },
+        {
+            "Id": "B00858403",
+            "Name": "Drawstring",
+            "Parent": {
+                "Id": "B00850003",
+                "Name": "Bags"
+            }
+        },
+        {
+            "Id": "E07580003",
+            "Name": "Exercise Equipment"
+        }
+    ],
+    "Themes": [
+        "Health & Fitness"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0,
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "Rush Service",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "CurrencyCode": "USD",
+                        "IsQUR": true
+                    }
+                ],
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black-Gray",
+                    "ImageUrl": "media/49241161",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PCOQ",
+                    "Name": "13 \" x 18 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Screen Print",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per Color/Per Location",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "INCH",
+                            "Type": "Change of Ink/Thread",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 12.5,
+                                    "Cost": 10.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "same logo, different imprint ink per color",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per color/location",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "PMCH",
+                            "Type": "PMS Matching Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per Color",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Typesetting",
+                    "Charges": [
+                        {
+                            "TypeCode": "TSCH",
+                            "Type": "Typesetting Charge",
+                            "Description": "Typesetting",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Please provide electronic artwork & e-mail address.",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROF",
+                            "Type": "Proof Charge",
+                            "Description": "Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 15.0,
+                                    "Cost": 12.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Art Touch Up",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 25.0,
+                                    "Cost": 20.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "minimum charge for general art touch up and/or re-creation.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROF",
+                            "Type": "Proof Charge",
+                            "Description": "Paper Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 10.0,
+                                    "Cost": 8.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Additional proofs. Please allow up to 2 days after receipt of artwork & order.",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "8\" W x 6\" H",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "Additional Colors Available - Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 40.0,
+                                "Cost": 32.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Per color",
+                        "IsRequired": false
+                    },
+                    {
+                        "TypeCode": "COCH",
+                        "Type": "Add. Color Charge",
+                        "Description": "Additional Colors Available - Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.75,
+                                "Cost": 0.6,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Per Color",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Colors Available - Screen Print"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "LOCH",
+                        "Type": "Add. Location Charge",
+                        "Description": "Additional Locations Available- Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.75,
+                                "Cost": 0.6,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per location",
+                        "IsRequired": false
+                    },
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "Additional Locations Available- Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 40.0,
+                                "Cost": 32.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per location",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Locations Available - Screen Print"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Included up to $25.00(V) w/ provided shipper number, otherwise billed at End Column Pricing and returnable for credit (less shipping).",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "Setup charge plus cost of item on domestic items. Additional charge for full color and embroidery will apply.",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "CurrencyCode": "USD",
+                                "IsQUR": true
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ]
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 25.0,
+                                "Cost": 20.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Will be added to purchase order for quantities less than 1st column.",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "FEDC",
+                    "Name": "FedEx Ground",
+                    "$index": 3
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Duarte, CA 91010 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Drop Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 4.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location after the first location.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "Card Insertion",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Card Insertion",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.4,
+                                    "Cost": 0.32,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "30 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 30,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 20,
+        "Dimensions": {
+            "Description": "19 \" x 13 \" x 12 \"",
+            "Length": "19",
+            "LengthUnit": "Inches",
+            "Width": "13",
+            "WidthUnit": "Inches",
+            "Height": "12",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "Due to manufacturing improvements and die lots, factory may make slight changes to products shown in this catalog without notifying customer. Changes made will not affect the quality of product.",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 20.0,
+            "Cost": 12.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 18.5,
+            "Cost": 11.1,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 17.5,
+            "Cost": 10.5,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 16.99,
+            "Cost": 10.194,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "one color, one position screen printing.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 16.99,
+        "Cost": 10.194,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 50,
+            "To": 99,
+            "$index": 1
+        },
+        "Price": 20.0,
+        "Cost": 12.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "OVERRUNS & UNDERRUNS: Due to nature of custom printing, we reserve the right to ship overruns up to 3% & underruns up to 5% of amount ordered & bill accordingly.",
+    "UpdateDate": "2024-01-16T11:28:50.000-05:00",
+    "WarrantyInfo": {
+        "Values": [
+            {
+                "Name": "Warranty Available",
+                "$index": 3
+            },
+            {
+                "Name": "Warranty Length",
+                "Description": "60 days"
+            },
+            {
+                "Name": "We cover manufacturers defects and imprinting issues for a period of up to 60 days after shipment. Claims arising from excessive or improper usage of the items will not be covered. Please contact your sales representative for further information."
+            }
+        ]
+    },
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://cosmopromos.com/templates/HR-51_SPORTS%20KIT.pdf",
+            "DisplayName": "Template 1"
+        }
+    ]
+}

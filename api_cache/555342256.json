@@ -1,0 +1,369 @@
+{
+    "Id": 555342256,
+    "Name": "Patriotic Rimless Glasses",
+    "Description": "These patriotic eyeglasses are available in normal, star shape and heart shape, cool and cute, versatile, can show your personal style and charm, help you create a fashionable look. Transparent candy color glasses are made up of high quality PC lenses, not easy to break, can be worn for a long time, lightweight and skin-friendly, proper elasticity makes it easy to put on or take off, not easy to deform. 4th July sunglasses are applied on most occasions, such as Independence Day, bachelor parties, theme parties, dances, bars, masquerade parties, role playing and daily life, to add points to your dress. These novelty sunglasses are indispensable stylish accessories, suitable for most people's faces, and can be easily worn by men, women, adults, boys, girls, teens and children.",
+    "ShortDescription": "Clear colored glasses for Independence Day, parties, beach and any other occasion.",
+    "Number": "GRWW018",
+    "Numbers": [
+        "GRWW018"
+    ],
+    "ImageUrl": "media/323252793",
+    "ProductUrl": "https://giftripplepromos.espwebsite.com/ProductDetails/?productid=555342256",
+    "Images": [
+        "media/323252793",
+        "media/323252787",
+        "media/323252790",
+        "media/323252791",
+        "media/323252792",
+        "media/323252794",
+        "media/323252795",
+        "media/323252796",
+        "media/323252797"
+    ],
+    "Supplier": {
+        "Id": 9419898,
+        "Name": "Giftripple Promos Inc",
+        "AsiNumber": "56780",
+        "Phone": {
+            "Work": "(202) 738-1986",
+            "Primary": "(202) 738-1986",
+            "$index": 1
+        },
+        "Email": "info@giftripplepromos.com",
+        "Websites": [
+            "https://giftripplepromos.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 2,
+            "Transactions": 100
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "S09400003",
+            "Name": "Sunglasses"
+        }
+    ],
+    "Themes": [
+        "July 4th",
+        "Patriotic"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "1-3 business days",
+            "Days": {
+                "From": 1,
+                "To": 3,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/323252797",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/323252790"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NJZM",
+                    "Name": "5.5 \" x 5.74 \" x 2.75 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03E",
+                    "Name": "Polycarbonate (Pc)",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 35.0,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1.5\"L x 0.4\"W",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "1 Color 1 Side 1 Location"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "1 Color 1 Side 1 Location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "8.8 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 8.8,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 100,
+        "Dimensions": {
+            "Description": "20 \" x 18 \" x 16 \"",
+            "Length": "20",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "16",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 299,
+                "$index": 1
+            },
+            "Price": 4.0,
+            "Cost": 2.4,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 300,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 3.0,
+            "Cost": 1.8,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 2.5,
+            "Cost": 1.5,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 2.0,
+            "Cost": 1.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 1.8,
+            "Cost": 1.08,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 1.5,
+            "Cost": 0.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "1 Color 1 Side 1 Location",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 1.5,
+        "Cost": 0.9,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 299,
+            "$index": 1
+        },
+        "Price": 4.0,
+        "Cost": 2.4,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2024-12-16T04:56:11.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z"
+}

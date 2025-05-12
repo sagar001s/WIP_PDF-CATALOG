@@ -1,0 +1,594 @@
+{
+    "Id": 551405360,
+    "Name": "Light Up American Flags",
+    "Description": "Show the world these colors don't run; they FLASH when you're waving Light Up American Flags this Memorial Day, 4th of July and Labor Day! Be it at your town's parade, local backyard BBQ or as voting day approaches, LED flags will light up any patriotic celebration. So wait for the sun to go down, ignite those sparkling LEDs on your Light Up American Flags and watch the light show begin! To activate your Light Up American Flags, press the button on the handle. LED Flags have 3 different light functions to choose from. Lights are planted within the handle and have a regular fabric flag. Light Up American Flags include batteries, ready to use right out of package. Sorry not changeable, but use on fast flash setting for many nights of use - least draining function, gives batteries long life.",
+    "ShortDescription": "Blank or imprinted. Light up American flag.",
+    "Number": "11496-USA",
+    "Numbers": [
+        "11496-USA"
+    ],
+    "ImageUrl": "media/36212119",
+    "ProductUrl": "https://www.alightpromos.com/light-up-american-flags.html",
+    "Images": [
+        "media/36212119",
+        "media/35144138",
+        "media/35144139"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 36212119,
+            "Description": "11496-light-up-american-flag-wand-1200.jpg",
+            "ImageUrl": "virtualsample/36212119",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 8773,
+        "Name": "ALightPromos",
+        "AsiNumber": "34194",
+        "Phone": {
+            "Work": "(818) 683-1180",
+            "TollFree": "(888) 217-8800",
+            "Primary": "(888) 217-8800",
+            "$index": 1
+        },
+        "Email": "esp@ALightPromos.com",
+        "Websites": [
+            "http://www.ALightPromos.com",
+            "https://www.youtube.com/channel/UC3-K26H47daxpSF9Xcx8E-A",
+            "https://www.instagram.com/alightpromos/",
+            "https://x.com/alightpromos",
+            "https://www.facebook.com/alightpromos/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 8,
+            "Transactions": 18
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Alight Promotional Products"
+    ],
+    "Categories": [
+        {
+            "Id": "F04115603",
+            "Name": "United States",
+            "Parent": {
+                "Id": "F04110003",
+                "Name": "Flags"
+            }
+        },
+        {
+            "Id": "G05670003",
+            "Name": "Glow Products"
+        },
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "L04702003",
+            "Name": "Flashing",
+            "Parent": {
+                "Id": "L04700003",
+                "Name": "Lights"
+            }
+        }
+    ],
+    "Themes": [
+        "USA",
+        "Patriotic"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "1-2 business days",
+            "Description": "Blank Pricing",
+            "Days": {
+                "From": 1,
+                "To": 2,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "5 business days",
+            "Description": "domestic; after artwork is approved and production agreement is signed",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi color",
+                    "ImageUrl": "media/36212119",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PCOQ",
+                    "Name": "19 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 55.0,
+                                    "Cost": 44.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per color",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.5\" x 0.2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Handle"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional color",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.25,
+                                "Cost": 0.2,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    },
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "Additional color",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 55.0,
+                                "Cost": 44.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per color",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional color"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.25,
+                                "Cost": 0.2,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Sun Valley, CA 91352 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "13 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 13,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 240,
+        "Dimensions": {
+            "Description": "19 \" x 17 \" x 10 \"",
+            "Length": "19",
+            "LengthUnit": "Inches",
+            "Width": "17",
+            "WidthUnit": "Inches",
+            "Height": "10",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": true,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 855001081,
+            "Name": "5 Days Domestic Imprint",
+            "Description": "Production Time: 5 business days",
+            "ProductionTime": [
+                {
+                    "Name": "5 business days",
+                    "Description": "domestic; after artwork is approved and production agreement is signed",
+                    "Days": 5
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 13,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 240,
+                "Dimensions": {
+                    "Description": "19 \" x 17 \" x 10 \"",
+                    "Length": "19",
+                    "LengthUnit": "Inches",
+                    "Width": "17",
+                    "WidthUnit": "Inches",
+                    "Height": "10",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 96,
+                        "To": 239,
+                        "$index": 1
+                    },
+                    "Price": 4.48,
+                    "Cost": 2.688,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 240,
+                        "To": 479,
+                        "$index": 1
+                    },
+                    "Price": 4.32,
+                    "Cost": 2.592,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 480,
+                        "To": 959,
+                        "$index": 1
+                    },
+                    "Price": 4.15,
+                    "Cost": 2.49,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 960,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 3.98,
+                    "Cost": 2.388,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 Color / 1 Location"
+        },
+        {
+            "Id": 839171606,
+            "Name": "1-2 Days Blank",
+            "Description": "Production Time: 1-2 business days",
+            "ProductionTime": [
+                {
+                    "Name": "1-2 business days",
+                    "Description": "Blank Pricing",
+                    "Days": {
+                        "From": 1,
+                        "To": 2,
+                        "$index": 1
+                    }
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 13,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 240,
+                "Dimensions": {
+                    "Description": "19 \" x 17 \" x 10 \"",
+                    "Length": "19",
+                    "LengthUnit": "Inches",
+                    "Width": "17",
+                    "WidthUnit": "Inches",
+                    "Height": "10",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 47,
+                        "$index": 1
+                    },
+                    "Price": 3.82,
+                    "Cost": 2.292,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 48,
+                        "To": 95,
+                        "$index": 1
+                    },
+                    "Price": 3.67,
+                    "Cost": 2.202,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 96,
+                        "To": 239,
+                        "$index": 1
+                    },
+                    "Price": 3.55,
+                    "Cost": 2.13,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 240,
+                        "To": 479,
+                        "$index": 1
+                    },
+                    "Price": 3.43,
+                    "Cost": 2.058,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 480,
+                        "To": 959,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 960,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 3.2,
+                    "Cost": 1.92,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank Stock"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 960,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 3.2,
+        "Cost": 1.92,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 96,
+            "To": 239,
+            "$index": 1
+        },
+        "Price": 4.48,
+        "Cost": 2.688,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. **",
+    "UpdateDate": "2024-12-09T07:04:19.000-05:00",
+    "ConfirmThroughDate": "2026-01-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "11496-USA"
+        }
+    ],
+    "VendorProductId": "11496-USA",
+    "BatteryInfo": {
+        "Values": [
+            "Batteries Included"
+        ]
+    },
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006696,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006727,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "CPSIA",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "ASTM",
+            "Code": "NOTE"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://www.alightpromos.com/media/productattach/11496-USA_ALightPromosArtTemplate.pdf",
+            "DisplayName": "Template 1"
+        }
+    ]
+}

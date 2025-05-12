@@ -1,0 +1,1123 @@
+{
+    "Id": 555114718,
+    "Name": "The North Face Chest Logo Ridgewall Soft Shell Jacket",
+    "Description": "The North Face Chest Logo Ridgewall Soft Shell Jacket Constructed of an abrasion- and wind-resistant outer shell with technical gridded fleece interior, the Ridgewall is the ultimate mid-weight option for active outdoor adventures. 306 g/m2 WindWall -100% recycled post-consumer polyester with non-PFC durable water-repellent (DWR) finish (Solid) 316 g/m2 WindWall -100% polyester with non-PFC durable water-repellent (DWR) finish (Heather) Highly wind-resistant with wind permeability at less than 10 CFM (0 CFM is 100% windproof) Brushed micro-gridded fleece interior Durable water-repellent (DWR) finish Reverse-coil center front zipper and hand pockets Interior hem cinch-cord Embroidered The North Face logo on left chest and right back shoulder",
+    "ShortDescription": "The North Face Chest Logo Ridgewall Soft Shell Jacket",
+    "Number": "NF0A88D5",
+    "Numbers": [
+        "NF0A88D5"
+    ],
+    "ImageUrl": "media/314985439",
+    "Images": [
+        "media/314985439",
+        "media/314985440",
+        "media/314985441",
+        "media/314985442",
+        "media/314985443",
+        "media/314985444",
+        "media/314985445",
+        "media/314985446",
+        "media/314985447",
+        "media/314985448",
+        "media/314985449",
+        "media/314985450",
+        "media/314985451",
+        "media/314985452",
+        "media/314985453",
+        "media/314985454",
+        "media/314985455",
+        "media/314985456",
+        "media/314985457",
+        "media/314985458"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00439003",
+            "Name": "Windbreaker",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        },
+        {
+            "Id": "R00720003",
+            "Name": "Outerwear-rainwear"
+        }
+    ],
+    "TradeNames": [
+        "The North Face"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DRBL",
+                    "Name": "Shady Blue",
+                    "ImageUrl": "media/314985439",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "3XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "ShadyBlue",
+                    "SKU": "2242601",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Tnf Black",
+                    "ImageUrl": "media/314985443",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "3XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "TNFBlack",
+                    "SKU": "2242611"
+                },
+                {
+                    "Code": "DRGR",
+                    "Name": "Tnf Dark Grey Heather",
+                    "ImageUrl": "media/314985448",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "3XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "TNFDkGyH",
+                    "SKU": "2242621"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Urban Navy Heather",
+                    "ImageUrl": "media/314985453",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "3XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "UrbNvyHt",
+                    "SKU": "2242631"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "2242601",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "2242641"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "2242681"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "2242721"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "2242761"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "2242801"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Variants": [
+        {
+            "Id": 857622380,
+            "Name": "S,M,L,XL,TNF Black,TNF Dark Grey Heather,Urban Navy Heather,Shady Blue",
+            "Description": "Product Color: Shady Blue, Product Color: Tnf Black, Product Color: Tnf Dark Grey Heather, Product Color: Urban Navy Heather",
+            "ImageUrl": "media/314985439",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRBL",
+                            "Name": "Shady Blue",
+                            "ImageUrl": "media/314985439",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "ShadyBlue",
+                            "SKU": "2242601",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "BLCK",
+                            "Name": "Tnf Black",
+                            "ImageUrl": "media/314985443",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFBlack",
+                            "SKU": "2242611"
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "Tnf Dark Grey Heather",
+                            "ImageUrl": "media/314985448",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFDkGyH",
+                            "SKU": "2242621"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Urban Navy Heather",
+                            "ImageUrl": "media/314985453",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "UrbNvyHt",
+                            "SKU": "2242631"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "S",
+                            "SKU": "2242601",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "M",
+                            "SKU": "2242641"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "L",
+                            "SKU": "2242681"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "XL",
+                            "SKU": "2242721"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 161.667,
+                    "Cost": 97.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 15,
+                        "$index": 1
+                    },
+                    "Price": 161.667,
+                    "Cost": 97.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 16,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 145.0,
+                    "Cost": 87.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 857622381,
+            "Name": "2XL,TNF Black,TNF Dark Grey Heather,Urban Navy Heather,Shady Blue",
+            "Description": "Product Color: Shady Blue, Product Color: Tnf Black, Product Color: Tnf Dark Grey Heather, Product Color: Urban Navy Heather",
+            "ImageUrl": "media/314985439",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRBL",
+                            "Name": "Shady Blue",
+                            "ImageUrl": "media/314985439",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "ShadyBlue",
+                            "SKU": "2242601",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "BLCK",
+                            "Name": "Tnf Black",
+                            "ImageUrl": "media/314985443",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFBlack",
+                            "SKU": "2242611"
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "Tnf Dark Grey Heather",
+                            "ImageUrl": "media/314985448",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFDkGyH",
+                            "SKU": "2242621"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Urban Navy Heather",
+                            "ImageUrl": "media/314985453",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "UrbNvyHt",
+                            "SKU": "2242631"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "2242761",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 163.333,
+                    "Cost": 98.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 15,
+                        "$index": 1
+                    },
+                    "Price": 163.333,
+                    "Cost": 98.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 16,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 146.667,
+                    "Cost": 88.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 857622382,
+            "Name": "3XL,TNF Black,TNF Dark Grey Heather,Urban Navy Heather,Shady Blue",
+            "Description": "Product Color: Shady Blue, Product Color: Tnf Black, Product Color: Tnf Dark Grey Heather, Product Color: Urban Navy Heather",
+            "ImageUrl": "media/314985439",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRBL",
+                            "Name": "Shady Blue",
+                            "ImageUrl": "media/314985439",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "ShadyBlue",
+                            "SKU": "2242601",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "BLCK",
+                            "Name": "Tnf Black",
+                            "ImageUrl": "media/314985443",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFBlack",
+                            "SKU": "2242611"
+                        },
+                        {
+                            "Code": "DRGR",
+                            "Name": "Tnf Dark Grey Heather",
+                            "ImageUrl": "media/314985448",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "TNFDkGyH",
+                            "SKU": "2242621"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Urban Navy Heather",
+                            "ImageUrl": "media/314985453",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "UrbNvyHt",
+                            "SKU": "2242631"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "3XL",
+                            "SKU": "2242801",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 166.667,
+                    "Cost": 100.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 15,
+                        "$index": 1
+                    },
+                    "Price": 166.667,
+                    "Cost": 100.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 16,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 150.0,
+                    "Cost": 90.0,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 16,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 145.0,
+        "Cost": 87.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 166.667,
+        "Cost": 100.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T23:00:59.000-05:00",
+    "ConfirmThroughDate": "2026-03-02T01:29:45.000Z",
+    "SKU": [
+        {
+            "SKU": "2242601",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242611",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242621",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242631",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        },
+        {
+            "SKU": "2242641",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242651",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242661",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242671",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        },
+        {
+            "SKU": "2242681",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242691",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242701",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242711",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        },
+        {
+            "SKU": "2242721",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242731",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242741",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242751",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        },
+        {
+            "SKU": "2242761",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242771",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242781",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242791",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        },
+        {
+            "SKU": "2242801",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Shady Blue",
+                    "VendorCode": "ShadyBlue"
+                }
+            ]
+        },
+        {
+            "SKU": "2242811",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Black",
+                    "VendorCode": "TNFBlack"
+                }
+            ]
+        },
+        {
+            "SKU": "2242821",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Tnf Dark Grey Heather",
+                    "VendorCode": "TNFDkGyH"
+                }
+            ]
+        },
+        {
+            "SKU": "2242831",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Urban Navy Heather",
+                    "VendorCode": "UrbNvyHt"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "NF0A88D5",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/NF0A88D5_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ]
+}

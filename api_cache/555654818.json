@@ -1,0 +1,367 @@
+{
+    "Id": 555654818,
+    "Name": "Women's Freeze Baby Pom Hat",
+    "Description": "The Women's Freeze Baby Pom Hat is lined with fleece for extra warmth, and has a sweater knit detail that's equal parts cozy and cute. Plus, each winter hat upcycles 4 recycled bottles, making it an eco-friendly choice.",
+    "ShortDescription": "Cozy, eco-friendly sweater knit pom hat with fleece lining.",
+    "Number": "1045",
+    "Numbers": [
+        "1045"
+    ],
+    "ImageUrl": "media/327847088",
+    "Images": [
+        "media/327847088",
+        "media/327847089",
+        "media/327847090"
+    ],
+    "Supplier": {
+        "Id": 6681060,
+        "Name": "Storm Creek",
+        "AsiNumber": "89879",
+        "Phone": {
+            "Work": "(651) 480-3000",
+            "Primary": "(651) 480-3000",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(651) 480-3001",
+            "Primary": "(651) 480-3001",
+            "$index": 1
+        },
+        "Email": "info@stormcreek.com",
+        "Websites": [
+            "https://distributor.stormcreek.com",
+            "https://distributor.stormcreek.com",
+            "https://facebook.com/stormcreekapparel",
+            "https://youtube.com/playlist",
+            "https://linkedin.com/company/storm-creek-apparel",
+            "https://x.com/stormcreek",
+            "https://instagram.com/storm_creek"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 2,
+            "Transactions": 3
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Woman"
+        ]
+    },
+    "Catalog": {
+        "Id": 244084,
+        "Name": "2025 Storm Creek",
+        "Year": "2025",
+        "Asset": "ASI/89879 2025 Storm Creek",
+        "CompanyId": 0,
+        "ProductCount": 0,
+        "EndUserSafe": false,
+        "Pages": [
+            {
+                "Id": 751195874,
+                "Number": "87",
+                "SequenceNumber": "87",
+                "SpreadNumber": "44"
+            }
+        ]
+    },
+    "Catalogs": [
+        {
+            "Id": 244084,
+            "Name": "2025 Storm Creek",
+            "Year": "2025",
+            "Asset": "ASI/89879 2025 Storm Creek",
+            "CompanyId": 0,
+            "ProductCount": 0,
+            "EndUserSafe": false,
+            "Pages": [
+                {
+                    "Id": 751195874,
+                    "Number": "87",
+                    "SequenceNumber": "87",
+                    "SpreadNumber": "44"
+                }
+            ]
+        }
+    ],
+    "Categories": [
+        {
+            "Id": "C01430003",
+            "Name": "Cap & Hat Accessories"
+        },
+        {
+            "Id": "C01580903",
+            "Name": "Beanie",
+            "Parent": {
+                "Id": "C01560003",
+                "Name": "Caps & Hats"
+            }
+        }
+    ],
+    "Themes": [
+        "Eco & Environmentally Friendly",
+        "Recycled",
+        "Sustainable"
+    ],
+    "Origin": [
+        "VIETNAM"
+    ],
+    "TradeNames": [
+        "Storm Creek"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEGR",
+                    "Name": "Jet Gray",
+                    "ImageUrl": "media/327847089",
+                    "SKU": "1045-JT-OSFA",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Deep Sea Blue",
+                    "ImageUrl": "media/327847088",
+                    "SKU": "1045-DSB-OSFA"
+                },
+                {
+                    "Code": "LIBR",
+                    "Name": "Sand Brown",
+                    "ImageUrl": "media/327847090",
+                    "SKU": "1045-SND-OSFA"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "OSFA",
+                    "SKU": "1045-DSB-OSFA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "100% Recycled Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Eagan, MN 55121 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 150,
+        "Dimensions": {
+            "Description": "24 \" x 16 \" x 24 \"",
+            "Length": "24",
+            "LengthUnit": "Inches",
+            "Width": "16",
+            "WidthUnit": "Inches",
+            "Height": "24",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 30.0,
+            "Cost": 12.0,
+            "DiscountCode": "N",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 30.0,
+        "Cost": 12.0,
+        "DiscountCode": "N",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 30.0,
+        "Cost": 12.0,
+        "DiscountCode": "N",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "For compliance details visit https://distributor.stormcreek.com/compliance-responsibility/ or email compliance@stormcreek.com. Please inquire about Canadian pricing.",
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. **",
+    "UpdateDate": "2025-04-07T00:07:24.000-04:00",
+    "ConfirmThroughDate": "2025-11-21T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "1045-DSB-OSFA",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Deep Sea Blue"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                }
+            ]
+        },
+        {
+            "SKU": "1045-JT-OSFA",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Jet Gray"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                }
+            ]
+        },
+        {
+            "SKU": "1045-SND-OSFA",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Sand Brown"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                }
+            ]
+        }
+    ],
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006086,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550007219,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550007357,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "Oeko-Tex",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "ASTM",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "CCPSA",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "CPSIA",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "BSCI",
+            "Code": "NOTE"
+        }
+    ]
+}

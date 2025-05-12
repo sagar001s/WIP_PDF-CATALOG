@@ -1,0 +1,239 @@
+{
+    "Id": 554995791,
+    "Name": "YETI Hopper M12 Soft Backpack Cooler",
+    "Description": "The Hopper M12 Soft Cooler allows you to put the day on your back - literally. This hands free cooler comfortably straps on like a backpack to keep you mobile, while a strip of ultra-strong magnets keeps the cold locked in. The new MagShield Access opens wide so you can easily load in beer, ice, or your favorite sandwiches. Attach accessories such as the Rambler Bottle Sling or Sidekick Dry Gear Case to the HitchPoint Grid to keep useful gear at your fingertips. The Hopper M20 is the cooler that goes where other coolers can't.",
+    "ShortDescription": "The Hopper M12 Soft Cooler allows you to put the day on your back - literally.",
+    "Number": "YHOPM12",
+    "Numbers": [
+        "YHOPM12",
+        "YHOPM12CHAR",
+        "YHOPM12NAVY"
+    ],
+    "ImageUrl": "media/312366673",
+    "Images": [
+        "media/312366673",
+        "media/312366995",
+        "media/330739619"
+    ],
+    "Supplier": {
+        "Id": 2849,
+        "Name": "Premco Associates",
+        "AsiNumber": "79373",
+        "Phone": {
+            "Work": "(303) 771-2942",
+            "Primary": "(303) 771-2942",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(303) 290-0326",
+            "Primary": "(303) 290-0326",
+            "$index": 1
+        },
+        "Email": "sales@gopremco.com",
+        "Websites": [
+            "http://www.gopremco.com",
+            "https://linkedin.com/company/premco-associates"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 5,
+            "Transactions": 37
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.2,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Premium Incentive Sales, Inc."
+    ],
+    "Categories": [
+        {
+            "Id": "C00900003",
+            "Name": "Camping Equipment"
+        },
+        {
+            "Id": "C07900003",
+            "Name": "Coolers"
+        }
+    ],
+    "Themes": [
+        "Camping",
+        "Corporate",
+        "Fishing",
+        "Travel"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "TradeNames": [
+        "YETI"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-31 business days",
+            "Description": "Production Time Depends on Availability, Quote Upon Request",
+            "Days": {
+                "From": 5,
+                "To": 31,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEGR",
+                    "Name": "Charcoal",
+                    "ImageUrl": "media/312366673",
+                    "ProductNumber": "YHOPM12CHAR",
+                    "SKU": "YHOPM12CHAR",
+                    "$index": 3
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy Blue",
+                    "ImageUrl": "media/312366995",
+                    "ProductNumber": "YHOPM12NAVY",
+                    "SKU": "YHOPM12NAVY"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/330739619",
+                    "SKU": "YHOPM12BK"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Denver, CO 80112 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "HasHazardMaterial": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 6,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 275.0,
+            "Cost": 233.75,
+            "DiscountCode": "W",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 6,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 275.0,
+        "Cost": 233.75,
+        "DiscountCode": "W",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 6,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 275.0,
+        "Cost": 233.75,
+        "DiscountCode": "W",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-12T08:21:24.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "YHOPM12CHAR",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Charcoal"
+                }
+            ]
+        },
+        {
+            "SKU": "YHOPM12NAVY",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy Blue"
+                }
+            ]
+        },
+        {
+            "SKU": "YHOPM12BK",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black"
+                }
+            ]
+        }
+    ],
+    "IsAssembled": false
+}

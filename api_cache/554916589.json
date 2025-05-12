@@ -1,0 +1,358 @@
+{
+    "Id": 554916589,
+    "Name": "Holiday Premier Chocolate Pretzel Deluxe Gift Box",
+    "Description": "Box of premier chocolate pretzels comes complete with 2 of each: Christmas non pariel coated milk chocolate, milk chocolate, dark chocolate, milk chocolate with crushed peppermint and dark and white chocolate chips. All packaged in a beautiful gloss deluxe black box featuring your 1 color imprint.",
+    "ShortDescription": "Chocolate Pretzel Deluxe Gift Box",
+    "Number": "CFBX-HPRP-E",
+    "Numbers": [
+        "CFBX-HPRP-E"
+    ],
+    "ImageUrl": "media/310899831",
+    "VirtualSampleImages": [
+        {
+            "Id": 310899831,
+            "Description": "cfbx-hprp.jpg",
+            "ImageUrl": "virtualsample/310899831",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 871,
+        "Name": "NC Custom (CI/Lanco)",
+        "AsiNumber": "44900",
+        "Phone": {
+            "Work": "(516) 377-8370",
+            "TollFree": "(800) 526-3437",
+            "Primary": "(516) 377-8370",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(516) 377-7190",
+            "Primary": "(516) 377-7190",
+            "$index": 1
+        },
+        "Email": "orders@chocolateinn.net",
+        "Websites": [
+            "https://nccustom.com/",
+            "http://www.lancopromo.com",
+            "https://www.facebook.com/ChocolateInnLanco/",
+            "https://www.instagram.com/nc_custom_get_ahead/",
+            "https://www.linkedin.com/in/nc-custom-280b2462/",
+            "https://www.youtube.com/channel/UCzExImHZK9VZ5atr6J6vijA",
+            "https://x.com/nc_custom"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 10,
+            "Transactions": 56
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Chocolate Inn"
+    ],
+    "Categories": [
+        {
+            "Id": "C01171003",
+            "Name": "Chocolate",
+            "Parent": {
+                "Id": "C01170003",
+                "Name": "Candy"
+            }
+        },
+        {
+            "Id": "Ie9afbFWL",
+            "Name": "Pretzels",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        }
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DRYE",
+                    "Name": "Gold",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Silver"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/310899831"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "8 \" x 7 \" x 2 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "3 1/2\" W x 1 1/2\" H",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Lid"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Samples": {
+        "Values": [
+            "Product Sample",
+            "Spec Sample"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Hicksville, NY 11801 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD",
+        "CAD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 34.13,
+            "Cost": 20.48,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 32.51,
+            "Cost": 19.51,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 31.57,
+            "Cost": 18.94,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 30.64,
+            "Cost": 18.38,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 30.64,
+        "Cost": 18.38,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 34.13,
+        "Cost": 20.48,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-14T09:05:07.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "VendorProductId": "CFBX-HPRP",
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006756,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006803,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

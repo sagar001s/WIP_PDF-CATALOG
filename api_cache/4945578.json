@@ -1,0 +1,879 @@
+{
+    "Id": 4945578,
+    "Name": "11 Oz. Aztec Mug",
+    "Description": "Meets FDA Requirements. Hand Wash Recommended. Not Recommended for Commercial Use.",
+    "ShortDescription": "Mug, 11 oz.",
+    "Number": "7156",
+    "Numbers": [
+        "7156"
+    ],
+    "ImageUrl": "media/308658317",
+    "ProductUrl": "https://www.hitpromo.net/product/show/7156/11-Oz.-Aztec-Mug",
+    "Images": [
+        "media/308658317",
+        "media/305685312",
+        "media/308658319",
+        "media/308658320",
+        "media/308658321",
+        "media/308658322",
+        "media/308658323",
+        "media/308658325",
+        "media/308658326",
+        "media/308658327",
+        "media/308658328",
+        "media/308658330",
+        "media/308658331",
+        "media/308658332",
+        "media/308658333",
+        "media/308658334",
+        "media/308658335",
+        "media/308658337",
+        "media/308658338",
+        "media/308658339",
+        "media/308658340",
+        "media/308658342"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 305685312,
+            "Description": "7156_BLKWHT_Blank.jpg",
+            "ImageUrl": "virtualsample/305685312",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658319,
+            "Description": "7156_ALMBRN_Blank.jpg",
+            "ImageUrl": "virtualsample/308658319",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658322,
+            "Description": "7156_BLKCOR_Blank.jpg",
+            "ImageUrl": "virtualsample/308658322",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658326,
+            "Description": "7156_BLKLIM_Blank.jpg",
+            "ImageUrl": "virtualsample/308658326",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658330,
+            "Description": "7156_BLKOCN_Blank.jpg",
+            "ImageUrl": "virtualsample/308658330",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658333,
+            "Description": "7156_BLKORN_Blank.jpg",
+            "ImageUrl": "virtualsample/308658333",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658337,
+            "Description": "7156_BLKWHT_Ceramic.jpg",
+            "ImageUrl": "virtualsample/308658337",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658338,
+            "Description": "7156_BLKWHT_Laser.jpg",
+            "ImageUrl": "virtualsample/308658338",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 308658339,
+            "Description": "7156_BLKYEL_Blank.jpg",
+            "ImageUrl": "virtualsample/308658339",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1780,
+        "Name": "Hit Promotional Products",
+        "AsiNumber": "61125",
+        "Phone": {
+            "TollFree": "(800) 237-6305",
+            "Primary": "(800) 237-6305",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(727) 541-5130",
+            "Primary": "(727) 541-5130",
+            "$index": 1
+        },
+        "Email": "hitrequest@hitpromo.net",
+        "Websites": [
+            "http://www.hitpromo.net",
+            "https://www.youtube.com/user/hitpromo",
+            "https://x.com/hitpromotional",
+            "https://www.instagram.com/hitpromotional/",
+            "https://www.pinterest.com/hitpromo/?eq=hit%20promotion&etslf=8610",
+            "https://www.linkedin.com/company/hit-promotional-products",
+            "https://www.facebook.com/hitpromo"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 170,
+            "Transactions": 1559
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.9,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Hit\u00ae"
+    ],
+    "Categories": [
+        {
+            "Id": "M09312003",
+            "Name": "Ceramic",
+            "Parent": {
+                "Id": "M09310003",
+                "Name": "Mugs & Steins"
+            }
+        }
+    ],
+    "Themes": [
+        "Trade Show"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5 business days",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MDBR",
+                    "Name": "Almond With Brown",
+                    "ImageUrl": "media/308658319",
+                    "VendorCode": "ALMBRN",
+                    "SKU": "7156ALMBRN",
+                    "$index": 3
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With Coral",
+                    "ImageUrl": "media/308658322",
+                    "VendorCode": "BLKCOR",
+                    "SKU": "7156BLKCOR"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With Lime",
+                    "ImageUrl": "media/308658326",
+                    "VendorCode": "BLKLIM",
+                    "SKU": "7156BLKLIM"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With Ocn",
+                    "ImageUrl": "media/308658330",
+                    "VendorCode": "BLKOCN",
+                    "SKU": "7156BLKOCN"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With Orange",
+                    "ImageUrl": "media/308658333",
+                    "VendorCode": "BLKORN",
+                    "SKU": "7156BLKORN"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With White",
+                    "ImageUrl": "media/305685312",
+                    "VendorCode": "BLKWHT",
+                    "SKU": "7156BLKWHT"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black With Yellow",
+                    "ImageUrl": "media/308658339",
+                    "VendorCode": "BLKYEL",
+                    "SKU": "7156BLKYEL"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NJZM",
+                    "Name": "3.7500 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03I",
+                    "Name": "Ceramic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Athletic Gold",
+                    "VendorCode": "1",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black",
+                    "VendorCode": "2"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown",
+                    "VendorCode": "83"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Burgundy",
+                    "VendorCode": "123"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Forest Green",
+                    "VendorCode": "67"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gold",
+                    "VendorCode": "293"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gray",
+                    "VendorCode": "4"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Kelly Green",
+                    "VendorCode": "5"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Light Blue",
+                    "VendorCode": "3"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Lime Green",
+                    "VendorCode": "3"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon",
+                    "VendorCode": "96"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy Blue",
+                    "VendorCode": "8"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange",
+                    "VendorCode": "9"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pink",
+                    "VendorCode": "10"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Process Blue",
+                    "VendorCode": "3"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple",
+                    "VendorCode": "31"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red",
+                    "VendorCode": "11"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Reflex Blue",
+                    "VendorCode": "6013"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal Blue",
+                    "VendorCode": "12"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Silver",
+                    "VendorCode": "36"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Tan",
+                    "VendorCode": "171"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Teal",
+                    "VendorCode": "158"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White",
+                    "VendorCode": "13"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow",
+                    "VendorCode": "35"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Clear",
+                    "VendorCode": "30"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Tone-on-Tone",
+                    "VendorCode": "7"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gold Tone",
+                    "VendorCode": "7"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silk Screen",
+                    "Options": [
+                        {
+                            "Type": "Imprint Location",
+                            "Values": [
+                                {
+                                    "Name": "SIDE1",
+                                    "VendorCode": "53",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "SIDE2",
+                                    "VendorCode": "54"
+                                },
+                                {
+                                    "Name": "WRAP",
+                                    "VendorCode": "67"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.7500\"H x 3.0000\"W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.7500\"H x 7.5000\"W"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "SILK SCREEN SETUP CHARGE",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "VendorCode": "133482",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "LOCH",
+                            "Type": "Add. Location Charge",
+                            "Description": "SILK SCREEN EXTRA LOCATION CHARGE",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.3,
+                                    "Cost": 0.24,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "349748",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "SS",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TU",
+                    "Name": "Laser Engrave",
+                    "Options": [
+                        {
+                            "Type": "Imprint Location",
+                            "Values": [
+                                {
+                                    "Name": "SIDE1",
+                                    "VendorCode": "53",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "SIDE2",
+                                    "VendorCode": "54"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.0000\"H x 1.7500\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "LASER ENGRAVE LASER ENGRAVING CHARGE",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.35,
+                                    "Cost": 1.08,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "VendorCode": "808610",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "LASER ENGRAVE SETUP CHARGE",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 45.0,
+                                    "Cost": 36.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "VendorCode": "476643",
+                            "IsRequired": true
+                        }
+                    ],
+                    "VendorCode": "LE"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Art Charges will be assessed according to time, difficulty and amount of materials used. NOTE: All artwork received will be maxed out to our imprint area unless otherwise specified on your artwork and P.O.",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Electronic Proofs will be Emailed unless otherwise noted on purchase order. Production begins after receipt of written proof approval."
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.7500\"H x 3.0000\"W",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.0000\"H x 1.7500\"W"
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.7500\"H x 7.5000\"W"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "SIDE1",
+                    "VendorCode": "53",
+                    "$index": 3
+                },
+                {
+                    "Name": "SIDE2",
+                    "VendorCode": "54"
+                },
+                {
+                    "Name": "WRAP",
+                    "VendorCode": "67"
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "MULTI-LOCATION IMPRINT"
+                ]
+            },
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "MULTI-COLOR IMPRINT"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Options": [
+        {
+            "Name": "Mug Mailer Option",
+            "Type": "Product Option",
+            "Values": [
+                "Four",
+                "Single",
+                "Two"
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            "Spec Sample"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Largo, FL 33777 USA",
+                    "VendorCode": "1",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                "All orders for export requiring specific certified documentation will be billed.",
+                "Handling Charges",
+                "Orders shipped to more than one destination are subject to a charge for each additional destination."
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "32.0000 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 32.0,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 36,
+        "Dimensions": {
+            "Description": "20.0000 \" x 16.0000 \" x 14.0000 \"",
+            "Length": "20.0000",
+            "LengthUnit": "Inches",
+            "Width": "16.0000",
+            "WidthUnit": "Inches",
+            "Height": "14.0000",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 144,
+                "To": 287,
+                "$index": 1
+            },
+            "Price": 4.69,
+            "Cost": 2.814,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 288,
+                "To": 575,
+                "$index": 1
+            },
+            "Price": 4.08,
+            "Cost": 2.448,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 576,
+                "To": 1007,
+                "$index": 1
+            },
+            "Price": 3.55,
+            "Cost": 2.13,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1008,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 3.09,
+            "Cost": 1.854,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1008,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 3.09,
+        "Cost": 1.854,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 287,
+            "$index": 1
+        },
+        "Price": 4.69,
+        "Cost": 2.814,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "Shipping Quotes: Any shipping quotes must be obtained on hitpromo.net, and the quote number must be referenced on your PO to be reflected on your invoice. Contact factory for current lead times of PO placement. BEFORE PLACING YOUR ORDER: Additional charges for imprinting and decoration may apply.  Please visit www.hitpromo.net to ensure you have accounted for all potential charges.\nAdd $1.35(G) per side, per piece. Laser Engraves White. No Oxidation.\nTo ensure safe delivery for ceramic mugs and drinkware a Protective-Pack box will be used. Our Protective-Pack cartons are designed and approved by UPS. Special rates have been negotiated with UPS for this program. In the event that you decline the use of our Protective-Pack box or specify a carrier other than UPS, it is understood that HIT PROMOTIONAL PRODUCTS WILL NOT BE LIABLE FOR ANY BREAKAGE CLAIMS. Pricing for each Protective-Pack box is $6.25(G). Mug Mailers Available.",
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. ** Highlight:Meets FDA Requirements., Hand Wash Recommended., Not Recommended for Commercial Use.",
+    "UpdateDate": "2025-04-16T14:59:58.000-04:00",
+    "ConfirmThroughDate": "2026-04-15T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "7156ALMBRN",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Almond With Brown",
+                    "VendorCode": "ALMBRN"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKCOR",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With Coral",
+                    "VendorCode": "BLKCOR"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKLIM",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With Lime",
+                    "VendorCode": "BLKLIM"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKOCN",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With Ocn",
+                    "VendorCode": "BLKOCN"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKORN",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With Orange",
+                    "VendorCode": "BLKORN"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKWHT",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With White",
+                    "VendorCode": "BLKWHT"
+                }
+            ]
+        },
+        {
+            "SKU": "7156BLKYEL",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black With Yellow",
+                    "VendorCode": "BLKYEL"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "7156",
+    "Weight": {
+        "Values": [
+            "0.89 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "Services": [
+        {
+            "Id": 550007057,
+            "Name": "Shipping Notification API",
+            "Code": "HAPI"
+        },
+        {
+            "Id": 550005237,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005376,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005241,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "http://hitpromo.net/product/show/7156",
+            "Code": "LINK"
+        }
+    ]
+}

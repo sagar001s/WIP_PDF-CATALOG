@@ -1,0 +1,930 @@
+{
+    "Id": 4651355,
+    "Name": "Executive Mini Umbrella",
+    "Description": "Big things come in small packages, and that's definitely the case with the Executive Mini umbrella! Available in a variety of stylish colors, each portable umbrella is made of pongee and has a matching pongee sleeve with bungee closure. It also has a 43\" arc, automatic one touch open and closing and a lightweight frame that allows for easy travel virtually anywhere and convenience storage in any purse, glove compartment or closet.  Customization is included to create a great promotional item for travelers and promotional events!",
+    "ShortDescription": "Mini umbrella with one touch automatic open/close, 43\" arc, lightweight frame, pongee construction and nylon sleeve.",
+    "Number": "2361",
+    "Numbers": [
+        "2361"
+    ],
+    "ImageUrl": "media/48377423",
+    "ProductUrl": "https://www.peerlessumbrella.com/product/style-2361/",
+    "Images": [
+        "media/48377423",
+        "media/48377424",
+        "media/48377426",
+        "media/48377429",
+        "media/48377430",
+        "media/48377431"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 48377424,
+            "Description": "2361_black.jpg",
+            "ImageUrl": "virtualsample/48377424",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 48377426,
+            "Description": "2361_gray.jpg",
+            "ImageUrl": "virtualsample/48377426",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 48377429,
+            "Description": "2361_navy-blue.jpg",
+            "ImageUrl": "virtualsample/48377429",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 48377430,
+            "Description": "2361_red.jpg",
+            "ImageUrl": "virtualsample/48377430",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 48377431,
+            "Description": "2361_royal-blue.jpg",
+            "ImageUrl": "virtualsample/48377431",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2699,
+        "Name": "Peerless Umbrella Co Inc",
+        "AsiNumber": "76730",
+        "Phone": {
+            "Work": "(973) 578-4900",
+            "TollFree": "(888) 485-4900",
+            "Primary": "(888) 485-4900",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(973) 578-2626",
+            "Primary": "(973) 578-2626",
+            "$index": 1
+        },
+        "Email": "info@peerlessumbrella.com",
+        "Websites": [
+            "http://www.peerlessumbrella.com",
+            "https://www.facebook.com/peerlessumbrella",
+            "https://www.youtube.com/user/peerlessumbrella/videos",
+            "http://www.instagram.com/peerlessumbrella",
+            "https://x.com/PeerlessUmb",
+            "https://www.pinterest.com/peerlessumb/",
+            "https://www.linkedin.com/company/peerless-umbrella-co-/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 16,
+            "Transactions": 69
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": true,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "Comments": "3% Fee charged for any invoice over $1500 net",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Threads By Peerless"
+    ],
+    "Categories": [
+        {
+            "Id": "U01660703",
+            "Name": "Folding",
+            "Parent": {
+                "Id": "U01660003",
+                "Name": "Umbrellas"
+            }
+        }
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7-10 business days",
+            "Days": {
+                "From": 7,
+                "To": 10,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "1 business days",
+            "Description": "1-Day Rush Service",
+            "Days": 1
+        },
+        {
+            "Name": "3 business days",
+            "Description": "3-Day Rush Service",
+            "Days": 3
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy",
+                    "ImageUrl": "media/48377429",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/48377424"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/48377430"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Royal Blue",
+                    "ImageUrl": "media/48377431"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray",
+                    "ImageUrl": "media/48377426"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PVAX",
+                    "Name": "43 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Pongee Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Screen Print",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 56.0,
+                                    "Cost": 44.8,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per color, per design",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 25.0,
+                                    "Cost": 20.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per color",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "PMCH",
+                            "Type": "PMS Matching Charge",
+                            "Description": "Screen Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 45.0,
+                                    "Cost": 36.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per color",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TR",
+                    "Name": "Heat Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 56.0,
+                                    "Cost": 44.8,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "1 color per design",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per design",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Virtual Sample",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "7\" x 5\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Heat Transfer options",
+                "Groups": [
+                    {
+                        "Name": "2 or 3 color setup for Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "STCH",
+                                "Type": "Set-up Charge",
+                                "Description": "2 or 3 color setup for Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 125.0,
+                                        "Cost": 100.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "2 or 3 color per design",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "4 color/4CP setup for Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "STCH",
+                                "Type": "Set-up Charge",
+                                "Description": "4 color/4CP setup for Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 156.0,
+                                        "Cost": 124.8,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "4 color/4CP per design",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "First location for 2 color - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "First location for 2 color - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.25,
+                                        "Cost": 1.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "2 color",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "First location for 3 color - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "First location for 3 color - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 2.0,
+                                        "Cost": 1.6,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "3 color",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "First location for 4 color/4CP - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "First location for 4 color/4CP - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 2.5,
+                                        "Cost": 2.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "4 color/4CP",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional color available - Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 1.25,
+                                "Cost": 1.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "per additional color",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional color available - Screen Print"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Groups": [
+                    {
+                        "Name": "Additional location available - Screen Print",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional location available - Screen Print",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.25,
+                                        "Cost": 1.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "per color",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Additional location for 1 or 2 color - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional location for 1 or 2 color - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 1.25,
+                                        "Cost": 1.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "1 or 2 color",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Additional location for 3 color - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional location for 3 color - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 2.0,
+                                        "Cost": 1.6,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "3 color",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Additional location for 4 color/4CP - Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional location for 4 color/4CP - Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 2.5,
+                                        "Cost": 2.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "4 color/4CP",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Name": "Packaging",
+            "Groups": [
+                {
+                    "Name": "Corrugated Remailer",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Corrugated Remailer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.7,
+                                    "Cost": 2.96,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Holiday Tubes",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Holiday Tubes",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 7.5,
+                                    "Cost": 6.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 12,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 75.0,
+                                "Cost": 60.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "12 units absolute minimum",
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": true
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Newark, NJ 07105 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Handling charge",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Handling charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.0,
+                                    "Cost": 2.7,
+                                    "DiscountCode": "X",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "43 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Prices shown are estimates based on current rates to commercial delivery locations. Actual shipping costs may differ at time of shipment due to, but not limited to, necessary packaging changes, surcharges, and rate adjustments. Lower pricing may be available on higher quantity orders shipping via LTL Carrier - please call for details."
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 43,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 50,
+        "Dimensions": {
+            "Description": "13 \" x 12 \" x 22 \"",
+            "Length": "13",
+            "LengthUnit": "Inches",
+            "Width": "12",
+            "WidthUnit": "Inches",
+            "Height": "22",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 17.0,
+            "Cost": 10.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 15.75,
+            "Cost": 9.45,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 599,
+                "$index": 1
+            },
+            "Price": 15.35,
+            "Cost": 9.21,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 600,
+                "To": 1199,
+                "$index": 1
+            },
+            "Price": 14.95,
+            "Cost": 8.97,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1200,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 14.5,
+            "Cost": 8.7,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Single Color, Single Location Screen Print or Heat Transfer",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1200,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 14.5,
+        "Cost": 8.7,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 25,
+            "To": 99,
+            "$index": 1
+        },
+        "Price": 17.0,
+        "Cost": 10.2,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-04-03T05:42:10.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "VendorProductId": "2361",
+    "HasInventory": true,
+    "HasVideo": true,
+    "Services": [
+        {
+            "Id": 550005704,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://www.peerlessumbrella.com/templates/2361.zip",
+            "DisplayName": "Templates"
+        },
+        {
+            "IsDownloadable": false,
+            "Value": "https://s3.distributorcentral.com/uploads/4/6/466C7420C55A384D36D6A941407B248B.pdf",
+            "DisplayName": "PDF"
+        }
+    ]
+}

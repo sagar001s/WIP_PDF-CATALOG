@@ -1,0 +1,388 @@
+{
+    "Id": 555675547,
+    "Name": "USA National Flag Bead Necklace",
+    "Description": "Beaded necklaces part is made of quality electroplated plastic, and the pendant part is made of felt. The material is lightweight, and there is no pressure to wear.t is suitable to wear whether you are a child or an adult. They can be used as gifts for friends, wife, family and children.Beads necklaces is suitable for 4th of July, Independence Day, National Day, Patriotic events, American sporting events and party supplies decorations, which can easily create a festive atmosphere. Celebrate with family and friends, and inspire patriotism.All the price based on the goods shipped close to CA, Over 3000, shipping by sea. Rush service available.\n",
+    "ShortDescription": "Beaded necklaces part is made of quality electroplated plastic, and the pendant part is made of felt. ",
+    "Number": "BF149",
+    "Numbers": [
+        "BF149"
+    ],
+    "ImageUrl": "media/328337607",
+    "Images": [
+        "media/328337607",
+        "media/328337608",
+        "media/328337609"
+    ],
+    "Supplier": {
+        "Id": 9429985,
+        "Name": "Treasure Promo Inc",
+        "AsiNumber": "91952",
+        "Phone": {
+            "Work": "(840) 588-9632",
+            "Primary": "(840) 588-9632",
+            "$index": 1
+        },
+        "Email": "crs@treasurepromo.com",
+        "Websites": [
+            "www.treasurepromos.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 1
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Asian"
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "M02250003",
+            "Name": "Mardi Gras Beads"
+        },
+        {
+            "Id": "N03280003",
+            "Name": "Necklaces"
+        }
+    ],
+    "Themes": [
+        "Entertainment",
+        "Holidays",
+        "Western"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "10 business days",
+            "Days": 10
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "7 business days",
+            "Days": 7
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/328337607",
+                    "$index": 3
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/328337607"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Silver",
+                    "ImageUrl": "media/328337607"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "Standard",
+                    "$index": 3
+                },
+                {
+                    "Code": "OTHE",
+                    "Name": "Custom"
+                },
+                {
+                    "Code": "OTHE",
+                    "Name": "2.4\"x2.4\"x31.5\""
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof",
+                    "Description": "Free"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Description": "Free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "custom",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "One side, One color, One location"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true,
+        "AdditionalInfo": "All the prices including imprint cost and DDP Service."
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Sample Free, but additional shipping cost.",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "Set up and shiping fee."
+            }
+        ]
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "19.8 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Product prices include basic express shipping fees, while larger quantities are priced based on sea freight. Additionally, we offer customizable shipping methods and corresponding rates. Our standard shipping times: Express 5-7days, By air 12-15days, By sea 25-30days."
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 19.8,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 500,
+        "Dimensions": {
+            "Description": "13.8 \" x 11.8 \" x 11.8 \"",
+            "Length": "13.8",
+            "LengthUnit": "Inches",
+            "Width": "11.8",
+            "WidthUnit": "Inches",
+            "Height": "11.8",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 200,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 0.88,
+            "Cost": 0.528,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 0.83,
+            "Cost": 0.498,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 1999,
+                "$index": 1
+            },
+            "Price": 0.77,
+            "Cost": 0.462,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 0.73,
+            "Cost": 0.438,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 0.57,
+            "Cost": 0.342,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 19999,
+                "$index": 1
+            },
+            "Price": 0.52,
+            "Cost": 0.312,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 20000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.48,
+            "Cost": 0.288,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 20000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.48,
+        "Cost": 0.288,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 200,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 0.88,
+        "Cost": 0.528,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. **",
+    "UpdateDate": "2024-12-05T19:53:11.000-05:00",
+    "ConfirmThroughDate": "2025-12-06T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "BF149"
+        }
+    ],
+    "Weight": {
+        "Values": [
+            "0.6 oz"
+        ]
+    }
+}

@@ -1,0 +1,323 @@
+{
+    "Id": 555179873,
+    "Name": "Helly Hansen Men's Crew 2.0 Midlayer Jacket",
+    "Description": "The Crew Midlayer Jacket just got better. The updated logo design is a little more subtle, but clearly Helly Hansen. A new zipper stands up to deterioration for more durability and a sleeker look. We've removed the plastic placard in the back yoke, but retained the hangar loop. We've adjusted the pocket placement and added PrimaLoft\u00ae insulation at the shoulders for a smoother and warmer feel, even when the rain comes down. The all-purpose Crew is fully waterproof/breathable, windproof and warm, thanks to its HELLLY TECH\u00ae Pro-tection technology plus fleece lining. Features: sealed seams, a high fleece-lined collar, adjustable hem and cuffs and dual zippered hand pockets and a hangar loop. A favorite with sailing teams, it features a \"secret\" zipper inside. Sold as blank goods.",
+    "ShortDescription": "Men's Crew 2.0 Midlayer Jacket.",
+    "Number": "34444",
+    "Numbers": [
+        "34444"
+    ],
+    "ImageUrl": "media/315584898",
+    "VirtualSampleImages": [
+        {
+            "Id": 315584898,
+            "Description": "34444.jpg",
+            "ImageUrl": "virtualsample/315584898",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 518,
+        "Name": "Ball Pro",
+        "AsiNumber": "38120",
+        "Phone": {
+            "Work": "(952) 938-9025",
+            "TollFree": "(800) 225-5818",
+            "Primary": "(952) 938-9025",
+            "$index": 1
+        },
+        "Email": "sales@ballpro.com",
+        "Websites": [
+            "https://www.ballpro.com/",
+            "https://www.youtube.com/user/BallproPromo",
+            "https://www.facebook.com/Ballpropromo/",
+            "https://www.instagram.com/ballpropromo/",
+            "https://www.linkedin.com/company/ballpro"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 112,
+            "Transactions": 252
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00439003",
+            "Name": "Windbreaker",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        },
+        {
+            "Id": "P03110003",
+            "Name": "Performance Apparel"
+        },
+        {
+            "Id": "R00720003",
+            "Name": "Outerwear-rainwear"
+        }
+    ],
+    "TradeNames": [
+        "Helly Hansen"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "4-5 business days",
+            "Days": {
+                "From": 4,
+                "To": 5,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray Fog",
+                    "$index": 3
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "MEOG",
+                    "Name": "Flame"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Cobalt 2.0"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/315584898"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZC7",
+                    "Name": "S",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZC7",
+                    "Name": "M"
+                },
+                {
+                    "Code": "AZC7",
+                    "Name": "L"
+                },
+                {
+                    "Code": "AZC7",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "BBO7",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "BBO7",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "BBO7",
+                    "Name": "4XL"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02B",
+                    "Name": "Polyester",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Product Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "CurrencyCode": "USD",
+                                "IsQUR": true
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "UPSC",
+                    "Name": "UPS Ground",
+                    "$index": 3
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Auburn, WA 98002 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Handling",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Handling",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.5,
+                                    "Cost": 3.5,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 175.0,
+            "Cost": 105.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 175.0,
+        "Cost": 105.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 175.0,
+        "Cost": 105.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "Minimum order: 12 units (you may mix styles, colors, sizes to reach the 12 units)",
+    "UpdateDate": "2025-03-26T11:00:10.000-04:00",
+    "VendorProductId": "655-555179873"
+}

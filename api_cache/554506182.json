@@ -1,0 +1,357 @@
+{
+    "Id": 554506182,
+    "Name": "Custom Logo LED Star Shape Glowing Stick",
+    "Description": "Custom Logo LED star shaped Flashing Wand,made of PP plastic,having slow-normal-fast flashing function,5  colors optional.Having battery in 10 hours flashing at least.8 adorable colors to get your party glowing with 3 flashing modes,customized with your logo,logo Can be printed or stickers.",
+    "ShortDescription": "Glow Sticks Bulk  Light up Sticks with 3 Modes Colorful Flashing Effect, Led Lights Glow in The Dark Party Supplies",
+    "Number": "WOLD2304",
+    "Numbers": [
+        "WOLD2304"
+    ],
+    "ImageUrl": "media/304967584",
+    "ProductUrl": "https://www.megapromotions.us/electronic-products/led-products/wold2304-custom-logo-led-star-shape-glowing-stick.html",
+    "Images": [
+        "media/304967584",
+        "media/304967582",
+        "media/304967583"
+    ],
+    "Supplier": {
+        "Id": 6481947,
+        "Name": "Mega Promotion LLC",
+        "AsiNumber": "98355",
+        "Phone": {
+            "Work": "1(408) 387-4155",
+            "Primary": "1(408) 387-4155",
+            "$index": 1
+        },
+        "Email": "info@megapromotions.us",
+        "Websites": [
+            "http://www.megapromotions.us"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce, direct marketing efforts, retail locations, affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "G05670003",
+            "Name": "Glow Products"
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        }
+    ],
+    "Themes": [
+        "Wedding",
+        "USA",
+        "July 4th"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7 business days",
+            "Days": 7
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "ImageUrl": "media/304967584"
+                },
+                {
+                    "Code": "MEPK",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Green"
+                },
+                {
+                    "Code": "MEYE",
+                    "Name": "Yellow"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "8.7 \" x 4.3 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "One color one location",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2\"*2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "48 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 48,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 400,
+        "Dimensions": {
+            "Description": "26 \" x 19 \" x 26 \"",
+            "Length": "26",
+            "LengthUnit": "Inches",
+            "Width": "19",
+            "WidthUnit": "Inches",
+            "Height": "26",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 3.0,
+            "Cost": 2.1,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 1.7,
+            "Cost": 1.19,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 1.58,
+            "Cost": 1.106,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2499,
+                "$index": 1
+            },
+            "Price": 1.45,
+            "Cost": 1.015,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2500,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 1.26,
+            "Cost": 0.882,
+            "DiscountCode": "T",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 1.08,
+            "Cost": 0.81,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 5000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 1.08,
+        "Cost": 0.81,
+        "DiscountCode": "U",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 249,
+            "$index": 1
+        },
+        "Price": 3.0,
+        "Cost": 2.1,
+        "DiscountCode": "T",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2024-11-20T10:34:02.000-05:00",
+    "Weight": {
+        "Values": [
+            "0.11 lbs"
+        ]
+    },
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.megapromotions.us/electronic-products/led-products/wold2304-custom-logo-led-star-shape-glowing-stick.html",
+            "Code": "LINK"
+        }
+    ]
+}

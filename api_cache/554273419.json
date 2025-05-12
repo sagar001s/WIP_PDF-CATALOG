@@ -1,0 +1,395 @@
+{
+    "Id": 554273419,
+    "Name": "Winter Hat and Scarf Set for Children",
+    "Description": "The winter hat and scarf set made of comfortable acrylic fabric, keep your kid's head and neck warm. The knit beanie cap with a faux fur pom could catch kids' eyes and allow them to look cute in the crowd. The winter hat is one size with good stretch and will not be tight for kid's head. It is suitable for 1-3 years kids.",
+    "ShortDescription": "Winter Hat and Scarf Set for Children",
+    "Number": "EYSK156",
+    "Numbers": [
+        "EYSK156"
+    ],
+    "ImageUrl": "media/303798134",
+    "ProductUrl": "https://flyersourcing.espwebsite.com/ProductDetails/?productId=554273419&imageId=303798134&tab=Tile&referrerPage=ProductResults&refPgId=521990541&referrerModule=PRDREB",
+    "Images": [
+        "media/303798134",
+        "media/303798135"
+    ],
+    "Supplier": {
+        "Id": 9067427,
+        "Name": "Flyer Sourcing Inc",
+        "AsiNumber": "54871",
+        "Phone": {
+            "Work": "(516) 513-4264",
+            "Primary": "(516) 513-4264",
+            "$index": 1
+        },
+        "Email": "info@flyersourcing.com",
+        "Websites": [
+            "https://flyersourcing.espwebsite.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 168,
+            "Transactions": 414
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "C01580903",
+            "Name": "Beanie",
+            "Parent": {
+                "Id": "C01560003",
+                "Name": "Caps & Hats"
+            }
+        },
+        {
+            "Id": "G02910003",
+            "Name": "Gift Sets"
+        },
+        {
+            "Id": "S00960003",
+            "Name": "Scarves"
+        }
+    ],
+    "Themes": [
+        "Travel"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "3-5 business days",
+            "Days": {
+                "From": 3,
+                "To": 5,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "$index": 3
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "MEPK",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "Ivory"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "Standard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$022",
+                    "Name": "Acrylic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TR",
+                    "Name": "Heat Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 35.0,
+                                    "DiscountCode": "T",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Free",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2\"L x 1.5\"W",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "One color one side one location"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "One color one side one location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "27.5 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 27.5,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 100,
+        "Dimensions": {
+            "Description": "20 \" x 18 \" x 16 \"",
+            "Length": "20",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "16",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 9.12,
+            "Cost": 5.472,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 8.35,
+            "Cost": 5.01,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 7.68,
+            "Cost": 4.608,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 6.99,
+            "Cost": 4.194,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 49999,
+                "$index": 1
+            },
+            "Price": 5.25,
+            "Cost": 3.15,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.61,
+            "Cost": 2.766,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "One color one side one location",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 50000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.61,
+        "Cost": 2.766,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 9.12,
+        "Cost": 5.472,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2024-10-29T07:53:11.000-04:00",
+    "ConfirmThroughDate": "2025-10-29T04:00:00.000Z"
+}

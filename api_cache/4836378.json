@@ -1,0 +1,1414 @@
+{
+    "Id": 4836378,
+    "Name": "Waterman Hemisphere Black Lacquered Ball Pen",
+    "Description": "Make the \"write\" decision during your next promotional campaign by handing out the Waterman Hemisphere black lacquered ball pen. This handy black pen features an elegant tapered form and a beveled button. The roller ball is fitted with medium point black ink, and it comes with a signature presentation case. Customize with an imprint of your company logo and message to create a must-have giveaway for any business.",
+    "ShortDescription": "Black lacquered ballpoint pen with tapered form and beveled button.",
+    "Numbers": [
+        "S0936160",
+        "S0936180"
+    ],
+    "ImageUrl": "media/20503385",
+    "VirtualSampleImages": [
+        {
+            "Id": 20503385,
+            "Description": "pg0115-1789221.JPG",
+            "ImageUrl": "virtualsample/20503385",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 3139,
+        "Name": "Newell Custom Writing Instruments",
+        "AsiNumber": "84833",
+        "Phone": {
+            "Work": "(800) 514-4307",
+            "TollFree": "(800) 356-9466",
+            "Primary": "(800) 356-9466",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 711-5757",
+            "Primary": "(800) 711-5757",
+            "$index": 1
+        },
+        "Email": "B2BCustomer.Service@Newellco.com",
+        "Websites": [
+            "https://NewellCustomWritingInstruments.com/",
+            "www.sanfordb2b.ca",
+            "http://www.ca.newellcustomwritinginstruments.com"
+        ],
+        "Rating": {
+            "Rating": 6,
+            "Companies": 2,
+            "Transactions": 2
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "LineNames": [
+        "Newell Brands"
+    ],
+    "Categories": [
+        {
+            "Id": "P02935703",
+            "Name": "Ballpoint-lacquered Finish",
+            "Parent": {
+                "Id": "P02930003",
+                "Name": "Pens"
+            }
+        }
+    ],
+    "TradeNames": [
+        "Waterman"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3 business days",
+            "Description": "3 business days (Repeat domed emblems.)",
+            "Days": 3
+        },
+        {
+            "Name": "5 business days",
+            "Description": "5 business days (Repeat logo engraving/new and repeat logo engraving, domed emblems, two-initial monogram engraving.)",
+            "Days": 5
+        },
+        {
+            "Name": "6 business days",
+            "Description": "6 business days (Repeat imprinting/die-struck emblems.)",
+            "Days": 6
+        },
+        {
+            "Name": "7 business days",
+            "Description": "7 business days (Repeat additional color imprinting.)",
+            "Days": 7
+        },
+        {
+            "Name": "8 business days",
+            "Description": "8 business days (Imprinting/die-struck emblems.)",
+            "Days": 8
+        },
+        {
+            "Name": "9 business days",
+            "Description": "9 business days (Logo engraving/additional color imprinting.)",
+            "Days": 9
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "3 business days",
+            "Description": "Must be received by 3:00 p.m. Eastern Standard Time.",
+            "Days": 3,
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "3 business days",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "CurrencyCode": "USD",
+                        "IsQUR": true
+                    }
+                ],
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black-Gold",
+                    "ImageUrl": "media/20503385",
+                    "ProductNumber": "S0936160",
+                    "$index": 3
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black-Chrome",
+                    "ProductNumber": "S0936180"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Options": [
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available"
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "PMCH",
+                            "Type": "PMS Matching Charge",
+                            "Description": "Printed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TT",
+                    "Name": "Logo Engraving",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".177\" H x 1.5\" W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available",
+                                "Additional Die-Struck finishes"
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "5 business days"
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "8 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TT",
+                    "Name": "Copy Engraving",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".177\" H x 1.5\" W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available",
+                                "Additional Die-Struck finishes"
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "5 business days"
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "8 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Die-Struck",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".177\" H x 1.5\" W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available",
+                                "Additional Die-Struck finishes"
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "5 business days"
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "8 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Die-Struck",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 50,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 250.0,
+                                    "Cost": 200.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Domed",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".177\" H x 1.5\" W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available",
+                                "Additional Die-Struck finishes"
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "5 business days"
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "8 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Domed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 25,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 65.0,
+                                    "Cost": 52.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TT",
+                    "Name": "Monogram Engraving",
+                    "Options": [
+                        {
+                            "Type": "Additional Colors",
+                            "Values": [
+                                "Additional Colors Available",
+                                "Additional Die-Struck finishes"
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".177\" H x 1.5\" W",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": ".25\" H x 1.5\"W"
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Production Time",
+                            "Values": [
+                                {
+                                    "Name": "3 business days",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "5 business days"
+                                },
+                                {
+                                    "Name": "6 business days"
+                                },
+                                {
+                                    "Name": "7 business days"
+                                },
+                                {
+                                    "Name": "8 business days"
+                                },
+                                {
+                                    "Name": "9 business days"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Non production-ready artwork is subject to a minimum art charge",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 63.0,
+                                    "Cost": 50.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Color virtual ideas/3-dimensional renderings"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Color Production-Ready Proofs",
+                    "Description": "Color Production-Ready Proofs ",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROF",
+                            "Type": "Proof Charge",
+                            "Description": "Color Production-Ready Proofs",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": ".25\" H x 1.5\"W",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": ".177\" H x 1.5\" W"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Cap"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Clip emblem shape",
+                "Groups": [
+                    {
+                        "Name": "Domed Clip Emblem Dimensions: 0.34\" H x 0.27\" W",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Domed (Printed in full-color photo-quality)"
+                        ]
+                    },
+                    {
+                        "Name": "Oval Clip Emblem Dimensions: 0.33\" H x 0.19\" W",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Polished Gold with Plain Matte background Clip",
+                            "Polished Gold with Black Matte background",
+                            "Antique Brass",
+                            "Polished Gold with Enamel Colorfill",
+                            "Polished Nickel with Plain Matte background",
+                            "Polished Nickel with Enamel Colorfill",
+                            "Antique Nickel",
+                            "Polished Nickel with Black Matte background"
+                        ]
+                    },
+                    {
+                        "Name": "Rectangle Clip Emblem Dimensions: 0.28\" H x 0.16\" W",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Polished Gold with Plain Matte background Clip",
+                            "Polished Gold with Black Matte background",
+                            "Antique Brass",
+                            "Polished Gold with Enamel Colorfill",
+                            "Polished Nickel with Plain Matte background",
+                            "Polished Nickel with Enamel Colorfill",
+                            "Antique Nickel",
+                            "Polished Nickel with Black Matte background"
+                        ]
+                    },
+                    {
+                        "Name": "Round Clip Emblem Dimensions: 0.25\" H x 0.25\" W",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Polished Gold with Plain Matte background Clip",
+                            "Polished Gold with Black Matte background",
+                            "Antique Brass",
+                            "Polished Gold with Enamel Colorfill",
+                            "Polished Nickel with Plain Matte background",
+                            "Polished Nickel with Enamel Colorfill",
+                            "Antique Nickel",
+                            "Polished Nickel with Black Matte background"
+                        ]
+                    },
+                    {
+                        "Name": "Square Clip Emblem Dimensions: 0.22\" H x 0.22\" W",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Polished Gold with Plain Matte background Clip",
+                            "Polished Gold with Black Matte background",
+                            "Antique Brass",
+                            "Polished Gold with Enamel Colorfill",
+                            "Polished Nickel with Plain Matte background",
+                            "Polished Nickel with Enamel Colorfill",
+                            "Antique Nickel",
+                            "Polished Nickel with Black Matte background"
+                        ]
+                    }
+                ]
+            },
+            {
+                "Name": "Stock Design Die-Struck Emblems",
+                "Groups": [
+                    {
+                        "Name": "Badge/Shield",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Antique Brass",
+                            "Antique Nickel"
+                        ]
+                    },
+                    {
+                        "Name": "Cause Ribbon",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Antique Brass",
+                            "Antique Nickel"
+                        ]
+                    },
+                    {
+                        "Name": "Legal Scales",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Antique Brass",
+                            "Antique Nickel"
+                        ]
+                    },
+                    {
+                        "Name": "Physician's Caduceus",
+                        "Type": "Imprint Option",
+                        "Values": [
+                            "Antique Brass",
+                            "Antique Nickel"
+                        ]
+                    }
+                ],
+                "Charges": [
+                    {
+                        "TypeCode": "IOCH",
+                        "Type": "Imprint Option Charge",
+                        "Description": "Physician's Caduceus, Cause Ribbon, Legal Scales, Badge/Shield",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 50,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 2.5,
+                                "Cost": 2.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ]
+            },
+            {
+                "Name": "More Than One Customization Method/Location",
+                "Charges": [
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional Charge",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 4.38,
+                                "Cost": 3.504,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Per unit, per option.",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Charge"
+                ]
+            },
+            {
+                "Name": "Crown emblem choice",
+                "Type": "Imprint Option",
+                "Values": [
+                    "Antique Brass",
+                    "Antique Nickel",
+                    "Domed (Printed in full-color photo-quality)",
+                    "Polished Gold with Black Matte background",
+                    "Polished Gold with Enamel colorfill",
+                    "Polished Gold with Plain Matte background",
+                    "Polished Silver with Black Matte background",
+                    "Polished Silver with Enamel color",
+                    "Polished Silver with Plain Matte background"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "2nd location",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 4.38,
+                                "Cost": 3.504,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "2nd location"
+                ]
+            },
+            {
+                "Name": "Label charge available",
+                "Charges": [
+                    {
+                        "TypeCode": "IOCH",
+                        "Type": "Imprint Option Charge",
+                        "Description": "Label charge",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.14,
+                                "Cost": 0.112,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Label charge"
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": true,
+        "SoldUnimprinted": true,
+        "AdditionalInfo": "Unless specified, imprinting will be right handed for writing mode position"
+    },
+    "Options": [
+        {
+            "Name": "Refill Changes",
+            "Charges": [
+                {
+                    "TypeCode": "PROP",
+                    "Type": "Product Option Charge",
+                    "Description": "Refill Changes",
+                    "Prices": [
+                        {
+                            "Quantity": {
+                                "From": 1,
+                                "To": 2147483647,
+                                "$index": 1
+                            },
+                            "Price": 0.32,
+                            "Cost": 0.256,
+                            "DiscountCode": "V",
+                            "CurrencyCode": "USD",
+                            "IsQUR": false
+                        }
+                    ],
+                    "PriceIncludes": "Per unit.",
+                    "UsageLevelCode": "PQTY",
+                    "UsageLevel": "Per Quantity",
+                    "IsRequired": false
+                }
+            ],
+            "Values": [
+                "Refill changes"
+            ]
+        },
+        {
+            "Name": "Personalization Gift Certificates",
+            "Groups": [
+                {
+                    "Name": "Each set purchase",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Each Set Purchase",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 7.5,
+                                    "Cost": 6.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Each single pen purchase",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Each Single Pen Purchase",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Emblem Option",
+            "Type": "Product Option",
+            "Values": [
+                "Clip Emblem",
+                "Crown Emblem"
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Groups": [
+                {
+                    "Name": "50 count box",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "50 count box",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.04,
+                                    "Cost": 0.02,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Gift Box upgrade",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Gift Box upgrade",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.5,
+                                    "Cost": 1.75,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Hexagon Canister",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Hexagon Canister",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 7.0,
+                                    "Cost": 3.5,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Hexagon Canister - Insert",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Hexagon Canister - Insert",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.25,
+                                    "Cost": 2.625,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Poly Bag",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "Poly Bag",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.11,
+                                    "Cost": 0.055,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "PRESTIGE Gift Box upgrade",
+                    "Charges": [
+                        {
+                            "TypeCode": "PGCH",
+                            "Type": "Packaging Charge",
+                            "Description": "PRESTIGE Gift Box upgrade",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 12.25,
+                                    "Cost": 6.125,
+                                    "DiscountCode": "P",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ],
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Sleek High Quality Gift Box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Product Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "CurrencyCode": "USD",
+                                "IsQUR": true
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 113.75,
+                                "Cost": 91.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ]
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 55.13,
+                                "Cost": 44.104,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "FEDC",
+                    "Name": "FedEx Ground",
+                    "$index": 3
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Calexico, CA 92231 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Multiple Drop Ship",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Multiple Drop Ship",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 8.75,
+                                    "Cost": 8.75,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "29 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 29,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 15,
+        "Dimensions": {
+            "Description": "17 \" x 13 \" x 9 \"",
+            "Length": "17",
+            "LengthUnit": "Inches",
+            "Width": "13",
+            "WidthUnit": "Inches",
+            "Height": "9",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 15,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 104.01,
+            "Cost": 52.005,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 93.61,
+            "Cost": 51.486,
+            "DiscountCode": "Q",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 84.24,
+            "Cost": 46.332,
+            "DiscountCode": "Q",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 75.82,
+            "Cost": 45.492,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Clip emblem, crown emblem, crown monogram engraving, one location laser engraving or imprinting.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 75.82,
+        "Cost": 45.492,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 15,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 104.01,
+        "Cost": 52.005,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "DistributorComments": "We reserve the right to ship and invoice the requested order quantity on promotional products plus or minus 5 percent. If overs and unders are not wanted, you must clearly state this on the purchase order. Overs and unders will not apply to multiple drop ship orders. Set-up charges associated with engraving or imprinting of all products will be waived, unless otherwise noted.",
+    "UpdateDate": "2025-02-11T09:24:16.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "WarrantyInfo": {
+        "Values": [
+            {
+                "Name": "Warranty Available",
+                "$index": 3
+            },
+            {
+                "Name": "Warranty Length",
+                "Description": "3 years"
+            },
+            {
+                "Name": "Proof of purchase required."
+            },
+            {
+                "Name": "Warranty Type",
+                "Description": "Against product defects"
+            }
+        ]
+    },
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://newellcustomwritinginstruments.com/wp-content/uploads/2019/08/Templates.pdf",
+            "DisplayName": "Waterman Hemisphere"
+        }
+    ]
+}

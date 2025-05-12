@@ -1,0 +1,396 @@
+{
+    "Id": 554640321,
+    "Name": "LED Baseball Cap",
+    "Description": "Get this cap onto the heads of your most important customers! This fashionable LED baseball cap features an adjustable fit from 22.83\" to 23.62\" and a LED light around the front of the brim. 2 CR2032 lithium batteries power the light and can stay on for 20-36 hours. Made of cotton and there 6 holes at the top for easy ventilation. We have black cap with red, yellow or blue lights, but up to 500 hats can be customized in any color. It's a suitable choice for nighttime events, parties, corporate giveaways, tradeshows and more! Price for over 3000 pcs is for sea shipment. We will always be online for you!",
+    "ShortDescription": "Stylish baseball caps with visible LED lights make you stand out at night and parties.",
+    "Number": "ATMM0007",
+    "Numbers": [
+        "ATMM0007"
+    ],
+    "ImageUrl": "media/306411085",
+    "ProductUrl": "https://anytimepromo.espwebsite.com/ProductDetails/?productid=554640321",
+    "Images": [
+        "media/306411085",
+        "media/306411086"
+    ],
+    "Supplier": {
+        "Id": 9176127,
+        "Name": "ANYTIME PROMO INC",
+        "AsiNumber": "79380",
+        "Phone": {
+            "Work": "(626) 790-8790",
+            "Primary": "(626) 790-8790",
+            "$index": 1
+        },
+        "Email": "sales@anytimepromo.com",
+        "Websites": [
+            "https://anytimepromo.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 187,
+            "Transactions": 730
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "B02220003",
+            "Name": "Six Panel",
+            "Parent": {
+                "Id": "B02160003",
+                "Name": "Baseball Caps"
+            }
+        },
+        {
+            "Id": "L04559703",
+            "Name": "General",
+            "Parent": {
+                "Id": "L04550503",
+                "Name": "Light Up Novelties"
+            }
+        }
+    ],
+    "Themes": [
+        "Trade Show",
+        "Organizations",
+        "Company Picnic"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "25 business days",
+            "Days": 25
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "20 business days",
+            "Days": 20
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/306411086",
+                    "$index": 3
+                },
+                {
+                    "Code": "UNCL",
+                    "Name": "Custom"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PCOQ",
+                    "Name": "23 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$026",
+                    "Name": "Cotton",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidered"
+                },
+                {
+                    "Code": "$0TR",
+                    "Name": "Heat Transfer"
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "3.15\" x 1.97\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "One size, one color, one location"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": true,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Case",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag"
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "UPSC",
+                    "Name": "UPS Ground",
+                    "$index": 3
+                },
+                {
+                    "Code": "UPSO",
+                    "Name": "UPS Next Day Air"
+                },
+                {
+                    "Code": "FEDC",
+                    "Name": "FedEx Ground"
+                },
+                {
+                    "Code": "FDIG",
+                    "Name": "FedEx International Ground"
+                },
+                {
+                    "Code": "FEDO",
+                    "Name": "FedEx Priority Overnight"
+                },
+                {
+                    "Code": "OTHR",
+                    "Name": "Other"
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Los Angeles, CA 90801 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "68.34 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 68.34,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 250,
+        "Dimensions": {
+            "Description": "28 \" x 20 \" x 16 \"",
+            "Length": "28",
+            "LengthUnit": "Inches",
+            "Width": "20",
+            "WidthUnit": "Inches",
+            "Height": "16",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": true,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 199,
+                "$index": 1
+            },
+            "Price": 8.94,
+            "Cost": 5.364,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 200,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 6.73,
+            "Cost": 4.038,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 6.57,
+            "Cost": 3.942,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2999,
+                "$index": 1
+            },
+            "Price": 6.51,
+            "Cost": 3.906,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 3000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 4.94,
+            "Cost": 2.964,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 4.94,
+            "Cost": 2.964,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.86,
+            "Cost": 2.916,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.86,
+        "Cost": 2.916,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 50,
+            "To": 199,
+            "$index": 1
+        },
+        "Price": 8.94,
+        "Cost": 5.364,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-03-10T13:23:24.000-04:00",
+    "VendorProductId": "ATMM0007",
+    "WarrantyInfo": {
+        "Values": [
+            "Warranty Available"
+        ]
+    }
+}

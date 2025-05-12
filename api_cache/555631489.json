@@ -1,0 +1,328 @@
+{
+    "Id": 555631489,
+    "Name": "Smart Pen & Notebook Set",
+    "Description": "The digital pen can connect to the mobile phone via Bluetooth, digitize the content written in the notebook in real time, synchronize and store it in the mobile phone application, so that you can check your notes at any time without carrying a heavy notebook; the digital notebook with pen is suitable for meeting minutes, drawings and study notes, etc. The bluetooth pen recognizes and converts the content you write in the digital notebook into editable text through OCR recognition technology; at the same time, the digital notepad can synchronize your creations and paintings in the notebook and other complex patterns to the application, so that you will not miss every moment of inspiration.",
+    "ShortDescription": "Write to-do lists, notes, and goals on reusable paper with the smart Pen.",
+    "Number": "LH24526",
+    "Numbers": [
+        "LH24526"
+    ],
+    "ImageUrl": "media/327358631",
+    "Images": [
+        "media/327358631",
+        "media/327358638",
+        "media/327358657"
+    ],
+    "Supplier": {
+        "Id": 9386057,
+        "Name": "Clockwork Promos Inc",
+        "AsiNumber": "45493",
+        "Phone": {
+            "Work": "(516) 501-9385",
+            "Primary": "(516) 501-9385",
+            "$index": 1
+        },
+        "Email": "inquiry@clockworkpromos.com",
+        "Websites": [
+            "https://clockworkpromos.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 3
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "N08030003",
+            "Name": "Notebooks"
+        }
+    ],
+    "Themes": [
+        "Back To School",
+        "Communications",
+        "Trade Show",
+        "Education"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "10 business days",
+            "Days": 10
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue"
+                },
+                {
+                    "Code": "MEPK",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "LIBL",
+                    "Name": "Light Blue"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "8  \" x 10 \" x 1 1/2 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03O",
+                    "Name": "Paper",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TL",
+                    "Name": "Embossed",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Embossed",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 30.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Set up charge: $50",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print"
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                },
+                {
+                    "Code": "$0TR",
+                    "Name": "Heat Transfer"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2\" x 1\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Long beach, CA 90801 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 10,
+        "Dimensions": {
+            "Description": "24 \" x 13 \" x 10 \"",
+            "Length": "24",
+            "LengthUnit": "Inches",
+            "Width": "13",
+            "WidthUnit": "Inches",
+            "Height": "10",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 10,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 110.9,
+            "Cost": 66.54,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 102.3,
+            "Cost": 61.38,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 93.9,
+            "Cost": 56.34,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 86.4,
+            "Cost": 51.84,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 58.2,
+            "Cost": 46.56,
+            "DiscountCode": "V",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 58.2,
+        "Cost": 46.56,
+        "DiscountCode": "V",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 10,
+            "To": 49,
+            "$index": 1
+        },
+        "Price": 110.9,
+        "Cost": 66.54,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2024-11-04T20:52:21.000-05:00",
+    "ConfirmThroughDate": "2025-11-05T05:00:00.000Z"
+}

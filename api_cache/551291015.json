@@ -1,0 +1,293 @@
+{
+    "Id": 551291015,
+    "Name": "Infant Dress Sock",
+    "Description": "Keep your baby's toes cozy and stylish with our adorable custom-made infant socks! Designed for comfort and charm, these socks are perfect for keeping little feet warm while adding a touch of cuteness to any outfit.",
+    "ShortDescription": "Even the little ones need to be decked out in custom swag! We've got infant socks available for customization!",
+    "Number": "CS-1-03D",
+    "Numbers": [
+        "CS-1-03D"
+    ],
+    "ImageUrl": "media/44622083",
+    "Images": [
+        "media/44622083",
+        "media/44622082",
+        "media/44622084"
+    ],
+    "Supplier": {
+        "Id": 7752409,
+        "Name": "Sock101",
+        "AsiNumber": "88071",
+        "Phone": {
+            "TollFree": "(855) 376-2566",
+            "Primary": "(855) 376-2566",
+            "$index": 1
+        },
+        "Email": "custom@sock101.com",
+        "Websites": [
+            "https://www.sock101.com/",
+            "https://www.facebook.com/Sock101promo",
+            "https://www.instagram.com/sock101promo/",
+            "https://www.linkedin.com/company/sock101/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 16
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "B00400003",
+            "Name": "Baby Items"
+        },
+        {
+            "Id": "S05550003",
+            "Name": "Socks"
+        }
+    ],
+    "Origin": [
+        "INDIA",
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "20 business days",
+            "Description": "Standard production is roughly 3-4 weeks",
+            "Days": 20
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "15 business days",
+            "Description": "Straight into production, no prepro",
+            "Days": 15
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "UNCL",
+                    "Name": "Any/All Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$026",
+                    "Name": "Cotton",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TQ",
+                    "Name": "Knitted, Woven, Jacquard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Free virtuals in 1 business day"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "100%",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "100% Custom"
+            ]
+        },
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Individual Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Free random samples - just send a shipper number",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "We provide pre-production samples on any designs - $100 deposit towards order"
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Lee's Summit, MO 64086 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 12.06,
+            "Cost": 7.236,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 8.624,
+            "Cost": 5.174,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 6.4,
+            "Cost": 3.84,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 5.382,
+            "Cost": 3.229,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Socks and clear poly bag",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 5.382,
+        "Cost": 3.229,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 249,
+            "$index": 1
+        },
+        "Price": 12.06,
+        "Cost": 7.236,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "UpdateDate": "2025-01-02T12:16:16.000-05:00",
+    "ConfirmThroughDate": "2026-01-02T05:00:00.000Z"
+}

@@ -1,0 +1,461 @@
+{
+    "Id": 550133438,
+    "Name": "Peppermint Bark & Chocolate Almonds in Wooden Box",
+    "Description": "Two irresistible holiday favorites packed in a wooden collector's box. Peppermint Bark... creamy, white chocolate with a perfect sprinkling of peppermint pieces has become a traditional holiday confection. We package it with our world-famous Chocolate Covered Almonds in a sustainable wooden keepsake box, firebranded with your logo. Ten-ounces in all. This one will make them smile! Gift box measures 8\" x 4\" x 3\".",
+    "ShortDescription": "Wooden collector's box filled with peppermint bark and chocolate almonds.",
+    "Number": "K104",
+    "Numbers": [
+        "K104"
+    ],
+    "ImageUrl": "media/48463033",
+    "Images": [
+        "media/48463033",
+        "media/48463032"
+    ],
+    "Supplier": {
+        "Id": 2325,
+        "Name": "Maple Ridge Farms Inc",
+        "AsiNumber": "68680",
+        "Phone": {
+            "Work": "(715) 693-4346",
+            "TollFree": "(800) 477-5577",
+            "Primary": "(715) 693-4346",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(715) 693-4600",
+            "Primary": "(715) 693-4600",
+            "$index": 1
+        },
+        "Email": "hello@mapleridge.com",
+        "Websites": [
+            "https://mapleridge.com/",
+            "http://www.facebook.com/MapleRidgeFarms",
+            "http://www.linkedin.com/companies/maple-ridge-farms",
+            "https://www.instagram.com/mapleridgegifts/",
+            "https://x.com/MapleRidgeFarms",
+            "http://pinterest.com/mapleridgefarms",
+            "https://www.youtube.com/user/MapleRidgeTips"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 1
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C01171003",
+            "Name": "Chocolate",
+            "Parent": {
+                "Id": "C01170003",
+                "Name": "Candy"
+            }
+        },
+        {
+            "Id": "F06765203",
+            "Name": "Nuts",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        }
+    ],
+    "Themes": [
+        "Food"
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5 business days",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MDBR",
+                    "Name": "Brown",
+                    "ImageUrl": "media/48463033",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "FVXO",
+                    "Name": "10 oz",
+                    "$index": 3
+                }
+            ]
+        },
+        "Shapes": {
+            "Values": [
+                {
+                    "Code": "RECT",
+                    "Name": "Rectangle",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Natural"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$OTJ",
+                    "Name": "Firebranded",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Firebranded",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Firebranded",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TP",
+                    "Name": "Foil Stamped",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Foil Stamped",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Foil Stamped",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof",
+                    "Description": "Available at no charge upon request.",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Available at no charge upon request."
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "3.5\" x 1.5\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Box Lid"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Location",
+                "Charges": [
+                    {
+                        "TypeCode": "LOCH",
+                        "Type": "Add. Location Charge",
+                        "Description": "Second Position Imprint",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 4.0,
+                                "Cost": 2.4,
+                                "DiscountCode": "R",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Second imprint on side of wooden box. Imprint area: 3.5\" x 1.5\"",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Second Position Imprint (firebrand only)"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Mailer",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Mosinee, WI 54455 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "24 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 24,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 12,
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "HasHazardMaterial": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 47,
+                "$index": 1
+            },
+            "Price": 43.95,
+            "Cost": 26.37,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 48,
+                "To": 95,
+                "$index": 1
+            },
+            "Price": 43.65,
+            "Cost": 26.19,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 96,
+                "To": 479,
+                "$index": 1
+            },
+            "Price": 42.95,
+            "Cost": 25.77,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 480,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "CurrencyCode": "USD",
+            "IsQUR": true
+        }
+    ],
+    "PriceIncludes": "imprint on lid.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 480,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "CurrencyCode": "USD",
+        "IsQUR": true
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 47,
+            "$index": 1
+        },
+        "Price": 43.95,
+        "Cost": 26.37,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "AdditionalInfo": "IMPORTANT: If the supplier lists any certifications/approval from agencies such as CDC, FDA, NIOSH, NPPTL, or ASTM etc., please check to ensure such certifications are current and appropriate. ** Maximum size for enclosure cards: 6\" x 4\".",
+    "UpdateDate": "2025-04-03T05:30:03.000-04:00",
+    "ConfirmThroughDate": "2026-04-03T04:00:00.000Z",
+    "IsAssembled": true,
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "CPSIA",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "FDA",
+            "Code": "NOTE"
+        }
+    ]
+}

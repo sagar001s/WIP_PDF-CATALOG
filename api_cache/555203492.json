@@ -1,0 +1,608 @@
+{
+    "Id": 555203492,
+    "Name": "Carhartt Duck Detroit Jacket",
+    "Description": "Built to last, this stylish jacket will effortlessly impress your customers. This product's 100% ringspun cotton duck canvas exterior with Wind Fighter technology stands up to the elements. Stay warm with the blanket-lined body and quilted nylon sleeves for easy on and off. Hidden snaps in the corduroy collar hold an optional hood. Functional features include a two-way brass center-front zipper, secure pockets, adjustable cuffs, and a pleated bi-swing back for unrestricted movement. Make a strong impression when you order for your next event.",
+    "ShortDescription": "Jacket with collar, blanket-lined body, nylon sleeve lining, pockets, front zipper, and adjustable cuffs.",
+    "Number": "SMCT103828",
+    "Numbers": [
+        "SMCT103828"
+    ],
+    "ImageUrl": "media/317274566",
+    "Images": [
+        "media/317274566",
+        "media/317274567",
+        "media/317274568"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 317274567,
+            "Description": "CarharttDuckDetroitJacket_Black_front_65cea7f66ffa6.jpg",
+            "ImageUrl": "virtualsample/317274567",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 317274568,
+            "Description": "CarharttDuckDetroitJacket_CarharttBrown_front_65cea7f6b1d06.jpg",
+            "ImageUrl": "virtualsample/317274568",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2984835,
+        "Name": "Rush Service",
+        "AsiNumber": "92433",
+        "Phone": {
+            "TollFree": "(855) 655-7386",
+            "Primary": "(855) 655-7386",
+            "$index": 1
+        },
+        "Email": "sales@rushservice.com",
+        "Websites": [
+            "https://rushservice.com/"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 78,
+            "Transactions": 188
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00442003",
+            "Name": "Work",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        }
+    ],
+    "Themes": [
+        "Construction"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/317274566",
+                    "VendorCode": "Black",
+                    "SKU": "RSPSMCT1038281C-S-1715",
+                    "$index": 3
+                },
+                {
+                    "Code": "MDBR",
+                    "Name": "Brown",
+                    "ImageUrl": "media/317274568",
+                    "VendorCode": "Brown",
+                    "SKU": "RSPSMCT1038281C-S-1837"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "RSPSMCT1038281C-S-1715",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "RSPSMCT1038281C-M-1715"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "RSPSMCT1038281C-L-1715"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "RSPSMCT1038281C-XL-1715"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "RSPSMCT1038281C-2XL-1715"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "RSPSMCT1038281C-3XL-1715"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "4XL",
+                    "SKU": "RSPSMCT1038281C-4XL-1715"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "5XL",
+                    "SKU": "RSPSMCT1038281C-5XL-1715"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "Options": [
+                        {
+                            "Type": "Imprint Location",
+                            "Values": [
+                                {
+                                    "Name": "Back Side Only",
+                                    "VendorCode": "11484403",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "Both Front and Back",
+                                    "VendorCode": "11484403"
+                                },
+                                {
+                                    "Name": "Front Side Only",
+                                    "VendorCode": "11484403"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "1",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidered",
+                    "Options": [
+                        {
+                            "Type": "Imprint Location",
+                            "Values": [
+                                {
+                                    "Name": "Back Side Only",
+                                    "VendorCode": "11484403",
+                                    "$index": 1
+                                },
+                                {
+                                    "Name": "Both Front and Back",
+                                    "VendorCode": "11484403"
+                                },
+                                {
+                                    "Name": "Front Side Only",
+                                    "VendorCode": "11484403"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "2"
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "Front Side Only",
+                    "VendorCode": "11484403",
+                    "$index": 3
+                },
+                {
+                    "Name": "Back Side Only",
+                    "VendorCode": "11484403"
+                },
+                {
+                    "Name": "Both Front and Back",
+                    "VendorCode": "11484403"
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Description": "Customization Option: Embroidered",
+                "Type": "Imprint Option"
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Houston, TX 77083 USA",
+                    "VendorCode": "HOUSTON",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 72,
+                "To": 143,
+                "$index": 1
+            },
+            "Price": 183.75,
+            "Cost": 91.875,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 144,
+                "To": 287,
+                "$index": 1
+            },
+            "Price": 182.75,
+            "Cost": 91.375,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 288,
+                "To": 575,
+                "$index": 1
+            },
+            "Price": 182.75,
+            "Cost": 91.375,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 576,
+                "To": 1007,
+                "$index": 1
+            },
+            "Price": 181.75,
+            "Cost": 90.875,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1008,
+                "To": 2015,
+                "$index": 1
+            },
+            "Price": 181.25,
+            "Cost": 90.625,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2016,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 181.25,
+            "Cost": 90.625,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1008,
+            "To": 2015,
+            "$index": 1
+        },
+        "Price": 181.25,
+        "Cost": 90.625,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 72,
+            "To": 143,
+            "$index": 1
+        },
+        "Price": 183.75,
+        "Cost": 91.875,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-04-30T05:35:09.000-04:00",
+    "ConfirmThroughDate": "2026-04-29T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "RSPSMCT1038281C-S-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-S-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-M-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-M-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-L-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-L-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-XL-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-XL-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-2XL-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-2XL-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-3XL-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-3XL-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-4XL-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-4XL-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-5XL-1715",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "5XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "RSPSMCT1038281C-5XL-1837",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "5XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Brown",
+                    "VendorCode": "Brown"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "SMCT103828",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550007288,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550007270,
+            "Name": "Product API",
+            "Code": "PAPI"
+        }
+    ]
+}

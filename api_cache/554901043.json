@@ -1,0 +1,678 @@
+{
+    "Id": 554901043,
+    "Name": "4 Way Luxury Soft Touch Tower - Option 2",
+    "Description": "From our Luxury Collection we present three new soft-touch towers for this holiday season. These towers have a laminated, matte finish that feels as soft as a rose petal and gives your gift a luxurious look and feel. Includes Lindt Truffles (3 pcs), Mixed Nuts (2.5 oz), Milk Chocolate Sprinkled Pretzels (2.6 oz), Milk & Cookies Popcorn (4.5 oz). Choose from any of the three stock designs shown or create your own custom tower (additional run charge and setup fee applies). Custom printing on the ribbon is included. Pick your ribbon color. All fills are bagged.",
+    "ShortDescription": "Tower Option 2 includes Lindt Truffles (3 pcs), Mixed Nuts (2.5 oz), Milk Chocolate Sprinkled Pretzels (2.6 oz), Milk & Cookies Po",
+    "Number": "STCT-2",
+    "Numbers": [
+        "STCT-2"
+    ],
+    "ImageUrl": "media/310437367",
+    "ProductUrl": "https://midnitesnax.com/13-STCT-4_Way_Luxury_Soft_Touch_Tower~00GS24C",
+    "Images": [
+        "media/310437367",
+        "media/310437359"
+    ],
+    "Supplier": {
+        "Id": 2438,
+        "Name": "Midnite Snax\u00ae",
+        "AsiNumber": "71685",
+        "Phone": {
+            "Work": "(516) 746-3115",
+            "TollFree": "(800) 877-7629",
+            "Primary": "(800) 877-7629",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(516) 746-3117",
+            "Primary": "(516) 746-3117",
+            "$index": 1
+        },
+        "Email": "orders@midnitesnax.com",
+        "Emails": [
+            "orders@midnitesnax.com",
+            "quotes@midnitesnax.com"
+        ],
+        "Websites": [
+            "https://midnitesnax.com/",
+            "https://www.facebook.com/midnitesnax/",
+            "http://instagram.com/midnite_snax",
+            "https://promorevo.com/",
+            "https://www.linkedin.com/company/midnite-snax/",
+            "https://www.youtube.com/@Midnite_Snax"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 10
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Woman"
+        ],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 4.0,
+                "Comments": "On orders over $1,000.",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "F06760503",
+            "Name": "Assortments",
+            "Parent": {
+                "Id": "F06760003",
+                "Name": "Food Gifts"
+            }
+        }
+    ],
+    "Themes": [
+        "Christmas",
+        "Holidays"
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-7 business days",
+            "Description": "after credit and art approval, excluding shipping time.",
+            "Days": {
+                "From": 5,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi Color",
+                    "ImageUrl": "media/310437367",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "4.5 \" x 4.5 \" x 9.5 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TQ",
+                    "Name": "4 Color Process Tower",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "4 Color Process Tower - Set Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 85.0,
+                                    "Cost": 68.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "4 Color Process Tower - Reorder",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "PriceIncludes": "Repeat setup charges apply and are billed at 1/2 of the original setup cost.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$OTJ",
+                    "Name": "Direct Imprint On Ribbon",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Direct Imprint On Ribbon - Set Up",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 60.0,
+                                    "Cost": 48.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Direct Imprint On Ribbon - Reorder",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "PriceIncludes": "Repeat setup charges apply and are billed at 1/2 of the original setup cost.",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROF",
+                            "Type": "Proof Charge",
+                            "Description": "Paper Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 5.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per artwork.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Charges": [
+                        {
+                            "TypeCode": "SMCH",
+                            "Type": "Sample Charge",
+                            "Description": "Pre-production Sample",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Plus all applicable set ups and running charges.",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": ".5\"H continuous imprint",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "on Ribbon"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Imprint Colors on Ribbon",
+                "Type": "Imprint Option",
+                "Values": [
+                    "Black",
+                    "Gold",
+                    "Silver",
+                    "White"
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Options": [
+        {
+            "Name": "Individual Mailers Knocked Down Flat",
+            "Groups": [
+                {
+                    "Name": "Insertion",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Insertion",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.3,
+                                    "Cost": 0.24,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Mailers",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Mailers",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.0,
+                                    "Cost": 1.6,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "for a standard, non-custom individual brown, corrugated mailer.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Ribbon Colors",
+            "Type": "Product Option",
+            "Values": [
+                "Black",
+                "Blue",
+                "Gold",
+                "Green",
+                "Ivory",
+                "Pink",
+                "Red",
+                "Silver",
+                "White"
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Spec Sample",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 100.0,
+                                "Cost": 80.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "This fee will be deducted from the invoice if an order is placed.",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Split Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Split Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 12.5,
+                                    "Cost": 10.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per location, after the first location",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "Drop Shipment MNS Templates",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment MNS Templates",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 2.5,
+                                    "Cost": 2.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Drop Shipment Non-MNS Templates",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment Non MNS Templates",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 3.0,
+                                    "Cost": 2.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "International Shipments",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "International Shipments",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per destination (excludes Canada)",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Warm Weather Standard Shipping",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Warm Weather Standard Shipping",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 15.0,
+                                    "Cost": 12.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per cooler, per carton",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Warm Weather Drop Shipping",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Warm Weather Drop Shipping",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 5.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per cooler, per location",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 71,
+                "$index": 1
+            },
+            "Price": 29.12,
+            "Cost": 17.472,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 72,
+                "To": 143,
+                "$index": 1
+            },
+            "Price": 28.08,
+            "Cost": 16.848,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 144,
+                "To": 287,
+                "$index": 1
+            },
+            "Price": 27.59,
+            "Cost": 16.554,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 288,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 27.12,
+            "Cost": 16.272,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "a 1 color direct imprint on ribbon and 4 color process tower.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 288,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 27.12,
+        "Cost": 16.272,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 71,
+            "$index": 1
+        },
+        "Price": 29.12,
+        "Cost": 17.472,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": false,
+    "DistributorComments": "Third Party Shipping Handling Charge: No Charge.\nPMS Match: As close as possible at no charge.\nInternational Shipments: RECEIVER OF GOODS will be responsible for all taxes, duties and miscellaneous charges related to the shipment. Declared value will be catalog pricing unless otherwise requested.",
+    "UpdateDate": "2025-04-15T10:57:54.000-04:00",
+    "ConfirmThroughDate": "2026-01-01T05:00:00.000Z"
+}

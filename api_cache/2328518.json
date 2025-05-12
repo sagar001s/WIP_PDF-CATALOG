@@ -1,0 +1,508 @@
+{
+    "Id": 2328518,
+    "Name": "Throw Picnic Blanket with Waterproof Shell",
+    "Description": "Picnic Blanket: Our Deluxe Throw blanket with durable, water proof nylon shell. Comfortably seats 2 to 3 people and easily folds into itself with attached carrying straps.  Unique double pocket design enables imprint on outer shell.  Ideal for corporate gifts, promotional giveaways, outdoor events, stadium and concerts. The inner fleece blanket is made from our exclusive LofTek 300 deluxe fleece. Shell all black.",
+    "ShortDescription": "Throw blanket 50x60 with waterproof nylon back, folds into itself with carry straps.",
+    "Number": "MPF-PIC-66",
+    "Numbers": [
+        "MPF-PIC-66"
+    ],
+    "ImageUrl": "media/22127699",
+    "Images": [
+        "media/22127699",
+        "media/28117621",
+        "media/28117622",
+        "media/28117624",
+        "media/28117627",
+        "media/28119437"
+    ],
+    "Supplier": {
+        "Id": 7829,
+        "Name": "New England Fleece Co",
+        "AsiNumber": "73768",
+        "Phone": {
+            "Work": "(508) 678-5550",
+            "TollFree": "(800) 353-3230",
+            "Primary": "(508) 678-5550",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(508) 678-9393",
+            "Primary": "(508) 678-9393",
+            "$index": 1
+        },
+        "Email": "info@mypromofleece.com",
+        "Websites": [
+            "http://www.mypromofleece.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 2,
+            "Transactions": 2
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "MyPromoFleece.com"
+    ],
+    "Categories": [
+        {
+            "Id": "B04550003",
+            "Name": "Blankets"
+        }
+    ],
+    "Themes": [
+        "Beach",
+        "Company Picnic",
+        "Travel",
+        "Baseball",
+        "Football"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7-15 business days",
+            "Days": {
+                "From": 7,
+                "To": 15,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Description": "Rush: Please call",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy Blue",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Royal Blue"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "DRGN",
+                    "Name": "Forest Green",
+                    "ImageUrl": "media/28117622"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black Watch Plaid"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Buffalo Check"
+                },
+                {
+                    "Code": "DRRD",
+                    "Name": "Burgundy"
+                },
+                {
+                    "Code": "SLVR",
+                    "Name": "Charcoal Heather"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Camouflage"
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Black and White Check"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "WZDE",
+                    "Name": "50 \" x 60 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$027",
+                    "Name": "Fleece",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidery:144 Unit Minimum",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Embroidery",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 144,
+                                        "To": 499,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                },
+                                {
+                                    "Quantity": {
+                                        "From": 500,
+                                        "To": 999,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                },
+                                {
+                                    "Quantity": {
+                                        "From": 1000,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color Process"
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                },
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidered",
+                    "Charges": [
+                        {
+                            "TypeCode": "DGCH",
+                            "Type": "Digitizing Charge",
+                            "Description": "Embroidered",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Laser Engraving Option",
+                "Type": "Imprint Option",
+                "Values": [
+                    "Laser 12\"",
+                    "Laser 7\""
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": true,
+        "SoldUnimprinted": true
+    },
+    "Options": [
+        {
+            "Name": "Re-Bagging Option",
+            "Type": "Product Option",
+            "Groups": [
+                {
+                    "Name": "Handling Coral",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Re-Bagging Fee",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ],
+            "Values": [
+                {
+                    "Name": "Handling MT",
+                    "$index": 1
+                },
+                {
+                    "Name": "Handling Sherpa"
+                }
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Built in self carrying straps",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Fall River,  MA 02721 USA",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HK",
+                    "Name": "Baldwin Park, CA 91706 USA"
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Handling Charge",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Handling Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 848441481,
+            "Name": "Buffalo Check, Camouflage, Black And White Check",
+            "Description": "Product Color: Buffalo Check, Product Color: Camouflage, Product Color: Black and White Check",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MERD",
+                            "Name": "Buffalo Check",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MLTI",
+                            "Name": "Camouflage"
+                        },
+                        {
+                            "Code": "MLTI",
+                            "Name": "Black and White Check"
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 20,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 16.59,
+                    "Cost": 9.954,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank."
+        },
+        {
+            "Id": 848441480,
+            "Name": "Navy Blue, Royal Blue, Black, Red, Forest Green, Black Watch Plaid, Burgundy, Charcoal Heather",
+            "Description": "Product Color: Navy Blue, Product Color: Royal Blue, Product Color: Black, Product Color: Red, Product Color: Forest Green, Product Color: Black Watch Plaid, Product Color: Burgundy, Product Color: Charcoal Heather",
+            "ImageUrl": "media/28117622",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRBL",
+                            "Name": "Navy Blue",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEBL",
+                            "Name": "Royal Blue"
+                        },
+                        {
+                            "Code": "BLCK",
+                            "Name": "Black"
+                        },
+                        {
+                            "Code": "MERD",
+                            "Name": "Red"
+                        },
+                        {
+                            "Code": "DRGN",
+                            "Name": "Forest Green",
+                            "ImageUrl": "media/28117622"
+                        },
+                        {
+                            "Code": "MLTI",
+                            "Name": "Black Watch Plaid"
+                        },
+                        {
+                            "Code": "DRRD",
+                            "Name": "Burgundy"
+                        },
+                        {
+                            "Code": "SLVR",
+                            "Name": "Charcoal Heather"
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 15.42,
+                    "Cost": 9.252,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank."
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "Choking Hazard - Is a Small Ball",
+            "Description": "WARNING: CHOKING HAZARD - This toy is a small ball.  Not for children under 3 yrs.",
+            "Warning": "Not for under 3 yrs",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "A+ Supplier, 10 years running.",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 15.42,
+        "Cost": 9.252,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 20,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 16.59,
+        "Cost": 9.954,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": false,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "AdditionalInfo": "We are a fleece blanket specialist who value high quality craftsmanship service and value. 5 star ASI Supplier with 11 years experience in the industry",
+    "UpdateDate": "2025-04-07T04:40:23.000-04:00"
+}

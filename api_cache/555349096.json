@@ -1,0 +1,325 @@
+{
+    "Id": 555349096,
+    "Name": "Independence Day Flag Glasses",
+    "Description": "Party glasses are perfect for patriotic themes, Independence Day parties Labor Day, Memorial Day, or any time you want to show how proud you are to be American. Lightweight slotted glasses are easy to wear wherever you are. Hand them out to party guests as photo-booth props, and make amazing social media memories of the day! A custom logo is available.",
+    "ShortDescription": "American Flag USA Patriotic Design Plastic Shutter Glasses Shades Sunglasses Eyewear for Party Props, Decoration",
+    "Number": "CC146",
+    "Numbers": [
+        "CC146"
+    ],
+    "ImageUrl": "media/323370139",
+    "ProductUrl": "https://promosmartgiftinc.espwebsite.com/ProductDetails/?productid=555349096",
+    "Images": [
+        "media/323370139",
+        "media/323370140",
+        "media/323370141",
+        "media/323370143",
+        "media/323370144"
+    ],
+    "Supplier": {
+        "Id": 8822079,
+        "Name": "Promosmart Gift Inc",
+        "AsiNumber": "80029",
+        "Phone": {
+            "Work": "(646) 663-1599",
+            "Primary": "(646) 663-1599",
+            "$index": 1
+        },
+        "Email": "info@promosmartgift.com",
+        "Websites": [
+            "https://promosmartgiftinc.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 23,
+            "Transactions": 25
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "E09639903",
+            "Name": "General",
+            "Parent": {
+                "Id": "E09630003",
+                "Name": "Eyeglasses"
+            }
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        }
+    ],
+    "Themes": [
+        "July 4th"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "15 business days",
+            "Days": 15
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "12 business days",
+            "Days": 12
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/323370139",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "JMGE",
+                    "Name": "6.1 \" x 2.17 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$036",
+                    "Name": "Polypropylene",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 50.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1\" x 1.1\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "As customer request"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "24.3 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 24.3,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 1200,
+        "Dimensions": {
+            "Description": "27 \" x 11 \" x 17 \"",
+            "Length": "27",
+            "LengthUnit": "Inches",
+            "Width": "11",
+            "WidthUnit": "Inches",
+            "Height": "17",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 300,
+                "To": 599,
+                "$index": 1
+            },
+            "Price": 1.117,
+            "Cost": 0.67,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 600,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 0.917,
+            "Cost": 0.55,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 0.783,
+            "Cost": 0.47,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 0.683,
+            "Cost": 0.41,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.433,
+            "Cost": 0.26,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "one color one location imprint",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.433,
+        "Cost": 0.26,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 300,
+            "To": 599,
+            "$index": 1
+        },
+        "Price": 1.117,
+        "Cost": 0.67,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "AdditionalInfo": "Pricing does not include shipping, this will be quoted/added once the order is placed.",
+    "UpdateDate": "2024-08-22T18:49:39.000-04:00",
+    "ConfirmThroughDate": "2025-05-20T04:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.02 lbs"
+        ]
+    }
+}

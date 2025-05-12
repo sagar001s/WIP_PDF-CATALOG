@@ -1,0 +1,267 @@
+{
+    "Id": 554959924,
+    "Name": "HAPPY 4TH OF JULY' THEMED PARTY PHOTO FRAME PROP",
+    "Description": "MANUFACTURED IN USA: Proudly made in the USA. This '4th of July' Independence Day inspired photo frame prop is 35 x 30 x 3/16\" (approximately 3 ft tall). Made with high quality foam core that doesn't easily bend with movement. We want to make sure that your festive memories remain preserved. The frame comes with a 4 point support on the back to provide support during any movement. Made of Foam Core 3/16\" Frame window measures 24 x 23 inches. 35\" H x 30\" L x 3/16\" W",
+    "ShortDescription": "4th of July Picture Frame",
+    "Number": "4THJULYFRAME",
+    "Numbers": [
+        "4THJULYFRAME"
+    ],
+    "ImageUrl": "media/311593831",
+    "Images": [
+        "media/311593831",
+        "media/311593835",
+        "media/311593836",
+        "media/311593837"
+    ],
+    "Supplier": {
+        "Id": 8817851,
+        "Name": "AAHS ENTERPRISES , INC",
+        "AsiNumber": "30006",
+        "Phone": {
+            "Work": "(323) 838-9130",
+            "TollFree": "(800) 993-2247",
+            "Primary": "(323) 838-9130",
+            "$index": 1
+        },
+        "Email": "asi@aahs.com",
+        "Websites": [
+            "https://www.aahssigns.com/"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": true,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [
+            "Woman"
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P04096003",
+            "Name": "General",
+            "Parent": {
+                "Id": "P04090003",
+                "Name": "Picture Frames"
+            }
+        },
+        {
+            "Id": "S04219903",
+            "Name": "General",
+            "Parent": {
+                "Id": "S04210003",
+                "Name": "Signs & Displays"
+            }
+        }
+    ],
+    "Themes": [
+        "Love",
+        "Birthday",
+        "Number One",
+        "Retirement"
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "2-4 business days",
+            "Days": {
+                "From": 2,
+                "To": 4,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi Color",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PNFJ",
+                    "Name": "30 \" x 3/16 \" x 35 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$033",
+                    "Name": "Cardboard",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Printed",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Special/Custom Packaging",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Los Angeles, CA 90040 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 5,
+                "$index": 1
+            },
+            "Price": 25.0,
+            "Cost": 15.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 6,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 23.0,
+            "Cost": 13.8,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 23,
+                "$index": 1
+            },
+            "Price": 21.0,
+            "Cost": 12.6,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 24,
+                "To": 47,
+                "$index": 1
+            },
+            "Price": 20.0,
+            "Cost": 12.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 48,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 18.0,
+            "Cost": 10.8,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 48,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 18.0,
+        "Cost": 10.8,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 5,
+            "$index": 1
+        },
+        "Price": 25.0,
+        "Cost": 15.0,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-02-14T04:37:43.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z"
+}

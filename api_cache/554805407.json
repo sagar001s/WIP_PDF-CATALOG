@@ -1,0 +1,379 @@
+{
+    "Id": 554805407,
+    "Name": "10\" Flashing Star Wand USA",
+    "Description": "The 10\" Flashing Star Wand USA is a dazzling and patriotic accessory that combines a star-shaped wand with flashing LED lights, creating a vibrant display of red, white, and blue. This illuminating hand-held toy is 10\" high and features a large light-up star printed with an American flag pattern, blue handle, and light-up prismatic ball on the bottom. Choose from 3 distinct light modes with a simple push of the on/off button: steady strobe, fast flash, and random blinking. Three AG13 batteries are included and installed.",
+    "ShortDescription": "10\" star-shaped wand with flashing LED lights.",
+    "Number": "LIT228",
+    "Numbers": [
+        "LIT228"
+    ],
+    "ImageUrl": "media/318829506",
+    "ProductUrl": "https://brighterpromotions.com/lit228.html",
+    "Images": [
+        "media/318829506",
+        "media/318829511",
+        "media/318829512",
+        "media/318829518",
+        "media/318829520"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 318829520,
+            "Description": "lit228.4.jpg",
+            "ImageUrl": "virtualsample/318829520",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 866,
+        "Name": "Brighter Promotions Inc",
+        "AsiNumber": "42016",
+        "Phone": {
+            "TollFree": "(800) 446-3200",
+            "Primary": "(800) 446-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(847) 680-9250",
+            "Primary": "(847) 680-9250",
+            "$index": 1
+        },
+        "Email": "sales@brighterpromotions.com",
+        "Websites": [
+            "http://www.brighterpromotions.com",
+            "https://www.facebook.com/brighterpromotions",
+            "https://www.linkedin.com/company/brighterpromotions",
+            "https://www.instagram.com/brighterpromotions/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        },
+        {
+            "Id": "W01800003",
+            "Name": "Wands & Scepters"
+        }
+    ],
+    "Themes": [
+        "Holidays",
+        "July 4th",
+        "Patriotic",
+        "USA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5-10 business days",
+            "Description": "after receipt of artwork approval",
+            "Days": {
+                "From": 5,
+                "To": 10,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Blue-Red-White",
+                    "ImageUrl": "media/318829506",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "10 \"",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print",
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "upon request",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2\" x 5/8\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "front"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Case",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Vernon Hills, IL 60061 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "24 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 24,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 144,
+        "Dimensions": {
+            "Description": "17 \" x 17 \" x 15 \"",
+            "Length": "17",
+            "LengthUnit": "Inches",
+            "Width": "17",
+            "WidthUnit": "Inches",
+            "Height": "15",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 72,
+                "To": 143,
+                "$index": 1
+            },
+            "Price": 5.7,
+            "Cost": 3.42,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 144,
+                "To": 287,
+                "$index": 1
+            },
+            "Price": 5.51,
+            "Cost": 3.31,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 288,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 5.34,
+            "Cost": 3.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 288,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 5.34,
+        "Cost": 3.2,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 72,
+            "To": 143,
+            "$index": 1
+        },
+        "Price": 5.7,
+        "Cost": 3.42,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "UpdateDate": "2025-04-07T12:00:10.000-04:00",
+    "ConfirmThroughDate": "2025-12-26T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "LIT228"
+        }
+    ],
+    "VendorProductId": "LIT228",
+    "Services": [
+        {
+            "Id": 550005966,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

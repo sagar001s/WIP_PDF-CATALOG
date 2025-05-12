@@ -1,0 +1,520 @@
+{
+    "Id": 4867647,
+    "Name": "High Sierra\u00ae Colossus 26\" Drop Bottom Duffel Bag",
+    "Description": "Introducing the Colossus, the ultimate solution for all your storage needs! This spacious bag features a large lined interior that's not only easy to clean but also incredibly versatile. When not in use, two zippered compartments conveniently roll up, with one designed for optimal ventilation. Keep your essentials organized with a zippered front accessory pocket, an elastic mesh side pocket with a secure hook and loop closure, and a dedicated water bottle pocket complete with a D-ring hook. For music lovers, there's a pocket for your portable music player, equipped with a headphone port. Safeguard your sport goggles and sunglasses in the handy drop pocket, while the hidden backpack straps with Vapel\u2122 mesh padding provide comfort when you're on the move.",
+    "ShortDescription": "Duffel bag with 26\" drop bottom.",
+    "Number": "8050-63",
+    "Numbers": [
+        "8050-63"
+    ],
+    "ImageUrl": "media/36011207",
+    "ProductUrl": "https://www.pcna.com/en-us/product/high-sierra-colossus-26-drop-bottom-duffel-bag-8050-63",
+    "Images": [
+        "media/36011207",
+        "media/36011208",
+        "media/47572732",
+        "media/302869110",
+        "media/305427035"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 36011207,
+            "Description": "8050-63BK_B.jpg",
+            "ImageUrl": "virtualsample/36011207",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 36011208,
+            "Description": "8050-63BK_D.jpg",
+            "ImageUrl": "virtualsample/36011208",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 47572732,
+            "Description": "0011-02BK_D__4472.png",
+            "ImageUrl": "virtualsample/47572732",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 302869110,
+            "Description": "8050-63BK_D_FR_1063.png",
+            "ImageUrl": "virtualsample/302869110",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 305427035,
+            "Description": "8050-63BK_D_FR_1063.jpg",
+            "ImageUrl": "virtualsample/305427035",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2180,
+        "Name": "PCNA",
+        "AsiNumber": "66887",
+        "Phone": {
+            "Work": "(724) 334-9000",
+            "TollFree": "(800) 860-1555",
+            "Primary": "(800) 860-1555",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 860-6661",
+            "Primary": "(800) 860-6661",
+            "$index": 1
+        },
+        "Email": "ASIsupport@pcna.com",
+        "Websites": [
+            "https://www.pcna.com/",
+            "https://facebook.com/leedsworld",
+            "https://www.youtube.com/channel/UCisdRUW__VhZ7HmVpprEJyg",
+            "https://www.instagram.com/polyconceptna/",
+            "https://x.com/yourleedsworld",
+            "https://www.linkedin.com/company/pcna/"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 151,
+            "Transactions": 975
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.7,
+                "Comments": "2.7% on USD payments; 2.4% on CAD payments on Total Payment Amount.\r\n",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Leed\u2019s"
+    ],
+    "Catalog": {
+        "Id": 244046,
+        "Name": "2025 Trends",
+        "Year": "2025",
+        "Asset": "ASI/66887 Trends Catalog",
+        "CompanyId": 0,
+        "ProductCount": 0,
+        "EndUserSafe": false
+    },
+    "Catalogs": [
+        {
+            "Id": 244046,
+            "Name": "2025 Trends",
+            "Year": "2025",
+            "Asset": "ASI/66887 Trends Catalog",
+            "CompanyId": 0,
+            "ProductCount": 0,
+            "EndUserSafe": false
+        }
+    ],
+    "Categories": [
+        {
+            "Id": "D09490003",
+            "Name": "Duffel Bags"
+        }
+    ],
+    "Themes": [
+        "Vacations",
+        "Travel"
+    ],
+    "TradeNames": [
+        "High Sierra"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5 business days",
+            "Description": "5 days",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black (BK)",
+                    "ImageUrl": "media/36011207",
+                    "VendorCode": "Black (BK)",
+                    "SKU": "8050-63BK",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "PKKY",
+                    "Name": "13 \" x 12.5 \" x 26 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02A",
+                    "Name": "Polycanvas-Ripstop Nylon",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TM",
+                    "Name": "Embroidery",
+                    "VendorCode": "8",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.75\"H x 2.75\"L",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Centered on Front Pocket"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "POLY BAG"
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 60.0,
+                                "Cost": 48.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "New Kensington,  PA 15068 USA",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HK",
+                    "Name": "Hialeah, FL 33013 USA"
+                },
+                {
+                    "Code": "$2HK",
+                    "Name": "Florence, KY 41042 USA"
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Per Location",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Per Location",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 4.0,
+                                    "Cost": 3.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "3rd Party Handling",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "3rd Party Handling",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 8.0,
+                                    "Cost": 6.4,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "27.11 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Standard Master Carton Depth: 15.74"
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 27.11,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 6,
+        "Dimensions": {
+            "Description": "27.55 \" x 13.77 \" x 15.74 \"",
+            "Length": "27.55",
+            "LengthUnit": "Inches",
+            "Width": "13.77",
+            "WidthUnit": "Inches",
+            "Height": "15.74",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 848172608,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 34,
+                "$index": 1
+            },
+            "Price": 100.78,
+            "Cost": 60.468,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 35,
+                "To": 54,
+                "$index": 1
+            },
+            "Price": 96.78,
+            "Cost": 58.068,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 55,
+                "To": 79,
+                "$index": 1
+            },
+            "Price": 92.78,
+            "Cost": 55.668,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 80,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 88.78,
+            "Cost": 53.268,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 79.98,
+            "Cost": 47.988,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 79.98,
+        "Cost": 47.988,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 34,
+            "$index": 1
+        },
+        "Price": 100.78,
+        "Cost": 60.468,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "All distributors receive decorated EQP on all PCNA apparel items, for all column quantities.",
+    "AdditionalInfo": "Instruction Card Included",
+    "UpdateDate": "2025-04-28T04:50:50.000-04:00",
+    "ConfirmThroughDate": "2025-09-23T10:13:53.000Z",
+    "SKU": [
+        {
+            "SKU": "8050-63BK",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black (BK)",
+                    "VendorCode": "Black (BK)"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "8050-63",
+    "Weight": {
+        "Values": [
+            "5.26 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005224,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005779,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005243,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Specials": [
+        {
+            "Id": 29759,
+            "Name": "EQP for ASI Members",
+            "Description": "All distributors with an active PCNA account automatically qualify for EQP on all PCNA products, making it easier than ever to access our best pricing.",
+            "TypeCode": "EQPS",
+            "Type": "EQP",
+            "TypeDescription": "EQP (End Quantity Pricing)",
+            "Discount": 0,
+            "FromDate": "2025-02-13T00:00:00.000",
+            "ThroughDate": "2025-08-11T23:59:59.000"
+        }
+    ]
+}

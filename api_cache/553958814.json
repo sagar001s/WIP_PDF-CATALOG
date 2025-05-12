@@ -1,0 +1,380 @@
+{
+    "Id": 553958814,
+    "Name": "Usa Flag Fisherman Hat",
+    "Description": "This summer beach bucket hat is decorated with classic American flag patterns and the words USA to express your patriotic feelings and show your charm. The wide brim blocks light to keep your head cool and fresh, while protecting your face and skin from strong light, which is very suitable for travel, beach, vacation, outdoor activities, street walks, fishing. This hat can be worn on both sides, which means you will have two types of hats at the same time, one national flag hat and the other blue hat. Nice gift for National Flag Day, 4th of July, Independence Day, Mother's Day, Father's Day, Thanksgiving, Christmas and so on.",
+    "ShortDescription": "Patriotic Bucket Hat American Flag Bucket Hat, Summer Beach USA Canvas Fisherman Hat, Sun Protection Hat For Men Wome",
+    "Number": "EST-2907R",
+    "Numbers": [
+        "EST-2907R"
+    ],
+    "ImageUrl": "media/301419050",
+    "ProductUrl": "https://goldentopus.espwebsite.com/ProductDetails/?productid=553958814",
+    "Images": [
+        "media/301419050",
+        "media/301419051",
+        "media/301419052",
+        "media/301419053",
+        "media/301419054"
+    ],
+    "Supplier": {
+        "Id": 9094395,
+        "Name": "Goldentop Gifts Corp",
+        "AsiNumber": "79532",
+        "Phone": {
+            "Work": "(518) 631-5128",
+            "Primary": "(518) 631-5128",
+            "$index": 1
+        },
+        "Email": "info@goldentopus.com",
+        "Websites": [
+            "https://goldentopus.espwebsite.com/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 109,
+            "Transactions": 197
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C01587803",
+            "Name": "Pith Helmet",
+            "Parent": {
+                "Id": "C01560003",
+                "Name": "Caps & Hats"
+            }
+        },
+        {
+            "Id": "P01670003",
+            "Name": "Party Favors"
+        }
+    ],
+    "Themes": [
+        "July 4th",
+        "Patriotic",
+        "Seasons",
+        "Travel",
+        "USA"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "10 business days",
+            "Days": 10
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "7 business days",
+            "Days": 7
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue",
+                    "$index": 3
+                },
+                {
+                    "Code": "MLTI",
+                    "Name": "Multi Color"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "11.81 \" x 9.45 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$026",
+                    "Name": "Cotton",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "As Request",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color",
+                    "Charges": [
+                        {
+                            "TypeCode": "SMCH",
+                            "Type": "Sample Charge",
+                            "Description": "Full Color",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 30.0,
+                                    "DiscountCode": "Z",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "VIRTUAL PROOF",
+                    "Description": "FREE",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "custom size",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "1 location"
+            ]
+        },
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "INDIVIDUAL POLY BAG",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "OTHR",
+                    "Name": "OTHER",
+                    "VendorCode": "Marine/Aerial Transport, Express: FedEx/DHL/UPS",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "44 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 44,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 300,
+        "Dimensions": {
+            "Description": "21.65 \" x 17.72 \" x 1.81 \"",
+            "Length": "21.65",
+            "LengthUnit": "Inches",
+            "Width": "17.72",
+            "WidthUnit": "Inches",
+            "Height": "1.81",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": true,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 200,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 5.5,
+            "Cost": 3.3,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 799,
+                "$index": 1
+            },
+            "Price": 5.083,
+            "Cost": 3.05,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 800,
+                "To": 1999,
+                "$index": 1
+            },
+            "Price": 5.0,
+            "Cost": 3.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 4.917,
+            "Cost": 2.95,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 7999,
+                "$index": 1
+            },
+            "Price": 4.833,
+            "Cost": 2.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 8000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.717,
+            "Cost": 2.83,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "shipping fee to CA",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 8000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.717,
+        "Cost": 2.83,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 200,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 5.5,
+        "Cost": 3.3,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "UpdateDate": "2024-12-24T07:49:51.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "EST-2907R"
+        }
+    ],
+    "VendorProductId": "GO-38662f77-051d-47b8-86bd-d04d8249a7db",
+    "Weight": {
+        "Values": [
+            "0.14 lbs"
+        ]
+    },
+    "IsAssembled": false,
+    "Services": [
+        {
+            "Id": 550007102,
+            "Name": "Product API",
+            "Code": "PAPI"
+        }
+    ]
+}

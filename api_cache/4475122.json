@@ -1,0 +1,805 @@
+{
+    "Id": 4475122,
+    "Name": "Key Tag/Zipper Pull- Color Plastic",
+    "Description": "Create a unique way to reach even more new and potential clients with this Key Tag! A great promotional tool for commemorative events, church and civic organization occasions, trade show giveaways, school booster club meetings and athletic organization ceremonies, it can make a lasting impression on recipients. The custom designed 3-D key tag and zipper pulls ensure that your unique logo and custom shape are always within reach. Put your brand in the palm of their hands! Size: Up to 7.9 Square Inches.",
+    "ShortDescription": "Custom designed 3-D key tag and zipper pulls",
+    "Number": "KT-OC",
+    "Numbers": [
+        "KT-OC",
+        "ZP-OC"
+    ],
+    "ImageUrl": "media/6263228",
+    "ProductUrl": "https://www.berlekamp.com/products/key-tags-zipper-pulls/",
+    "Supplier": {
+        "Id": 576,
+        "Name": "Berlekamp Plastics Inc",
+        "AsiNumber": "40240",
+        "Phone": {
+            "Work": "(419) 334-4481",
+            "Primary": "(419) 334-4481",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(419) 334-9094",
+            "Primary": "(419) 334-9094",
+            "$index": 1
+        },
+        "Email": "ken@berlekamp.com",
+        "Websites": [
+            "http://www.berlekamp.com"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "LineNames": [
+        "Berlekamp Plastic-Ad"
+    ],
+    "Categories": [
+        {
+            "Id": "K02324303",
+            "Name": "Plastic",
+            "Parent": {
+                "Id": "K02320003",
+                "Name": "Key Chains"
+            }
+        },
+        {
+            "Id": "Z06640003",
+            "Name": "Zipper Pullers"
+        }
+    ],
+    "Origin": [
+        "U.S.A."
+    ],
+    "ProductionTime": [
+        {
+            "Name": "10-15 business days",
+            "Description": "Reorders",
+            "Days": {
+                "From": 10,
+                "To": 15,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "20 business days",
+            "Description": "New orders",
+            "Days": 20
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0,
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "Rush Service",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "CurrencyCode": "USD",
+                        "IsQUR": true
+                    }
+                ],
+                "UsageLevelCode": "PORD",
+                "UsageLevel": "Per Order",
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MDBR",
+                    "Name": "Brown",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Green"
+                },
+                {
+                    "Code": "MEGN",
+                    "Name": "Forest Green"
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "Ivory"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy Blue"
+                },
+                {
+                    "Code": "MEOG",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Royal Blue"
+                },
+                {
+                    "Code": "LIBL",
+                    "Name": "Sky Blue"
+                },
+                {
+                    "Code": "MEYE",
+                    "Name": "Yellow"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Black",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Forest Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Grey"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Ivory"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Sky Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Matte Silver"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Matte Gold"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brushed Silver"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brushed Gold"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Chrome"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Bright Silver"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TP",
+                    "Name": "Hot Foil Stamping",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Hot Foil Stamping",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 95.0,
+                                    "Cost": 76.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "CPCH",
+                            "Type": "Copy Changes Charge",
+                            "Description": "Hot Foil Stamping",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 30.0,
+                                    "Cost": 24.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Additional Art Revisions",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Additional Art Revisions",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 25.0,
+                                    "Cost": 20.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Each. After 1st revision.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "Clean up for not suitable art",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per hour",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "Additional Colors Available",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 35.0,
+                                "Cost": 28.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Each extra raised color. Spot colors only.",
+                        "IsRequired": false
+                    },
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional Colors Available",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 125,
+                                    "To": 249,
+                                    "$index": 1
+                                },
+                                "Price": 0.39,
+                                "Cost": 0.312,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 250,
+                                    "To": 499,
+                                    "$index": 1
+                                },
+                                "Price": 0.34,
+                                "Cost": 0.272,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 500,
+                                    "To": 999,
+                                    "$index": 1
+                                },
+                                "Price": 0.29,
+                                "Cost": 0.232,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 1000,
+                                    "To": 2499,
+                                    "$index": 1
+                                },
+                                "Price": 0.22,
+                                "Cost": 0.176,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            },
+                            {
+                                "Quantity": {
+                                    "From": 2500,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.2,
+                                "Cost": 0.16,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Each extra raised color. Spot colors only.",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional Colors Available"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false,
+        "AdditionalInfo": "Perfect color matches cannot be guaranteed."
+    },
+    "Options": [
+        {
+            "Name": "Color Change Option",
+            "Groups": [
+                {
+                    "Name": "Plastic Color",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Plastic Color",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 85.0,
+                                    "Cost": 68.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Surface Color",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Surface Color",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 25.0,
+                                    "Cost": 20.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Name": "Product Type",
+            "Type": "Product Option",
+            "Values": [
+                {
+                    "Name": "Key Tag",
+                    "ProductNumber": "KT-OC",
+                    "$index": 1
+                },
+                {
+                    "Name": "Zipper Pull",
+                    "ProductNumber": "ZP-OC"
+                }
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Poly Bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Carriers": {
+            "Values": [
+                {
+                    "Code": "UPSC",
+                    "Name": "UPS Ground",
+                    "$index": 3
+                }
+            ]
+        },
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Fremont, OH 43420 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Handling Charge",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Handling Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 5.0,
+                                    "Cost": 4.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "For recipients/Third party UPS shipping each box.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "Drop Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Drop Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 6.25,
+                                    "Cost": 5.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per destination.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Split Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Split Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 15.0,
+                                    "Cost": 12.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Up to 6 months storage for 1000 pieces or more.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "C.O.D./Export Shipment",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "C.O.D./Export Shipment",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 20.0,
+                                    "Cost": 16.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 125,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 2.79,
+            "Cost": 1.674,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 2.27,
+            "Cost": 1.362,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 1.96,
+            "Cost": 1.176,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2499,
+                "$index": 1
+            },
+            "Price": 1.71,
+            "Cost": 1.026,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 2500,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 1.66,
+            "Cost": 0.996,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Other stock plastic colors + one stock print color.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 2500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 1.66,
+        "Cost": 0.996,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 125,
+            "To": 249,
+            "$index": 1
+        },
+        "Price": 2.79,
+        "Cost": 1.674,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Re order setup is free unless changes are made. Up to 5%. Orders for exact quantity subject to under runs. Please contact our office regarding rush service availability and charges. All material colors used in manufacturing are provided when requested for approval at no charge. We will provide the first sketch and one(1) revision at no charge. Not subject to tariffs.",
+    "UpdateDate": "2025-04-25T06:32:08.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z"
+}

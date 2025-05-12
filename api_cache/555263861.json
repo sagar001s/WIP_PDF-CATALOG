@@ -1,0 +1,469 @@
+{
+    "Id": 555263861,
+    "Name": "Igloo\u00ae Kooltunes\u00ae 14 Qt Cooler",
+    "Description": "Experience the perfect blend of modern technology and vintage style with this retro-inspired cooler design. Equipped with two low-profile 5-watt speakers and passive radiators, it delivers clear, rich sound. Bluetooth 5.0 wireless technology ensures seamless connectivity, while the new multi-unit linking feature allows you to pair two units for an expanded audio experience. Built to withstand the elements with an IP56-rated water and dust-resistant design, it's perfect for outdoor adventures. Enjoy up to 10 hours of audio playtime on a single charge, making it the ideal companion for all your music needs.",
+    "ShortDescription": "14 quart hard cooler with built-in, 5-watt wireless speakers.",
+    "Number": "102136",
+    "Numbers": [
+        "102136"
+    ],
+    "ImageUrl": "media/319720520",
+    "ProductUrl": "https://www.gemline.com/s/item?id=102136",
+    "Images": [
+        "media/319720520",
+        "media/319720521",
+        "media/319720522",
+        "media/319720524",
+        "media/319720525",
+        "media/319720526",
+        "media/319720528",
+        "media/319720529",
+        "media/319720530",
+        "media/319720533",
+        "media/319720534",
+        "media/319720535",
+        "media/319720536",
+        "media/319720538",
+        "media/319720540",
+        "media/319720542",
+        "media/319720544",
+        "media/319720546",
+        "media/319720547"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 319720520,
+            "Description": "pdkgukdh0ikqkvngvhk0.jpg",
+            "ImageUrl": "virtualsample/319720520",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1560,
+        "Name": "Gemline",
+        "AsiNumber": "56070",
+        "Phone": {
+            "Work": "(978) 691-2000",
+            "TollFree": "(800) 800-3200",
+            "Primary": "(978) 691-2000",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(978) 691-2085",
+            "Primary": "(978) 691-2085",
+            "$index": 1
+        },
+        "Email": "maildesk@gemline.com",
+        "Websites": [
+            "https://www.gemline.com",
+            "https://facebook.com/GemlineProducts",
+            "https://youtube.com/user/GemlineProducts/",
+            "https://instagram.com/gemlineproducts",
+            "https://linkedin.com/company/gemline"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 22,
+            "Transactions": 195
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "Gemline\u00ae"
+    ],
+    "Categories": [
+        {
+            "Id": "C07900003",
+            "Name": "Coolers"
+        },
+        {
+            "Id": "S06030006",
+            "Name": "Wireless",
+            "Parent": {
+                "Id": "S06030003",
+                "Name": "Speakers"
+            }
+        }
+    ],
+    "Themes": [
+        "Camping",
+        "Beach",
+        "Music"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "TradeNames": [
+        "Igloo"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/319720520",
+                    "SKU": "102136-100",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$037",
+                    "Name": "Hdpe, Pu Foam",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TQ",
+                    "Name": "Full Color",
+                    "Options": [
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "6W X 2H",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Set-Up Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 6,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 110.0,
+                                    "Cost": 88.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "Run Charge",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 6,
+                                        "To": 99,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.93,
+                                    "Cost": 1.544,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                },
+                                {
+                                    "Quantity": {
+                                        "From": 100,
+                                        "To": 299,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.55,
+                                    "Cost": 1.24,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                },
+                                {
+                                    "Quantity": {
+                                        "From": 300,
+                                        "To": 999,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.24,
+                                    "Cost": 0.992,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                },
+                                {
+                                    "Quantity": {
+                                        "From": 1000,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.99,
+                                    "Cost": 0.792,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        }
+                    ],
+                    "VendorCode": "Full Color",
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "6W X 2H",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Full Color Lid Front Panel Center",
+                "Full Color Lid Back Panel Center"
+            ]
+        },
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Samples are available. Limit of 3 per any one style. See our website for additional details.",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "See our website for details."
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Lawrence, MA 01843 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "7 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 7,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 1,
+        "Dimensions": {
+            "Description": "19 \" x 15 \" x 16 \"",
+            "Length": "19",
+            "LengthUnit": "Inches",
+            "Width": "15",
+            "WidthUnit": "Inches",
+            "Height": "16",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 6,
+                "To": 24,
+                "$index": 1
+            },
+            "Price": 263.32,
+            "Cost": 131.66,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 225.83,
+            "Cost": 124.206,
+            "DiscountCode": "Q",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 181.99,
+            "Cost": 118.294,
+            "DiscountCode": "S",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 174.98,
+            "Cost": 113.737,
+            "DiscountCode": "S",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 100,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 174.98,
+        "Cost": 113.737,
+        "DiscountCode": "S",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 6,
+            "To": 24,
+            "$index": 1
+        },
+        "Price": 263.32,
+        "Cost": 131.66,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": false,
+    "DistributorComments": "Effective June 27, 2023, Gemline will begin implementing a 2.99% fee in the US and 2.4% fee in Canada on the total payment amount for all invoices paid by credit card.",
+    "UpdateDate": "2025-04-01T07:57:41.000-04:00",
+    "ConfirmThroughDate": "2025-04-30T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "102136-100",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "White"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "102136",
+    "Weight": {
+        "Values": [
+            "6.5 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005842,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006049,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005880,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.gemline.com/s/item?id=102136",
+            "Code": "LINK"
+        }
+    ]
+}

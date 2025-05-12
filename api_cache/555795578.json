@@ -1,0 +1,165 @@
+{
+    "Id": 555795578,
+    "Name": "Helly Hansen Sport Men's Moss Rain Jacket",
+    "Description": "Made with our waterproof Helox+\u00ae fabric technology, the Moss rain jacket keeps you dry in downpour. It's our most popular rain jacket. We drew inspiration from the 1950s Helly Hansen\u00ae fisherman's raincoat to create the Moss. We have a storied history protecting Norwegian fishermen in all kinds of weather.",
+    "ShortDescription": "Helly Hansen Sport Men's Moss Rain Jacket",
+    "Number": "53267",
+    "Numbers": [
+        "53267"
+    ],
+    "ImageUrl": "media/330275796",
+    "Images": [
+        "media/330275796",
+        "media/330275797"
+    ],
+    "Supplier": {
+        "Id": 10190,
+        "Name": "Corporate Image Outfitters LLC",
+        "AsiNumber": "46741",
+        "Phone": {
+            "TollFree": "(800) 959-4626",
+            "Primary": "(800) 959-4626",
+            "$index": 1
+        },
+        "Email": "sales@corporateimageoutfitters.com",
+        "Websites": [
+            "http://www.corporateimageoutfitters.com"
+        ],
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "J00449903",
+            "Name": "General",
+            "Parent": {
+                "Id": "J00430003",
+                "Name": "Jackets"
+            }
+        },
+        {
+            "Id": "R00720003",
+            "Name": "Outerwear-rainwear"
+        }
+    ],
+    "TradeNames": [
+        "Helly Hansen"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/330275796",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEYE",
+                    "Name": "Essential Yellow",
+                    "ImageUrl": "media/330275797"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Custom Colors"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PMS Colors"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TR",
+                    "Name": "Heat Transfer",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 6,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 85.0,
+            "Cost": 63.75,
+            "DiscountCode": "U",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 6,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 85.0,
+        "Cost": 63.75,
+        "DiscountCode": "U",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 6,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 85.0,
+        "Cost": 63.75,
+        "DiscountCode": "U",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-02-26T07:50:00.000-05:00",
+    "ConfirmThroughDate": "2025-08-13T04:00:00.000Z"
+}

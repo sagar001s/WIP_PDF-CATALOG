@@ -1,0 +1,687 @@
+{
+    "Id": 550641201,
+    "Name": "Flashing LED Uncle Sam Hat - Imprinted",
+    "Description": "Flash plenty of patriotic pride with this flashing LED Uncle Sam hat! Featuring the classic red, white and blue American flag color scheme, this comfy and illuminating item features high-powered lights you can switch on to put on a dazzling show that will rival any fireworks display. What a perfect product for Memorial Day or Fourth of July picnics, political rallies and other USA-themed events! It comes with two AG13 batteries included and installed and is one size fits most. Customize with a silkscreened imprint for maximum brand exposure.",
+    "ShortDescription": "Uncle Sam patriotic top hat with flashing LED lights.",
+    "Number": "HAT079",
+    "Numbers": [
+        "HAT079",
+        "HAT079I",
+        "HAT079B"
+    ],
+    "ImageUrl": "media/32866103",
+    "ProductUrl": "https://brighterpromotions.com/hat079.html",
+    "Images": [
+        "media/32866103",
+        "media/32866104",
+        "media/32866105"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 32866103,
+            "Description": "90599593.jpg",
+            "ImageUrl": "virtualsample/32866103",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 32866104,
+            "Description": "90599594.jpg",
+            "ImageUrl": "virtualsample/32866104",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 866,
+        "Name": "Brighter Promotions Inc",
+        "AsiNumber": "42016",
+        "Phone": {
+            "TollFree": "(800) 446-3200",
+            "Primary": "(800) 446-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(847) 680-9250",
+            "Primary": "(847) 680-9250",
+            "$index": 1
+        },
+        "Email": "sales@brighterpromotions.com",
+        "Websites": [
+            "http://www.brighterpromotions.com",
+            "https://www.facebook.com/brighterpromotions",
+            "https://www.linkedin.com/company/brighterpromotions",
+            "https://www.instagram.com/brighterpromotions/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C01609903",
+            "Name": "General",
+            "Parent": {
+                "Id": "C01560003",
+                "Name": "Caps & Hats"
+            }
+        },
+        {
+            "Id": "C08550003",
+            "Name": "Costumes & Accessories"
+        },
+        {
+            "Id": "L04559703",
+            "Name": "General",
+            "Parent": {
+                "Id": "L04550503",
+                "Name": "Light Up Novelties"
+            }
+        },
+        {
+            "Id": "L04702003",
+            "Name": "Flashing",
+            "Parent": {
+                "Id": "L04700003",
+                "Name": "Lights"
+            }
+        }
+    ],
+    "Themes": [
+        "Holidays",
+        "July 4th",
+        "Patriotic",
+        "USA",
+        "Political"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3-7 business days",
+            "Description": "after art/paper proof approval",
+            "Days": {
+                "From": 3,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Red-White-Blue",
+                    "ImageUrl": "media/32866103",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02A",
+                    "Name": "Felt",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "any"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 55.0,
+                                    "Cost": 44.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "SILKSCREEN",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 27.5,
+                                    "Cost": 22.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Re-setup fee.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "ProductNumber": "HAT079I",
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "ProductNumber": "HAT079B"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "upon request",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Virtual Proof, Art Services, Pre-production Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Virtual Proof, Art Services, Pre-production Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Virtual Proof, Art Services, Pre-production Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "7 1/2\" x 1 1/2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "side of hat"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Samples provided upon request. Must provide shipper number when ordering.",
+                "$index": 3
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Less Than Minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 50.0,
+                                "DiscountCode": "Z",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "on order less than $100",
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": true
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Vernon Hills, IL 60061 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "14 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 14,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 60,
+        "Dimensions": {
+            "Description": "20 \" x 9 \" x 13 \"",
+            "Length": "20",
+            "LengthUnit": "Inches",
+            "Width": "9",
+            "WidthUnit": "Inches",
+            "Height": "13",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 852699379,
+            "Name": "Silkscreen",
+            "Description": "Imprint Method: Silkscreen",
+            "Number": "HAT079I",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TW",
+                            "Name": "Silkscreen",
+                            "Charges": [
+                                {
+                                    "TypeCode": "IMCH",
+                                    "Type": "Imprint Method Charge",
+                                    "Description": "Silkscreen",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 55.0,
+                                            "Cost": 44.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "UsageLevelCode": "PORD",
+                                    "UsageLevel": "Per Order",
+                                    "IsRequired": true
+                                },
+                                {
+                                    "TypeCode": "RDCH",
+                                    "Type": "Re-order Charge",
+                                    "Description": "SILKSCREEN",
+                                    "Prices": [
+                                        {
+                                            "Quantity": {
+                                                "From": 1,
+                                                "To": 2147483647,
+                                                "$index": 1
+                                            },
+                                            "Price": 27.5,
+                                            "Cost": 22.0,
+                                            "DiscountCode": "V",
+                                            "CurrencyCode": "USD",
+                                            "IsQUR": false
+                                        }
+                                    ],
+                                    "PriceIncludes": "Re-setup fee.",
+                                    "IsRequired": false
+                                }
+                            ],
+                            "ProductNumber": "HAT079I",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 14,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 60,
+                "Dimensions": {
+                    "Description": "20 \" x 9 \" x 13 \"",
+                    "Length": "20",
+                    "LengthUnit": "Inches",
+                    "Width": "9",
+                    "WidthUnit": "Inches",
+                    "Height": "13",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 72,
+                        "To": 143,
+                        "$index": 1
+                    },
+                    "Price": 7.82,
+                    "Cost": 4.69,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 287,
+                        "$index": 1
+                    },
+                    "Price": 7.2,
+                    "Cost": 4.32,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 288,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 6.78,
+                    "Cost": 4.07,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 color imprint in 1 location"
+        },
+        {
+            "Id": 856612338,
+            "Name": "Unimprinted",
+            "Description": "Imprint Method: Unimprinted",
+            "Number": "HAT079B",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$UNI",
+                            "Name": "Unimprinted",
+                            "ProductNumber": "HAT079B",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 14,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 60,
+                "Dimensions": {
+                    "Description": "20 \" x 9 \" x 13 \"",
+                    "Length": "20",
+                    "LengthUnit": "Inches",
+                    "Width": "9",
+                    "WidthUnit": "Inches",
+                    "Height": "13",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 71,
+                        "$index": 1
+                    },
+                    "Price": 6.79,
+                    "Cost": 4.07,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 72,
+                        "To": 143,
+                        "$index": 1
+                    },
+                    "Price": 6.79,
+                    "Cost": 4.07,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 287,
+                        "$index": 1
+                    },
+                    "Price": 6.16,
+                    "Cost": 3.7,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 288,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 5.77,
+                    "Cost": 3.46,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "blank product"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "Choking Hazard - Small Parts",
+            "Description": "WARNING: CHOKING HAZARD - Small parts.  Not for children under 3 yrs.",
+            "Warning": "Not for under 3 yrs",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 288,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 5.77,
+        "Cost": 3.46,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 72,
+            "To": 143,
+            "$index": 1
+        },
+        "Price": 7.82,
+        "Cost": 4.69,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Orders under $100 (P) will be subject to a handling charge.",
+    "UpdateDate": "2025-04-07T12:00:10.000-04:00",
+    "ConfirmThroughDate": "2025-12-26T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "HAT079"
+        }
+    ],
+    "VendorProductId": "HAT079",
+    "Services": [
+        {
+            "Id": 550005966,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "C-TPAT",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "CE",
+            "Code": "NOTE"
+        },
+        {
+            "Id": 0,
+            "Name": "CPSIA",
+            "Code": "NOTE"
+        }
+    ]
+}

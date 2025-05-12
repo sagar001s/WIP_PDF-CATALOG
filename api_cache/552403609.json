@@ -1,0 +1,422 @@
+{
+    "Id": 552403609,
+    "Name": "Beverage Lovers 3-Piece Wine Gift Set",
+    "Description": "Gift set includes one MG406 25oz. Alsace Vacuum Insulated Wine Bottle and two matching color pieces of our PL-2229 10oz. Stemless Vacuum Wine Tumbler in elegant Black gift box; MG406 double-wall stainless steel, polypropylene and stainless steel lid; PL-2229 double-wall stainless steel with clear spill-resistant slide action AS Plastic lid;All drinkware items in this set are designed for use with both hot and cold liquids; Vacuum insulation helps keep your hot beverages warm longer and cold beverages cool longer than bottles and tumblers without vacuum insulation; Hand-wash only. Do not microwave. Do not place in freezer; Product Size: 9\"w x 13.18\"h x 3.55\"d;",
+    "ShortDescription": "Beverage Lovers Gift set with Alsace insulated steel 25 ounce wine bottle and pair of 10 ounce tumblers in gift box.",
+    "Number": "MG996",
+    "Numbers": [
+        "MG996"
+    ],
+    "ImageUrl": "media/330578265",
+    "Images": [
+        "media/330578265",
+        "media/312147039",
+        "media/312147042",
+        "media/312147043",
+        "media/312147044",
+        "media/312147046",
+        "media/312147047",
+        "media/312147048",
+        "media/312147049",
+        "media/312147051",
+        "media/312147053",
+        "media/312147054",
+        "media/313951790",
+        "media/322947432",
+        "media/324139410"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 312147044,
+            "Description": "mg996_03_z.jpg",
+            "ImageUrl": "virtualsample/312147044",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 312147048,
+            "Description": "mg996_11_z.jpg",
+            "ImageUrl": "virtualsample/312147048",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 312147051,
+            "Description": "mg996_52_z.jpg",
+            "ImageUrl": "virtualsample/312147051",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 313951790,
+            "Description": "mg996_51_z.jpg",
+            "ImageUrl": "virtualsample/313951790",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2866,
+        "Name": "Prime Line",
+        "AsiNumber": "79530",
+        "Phone": {
+            "Work": "(203) 331-9100",
+            "TollFree": "(877) 858-9908",
+            "Primary": "(877) 858-9908",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(866) 932-1839",
+            "Primary": "(866) 932-1839",
+            "$index": 1
+        },
+        "Email": "decorationorders@alphabroder.com",
+        "Emails": [
+            "decorationorders@alphabroder.com",
+            "PrimelineCS@primeline.com"
+        ],
+        "Websites": [
+            "https://www.primeline.com"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 47,
+            "Transactions": 570
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "B06812003",
+            "Name": "Insulated",
+            "Parent": {
+                "Id": "B06810003",
+                "Name": "Bottles"
+            }
+        },
+        {
+            "Id": "G02910003",
+            "Name": "Gift Sets"
+        },
+        {
+            "Id": "G04878003",
+            "Name": "Insulated",
+            "Parent": {
+                "Id": "G04870003",
+                "Name": "Glasses-drinking"
+            }
+        },
+        {
+            "Id": "W07630003",
+            "Name": "Wine Glasses"
+        }
+    ],
+    "Themes": [
+        "Trade Show"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "1 business days",
+            "Days": 1
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Reflex Blue",
+                    "ImageUrl": "media/312147047",
+                    "VendorCode": "H918P2030",
+                    "SKU": "H918P2030",
+                    "$index": 3
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White",
+                    "ImageUrl": "media/312147043",
+                    "VendorCode": "H918P2000",
+                    "SKU": "H918P2000"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/330578265",
+                    "VendorCode": "H174LM510",
+                    "SKU": "H174LM510"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "3.55 \" x 1.55 \" x 9.0 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02X",
+                    "Name": "Stainless Steel",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "Additional location is available"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Gift Box",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Harrisburg, PA 17339 USA",
+                    "VendorCode": "PD",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Hard Goods",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Hard Goods",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 10.0,
+                                    "Cost": 8.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location after the first",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "Apparel & Headwear",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Apparel & Headwear",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 10.0,
+                                    "Cost": 8.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "per location after the first",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "25.0 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 25.0,
+        "PackageUnit": "CASE",
+        "ItemsPerPackage": 10,
+        "Dimensions": {
+            "Description": "20.0 \" x 16.0 \" x 16.0 \"",
+            "Length": "20.0",
+            "LengthUnit": "Inches",
+            "Width": "16.0",
+            "WidthUnit": "Inches",
+            "Height": "16.0",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "HasHazardMaterial": false,
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 10,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 51.56,
+            "Cost": 30.936,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 10,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 51.56,
+        "Cost": 30.936,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 10,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 51.56,
+        "Cost": 30.936,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "alphabroder accepts Visa, MasterCard American Express, Discover. Credit card purchases receive Standard Pricing. All cash forms of payment (wires, ACH, cashier's check, money order or official bank check) receive a cash discount of 3.8% which is reflected on ESP.  alphabroder does not accept third party credit cards.   If you change a payment method from cash (meaning cash, cashier's check, money order or official bank check) to credit card you will lose the applicable cash discount. If you elect to use a credit card or Paypal to settle open invoices owed to alphabroder you will lose the cash discount.  You may also settle open invoices with an ACH payment which will incur no fee.",
+    "AdditionalInfo": "Feature:All drinkware items in this set are designed for use with both hot and cold liquids, Vacuum insulation helps keep your hot beverages warm longer and cold beverages cool longer than bottles and tumblers without vacuum insulation, Hand-wash only. Do not microwave. Do not place in freezer, Product Size: 9\"w x 13.18\"h x 3.55\"d Fabric:Gift set includes one MG406 25oz. Alsace Vacuum Insulated Wine Bottle and two matching color pieces of our PL-2229 10oz. Stemless Vacuum Wine Tumbler in elegant Black gift box, MG406 double-wall stainless steel, polypropylene and stainless steel lid, PL-2229 double-wall stainless steel with clear spill-resistant slide action AS Plastic lid",
+    "UpdateDate": "2025-03-26T03:26:14.000-04:00",
+    "ConfirmThroughDate": "2025-09-17T04:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "H174LM510",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "H174LM510"
+                }
+            ]
+        },
+        {
+            "SKU": "H918P2000",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "H918P2000"
+                }
+            ]
+        },
+        {
+            "SKU": "H918P2030",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Reflex Blue",
+                    "VendorCode": "H918P2030"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "MG996",
+    "Weight": {
+        "Values": [
+            "2.50 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550007428,
+            "Name": "Shipping Notification API",
+            "Code": "HAPI"
+        },
+        {
+            "Id": 550007425,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550007427,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550007426,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

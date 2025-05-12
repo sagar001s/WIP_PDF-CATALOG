@@ -1,0 +1,840 @@
+{
+    "Id": 4693810,
+    "Name": "Port Authority Youth Long Sleeve Silk Touch Polo.",
+    "Description": "Port Authority Youth Long Sleeve Silk Touch Polo. A favorite for years, our Silk Touch polo is soft, supple and easy to care for. The silky smooth pique knit resists wrinkles while the classic long sleeve style looks great on everyone. 5-ounce, 65/35 poly/cotton pique Flat knit collar and cuffs Double-needle armhole seams and hem 2- button placket on XS-M 3-button placket on L-XL Metal buttons with dyed-to-match plastic rims Side vents",
+    "ShortDescription": "Port Authority Youth Long Sleeve Silk Touch Polo.",
+    "Number": "Y500LS",
+    "Numbers": [
+        "Y500LS"
+    ],
+    "ImageUrl": "media/308370791",
+    "Images": [
+        "media/308370791",
+        "media/49145594",
+        "media/308370789",
+        "media/308370790",
+        "media/308370792",
+        "media/308370793",
+        "media/308370794",
+        "media/308370795",
+        "media/308370796",
+        "media/308370797",
+        "media/308370798",
+        "media/308370799",
+        "media/308370800",
+        "media/308370801",
+        "media/308370802",
+        "media/308370803",
+        "media/308370804",
+        "media/308370805",
+        "media/308370806",
+        "media/308370807",
+        "media/308370808",
+        "media/308370809",
+        "media/308370810",
+        "media/308370811",
+        "media/308370812",
+        "media/308370813",
+        "media/308370814",
+        "media/308370815",
+        "media/308370816",
+        "media/308370817",
+        "media/308370818",
+        "media/308370819",
+        "media/308370820",
+        "media/308370821",
+        "media/308370822",
+        "media/308370823"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "G06035103",
+            "Name": "Childrens",
+            "Parent": {
+                "Id": "G06035003",
+                "Name": "Golf/polo Shirts"
+            }
+        },
+        {
+            "Id": "P03110003",
+            "Name": "Performance Apparel"
+        }
+    ],
+    "TradeNames": [
+        "Port Authority",
+        "Silk Touch"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DLHF",
+                    "Name": "Black",
+                    "ImageUrl": "media/308370791",
+                    "VendorCode": "Black",
+                    "SKU": "292721",
+                    "$index": 3
+                },
+                {
+                    "Code": "DRRD",
+                    "Name": "Burgundy",
+                    "ImageUrl": "media/308370795",
+                    "VendorCode": "Burgundy",
+                    "SKU": "292731"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy",
+                    "ImageUrl": "media/308370800",
+                    "VendorCode": "Navy",
+                    "SKU": "292741"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/308370805",
+                    "VendorCode": "Red",
+                    "SKU": "292751"
+                },
+                {
+                    "Code": "FLBL",
+                    "Name": "Royal",
+                    "ImageUrl": "media/308370810",
+                    "VendorCode": "Royal",
+                    "SKU": "292761"
+                },
+                {
+                    "Code": "ETWF",
+                    "Name": "White",
+                    "ImageUrl": "media/308370815",
+                    "VendorCode": "White",
+                    "SKU": "292771"
+                },
+                {
+                    "Code": "DRGN",
+                    "Name": "Dark Green",
+                    "ImageUrl": "media/308370820",
+                    "VendorCode": "Dark Green",
+                    "SKU": "1008431"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "XS",
+                    "SKU": "292721",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "292722"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "292723"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "292724"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "292725"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$023",
+                    "Name": "Blend: Polyester/Cotton Pique (65/35)",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 26.98,
+            "Cost": 13.49,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 35,
+                "$index": 1
+            },
+            "Price": 26.98,
+            "Cost": 13.49,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 36,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 22.98,
+            "Cost": 11.49,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product only",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 36,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 22.98,
+        "Cost": 11.49,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 26.98,
+        "Cost": 13.49,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "AdditionalInfo": "X-Small= (4), Small=(6-8), Medium= (10-12), Large=(14-16), X-Large=(18-20)",
+    "UpdateDate": "2025-03-06T03:57:17.000-05:00",
+    "ConfirmThroughDate": "2025-09-19T07:51:23.000Z",
+    "SKU": [
+        {
+            "SKU": "292721",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "292722",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "292723",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "292724",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "292725",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "292731",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "292732",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "292733",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "292734",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "292735",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "292741",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "292742",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "292743",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "292744",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "292745",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "292751",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "292752",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "292753",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "292754",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "292755",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "292761",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "292762",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "292763",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "292764",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "292765",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "292771",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "292772",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "292773",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "292774",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "292775",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "1008431",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "1008432",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "1008433",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "1008434",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "1008435",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "Y500LS",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/Y500LS_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_Y500LS.pdf",
+            "DisplayName": "Y500LS"
+        }
+    ]
+}

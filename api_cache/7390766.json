@@ -1,0 +1,504 @@
+{
+    "Id": 7390766,
+    "Name": "LED Assorted Red, White & Blue Star Bling Rings",
+    "Description": "Bring the bling and add your brand to something that features an eye-catching light-up display with these assorted LED red, white and blue star bling rings. Show off your patriotism with the vibrant look of these star-shaped rings! These are an excellent option for 4th of July celebrations, Memorial Day picnics and so much more. Add your organization's name, logo and advertising message and create the light-up product that your patriotic celebrations have been missing! Blank or imprinted.",
+    "ShortDescription": "Blank or imprinted. LED Assorted Red, White & Blue Star Bling Rings.",
+    "Number": "11811-RWB",
+    "Numbers": [
+        "11811-RWB"
+    ],
+    "ImageUrl": "media/20137118",
+    "ProductUrl": "https://www.alightpromos.com/led-assorted-red-white-blue-star-bling-rings.html",
+    "Supplier": {
+        "Id": 8773,
+        "Name": "ALightPromos",
+        "AsiNumber": "34194",
+        "Phone": {
+            "Work": "(818) 683-1180",
+            "TollFree": "(888) 217-8800",
+            "Primary": "(888) 217-8800",
+            "$index": 1
+        },
+        "Email": "esp@ALightPromos.com",
+        "Websites": [
+            "http://www.ALightPromos.com",
+            "https://www.youtube.com/channel/UC3-K26H47daxpSF9Xcx8E-A",
+            "https://www.instagram.com/alightpromos/",
+            "https://x.com/alightpromos",
+            "https://www.facebook.com/alightpromos/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 8,
+            "Transactions": 18
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Alight Promotional Products"
+    ],
+    "Categories": [
+        {
+            "Id": "G05670003",
+            "Name": "Glow Products"
+        },
+        {
+            "Id": "IMGE1fSOh",
+            "Name": "Rings",
+            "Parent": {
+                "Id": "J05200003",
+                "Name": "Jewelry"
+            }
+        },
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "L04553303",
+            "Name": "Jewelry",
+            "Parent": {
+                "Id": "L04550503",
+                "Name": "Light Up Novelties"
+            }
+        }
+    ],
+    "Themes": [
+        "USA",
+        "Patriotic"
+    ],
+    "Origin": [
+        "China"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "1-2 business days",
+            "Description": "blank pricing",
+            "Days": {
+                "From": 1,
+                "To": 2,
+                "$index": 1
+            }
+        },
+        {
+            "Name": "5 business days",
+            "Description": "Domestic Imprint; after artwork is approved and production agreement is signed",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "ASCL",
+                    "Name": "Assorted",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "STGN",
+                    "Name": "One Size",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03A",
+                    "Name": "Acrylic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TV",
+                    "Name": "Pad Print",
+                    "Charges": [
+                        {
+                            "TypeCode": "IMCH",
+                            "Type": "Imprint Method Charge",
+                            "Description": "Pad Print",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 55.0,
+                                    "Cost": 44.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Setup Charge",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "0.6\" sq.",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Center"
+            ]
+        },
+        "Options": [
+            {
+                "Type": "Additional Colors",
+                "Values": [
+                    "Additional Color"
+                ]
+            },
+            {
+                "Type": "Additional Location",
+                "Values": [
+                    "Additional location"
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "18 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 18,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 432,
+        "Dimensions": {
+            "Description": "22 \" x 11 \" x 13 \"",
+            "Length": "22",
+            "LengthUnit": "Inches",
+            "Width": "11",
+            "WidthUnit": "Inches",
+            "Height": "13",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": true,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 854999741,
+            "Name": "5 Days Domestic Imprint",
+            "Description": "Production Time: 5 business days",
+            "ProductionTime": [
+                {
+                    "Name": "5 business days",
+                    "Description": "Domestic Imprint; after artwork is approved and production agreement is signed",
+                    "Days": 5
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 18,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 432,
+                "Dimensions": {
+                    "Description": "22 \" x 11 \" x 13 \"",
+                    "Length": "22",
+                    "LengthUnit": "Inches",
+                    "Width": "11",
+                    "WidthUnit": "Inches",
+                    "Height": "13",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 239,
+                        "$index": 1
+                    },
+                    "Price": 2.65,
+                    "Cost": 1.59,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 240,
+                        "To": 431,
+                        "$index": 1
+                    },
+                    "Price": 2.56,
+                    "Cost": 1.536,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 432,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 2.48,
+                    "Cost": 1.488,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 Color, 1 Location Imprint"
+        },
+        {
+            "Id": 838776067,
+            "Name": "1-2 Days Blank",
+            "Description": "Production Time: 1-2 business days",
+            "ProductionTime": [
+                {
+                    "Name": "1-2 business days",
+                    "Description": "blank pricing",
+                    "Days": {
+                        "From": 1,
+                        "To": 2,
+                        "$index": 1
+                    }
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 18,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 432,
+                "Dimensions": {
+                    "Description": "22 \" x 11 \" x 13 \"",
+                    "Length": "22",
+                    "LengthUnit": "Inches",
+                    "Width": "11",
+                    "WidthUnit": "Inches",
+                    "Height": "13",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 48,
+                        "To": 95,
+                        "$index": 1
+                    },
+                    "Price": 2.17,
+                    "Cost": 1.302,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 96,
+                        "To": 143,
+                        "$index": 1
+                    },
+                    "Price": 2.08,
+                    "Cost": 1.248,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 239,
+                        "$index": 1
+                    },
+                    "Price": 2.02,
+                    "Cost": 1.212,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 240,
+                        "To": 431,
+                        "$index": 1
+                    },
+                    "Price": 1.93,
+                    "Cost": 1.158,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 432,
+                        "To": 959,
+                        "$index": 1
+                    },
+                    "Price": 1.87,
+                    "Cost": 1.122,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 960,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 1.78,
+                    "Cost": 1.068,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank Stock, No Imprint Production"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "Choking Hazard - Small Parts",
+            "Description": "WARNING: CHOKING HAZARD - Small parts.  Not for children under 3 yrs.",
+            "Warning": "Not for under 3 yrs",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 960,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 1.78,
+        "Cost": 1.068,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 239,
+            "$index": 1
+        },
+        "Price": 2.65,
+        "Cost": 1.59,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2024-12-09T07:04:07.000-05:00",
+    "ConfirmThroughDate": "2026-01-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "11811-RWB"
+        }
+    ],
+    "VendorProductId": "11811-RWB",
+    "BatteryInfo": {
+        "Values": [
+            "Batteries Required",
+            "Batteries Included"
+        ]
+    },
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006696,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006727,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://www.alightpromos.com/media/productattach/1/1/11811-rwb_alightpromosarttemplate.pdf",
+            "DisplayName": "Template 1"
+        }
+    ]
+}

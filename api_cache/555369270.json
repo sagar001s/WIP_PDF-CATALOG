@@ -1,0 +1,510 @@
+{
+    "Id": 555369270,
+    "Name": "American Flag Round Folding Handheld Paper Fans    ",
+    "Description": "These American flag folding fans are nice gifts and decorations for patriotic themed party, they will add fun atmosphere to your party and leave good memories to your guests. They are made of quality paper and plastic handle, convenient to carry them for everyday use and easy to store. They are suitable for Independence Day, Memorial Day, Veterans Day or any other patriotic occasion. You can customize them with your design and logo before your next event for brand exposure.        \n        \n        \n",
+    "ShortDescription": "These round folding fans are designed with the American flag pattern that perfect for 4th of July Independence Day decoration or p",
+    "Number": "AFJA10",
+    "Numbers": [
+        "AFJA10"
+    ],
+    "ImageUrl": "media/323655384",
+    "ProductUrl": "https://salutepromos.espwebsite.com/ProductDetails/?productid=555369270",
+    "Images": [
+        "media/323655384",
+        "media/323655422"
+    ],
+    "Supplier": {
+        "Id": 8829574,
+        "Name": "Salute Promos",
+        "AsiNumber": "84542",
+        "Phone": {
+            "TollFree": "(800) 539-8217",
+            "Primary": "(800) 539-8217",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 539-8217",
+            "Primary": "(800) 539-8217",
+            "$index": 1
+        },
+        "Email": "orders@salutepromos.com",
+        "Websites": [
+            "https://salutepromos.espwebsite.com/",
+            "http://www.salutepromos.net/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 7,
+            "Transactions": 35
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through internet/ecommerce",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "Comments": "No fee for orders under $1000",
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "D01420003",
+            "Name": "Decorations"
+        },
+        {
+            "Id": "F10580003",
+            "Name": "General",
+            "Parent": {
+                "Id": "F00580003",
+                "Name": "Fans"
+            }
+        }
+    ],
+    "Themes": [
+        "USA",
+        "July 4th",
+        "Patriotic",
+        "Holidays",
+        "Birthday"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "18-20 business days",
+            "Description": "For mass production after proof / pre-pro sample approval",
+            "Days": {
+                "From": 18,
+                "To": 20,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "15-17 business days",
+            "Description": "For mass production after proof / pre-pro sample approval",
+            "Days": {
+                "From": 15,
+                "To": 17,
+                "$index": 1
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "UNCL",
+                    "Name": "Blue-Red-White (American Flag Pattern)",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "QOCR",
+                    "Name": "10 \" x 8 3/4 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic Handle",
+                    "$index": 3
+                },
+                {
+                    "Code": "$03O",
+                    "Name": "Paper"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy Blue",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Burgandy"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Teal"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "PANTONE #"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TU",
+                    "Name": "Offset Printing",
+                    "Charges": [
+                        {
+                            "TypeCode": "LOCH",
+                            "Type": "Add. Location Charge",
+                            "Description": "Offset Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.08,
+                                    "Cost": 0.048,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "For each additional imprint location",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "COCH",
+                            "Type": "Add. Color Charge",
+                            "Description": "Offset Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.08,
+                                    "Cost": 0.048,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "For each additional imprint color",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Offset Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 83.35,
+                                    "Cost": 50.01,
+                                    "DiscountCode": "R",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "One color two sides one location",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "FREE to make virtual proof for approval. Vector artwork required (A.I., PDF. Or EPS).       ",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "4\"L x 2\"W",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Front"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "10pcs/pp bag",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Little Rock, AR 72212 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "35 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 35,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 1000,
+        "Dimensions": {
+            "Description": "18 \" x 12 \" x 12 \"",
+            "Length": "18",
+            "LengthUnit": "Inches",
+            "Width": "12",
+            "WidthUnit": "Inches",
+            "Height": "12",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 4.576,
+            "Cost": 2.746,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2999,
+                "$index": 1
+            },
+            "Price": 3.041,
+            "Cost": 1.825,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 3000,
+                "To": 4999,
+                "$index": 1
+            },
+            "Price": 2.187,
+            "Cost": 1.312,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 5000,
+                "To": 9999,
+                "$index": 1
+            },
+            "Price": 1.539,
+            "Cost": 0.923,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 10000,
+                "To": 29999,
+                "$index": 1
+            },
+            "Price": 1.309,
+            "Cost": 0.785,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 30000,
+                "To": 49999,
+                "$index": 1
+            },
+            "Price": 0.907,
+            "Cost": 0.544,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50000,
+                "To": 99999,
+                "$index": 1
+            },
+            "Price": 0.687,
+            "Cost": 0.412,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 0.627,
+            "Cost": 0.376,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "FREE air shipping to 1 location in lower 48 U.S. states. *QTY 30K and above based on Ocean Shipping",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 100000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 0.627,
+        "Cost": 0.376,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 999,
+            "$index": 1
+        },
+        "Price": 4.576,
+        "Cost": 2.746,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "AdditionalInfo": "Transit time: 6-8 days by express OR 32-35 days by ocean.",
+    "UpdateDate": "2024-11-13T03:53:43.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "15 grams"
+        ]
+    }
+}

@@ -1,0 +1,474 @@
+{
+    "Id": 4101684,
+    "Name": "Stainless steel tumbler",
+    "Description": "Morning commutes are a great time to get more eyes on your brand! Boost your brand exposure with this handy stainless-steel tumbler. This 16 oz. tumbler is designed with a plastic liner and features convenient hand grips on the exterior for a secure and firm hold. It comes with a seal tight spill-resistant lid and a tapered bottom that fits in most beverage consoles. The drinkware can be used with hot or cold beverages. Customize the tumbler with your company or organization's name, logo, and/or organizational message. Your success is a sip away with this travelling mug!",
+    "ShortDescription": "16 oz. stainless-steel tumbler with plastic liner and non-slip rubber grips; includes spill-resistant lid.",
+    "Number": "TM321",
+    "Numbers": [
+        "TM321",
+        "TM321-2D"
+    ],
+    "ImageUrl": "media/6136456",
+    "ProductUrl": "https://www.customcrest.com/product-detail/16oz-Rocket-Tumbler/241",
+    "VirtualSampleImages": [
+        {
+            "Id": 6136456,
+            "ImageUrl": "virtualsample/6136456",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 1104,
+        "Name": "Custom Printing II LTD",
+        "AsiNumber": "47971",
+        "Phone": {
+            "Work": "(254) 939-9373",
+            "TollFree": "(800) 234-5740",
+            "Primary": "(254) 939-9373",
+            "$index": 1
+        },
+        "Email": "art@customcrest.com",
+        "Websites": [
+            "http://www.customcrest.com",
+            "47971.asisupplier.com",
+            "http://47971.espwebsite.com",
+            "https://x.com/CPI47971",
+            "https://www.facebook.com/CPI-Custom-Crest-135255109871192"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 17,
+            "Transactions": 31
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "FLAT",
+                "CurrencyCode": "USD",
+                "Basis": 0.0,
+                "FeeNotApplicable": "Y"
+            }
+        ]
+    },
+    "LineNames": [
+        "Custom Crest"
+    ],
+    "Categories": [
+        {
+            "Id": "T07560003",
+            "Name": "Travel Mugs/cups"
+        }
+    ],
+    "Origin": [
+        "China"
+    ],
+    "TradeNames": [
+        "Rocket"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5 business days",
+            "Description": "5 working days. Add 5 days for 2nd color.",
+            "Days": 5
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "2 business days",
+            "Description": "2 Day Quick Ship-1 color standard ink only",
+            "Days": 2
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "SLVR",
+                    "Name": "Stainless Steel",
+                    "ImageUrl": "media/6136456",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "VVBT",
+                    "Name": "16 oz",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02X",
+                    "Name": "Stainless Steel-Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Gold",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Black"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Silver"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Kelly Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Dark Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Med Yellow"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal Blue"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Silkscreen",
+                    "Charges": [
+                        {
+                            "TypeCode": "SRCH",
+                            "Type": "Screen Charge",
+                            "Description": "Silkscreen",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": true
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Electronic Proof - Upon Request",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Electronic Proof - Upon Request",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 15.0,
+                                    "Cost": 12.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Electronic Proof, Upon Request",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1\" x 2 1/2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "1 side",
+                "2 sides"
+            ]
+        },
+        "Options": [
+            {
+                "Name": "1 side or 2 sides.",
+                "Type": "Imprint Option",
+                "Values": [
+                    "1 side imprint",
+                    "2 sides imprint"
+                ]
+            },
+            {
+                "Name": "Additional Colors",
+                "Groups": [
+                    {
+                        "Name": "Extra Color Charges each",
+                        "Charges": [
+                            {
+                                "TypeCode": "COCH",
+                                "Type": "Add. Color Charge",
+                                "Description": "Extra Color Charges each:",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.45,
+                                        "Cost": 0.36,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "IsRequired": true
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Screen Charge",
+                        "Charges": [
+                            {
+                                "TypeCode": "COCH",
+                                "Type": "Add. Color Charge",
+                                "Description": "Screen Charge:",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 50.0,
+                                        "Cost": 40.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "IsRequired": true
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": false
+    },
+    "Shipping": {
+        "Weight": {
+            "Values": [
+                {
+                    "Name": "Pk/Wt: 36/27 lbs",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2I9",
+                    "Name": "27 lbs"
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 27,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 36,
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 840148562,
+            "Name": "5 business days",
+            "Description": "Production Time: 5 business days",
+            "ProductionTime": [
+                {
+                    "Name": "5 business days",
+                    "Description": "5 working days. Add 5 days for 2nd color.",
+                    "Days": 5
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 27,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 36,
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 72,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 8.99,
+                    "Cost": 5.394,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 color imprint , 1 or 2 sides. 2 colors max."
+        },
+        {
+            "Id": 840148563,
+            "Name": "2 business days",
+            "Description": "Rush Service : 2 business days",
+            "Number": "TM321-2D",
+            "RushTime": [
+                {
+                    "Name": "2 business days",
+                    "Description": "2 Day Quick Ship-1 color standard ink only",
+                    "Days": 2
+                }
+            ],
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 27,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 36,
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 72,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 11.69,
+                    "Cost": 7.014,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "1 color imprint only on 1 or 2 sides"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 72,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 8.99,
+        "Cost": 5.394,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 72,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 11.69,
+        "Cost": 7.014,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Please see our website for all details, overruns, underruns and any additional information.  Close Out All shipments are F.O.B. our factory in Belton unless factory states differently",
+    "AdditionalInfo": "Note: Items with plastic liner are not considered dishwasher safe. Due to dissimilar materials for liners & outside shell water pressure & heat expansion could cause water to become trapped in between liner and shell.",
+    "UpdateDate": "2025-04-14T11:17:33.000-04:00",
+    "ConfirmThroughDate": "2026-06-30T04:00:00.000Z",
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/1104/ArtworkTemplates/TM321.pdf",
+            "DisplayName": "TM321"
+        }
+    ]
+}

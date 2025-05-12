@@ -1,0 +1,952 @@
+{
+    "Id": 552990436,
+    "Name": "The North Face Castle Rock Soft Shell Jacket.",
+    "Description": "The North Face Castle Rock Soft Shell Jacket. Designed for all-around performance, this sporty soft shell jacket is water-repellent and offers wind-resistant protection from the elements. 246 g/m2 WindWall -100% polyester with durable water-repellent (DWR) finish Highly wind-resistant with wind permeability at less than 10 CFM (0 CFM is 100% windproof) Brushed interior Durable water-repellent (DWR) finish Reverse-coil center front zipper and hand pockets Hem cinch-cord Embroidered The North Face logo on left sleeve and right back shoulder",
+    "ShortDescription": "The North Face Castle Rock Soft Shell Jacket.",
+    "Number": "NF0A552Z",
+    "Numbers": [
+        "NF0A552Z"
+    ],
+    "ImageUrl": "media/308341586",
+    "Images": [
+        "media/308341586",
+        "media/42138665",
+        "media/42138669",
+        "media/42138671",
+        "media/308341588",
+        "media/308341589",
+        "media/308341590",
+        "media/308341592",
+        "media/308341594",
+        "media/308341595",
+        "media/308341596",
+        "media/308341597",
+        "media/308341598",
+        "media/308341599",
+        "media/308341600",
+        "media/308341601",
+        "media/308341602",
+        "media/308341603",
+        "media/308341604",
+        "media/308341605",
+        "media/308341606",
+        "media/316602447"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "R00720003",
+            "Name": "Outerwear-rainwear"
+        }
+    ],
+    "TradeNames": [
+        "The North Face"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEGR",
+                    "Name": "Mid Grey",
+                    "ImageUrl": "media/308341592",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "XL"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Mid Grey",
+                    "SKU": "1483912",
+                    "$index": 3
+                },
+                {
+                    "Code": "MEGR",
+                    "Name": "Asphalt Grey",
+                    "ImageUrl": "media/308341597",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "XL"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Asphalt Grey",
+                    "SKU": "1483942"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Blue Wing",
+                    "ImageUrl": "media/308341602",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "L",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "M"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "S"
+                                },
+                                {
+                                    "Code": "AZCW",
+                                    "Name": "XL"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Blue Wing",
+                    "SKU": "1483972"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "1483912",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "1483913"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "1483914"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "1483915"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "1483921"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "1483932"
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Variants": [
+        {
+            "Id": 858246832,
+            "Name": "S,M,L,XL,Asphalt Grey,Blue Wing,Mid Grey",
+            "Description": "Product Color: Mid Grey, Product Color: Asphalt Grey, Product Color: Blue Wing",
+            "ImageUrl": "media/308341592",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MEGR",
+                            "Name": "Mid Grey",
+                            "ImageUrl": "media/308341592",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Mid Grey",
+                            "SKU": "1483912",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Asphalt Grey",
+                            "ImageUrl": "media/308341597",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Asphalt Grey",
+                            "SKU": "1483942"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Blue Wing",
+                            "ImageUrl": "media/308341602",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Blue Wing",
+                            "SKU": "1483972"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "S",
+                            "SKU": "1483912",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "M",
+                            "SKU": "1483913"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "L",
+                            "SKU": "1483914"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "XL",
+                            "SKU": "1483915"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 129.167,
+                    "Cost": 77.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 122.5,
+                    "Cost": 73.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 858246834,
+            "Name": "2XL,Asphalt Grey,Blue Wing,Mid Grey",
+            "Description": "Product Color: Mid Grey, Product Color: Asphalt Grey, Product Color: Blue Wing",
+            "ImageUrl": "media/308341592",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MEGR",
+                            "Name": "Mid Grey",
+                            "ImageUrl": "media/308341592",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Mid Grey",
+                            "SKU": "1483912",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Asphalt Grey",
+                            "ImageUrl": "media/308341597",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Asphalt Grey",
+                            "SKU": "1483942"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Blue Wing",
+                            "ImageUrl": "media/308341602",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Blue Wing",
+                            "SKU": "1483972"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "1483921",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 130.833,
+                    "Cost": 78.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 124.167,
+                    "Cost": 74.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 858246835,
+            "Name": "3XL,Asphalt Grey,Blue Wing,Mid Grey",
+            "Description": "Product Color: Mid Grey, Product Color: Asphalt Grey, Product Color: Blue Wing",
+            "ImageUrl": "media/308341592",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MEGR",
+                            "Name": "Mid Grey",
+                            "ImageUrl": "media/308341592",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Mid Grey",
+                            "SKU": "1483912",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "MEGR",
+                            "Name": "Asphalt Grey",
+                            "ImageUrl": "media/308341597",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Asphalt Grey",
+                            "SKU": "1483942"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Blue Wing",
+                            "ImageUrl": "media/308341602",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Blue Wing",
+                            "SKU": "1483972"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "3XL",
+                            "SKU": "1483932",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 134.167,
+                    "Cost": 80.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 127.5,
+                    "Cost": 76.5,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 122.5,
+        "Cost": 73.5,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 134.167,
+        "Cost": 80.5,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-21T09:39:42.000-04:00",
+    "ConfirmThroughDate": "2025-09-19T02:48:32.000Z",
+    "SKU": [
+        {
+            "SKU": "1483912",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483913",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483914",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483915",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483921",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483932",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Mid Grey",
+                    "VendorCode": "Mid Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483942",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483943",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483944",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483945",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483951",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483962",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Asphalt Grey",
+                    "VendorCode": "Asphalt Grey"
+                }
+            ]
+        },
+        {
+            "SKU": "1483972",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        },
+        {
+            "SKU": "1483973",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        },
+        {
+            "SKU": "1483974",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        },
+        {
+            "SKU": "1483975",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        },
+        {
+            "SKU": "1483981",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        },
+        {
+            "SKU": "1483992",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue Wing",
+                    "VendorCode": "Blue Wing"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "NF0A552Z",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/NF0A552Z_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_NF0A552Z.pdf",
+            "DisplayName": "NF0A552Z"
+        }
+    ]
+}

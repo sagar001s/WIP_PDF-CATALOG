@@ -1,0 +1,290 @@
+{
+    "Id": 550372051,
+    "Name": "Patriotic Star Boppers",
+    "Description": "Patriotic star bopper headband.",
+    "ShortDescription": "Patriotic star boppers",
+    "Number": "60767-RWB",
+    "Numbers": [
+        "60767-RWB"
+    ],
+    "ImageUrl": "media/21835127",
+    "ProductUrl": "https://www.beistle.com/patriotic-star-boppers",
+    "Supplier": {
+        "Id": 562,
+        "Name": "Beistle",
+        "AsiNumber": "39540",
+        "Phone": {
+            "Work": "(717) 532-2131",
+            "Primary": "(717) 532-2131",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(717) 532-7789",
+            "Primary": "(717) 532-7789",
+            "$index": 1
+        },
+        "Email": "sales@beistle.com",
+        "Emails": [
+            "sales@beistle.com",
+            "custompromos@beistle.com"
+        ],
+        "Websites": [
+            "http://www.beistle.com",
+            "https://www.facebook.com/TheBeistleCompany"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 1,
+            "Transactions": 1
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through retail locations",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "C08550003",
+            "Name": "Costumes & Accessories"
+        },
+        {
+            "Id": "H04900003",
+            "Name": "Headbands"
+        }
+    ],
+    "Themes": [
+        "Patriotic"
+    ],
+    "Origin": [
+        "CHINA"
+    ],
+    "TradeNames": [
+        "Boppers"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "2 business days",
+            "Description": "If item is in stock it will ship in 24 to 48 hours after receiving your PO and pre-payment (if applicable).",
+            "Days": 2
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Red, White and Blue",
+                    "ImageUrl": "media/21835127",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "STGN",
+                    "Name": "One Size",
+                    "$index": 3
+                }
+            ]
+        },
+        "Shapes": {
+            "Values": [
+                {
+                    "Code": "STAR",
+                    "Name": "Star",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Options": [
+        {
+            "Name": "Volume Discounts Available",
+            "Type": "Product Option",
+            "Values": [
+                "Volume discounts available. Call for details."
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "1 per card, 12 cards per pack.",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Will send a random sample if we have stock on-hand. We ask that you supply a shipper account #. Call for details.",
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Shippensburg, PA 17257 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "0.752 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "You can supply a Shipper Account # at no additional charge."
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 0.752,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 12,
+        "Dimensions": {
+            "Description": "12.4 \" x 12 \" x 3.25 \"",
+            "Length": "12.4",
+            "LengthUnit": "Inches",
+            "Width": "12",
+            "WidthUnit": "Inches",
+            "Height": "3.25",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "HasProp65Warning": false,
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 263,
+                "$index": 1
+            },
+            "Price": 5.69,
+            "Cost": 2.845,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 264,
+                "To": 527,
+                "$index": 1
+            },
+            "Price": 5.406,
+            "Cost": 2.703,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 528,
+                "To": 707,
+                "$index": 1
+            },
+            "Price": 4.837,
+            "Cost": 2.418,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 708,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.268,
+            "Cost": 2.134,
+            "DiscountCode": "P",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product only. Price subject to change without notice.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 708,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.268,
+        "Cost": 2.134,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 12,
+            "To": 263,
+            "$index": 1
+        },
+        "Price": 5.69,
+        "Cost": 2.845,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "Volume discounts available. Call for details. If item is in stock it will ship in 1 to 2 business days after receiving your PO and pre-payment (if applicable). Order full shelf packs only or pay a broken pack fee per pack. If your blank stock order total is under $200.00 there is a $10.00 less then miminum fee added. There is no charge for using a credit card. We only accept Visa and Mastercard. Pricing subject to change without notice.",
+    "UpdateDate": "2025-03-26T04:33:36.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "Weight": {
+        "Values": [
+            "0.06 lbs"
+        ]
+    },
+    "IsAssembled": true
+}

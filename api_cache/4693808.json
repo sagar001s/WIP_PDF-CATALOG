@@ -1,0 +1,2529 @@
+{
+    "Id": 4693808,
+    "Name": "Port Authority Women's Silk Touch Long Sleeve Polo.",
+    "Description": "Port Authority Women's Silk Touch Long Sleeve Polo. A favorite for years, our Silk Touch polo is soft, supple and easy to care for. The silky smooth pique knit resists wrinkles while the classic long sleeve style looks great on everyone. 5-ounce, 65/35 poly/cotton pique Flat knit collar Double-needle armhole seams and hem 3-button reverse placket Metal buttons with dyed-to-match plastic rims Open hem sleeves Side vents",
+    "ShortDescription": "Port Authority Ladies Silk Touch Long Sleeve Polo.",
+    "Number": "L500LS",
+    "Numbers": [
+        "L500LS"
+    ],
+    "ImageUrl": "media/29000841",
+    "Images": [
+        "media/29000841",
+        "media/29000843",
+        "media/29000851",
+        "media/29000855",
+        "media/29000862",
+        "media/29000866",
+        "media/45321296",
+        "media/49897518",
+        "media/49897519",
+        "media/49897520",
+        "media/49897521",
+        "media/49897522",
+        "media/49897523",
+        "media/49897524",
+        "media/308325679",
+        "media/308325680",
+        "media/308325681",
+        "media/308325682",
+        "media/308325684",
+        "media/308325686",
+        "media/308325687",
+        "media/308325688",
+        "media/308325689",
+        "media/308325690",
+        "media/308325691",
+        "media/308325692",
+        "media/308325693",
+        "media/308325694",
+        "media/308325695",
+        "media/308325696",
+        "media/308325697",
+        "media/308325698",
+        "media/308325699",
+        "media/308325700",
+        "media/308325701",
+        "media/308325702",
+        "media/308325703",
+        "media/308325704",
+        "media/308325706",
+        "media/308325707",
+        "media/308325708",
+        "media/308325709",
+        "media/308325710",
+        "media/308325711",
+        "media/308325712",
+        "media/308325713"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 29000841,
+            "Description": "L500LS_Black_Flat_Front_2011.jpg",
+            "ImageUrl": "virtualsample/29000841",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 29000843,
+            "Description": "L500LS_Black_Flat_Back_2011.jpg",
+            "ImageUrl": "virtualsample/29000843",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 29000851,
+            "Description": "L500LS_Navy_Flat_Back_2011.jpg",
+            "ImageUrl": "virtualsample/29000851",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 29000855,
+            "Description": "L500LS_Red_Flat_Back_2011.jpg",
+            "ImageUrl": "virtualsample/29000855",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 29000862,
+            "Description": "L500LS_White_Flat_Back_2010.jpg",
+            "ImageUrl": "virtualsample/29000862",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 29000866,
+            "Description": "L500LS_DarkGreen_Flat_Back_2011.jpg",
+            "ImageUrl": "virtualsample/29000866",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "G06035703",
+            "Name": "Womens",
+            "Parent": {
+                "Id": "G06035003",
+                "Name": "Golf/polo Shirts"
+            }
+        },
+        {
+            "Id": "P03110003",
+            "Name": "Performance Apparel"
+        },
+        {
+            "Id": "U01709503",
+            "Name": "Work Clothes",
+            "Parent": {
+                "Id": "U01700003",
+                "Name": "Uniforms"
+            }
+        }
+    ],
+    "TradeNames": [
+        "Port Authority",
+        "Silk Touch"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DLHF",
+                    "Name": "Black",
+                    "ImageUrl": "media/29000841",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "2XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Black",
+                    "SKU": "278501",
+                    "$index": 3
+                },
+                {
+                    "Code": "DRRD",
+                    "Name": "Burgundy",
+                    "ImageUrl": "media/308325686",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Burgundy",
+                    "SKU": "278541"
+                },
+                {
+                    "Code": "DRBL",
+                    "Name": "Navy",
+                    "ImageUrl": "media/308325691",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Navy",
+                    "SKU": "278581"
+                },
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/308325695",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Red",
+                    "SKU": "278621"
+                },
+                {
+                    "Code": "FLBL",
+                    "Name": "Royal",
+                    "ImageUrl": "media/308325700",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Royal",
+                    "SKU": "278661"
+                },
+                {
+                    "Code": "ETWF",
+                    "Name": "White",
+                    "ImageUrl": "media/308325706",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "White",
+                    "SKU": "278701"
+                },
+                {
+                    "Code": "DRGN",
+                    "Name": "Dark Green",
+                    "ImageUrl": "media/308325710",
+                    "Options": [
+                        {
+                            "Type": "Size",
+                            "Values": [
+                                {
+                                    "Code": "BBOB",
+                                    "Name": "4XL",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Dark Green",
+                    "SKU": "657541"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "AZCW",
+                    "Name": "XS",
+                    "SKU": "278501",
+                    "$index": 3
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "S",
+                    "SKU": "278502"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "M",
+                    "SKU": "278503"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "L",
+                    "SKU": "278504"
+                },
+                {
+                    "Code": "AZCW",
+                    "Name": "XL",
+                    "SKU": "278505"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "2XL",
+                    "SKU": "278511"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "3XL",
+                    "SKU": "544282"
+                },
+                {
+                    "Code": "BBOB",
+                    "Name": "4XL",
+                    "SKU": "544293"
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$023",
+                    "Name": "Blend: Polyester/Cotton Pique (65/35)",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Variants": [
+        {
+            "Id": 834284378,
+            "Name": "XS,S,M,L,XL,Burgundy,Navy,Red,Royal,White,Dark Green,Black",
+            "Description": "Product Color: Black, Product Color: Burgundy, Product Color: Navy, Product Color: Red, Product Color: Royal, Product Color: White, Product Color: Dark Green",
+            "ImageUrl": "media/29000841",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/29000841",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "278501",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRRD",
+                            "Name": "Burgundy",
+                            "ImageUrl": "media/308325686",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Burgundy",
+                            "SKU": "278541"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Navy",
+                            "ImageUrl": "media/308325691",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Navy",
+                            "SKU": "278581"
+                        },
+                        {
+                            "Code": "MERD",
+                            "Name": "Red",
+                            "ImageUrl": "media/308325695",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Red",
+                            "SKU": "278621"
+                        },
+                        {
+                            "Code": "FLBL",
+                            "Name": "Royal",
+                            "ImageUrl": "media/308325700",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Royal",
+                            "SKU": "278661"
+                        },
+                        {
+                            "Code": "ETWF",
+                            "Name": "White",
+                            "ImageUrl": "media/308325706",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "White",
+                            "SKU": "278701"
+                        },
+                        {
+                            "Code": "DRGN",
+                            "Name": "Dark Green",
+                            "ImageUrl": "media/308325710",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "L",
+                                            "$index": 1
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "M"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "S"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XL"
+                                        },
+                                        {
+                                            "Code": "AZCW",
+                                            "Name": "XS"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Dark Green",
+                            "SKU": "657541"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "AZCW",
+                            "Name": "XS",
+                            "SKU": "278501",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "S",
+                            "SKU": "278502"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "M",
+                            "SKU": "278503"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "L",
+                            "SKU": "278504"
+                        },
+                        {
+                            "Code": "AZCW",
+                            "Name": "XL",
+                            "SKU": "278505"
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 28.98,
+                    "Cost": 14.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 28.98,
+                    "Cost": 14.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 24.98,
+                    "Cost": 12.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167609,
+            "Name": "2XL,Black",
+            "Description": "Product Color: Black",
+            "ImageUrl": "media/29000841",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/29000841",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "278501",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167610,
+            "Name": "2XL,Burgundy",
+            "Description": "Product Color: Burgundy",
+            "ImageUrl": "media/308325686",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRRD",
+                            "Name": "Burgundy",
+                            "ImageUrl": "media/308325686",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Burgundy",
+                            "SKU": "278541",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167612,
+            "Name": "2XL,Navy",
+            "Description": "Product Color: Navy",
+            "ImageUrl": "media/308325691",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRBL",
+                            "Name": "Navy",
+                            "ImageUrl": "media/308325691",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Navy",
+                            "SKU": "278581",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167614,
+            "Name": "2XL,Red",
+            "Description": "Product Color: Red",
+            "ImageUrl": "media/308325695",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "MERD",
+                            "Name": "Red",
+                            "ImageUrl": "media/308325695",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Red",
+                            "SKU": "278621",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167615,
+            "Name": "2XL,Royal",
+            "Description": "Product Color: Royal",
+            "ImageUrl": "media/308325700",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "FLBL",
+                            "Name": "Royal",
+                            "ImageUrl": "media/308325700",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Royal",
+                            "SKU": "278661",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167616,
+            "Name": "2XL,White",
+            "Description": "Product Color: White",
+            "ImageUrl": "media/308325706",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "ETWF",
+                            "Name": "White",
+                            "ImageUrl": "media/308325706",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "White",
+                            "SKU": "278701",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 834284380,
+            "Name": "3XL,Burgundy,Navy,Red,Royal,White,Dark Green,Black",
+            "Description": "Product Color: Black, Product Color: Burgundy, Product Color: Navy, Product Color: Red, Product Color: Royal, Product Color: White, Product Color: Dark Green",
+            "ImageUrl": "media/29000841",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/29000841",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "278501",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRRD",
+                            "Name": "Burgundy",
+                            "ImageUrl": "media/308325686",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Burgundy",
+                            "SKU": "278541"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Navy",
+                            "ImageUrl": "media/308325691",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Navy",
+                            "SKU": "278581"
+                        },
+                        {
+                            "Code": "MERD",
+                            "Name": "Red",
+                            "ImageUrl": "media/308325695",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Red",
+                            "SKU": "278621"
+                        },
+                        {
+                            "Code": "FLBL",
+                            "Name": "Royal",
+                            "ImageUrl": "media/308325700",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Royal",
+                            "SKU": "278661"
+                        },
+                        {
+                            "Code": "ETWF",
+                            "Name": "White",
+                            "ImageUrl": "media/308325706",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "White",
+                            "SKU": "278701"
+                        },
+                        {
+                            "Code": "DRGN",
+                            "Name": "Dark Green",
+                            "ImageUrl": "media/308325710",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "3XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Dark Green",
+                            "SKU": "657541"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "3XL",
+                            "SKU": "544282",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 34.98,
+                    "Cost": 17.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 34.98,
+                    "Cost": 17.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 834284381,
+            "Name": "4XL,Burgundy,Navy,Red,Royal,White,Dark Green,Black",
+            "Description": "Product Color: Black, Product Color: Burgundy, Product Color: Navy, Product Color: Red, Product Color: Royal, Product Color: White, Product Color: Dark Green",
+            "ImageUrl": "media/29000841",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DLHF",
+                            "Name": "Black",
+                            "ImageUrl": "media/29000841",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Black",
+                            "SKU": "278501",
+                            "$index": 3
+                        },
+                        {
+                            "Code": "DRRD",
+                            "Name": "Burgundy",
+                            "ImageUrl": "media/308325686",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Burgundy",
+                            "SKU": "278541"
+                        },
+                        {
+                            "Code": "DRBL",
+                            "Name": "Navy",
+                            "ImageUrl": "media/308325691",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Navy",
+                            "SKU": "278581"
+                        },
+                        {
+                            "Code": "MERD",
+                            "Name": "Red",
+                            "ImageUrl": "media/308325695",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Red",
+                            "SKU": "278621"
+                        },
+                        {
+                            "Code": "FLBL",
+                            "Name": "Royal",
+                            "ImageUrl": "media/308325700",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Royal",
+                            "SKU": "278661"
+                        },
+                        {
+                            "Code": "ETWF",
+                            "Name": "White",
+                            "ImageUrl": "media/308325706",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "White",
+                            "SKU": "278701"
+                        },
+                        {
+                            "Code": "DRGN",
+                            "Name": "Dark Green",
+                            "ImageUrl": "media/308325710",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "4XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Dark Green",
+                            "SKU": "657541"
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "4XL",
+                            "SKU": "544293",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 36.98,
+                    "Cost": 18.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 36.98,
+                    "Cost": 18.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 32.98,
+                    "Cost": 16.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        },
+        {
+            "Id": 849167617,
+            "Name": "2XL,Dark Green",
+            "Description": "Product Color: Dark Green",
+            "ImageUrl": "media/308325710",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "DRGN",
+                            "Name": "Dark Green",
+                            "ImageUrl": "media/308325710",
+                            "Options": [
+                                {
+                                    "Type": "Size",
+                                    "Values": [
+                                        {
+                                            "Code": "BBOB",
+                                            "Name": "2XL",
+                                            "$index": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "VendorCode": "Dark Green",
+                            "SKU": "657541",
+                            "$index": 3
+                        }
+                    ]
+                },
+                "Sizes": {
+                    "Values": [
+                        {
+                            "Code": "BBOB",
+                            "Name": "2XL",
+                            "SKU": "278511",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 1,
+                        "To": 11,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 12,
+                        "To": 35,
+                        "$index": 1
+                    },
+                    "Price": 30.98,
+                    "Cost": 15.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 36,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.98,
+                    "Cost": 13.49,
+                    "DiscountCode": "P",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank product only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 36,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 24.98,
+        "Cost": 12.49,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 36.98,
+        "Cost": 18.49,
+        "DiscountCode": "P",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T20:27:10.000-05:00",
+    "ConfirmThroughDate": "2025-07-24T16:07:31.000Z",
+    "SKU": [
+        {
+            "SKU": "278501",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "278502",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "278503",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "278504",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "278505",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "278541",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "278542",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "278543",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "278544",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "278545",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "278581",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "278582",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "278583",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "278584",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "278585",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "278621",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "278622",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "278623",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "278624",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "278625",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "278661",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "278662",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "278663",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "278664",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "278665",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "278701",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "278702",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "278703",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "278704",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "278705",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "544282",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "544293",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "544302",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "544313",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                }
+            ]
+        },
+        {
+            "SKU": "544322",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "544333",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                }
+            ]
+        },
+        {
+            "SKU": "544342",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "544353",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                }
+            ]
+        },
+        {
+            "SKU": "544362",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "544373",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                }
+            ]
+        },
+        {
+            "SKU": "544382",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "544393",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                }
+            ]
+        },
+        {
+            "SKU": "657541",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XS"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657542",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "S"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657543",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "M"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657544",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "L"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657545",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657562",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "3XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "657573",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "4XL"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                }
+            ]
+        },
+        {
+            "SKU": "278511",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "278551",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Burgundy",
+                    "VendorCode": "Burgundy"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "278591",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Navy",
+                    "VendorCode": "Navy"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "278631",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Red",
+                    "VendorCode": "Red"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "278671",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Royal",
+                    "VendorCode": "Royal"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "278711",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "White",
+                    "VendorCode": "White"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        },
+        {
+            "SKU": "657551",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Dark Green",
+                    "VendorCode": "Dark Green"
+                },
+                {
+                    "Code": "SIZE",
+                    "Name": "2XL"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "L500LS",
+    "IsAssembled": true,
+    "Services": [
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/L500LS_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": true,
+            "Value": "https://commonmedia.asicentral.com/velocity/3141/ArtworkTemplates/DecorationSpecSheet_L500LS.pdf",
+            "DisplayName": "L500LS"
+        }
+    ]
+}

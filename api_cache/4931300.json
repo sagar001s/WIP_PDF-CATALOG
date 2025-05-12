@@ -1,0 +1,798 @@
+{
+    "Id": 4931300,
+    "Name": "Columbia 16oz Insulated Tumbler",
+    "Description": "The Columbia 16 oz Insulated Tumbler is expertly designed with double-wall construction to keep your beverages at the perfect temperature. It comes with a secure twist-on slide-lock lid, ensuring your drinks stay safely contained. For best results, hand wash only and adhere to the included care instructions. Enjoy the perfect blend of functionality and style with this reliable tumbler.",
+    "ShortDescription": "16 oz. insulated tumbler with double wall construction and twist-on slide lock lid.",
+    "Number": "SM-6640",
+    "Numbers": [
+        "SM-6640"
+    ],
+    "ImageUrl": "media/36018060",
+    "ProductUrl": "https://www.pcna.com/en-us/product/columbia-16oz-insulated-tumbler-sm-6640",
+    "Images": [
+        "media/36018060",
+        "media/36018061",
+        "media/36018062",
+        "media/36018063",
+        "media/36018064",
+        "media/36018065",
+        "media/36018066",
+        "media/36018067",
+        "media/37346809",
+        "media/37346810",
+        "media/37346811"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 36018061,
+            "Description": "SM-6640BL_B.jpg",
+            "ImageUrl": "virtualsample/36018061",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 36018062,
+            "Description": "Sm-6640TBK_B.jpg",
+            "ImageUrl": "virtualsample/36018062",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 36018064,
+            "Description": "SM-6640TBL_B.jpg",
+            "ImageUrl": "virtualsample/36018064",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 36018066,
+            "Description": "SM-6640WH_B.jpg",
+            "ImageUrl": "virtualsample/36018066",
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 37346809,
+            "Description": "SM-6640TRE_B.jpg",
+            "ImageUrl": "virtualsample/37346809",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2180,
+        "Name": "PCNA",
+        "AsiNumber": "66887",
+        "Phone": {
+            "Work": "(724) 334-9000",
+            "TollFree": "(800) 860-1555",
+            "Primary": "(800) 860-1555",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 860-6661",
+            "Primary": "(800) 860-6661",
+            "$index": 1
+        },
+        "Email": "ASIsupport@pcna.com",
+        "Websites": [
+            "https://www.pcna.com/",
+            "https://facebook.com/leedsworld",
+            "https://www.youtube.com/channel/UCisdRUW__VhZ7HmVpprEJyg",
+            "https://www.instagram.com/polyconceptna/",
+            "https://x.com/yourleedsworld",
+            "https://www.linkedin.com/company/pcna/"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 170,
+            "Transactions": 1125
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.7,
+                "Comments": "2.7% on USD payments; 2.4% on CAD payments on Total Payment Amount.\r\n",
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "LineNames": [
+        "Bullet"
+    ],
+    "Catalog": {
+        "Id": 244046,
+        "Name": "2025 Trends",
+        "Year": "2025",
+        "Asset": "ASI/66887 Trends Catalog",
+        "CompanyId": 0,
+        "ProductCount": 0,
+        "EndUserSafe": false
+    },
+    "Catalogs": [
+        {
+            "Id": 244046,
+            "Name": "2025 Trends",
+            "Year": "2025",
+            "Asset": "ASI/66887 Trends Catalog",
+            "CompanyId": 0,
+            "ProductCount": 0,
+            "EndUserSafe": false
+        }
+    ],
+    "Categories": [
+        {
+            "Id": "G04878003",
+            "Name": "Insulated",
+            "Parent": {
+                "Id": "G04870003",
+                "Name": "Glasses-drinking"
+            }
+        },
+        {
+            "Id": "T07560003",
+            "Name": "Travel Mugs/cups"
+        }
+    ],
+    "Themes": [
+        "Trade Show",
+        "Travel"
+    ],
+    "TradeNames": [
+        "Columbia"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "5 business days",
+            "Description": "5 days",
+            "Days": 5
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MEBL",
+                    "Name": "Blue (Bl)",
+                    "VendorCode": "Blue (BL)",
+                    "SKU": "SM-6640BL",
+                    "$index": 3
+                },
+                {
+                    "Code": "WHTE",
+                    "Name": "White (Wh)",
+                    "VendorCode": "White (WH)",
+                    "SKU": "SM-6640WH"
+                },
+                {
+                    "Code": "MEBL",
+                    "Name": "Translucent Blue (Tbl)",
+                    "VendorCode": "Translucent Blue (TBL)",
+                    "SKU": "SM-6640TBL"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Translucent Black (Tbk)",
+                    "Options": [
+                        {
+                            "Type": "Imprint Method",
+                            "Values": [
+                                {
+                                    "Code": "$0TW",
+                                    "Name": "Color Print Silkscreen",
+                                    "VendorCode": "58",
+                                    "$index": 1
+                                },
+                                {
+                                    "Code": "$UNI",
+                                    "Name": "UNIMPRINTED"
+                                }
+                            ]
+                        }
+                    ],
+                    "VendorCode": "Translucent Black (TBK)",
+                    "SKU": "SM-6640TBK"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "JMGE",
+                    "Name": "3.42 \" x 7.32 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$03D",
+                    "Name": "Plastic",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Black",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Navy Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Process Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Royal Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Brown"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Burgundy"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Athletic Gold"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Metallic Gold"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Maroon"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Orange"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Pink"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Purple"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Rhodamine Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Rubine Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Warm Red"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Metallic Silver"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Teal"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "White"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Yellow"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Reflex Blue"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Gray"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Forest Green"
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "Kelly Green"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$0TW",
+                    "Name": "Color Print Silkscreen",
+                    "VendorCode": "58",
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "UNIMPRINTED"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "Customer proof. Electronic paper proofs and item proofs are available upon request. Allow 1 additional day for processing.",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof",
+                    "Description": "First paper proof is free"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "1.75\"H x 3.50\"L",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "Centered On Both Sides, SAME COLOR",
+                "Centered On Front"
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 60.0,
+                                "Cost": 48.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Hialeah, FL 33013 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Per Location",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Per Location",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 4.0,
+                                    "Cost": 3.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "14 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 14,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 36,
+        "Dimensions": {
+            "Description": "23 \" x 23 \" x 7 \"",
+            "Length": "23",
+            "LengthUnit": "Inches",
+            "Width": "23",
+            "WidthUnit": "Inches",
+            "Height": "7",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 858487654,
+            "Name": "IMPRINTED",
+            "Description": "Color: Translucent Black (Tbk), Imprint Method: Color Print Silkscreen",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$0TW",
+                            "Name": "Color Print Silkscreen",
+                            "VendorCode": "58",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 14,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 36,
+                "Dimensions": {
+                    "Description": "23 \" x 23 \" x 7 \"",
+                    "Length": "23",
+                    "LengthUnit": "Inches",
+                    "Width": "23",
+                    "WidthUnit": "Inches",
+                    "Height": "7",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 449,
+                        "$index": 1
+                    },
+                    "Price": 5.03,
+                    "Cost": 3.018,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 450,
+                        "To": 755,
+                        "$index": 1
+                    },
+                    "Price": 4.73,
+                    "Cost": 2.838,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 756,
+                        "To": 1133,
+                        "$index": 1
+                    },
+                    "Price": 4.45,
+                    "Cost": 2.67,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1134,
+                        "To": 1511,
+                        "$index": 1
+                    },
+                    "Price": 4.17,
+                    "Cost": 2.502,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1512,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 3.89,
+                    "Cost": 2.334,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ]
+        },
+        {
+            "Id": 858487655,
+            "Name": "UNIMPRINTED",
+            "Description": "Color: Translucent Black (Tbk), Imprint Method: UNIMPRINTED",
+            "Imprinting": {
+                "Methods": {
+                    "Values": [
+                        {
+                            "Code": "$UNI",
+                            "Name": "UNIMPRINTED",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 14,
+                "PackageUnit": "Case",
+                "ItemsPerPackage": 36,
+                "Dimensions": {
+                    "Description": "23 \" x 23 \" x 7 \"",
+                    "Length": "23",
+                    "LengthUnit": "Inches",
+                    "Width": "23",
+                    "WidthUnit": "Inches",
+                    "Height": "7",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 144,
+                        "To": 449,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 450,
+                        "To": 755,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 756,
+                        "To": 1133,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1134,
+                        "To": 1511,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                },
+                {
+                    "Quantity": {
+                        "From": 1512,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 3.32,
+                    "Cost": 1.992,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "Blank Product Only"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 449,
+            "$index": 1
+        },
+        "Price": 3.32,
+        "Cost": 1.992,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 144,
+            "To": 449,
+            "$index": 1
+        },
+        "Price": 5.03,
+        "Cost": 3.018,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "All distributors receive decorated EQP on all PCNA apparel items, for all column quantities.",
+    "AdditionalInfo": "Instruction Card Included",
+    "UpdateDate": "2025-04-15T14:04:30.000-04:00",
+    "ConfirmThroughDate": "2026-02-24T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "SM-6640BL",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Blue (Bl)",
+                    "VendorCode": "Blue (BL)"
+                }
+            ]
+        },
+        {
+            "SKU": "SM-6640TBK",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Translucent Black (Tbk)",
+                    "VendorCode": "Translucent Black (TBK)"
+                }
+            ]
+        },
+        {
+            "SKU": "SM-6640TBL",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Translucent Blue (Tbl)",
+                    "VendorCode": "Translucent Blue (TBL)"
+                }
+            ]
+        },
+        {
+            "SKU": "SM-6640WH",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "White (Wh)",
+                    "VendorCode": "White (WH)"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "SM-6640",
+    "Weight": {
+        "Values": [
+            "0.49 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005224,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005779,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005243,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Specials": [
+        {
+            "Id": 29759,
+            "Name": "EQP for ASI Members",
+            "Description": "All distributors with an active PCNA account automatically qualify for EQP on all PCNA products, making it easier than ever to access our best pricing.",
+            "TypeCode": "EQPS",
+            "Type": "EQP",
+            "TypeDescription": "EQP (End Quantity Pricing)",
+            "Discount": 0,
+            "FromDate": "2025-02-13T00:00:00.000",
+            "ThroughDate": "2025-08-11T23:59:59.000"
+        }
+    ]
+}

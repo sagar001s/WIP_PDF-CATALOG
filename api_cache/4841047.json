@@ -1,0 +1,495 @@
+{
+    "Id": 4841047,
+    "Name": "LogoArt - Savona Bettoni\u00ae Ballpoint Pen",
+    "Description": "Telescoping ballpoint etched barrel and antique sculptured cap extends from 3 1/2\" to 4 9/16\".",
+    "ShortDescription": "Telescoping ballpoint pen with etched barrel and antique sculptured cap.",
+    "Number": "LM2715",
+    "Numbers": [
+        "LM2715"
+    ],
+    "ImageUrl": "media/6700948",
+    "ProductUrl": "https://logomark.com/product/LM2715",
+    "Images": [
+        "media/6700948",
+        "media/300836335",
+        "media/300836336"
+    ],
+    "VirtualSampleImages": [
+        {
+            "Id": 6700948,
+            "ImageUrl": "virtualsample/6700948",
+            "IsPrimary": true,
+            "IsVirtualSample": true
+        },
+        {
+            "Id": 300836336,
+            "Description": "LM2715.jpg",
+            "ImageUrl": "virtualsample/300836336",
+            "IsVirtualSample": true
+        }
+    ],
+    "Supplier": {
+        "Id": 2240,
+        "Name": "Logomark/Valumark",
+        "AsiNumber": "67866",
+        "Phone": {
+            "Work": "(714) 675-6100",
+            "TollFree": "(800) 789-4438",
+            "Primary": "(714) 675-6100",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(714) 675-6111",
+            "Primary": "(714) 675-6111",
+            "$index": 1
+        },
+        "Email": "sales@logomark.com",
+        "Emails": [
+            "sales@logomark.com",
+            "orders@logomark.com"
+        ],
+        "Websites": [
+            "http://www.logomark.com",
+            "https://facebook.com/logomark",
+            "https://youtube.com/channel/UCUDfCO4mF5Xr4D7GWpjuk_w",
+            "https://instagram.com/logomarkinc",
+            "https://linkedin.com/company/logomark",
+            "https://x.com/logomark"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 4,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 2.5,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "P02932203",
+            "Name": "Ballpoint-cap Action",
+            "Parent": {
+                "Id": "P02930003",
+                "Name": "Pens"
+            }
+        }
+    ],
+    "Origin": [
+        "TAIWAN"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "7 business days",
+            "Days": 7
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "SLVR",
+                    "Name": "Silver",
+                    "ImageUrl": "media/300836336",
+                    "VendorCode": "Silver",
+                    "SKU": "LM2715",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NJZM",
+                    "Name": "0.5 \" x 3.5 \" x 0.62 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02O",
+                    "Name": "Brass",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "SLVR",
+                                    "Name": "Silver",
+                                    "ImageUrl": "media/300836336",
+                                    "VendorCode": "Silver",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TU",
+                    "Name": "Custom Mold",
+                    "Options": [
+                        {
+                            "Type": "Color",
+                            "Values": [
+                                {
+                                    "Code": "SLVR",
+                                    "Name": "Silver",
+                                    "ImageUrl": "media/300836336",
+                                    "VendorCode": "Silver",
+                                    "$index": 1
+                                }
+                            ]
+                        },
+                        {
+                            "Type": "Imprint Size",
+                            "Values": [
+                                {
+                                    "Code": "$2HQ",
+                                    "Name": "2.0625\"H x 1.1875\"W",
+                                    "$index": 1
+                                }
+                            ]
+                        }
+                    ],
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Custom Mold",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 280.0,
+                                    "Cost": 224.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "28",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "20"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "2.0625\"H x 1.1875\"W",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                {
+                    "Name": "Barrel",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Custom Mold",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 280.0,
+                                    "Cost": 224.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "VendorCode": "28",
+                            "IsRequired": false
+                        }
+                    ],
+                    "VendorCode": "15",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Pen Pouch",
+                    "$index": 1
+                }
+            ]
+        }
+    ],
+    "LessThanMinimum": {
+        "Values": [
+            "Can order less than minimum"
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Tustin, CA 92780 USA",
+                    "VendorCode": "1",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "33.00 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 33.0,
+        "PackageUnit": "Box",
+        "ItemsPerPackage": 200,
+        "Dimensions": {
+            "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+            "Length": "14.00",
+            "LengthUnit": "Inches",
+            "Width": "10.00",
+            "WidthUnit": "Inches",
+            "Height": "10.00",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "Variants": [
+        {
+            "Id": 853655055,
+            "Name": "Silver,Custom Mold",
+            "Description": "Imprint Method: Custom Mold, Product Color: Silver",
+            "ImageUrl": "media/300836336",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "SLVR",
+                            "Name": "Silver",
+                            "ImageUrl": "media/300836336",
+                            "VendorCode": "Silver",
+                            "SKU": "LM2715",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 33.0,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 200,
+                "Dimensions": {
+                    "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+                    "Length": "14.00",
+                    "LengthUnit": "Inches",
+                    "Width": "10.00",
+                    "WidthUnit": "Inches",
+                    "Height": "10.00",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 26.99,
+                    "Cost": 16.194,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES CUSTOM MOLDED BARREL AND VELOUR POUCH"
+        },
+        {
+            "Id": 853655056,
+            "Name": "Silver,UNIMPRINTED",
+            "Description": "Imprint Method: Unimprinted, Product Color: Silver",
+            "ImageUrl": "media/300836336",
+            "Attributes": {
+                "Colors": {
+                    "Values": [
+                        {
+                            "Code": "SLVR",
+                            "Name": "Silver",
+                            "ImageUrl": "media/300836336",
+                            "VendorCode": "Silver",
+                            "SKU": "LM2715",
+                            "$index": 3
+                        }
+                    ]
+                }
+            },
+            "Shipping": {
+                "WeightUnit": "Pounds",
+                "WeightPerPackage": 33.0,
+                "PackageUnit": "Box",
+                "ItemsPerPackage": 200,
+                "Dimensions": {
+                    "Description": "14.00 \" x 10.00 \" x 10.00 \"",
+                    "Length": "14.00",
+                    "LengthUnit": "Inches",
+                    "Width": "10.00",
+                    "WidthUnit": "Inches",
+                    "Height": "10.00",
+                    "HeightUnit": "Inches"
+                },
+                "BillsByWeight": false,
+                "BillsBySize": false
+            },
+            "Prices": [
+                {
+                    "Quantity": {
+                        "From": 500,
+                        "To": 2147483647,
+                        "$index": 1
+                    },
+                    "Price": 24.29,
+                    "Cost": 14.574,
+                    "DiscountCode": "R",
+                    "CurrencyCode": "USD",
+                    "IsQUR": false
+                }
+            ],
+            "PriceIncludes": "INCLUDES CUSTOM MOLDED BARREL AND VELOUR POUCH"
+        }
+    ],
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "LowestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 24.29,
+        "Cost": 14.574,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 500,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 26.99,
+        "Cost": 16.194,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "DistributorComments": "NOTE: Shipping charges are based on the FOB Point listed on the product. We reserve the right to ship up to 3% over or under the quantity ordered unless \"Exact Quantity\" is specified on original purchase order. Art Proof - first proof is free.",
+    "UpdateDate": "2025-04-13T05:16:33.000-04:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "LM2715",
+            "Values": [
+                {
+                    "Code": "PRCL",
+                    "Name": "Silver",
+                    "VendorCode": "Silver"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "LM2715",
+    "Weight": {
+        "Values": [
+            "0.16 lbs"
+        ]
+    },
+    "IsAssembled": true,
+    "HasInventory": true,
+    "HasVideo": true,
+    "Services": [
+        {
+            "Id": 550005227,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550006596,
+            "Name": "Product API",
+            "Code": "PAPI"
+        }
+    ],
+    "ArtworkTemplates": [
+        {
+            "IsDownloadable": false,
+            "Value": "https://logomark.com/EPSShare/LM2715.eps",
+            "DisplayName": "LM2715 Artwork Template"
+        }
+    ]
+}

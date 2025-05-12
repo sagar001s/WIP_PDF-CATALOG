@@ -1,0 +1,481 @@
+{
+    "Id": 5550741,
+    "Name": "16\" Patriotic Themed Foam Baton w/ LED Lights",
+    "Description": "Celebrate the country's holidays with the Patriotic 16\" Sleeved Light Up LED Glow Lumiton! This light up baton features a patriotic stock design that glows in multicolor when lit up. The American flag lumiton is perfect to celebrate Independence Day, President's Day and other national holidays. It's a fun and safe alternative to sparklers. Order it in increments of one piece. Let freedom shine with this 16\" American flag lumiton and add some extra fun to your parade, fireworks show or other outdoor activity!",
+    "ShortDescription": "16\" lumiton foam baton with American flag design and LED lights.",
+    "Number": "LIT116",
+    "Numbers": [
+        "LIT116"
+    ],
+    "ImageUrl": "media/316233410",
+    "ProductUrl": "https://brighterpromotions.com/lit116.html",
+    "Images": [
+        "media/316233410",
+        "media/32865572"
+    ],
+    "Supplier": {
+        "Id": 866,
+        "Name": "Brighter Promotions Inc",
+        "AsiNumber": "42016",
+        "Phone": {
+            "TollFree": "(800) 446-3200",
+            "Primary": "(800) 446-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "Work": "(847) 680-9250",
+            "Primary": "(847) 680-9250",
+            "$index": 1
+        },
+        "Email": "sales@brighterpromotions.com",
+        "Websites": [
+            "http://www.brighterpromotions.com",
+            "https://www.facebook.com/brighterpromotions",
+            "https://www.linkedin.com/company/brighterpromotions",
+            "https://www.instagram.com/brighterpromotions/"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 4
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties through distributors and/or incentive resellers and to end users through affiliated company",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "LineNames": [
+        "Chemical Light\u2122"
+    ],
+    "Categories": [
+        {
+            "Id": "C03659903",
+            "Name": "General",
+            "Parent": {
+                "Id": "C03650003",
+                "Name": "Cheering Accessories"
+            }
+        },
+        {
+            "Id": "G05670003",
+            "Name": "Glow Products"
+        },
+        {
+            "Id": "L01710003",
+            "Name": "Led Products"
+        },
+        {
+            "Id": "L04559703",
+            "Name": "General",
+            "Parent": {
+                "Id": "L04550503",
+                "Name": "Light Up Novelties"
+            }
+        }
+    ],
+    "Themes": [
+        "Patriotic",
+        "USA",
+        "July 4th",
+        "Holidays"
+    ],
+    "TradeNames": [
+        "Lumiton"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "3-7 business days",
+            "Description": "after art/paper proof approval",
+            "Days": {
+                "From": 3,
+                "To": 7,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "WHTE",
+                    "Name": "Red-White-Blue",
+                    "ImageUrl": "media/316233410",
+                    "$index": 3
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "16 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02E",
+                    "Name": "Foam",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HM",
+                    "Name": "any"
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$OTJ",
+                    "Name": "Decal",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Decal",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 55.0,
+                                    "Cost": 44.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Decal",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 27.5,
+                                    "Cost": 22.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Re-Setup Fee.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted"
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof",
+                    "Description": "upon request",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof",
+                    "Description": "addtl fees may apply",
+                    "Charges": [
+                        {
+                            "TypeCode": "ARCH",
+                            "Type": "Artwork Charge",
+                            "Description": "Art Services,Pre-production Proof,Virtual Proof",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "4\" x 5 1/2\"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Locations": {
+            "Values": [
+                "5\" x 1\""
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Samples provided upon request. Must provide shipper number when ordering.",
+                "$index": 3
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Less Than Minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 50.0,
+                                "DiscountCode": "Z",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "on order less than $100",
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": true
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Vernon Hills, IL 60061 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "16 lbs",
+                    "$index": 3
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 16,
+        "PackageUnit": "Case",
+        "ItemsPerPackage": 144,
+        "Dimensions": {
+            "Description": "23 \" x 18 \" x 23 \"",
+            "Length": "23",
+            "LengthUnit": "Inches",
+            "Width": "18",
+            "WidthUnit": "Inches",
+            "Height": "23",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": true,
+        "BillsBySize": true,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "Choking Hazard - Small Parts",
+            "Description": "WARNING: CHOKING HAZARD - Small parts.  Not for children under 3 yrs.",
+            "Warning": "Not for under 3 yrs",
+            "Type": "SWCH"
+        }
+    ],
+    "Disclaimer": "",
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 200,
+                "To": 499,
+                "$index": 1
+            },
+            "Price": 4.64,
+            "Cost": 2.78,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 500,
+                "To": 999,
+                "$index": 1
+            },
+            "Price": 4.46,
+            "Cost": 2.68,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 1000,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 4.31,
+            "Cost": 2.59,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "blank item only.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 1000,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 4.31,
+        "Cost": 2.59,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 200,
+            "To": 499,
+            "$index": 1
+        },
+        "Price": 4.64,
+        "Cost": 2.78,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": true,
+    "DistributorComments": "Orders under $100 (P) will be subject to a handling charge.",
+    "UpdateDate": "2025-04-07T12:00:10.000-04:00",
+    "ConfirmThroughDate": "2025-12-26T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "LIT116"
+        }
+    ],
+    "VendorProductId": "LIT116",
+    "Services": [
+        {
+            "Id": 550005966,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ]
+}

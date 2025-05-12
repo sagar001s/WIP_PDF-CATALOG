@@ -1,0 +1,264 @@
+{
+    "Id": 555696929,
+    "Name": "Carhartt Canvas Packable Duffel with Pouch",
+    "Description": "Carhartt Canvas Packable Duffel with Pouch This versatile, water-resistant duffel can hold all your jobsite or travel must-haves. It comes folded inside a zippered utility pouch that can be reused to hold additional tools and gear. 500D polyester Rain Defender durable water repellent (DWR) Large zippered opening into main compartment Dual webbing haul handles with comfort grip Exterior slash pocket Adjustable shoulder strap with pad and Carhartt label Carhartt label sewn on front Includes a separate utility zippered pouch with Carhartt label sewn on front. Can be used for duffel storage or as a pouch for small items. Capacity: 40L Dimensions: 11\"h x 21.5\"w x 11\"l; Approx. 2,441 cubic inches Note: Bags not intended for use by children 12 and under.",
+    "ShortDescription": "Carhartt Canvas Packable Duffel with Pouch",
+    "Number": "CTB0000564",
+    "Numbers": [
+        "CTB0000564"
+    ],
+    "ImageUrl": "media/328724612",
+    "Images": [
+        "media/328724612",
+        "media/328724613",
+        "media/330345168"
+    ],
+    "Supplier": {
+        "Id": 3141,
+        "Name": "SanMar",
+        "AsiNumber": "84863",
+        "Phone": {
+            "Work": "(206) 727-3200",
+            "TollFree": "(800) 426-6399",
+            "Primary": "(206) 727-3200",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(800) 828-0554",
+            "Primary": "(800) 828-0554",
+            "$index": 1
+        },
+        "Email": "sales@sanmar.com",
+        "Websites": [
+            "http://www.sanmar.com",
+            "https://x.com/sanmar_corp",
+            "www.instagram.com/sanmar_corp",
+            "www.linkedin.com/company/165845",
+            "https://business.facebook.com/sanmarcorp/",
+            "https://www.youtube.com/channel/UC6moM8B3S3rczp4V3Qm35Jw"
+        ],
+        "Rating": {
+            "Rating": 9,
+            "Companies": 11,
+            "Transactions": 270
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": [],
+        "CreditCardSurchargeFees": [
+            {
+                "CalculationMethod": "PERCENT",
+                "CurrencyCode": "USD",
+                "Basis": 3.0,
+                "FeeNotApplicable": "N"
+            }
+        ]
+    },
+    "Categories": [
+        {
+            "Id": "D09490003",
+            "Name": "Duffel Bags"
+        }
+    ],
+    "TradeNames": [
+        "Carhartt"
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "DLHF",
+                    "Name": "Black",
+                    "ImageUrl": "media/328724612",
+                    "VendorCode": "Black",
+                    "SKU": "2687601",
+                    "$index": 3
+                },
+                {
+                    "Code": "LIBR",
+                    "Name": "Carhartt Brown",
+                    "ImageUrl": "media/328724613",
+                    "VendorCode": "CarharttBr",
+                    "SKU": "2687611"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "OTHE",
+                    "Name": "OSFA",
+                    "SKU": "2687601",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                }
+            ]
+        },
+        "FullColorProcess": false,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 1,
+                "To": 11,
+                "$index": 1
+            },
+            "Price": 58.667,
+            "Cost": 35.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 12,
+                "To": 17,
+                "$index": 1
+            },
+            "Price": 58.667,
+            "Cost": 35.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 18,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 52.0,
+            "Cost": 31.2,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "Blank product only",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 18,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 52.0,
+        "Cost": 31.2,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 1,
+            "To": 11,
+            "$index": 1
+        },
+        "Price": 58.667,
+        "Cost": 35.2,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": true,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": false,
+    "HasRushService": false,
+    "UpdateDate": "2025-03-05T17:21:38.000-05:00",
+    "ConfirmThroughDate": "2025-12-20T05:00:00.000Z",
+    "SKU": [
+        {
+            "SKU": "2687601",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Black",
+                    "VendorCode": "Black"
+                }
+            ]
+        },
+        {
+            "SKU": "2687611",
+            "Values": [
+                {
+                    "Code": "SIZE",
+                    "Name": "OSFA"
+                },
+                {
+                    "Code": "PRCL",
+                    "Name": "Carhartt Brown",
+                    "VendorCode": "CarharttBr"
+                }
+            ]
+        }
+    ],
+    "VendorProductId": "CTB0000564",
+    "IsAssembled": true,
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550005687,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        },
+        {
+            "Id": 550005240,
+            "Name": "Order Creation API",
+            "Code": "OAPI"
+        },
+        {
+            "Id": 550005686,
+            "Name": "Product API",
+            "Code": "PAPI"
+        },
+        {
+            "Id": 550005236,
+            "Name": "Pricing API",
+            "Code": "RAPI"
+        },
+        {
+            "Id": 550005249,
+            "Name": "Order Status API",
+            "Code": "SAPI"
+        }
+    ],
+    "Certifications": [
+        {
+            "Id": 0,
+            "Name": "https://www.apparelvideos.com/images/specsheet/pdf/specsheet/CTB0000564_specsheet.pdf",
+            "Code": "LINK"
+        }
+    ]
+}

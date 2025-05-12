@@ -1,0 +1,1146 @@
+{
+    "Id": 4708414,
+    "Name": "Extreme Winterizer Kit",
+    "Description": "Includes: 24 hour Roadside Assistance. 8' 10 gauge CCA Booster Cables with instructions. 12' Tow Rope (4500 lb. capacity). Fabric Blanket (48\" x 60\"). Collapsible Shovel (high impact blade and handle with lightweight Aluminum alloy shaft). Rubberized Flashlight. 2 Mercury-free, heavy Duty \"D\" Batteries.  Automotive Safety Manual. Instant Hand Warmer Two-Pack (air activated, biodegradable, non-toxic, all natural ingredients; lasts more than 8 hours). 2 Tea Light Candles. Safety Matches. Cotton Knit Gloves. Survival Instruction Card. 9\" Ice Scraper.",
+    "ShortDescription": "18 Piece winter auto kit, including 24 hour roadside assistance.",
+    "Number": "SW0905",
+    "Numbers": [
+        "SW0905"
+    ],
+    "ImageUrl": "media/303540111",
+    "Images": [
+        "media/303540111",
+        "media/303540114",
+        "media/303540117"
+    ],
+    "Supplier": {
+        "Id": 2413,
+        "Name": "Justin Case\u00ae",
+        "AsiNumber": "63698",
+        "Phone": {
+            "TollFree": "(877) 761-8998",
+            "Primary": "(877) 761-8998",
+            "$index": 1
+        },
+        "Fax": {
+            "TollFree": "(866) 761-0957",
+            "Primary": "(866) 761-0957",
+            "$index": 1
+        },
+        "Email": "info@justincasepromo.com",
+        "Websites": [
+            "https://www.justincasepromo.com/",
+            ": https://www.facebook.com/justincasepromo/",
+            "https://www.instagram.com/justincasepromo/",
+            "https://x.com/justincasepromo",
+            "https://in.linkedin.com/company/justincase-bag-designs"
+        ],
+        "Rating": {
+            "Rating": 10,
+            "Companies": 3,
+            "Transactions": 101
+        },
+        "MarketingPolicy": "Supplier indicates they sell advertising specialties exclusively through distributors and/or incentive resellers",
+        "HasNotes": false,
+        "IsMinorityOwned": false,
+        "IsUnionAvailable": false,
+        "MinorityTypes": []
+    },
+    "Categories": [
+        {
+            "Id": "A05400003",
+            "Name": "Auto Accessories"
+        },
+        {
+            "Id": "K06720203",
+            "Name": "Auto",
+            "Parent": {
+                "Id": "K06720003",
+                "Name": "Kits"
+            }
+        }
+    ],
+    "Themes": [
+        "Automotive",
+        "Safety"
+    ],
+    "ProductionTime": [
+        {
+            "Name": "10-15 business days",
+            "Days": {
+                "From": 10,
+                "To": 15,
+                "$index": 1
+            }
+        }
+    ],
+    "RushTime": [
+        {
+            "Name": "Rush Service",
+            "Days": 0,
+            "Charges": {
+                "TypeCode": "RHCH",
+                "Type": "Rush Service Charge",
+                "Description": "Rush Service",
+                "Prices": [
+                    {
+                        "Quantity": {
+                            "From": 1,
+                            "To": 2147483647,
+                            "$index": 1
+                        },
+                        "CurrencyCode": "USD",
+                        "IsQUR": true
+                    }
+                ],
+                "UsageLevelCode": "PORD",
+                "UsageLevel": "Per Order",
+                "IsRequired": true
+            }
+        }
+    ],
+    "Attributes": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "MERD",
+                    "Name": "Red",
+                    "ImageUrl": "media/303540117",
+                    "$index": 3
+                },
+                {
+                    "Code": "FLBL",
+                    "Name": "Royal Blue",
+                    "ImageUrl": "media/303540114"
+                },
+                {
+                    "Code": "BLCK",
+                    "Name": "Black",
+                    "ImageUrl": "media/303540111"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "NLMK",
+                    "Name": "17 \" x 12 \" x 9 \"",
+                    "$index": 3
+                }
+            ]
+        },
+        "Materials": {
+            "Values": [
+                {
+                    "Code": "$02L",
+                    "Name": "PVC-Suede",
+                    "$index": 3
+                }
+            ]
+        }
+    },
+    "Imprinting": {
+        "Colors": {
+            "Values": [
+                {
+                    "Code": "$2HM",
+                    "Name": "Standard Colors",
+                    "$index": 3
+                }
+            ]
+        },
+        "Methods": {
+            "Values": [
+                {
+                    "Code": "$UNI",
+                    "Name": "Unimprinted",
+                    "$index": 3
+                },
+                {
+                    "Code": "$0TW",
+                    "Name": "Screen Printing",
+                    "Charges": [
+                        {
+                            "TypeCode": "INCH",
+                            "Type": "Change of Ink/Thread",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "CPCH",
+                            "Type": "Copy Changes Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "One color imprint on one location.",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Screen Printing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per color/location.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "Brilliant Print Heat Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "INCH",
+                            "Type": "Change of Ink/Thread",
+                            "Description": "Brilliant Print Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "CPCH",
+                            "Type": "Copy Changes Charge",
+                            "Description": "Brilliant Print Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "Brilliant Print Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "4 Color Process heat transfer on one location.",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "Brilliant Print Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per location.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Code": "$0TQ",
+                    "Name": "4 Color Process",
+                    "Charges": [
+                        {
+                            "TypeCode": "STCH",
+                            "Type": "Set-up Charge",
+                            "Description": "4 Color Process",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 50.0,
+                                    "Cost": 40.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "4 color process imprint on one side.",
+                            "UsageLevelCode": "PORD",
+                            "UsageLevel": "Per Order",
+                            "IsRequired": true
+                        },
+                        {
+                            "TypeCode": "RDCH",
+                            "Type": "Re-order Charge",
+                            "Description": "4 Color Process",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 40.0,
+                                    "Cost": 32.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "CPCH",
+                            "Type": "Copy Changes Charge",
+                            "Description": "4 Color Process",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        },
+                        {
+                            "TypeCode": "INCH",
+                            "Type": "Change of Ink/Thread",
+                            "Description": "4 Color Process",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 35.0,
+                                    "Cost": 28.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Absolute minimum is 50% of first column quantity.",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Services": {
+            "Values": [
+                {
+                    "Code": "$2HH",
+                    "Name": "Art Services",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Paper Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Virtual Proof"
+                },
+                {
+                    "Code": "$2HH",
+                    "Name": "Pre-production Proof"
+                }
+            ]
+        },
+        "Sizes": {
+            "Values": [
+                {
+                    "Code": "$2HQ",
+                    "Name": "5\"W x 2.5\"H",
+                    "$index": 3
+                },
+                {
+                    "Code": "$2HQ",
+                    "Name": "21 sq inches and above for Brilliant Print Heat Transfer",
+                    "Charges": [
+                        {
+                            "TypeCode": "RNCH",
+                            "Type": "Run Charge",
+                            "Description": "21 sq inches and above for Brilliant Print Heat Transfer",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 1.5,
+                                    "Cost": 1.2,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per unit.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Options": [
+            {
+                "Name": "Additional Colors",
+                "Charges": [
+                    {
+                        "TypeCode": "STCH",
+                        "Type": "Set-up Charge",
+                        "Description": "Additional-Color-Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 40.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Per color.",
+                        "IsRequired": true
+                    },
+                    {
+                        "TypeCode": "RNCH",
+                        "Type": "Run Charge",
+                        "Description": "Additional-Color-Screen Print",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 0.8,
+                                "Cost": 0.64,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Per unit.",
+                        "UsageLevelCode": "PQTY",
+                        "UsageLevel": "Per Quantity",
+                        "IsRequired": false
+                    }
+                ],
+                "Values": [
+                    "Additional-Color-Screen Print"
+                ]
+            },
+            {
+                "Name": "Sample-Options",
+                "Type": "Imprint Option",
+                "Values": [
+                    "Distributor Self-Promotions Sample",
+                    "Pre-Production Samples"
+                ]
+            },
+            {
+                "Name": "Additional Location",
+                "Groups": [
+                    {
+                        "Name": "2nd Side Imprint-4 Color Process",
+                        "Charges": [
+                            {
+                                "TypeCode": "LOCH",
+                                "Type": "Add. Location Charge",
+                                "Description": "2nd Side Imprint-4 Color Process",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.8,
+                                        "Cost": 0.64,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Additional Location-Brilliant Print Heat Transfer",
+                        "Charges": [
+                            {
+                                "TypeCode": "STCH",
+                                "Type": "Set-up Charge",
+                                "Description": "Additional Location-Brilliant Print Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 50.0,
+                                        "Cost": 40.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "IsRequired": false
+                            },
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional Location-Brilliant Print Heat Transfer",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.8,
+                                        "Cost": 0.64,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "Per unit.",
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    },
+                    {
+                        "Name": "Additional-Location-Screen Print",
+                        "Charges": [
+                            {
+                                "TypeCode": "STCH",
+                                "Type": "Set-up Charge",
+                                "Description": "Additional-Location-Screen Print",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 50.0,
+                                        "Cost": 40.0,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "PriceIncludes": "Per location.",
+                                "IsRequired": false
+                            },
+                            {
+                                "TypeCode": "RNCH",
+                                "Type": "Run Charge",
+                                "Description": "Additional-Location-Screen Print",
+                                "Prices": [
+                                    {
+                                        "Quantity": {
+                                            "From": 1,
+                                            "To": 2147483647,
+                                            "$index": 1
+                                        },
+                                        "Price": 0.8,
+                                        "Cost": 0.64,
+                                        "DiscountCode": "V",
+                                        "CurrencyCode": "USD",
+                                        "IsQUR": false
+                                    }
+                                ],
+                                "UsageLevelCode": "PQTY",
+                                "UsageLevel": "Per Quantity",
+                                "IsRequired": false
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "FullColorProcess": true,
+        "Personalization": false,
+        "SoldUnimprinted": true
+    },
+    "Options": [
+        {
+            "Name": "Exact quantity",
+            "Charges": [
+                {
+                    "TypeCode": "PROP",
+                    "Type": "Product Option Charge",
+                    "Description": "Exact quantity available",
+                    "Prices": [
+                        {
+                            "Quantity": {
+                                "From": 1,
+                                "To": 2147483647,
+                                "$index": 1
+                            },
+                            "Price": 50.0,
+                            "Cost": 40.0,
+                            "DiscountCode": "V",
+                            "CurrencyCode": "USD",
+                            "IsQUR": false
+                        }
+                    ],
+                    "IsRequired": false
+                }
+            ],
+            "Values": [
+                "Exact quantity available"
+            ]
+        },
+        {
+            "Name": "Insertion Choice",
+            "Groups": [
+                {
+                    "Name": "Complicated Insertion",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Complicated Insertion",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Customer Supplied Insertion",
+                    "Charges": [
+                        {
+                            "TypeCode": "PROP",
+                            "Type": "Product Option Charge",
+                            "Description": "Customer Supplied Insertion",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 0.83,
+                                    "Cost": 0.664,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per item.",
+                            "UsageLevelCode": "PQTY",
+                            "UsageLevel": "Per Quantity",
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Packaging": [
+        {
+            "Type": "Packaging",
+            "Values": [
+                {
+                    "Code": "$2HU",
+                    "Name": "Bulk",
+                    "$index": 1
+                },
+                {
+                    "Code": "$2HU",
+                    "Name": "Masterpack"
+                }
+            ]
+        }
+    ],
+    "Samples": {
+        "Values": [
+            {
+                "Name": "Product Sample",
+                "Description": "Random imprinted samples or blank samples are available at EQP. ",
+                "$index": 3
+            },
+            {
+                "Name": "Spec Sample",
+                "Description": "Available at EQP plus set-up charge.",
+                "Charges": [
+                    {
+                        "TypeCode": "SMCH",
+                        "Type": "Sample Charge",
+                        "Description": "Spec Sample",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "CurrencyCode": "USD",
+                                "IsQUR": true
+                            }
+                        ],
+                        "IsRequired": false
+                    }
+                ]
+            }
+        ]
+    },
+    "LessThanMinimum": {
+        "Values": [
+            {
+                "Name": "Can order less than minimum",
+                "Charges": [
+                    {
+                        "TypeCode": "LMCH",
+                        "Type": "Less than Minimum Charge",
+                        "Description": "Can order less than minimum",
+                        "Prices": [
+                            {
+                                "Quantity": {
+                                    "From": 1,
+                                    "To": 2147483647,
+                                    "$index": 1
+                                },
+                                "Price": 50.0,
+                                "Cost": 40.0,
+                                "DiscountCode": "V",
+                                "CurrencyCode": "USD",
+                                "IsQUR": false
+                            }
+                        ],
+                        "PriceIncludes": "Plus regular set-up charge will apply for imprinted orders.",
+                        "UsageLevelCode": "PORD",
+                        "UsageLevel": "Per Order",
+                        "IsRequired": false
+                    }
+                ],
+                "$index": 3
+            }
+        ]
+    },
+    "Shipping": {
+        "FOBPoints": {
+            "Values": [
+                {
+                    "Code": "$2HK",
+                    "Name": "Buffalo, NY 14150 USA",
+                    "$index": 3
+                }
+            ]
+        },
+        "Options": {
+            "Values": [
+                {
+                    "Name": "Split shipments",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Split shipments, Drop Shipments",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 10.0,
+                                    "Cost": 8.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per location after the first, plus freight charges.",
+                            "IsRequired": false
+                        }
+                    ],
+                    "$index": 3
+                },
+                {
+                    "Name": "Drop Shipments",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Split shipments, Drop Shipments",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "Price": 10.0,
+                                    "Cost": 8.0,
+                                    "DiscountCode": "V",
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": false
+                                }
+                            ],
+                            "PriceIncludes": "Per location after the first, plus freight charges.",
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Special Handling Labels",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Special Handling Labels, Special Handling Palletizing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                },
+                {
+                    "Name": "Special Handling Palletizing",
+                    "Charges": [
+                        {
+                            "TypeCode": "SPCH",
+                            "Type": "Shipping Charge",
+                            "Description": "Special Handling Labels, Special Handling Palletizing",
+                            "Prices": [
+                                {
+                                    "Quantity": {
+                                        "From": 1,
+                                        "To": 2147483647,
+                                        "$index": 1
+                                    },
+                                    "CurrencyCode": "USD",
+                                    "IsQUR": true
+                                }
+                            ],
+                            "IsRequired": false
+                        }
+                    ]
+                }
+            ]
+        },
+        "Weight": {
+            "Values": [
+                {
+                    "Code": "$2I9",
+                    "Name": "15 lbs",
+                    "$index": 3
+                },
+                {
+                    "Name": "Kits containing hazardous items must ship via ground courier."
+                }
+            ]
+        },
+        "WeightUnit": "Pounds",
+        "WeightPerPackage": 15,
+        "PackageUnit": "Carton",
+        "ItemsPerPackage": 2,
+        "Dimensions": {
+            "Description": "19 \" x 15 \" x 13 \"",
+            "Length": "19",
+            "LengthUnit": "Inches",
+            "Width": "15",
+            "WidthUnit": "Inches",
+            "Height": "13",
+            "HeightUnit": "Inches"
+        },
+        "BillsByWeight": false,
+        "BillsBySize": false,
+        "PackageInPlainBox": false
+    },
+    "VariantId": 0,
+    "Warnings": [
+        {
+            "Name": "",
+            "Description": "No safety warnings for this product",
+            "Warning": "No safety warnings for this product",
+            "Type": "SWCH"
+        }
+    ],
+    "Prop65AdditionalInfo": "",
+    "Currency": "USD",
+    "Currencies": [
+        "USD",
+        "CAD"
+    ],
+    "Prices": [
+        {
+            "Quantity": {
+                "From": 10,
+                "To": 24,
+                "$index": 1
+            },
+            "Price": 86.5,
+            "Cost": 51.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 25,
+                "To": 49,
+                "$index": 1
+            },
+            "Price": 85.0,
+            "Cost": 51.0,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 50,
+                "To": 99,
+                "$index": 1
+            },
+            "Price": 83.0,
+            "Cost": 49.8,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 100,
+                "To": 249,
+                "$index": 1
+            },
+            "Price": 81.5,
+            "Cost": 48.9,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        },
+        {
+            "Quantity": {
+                "From": 250,
+                "To": 2147483647,
+                "$index": 1
+            },
+            "Price": 79.95,
+            "Cost": 47.97,
+            "DiscountCode": "R",
+            "CurrencyCode": "USD",
+            "IsQUR": false
+        }
+    ],
+    "PriceIncludes": "4 color process heat transfer on 1 location; up to 20 sq. inches or one color imprint on 1 location.",
+    "LowestPrice": {
+        "Quantity": {
+            "From": 250,
+            "To": 2147483647,
+            "$index": 1
+        },
+        "Price": 79.95,
+        "Cost": 47.97,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "HighestPrice": {
+        "Quantity": {
+            "From": 10,
+            "To": 24,
+            "$index": 1
+        },
+        "Price": 86.5,
+        "Cost": 51.9,
+        "DiscountCode": "R",
+        "CurrencyCode": "USD",
+        "IsQUR": false
+    },
+    "IsNew": false,
+    "IsTrending": false,
+    "IsConfirmed": true,
+    "HasFullColorProcess": true,
+    "HasRushService": true,
+    "DistributorComments": "Prices are subject to change. We reserve the right to ship +/-5% on each order. Absolute minimum is 50% of the first quantity or $300(r) value whichever is greater.  If order is placed within 30 days using the same artwork, the spec sample set-up charge will be waived. 3D Virtual samples are created quickly at no charge upon request. Pre-Production Sample will be billed at EQP plus any applicable set-up or run charges. For special handling requests (i.e. labels, palletizing) call factory.",
+    "AdditionalInfo": "Do not expose hazardous goods to direct sunlight or to temperatures exceeding  50 C/122 F.",
+    "UpdateDate": "2024-12-10T09:17:30.000-05:00",
+    "ConfirmThroughDate": "2025-12-31T05:00:00.000Z",
+    "VendorProductId": "SW0905",
+    "WarrantyInfo": {
+        "Values": [
+            {
+                "Name": "Warranty Available",
+                "$index": 3
+            },
+            {
+                "Name": "Warranty Length",
+                "Description": "1 year"
+            },
+            {
+                "Name": "Warranty is limited to repairing or replacing the product."
+            }
+        ]
+    },
+    "BatteryInfo": {
+        "Values": [
+            {
+                "Name": "Battery Size",
+                "Description": "D",
+                "$index": 3
+            },
+            {
+                "Name": "Batteries Included"
+            },
+            {
+                "Name": "Number of Batteries",
+                "Description": "2"
+            }
+        ]
+    },
+    "HasInventory": true,
+    "Services": [
+        {
+            "Id": 550006784,
+            "Name": "Inventory API",
+            "Code": "IAPI"
+        }
+    ]
+}
