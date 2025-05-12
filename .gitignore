@@ -43,7 +43,7 @@ token_cache.json
 *.ppt
 /static/temp_layouts/*
 !/static/temp_layouts/.gitkeep
-/templates_data/*.pptx
+!/templates_data/*.pptx
 
 # Logs
 *.log
