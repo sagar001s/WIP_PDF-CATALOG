@@ -201,17 +201,28 @@ def create_presentation(product_ids, output_path, sharepoint_url=None, existing_
     return output_path
 
 def extract_product_ids(urls):
-    """Extracts product IDs from a list of URLs separated by new lines and returns them as a list."""
+    """
+    Extracts unique product IDs from a list of URLs separated by new lines.
+
+    Args:
+        urls (str): A string containing URLs separated by new lines.
+
+    Returns:
+        list: A list of unique product IDs as strings, in the order they appear.
+    """
+    pattern = re.compile(r'[?&]productid=(\d+)', re.IGNORECASE)
+    seen = set()
     product_ids = []
-    pattern = re.compile(r'(?<=productID=)\d+')  # Adjust regex based on URL pattern
-    
-    url_list = urls.strip().split('\n')  # Split URLs by new lines
-    
-    for url in url_list:
+
+    for line in urls.splitlines():
+        url = line.strip()
+        if not url or url in seen:
+            continue
+        seen.add(url)
         match = pattern.search(url)
         if match:
-            product_ids.append(match.group())
-    
+            product_ids.append(match.group(1))
+
     return product_ids
 
 def add_product_slides(prs, fetched_products):
