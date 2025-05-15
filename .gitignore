@@ -41,7 +41,7 @@ token_cache.json
 # Generated files
 *.pptx
 *.ppt
-/static/temp_layouts/*
+!/static/temp_layouts/*
 !/static/temp_layouts/.gitkeep
 !/templates_data/*.pptx
 
