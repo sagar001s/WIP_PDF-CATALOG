@@ -35,7 +35,7 @@ from product_model import ProductModel # Import ProductModel
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable caching for dev
-app.secret_key = os.urandom(24)  # For session management
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "fallback-secret-key")  # For session management
 CORS(app)
 def create_catalog_from_presentation(catalog_name, product_ids):
     """Create a new catalog from presentation data"""
@@ -93,7 +93,7 @@ def create_catalog_from_presentation(catalog_name, product_ids):
         current_app.logger.error(f"Error creating catalog: {str(e)}")
         return False
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
+auth = GraphAuthenticator(redirect_uri="https://ppt-generator.y-not.com/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
@@ -155,6 +155,7 @@ def login():
 def callback():
     code = request.args.get('code')
     if code:
+        print("Authorization code received:", code)
         if auth.get_token_from_code(code):
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
@@ -162,6 +163,18 @@ def callback():
             return redirect(url_for('index'))
     flash('Authentication failed!', 'error')
     return redirect(url_for('login'))
+'''
+@app.route('/callback')
+def callback():
+    code = request.args.get('code')
+    if code:
+        if auth.get_token_from_code(code):
+            session['authenticated'] = True
+            flash('Successfully authenticated!', 'success')
+            auth.save_token_cache()
+            return redirect(url_for('index'))
+    flash('Authentication failed!', 'error')
+    return redirect(url_for('login'))'''
 @app.route('/generate', methods=['POST'])
 def generate_presentation():
     # Define available_templates early so it's in scope for error rendering
@@ -1181,6 +1194,3 @@ def download_generated_file(filename):
         flash("An unexpected error occurred while trying to download the file.", "error")
         return redirect(url_for('index'))
 
-
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
