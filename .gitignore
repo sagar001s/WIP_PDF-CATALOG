@@ -62,3 +62,8 @@ deleted_products*.json
 all_products*.json
 token_cache.json
 api_cache
+locustfile.py
+*.deb
+*.zip
+chromedriver-linux64/
+google-chrome-stable_current_amd64.deb.1

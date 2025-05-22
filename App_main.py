@@ -32,9 +32,24 @@ from fetch_deleted_products import fetch_deleted_products, save_deleted_products
 # Import TemplateProcessor and models
 from template_processor import TemplateProcessor
 from product_model import ProductModel # Import ProductModel
+import logging
+import sys
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable caching for dev
+if not app.debug:
+    # Clear any existing handlers
+    for handler in logging.root.handlers[:]:
+        logging.root.removeHandler(handler)
+
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setLevel(logging.INFO)
+    formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+    handler.setFormatter(formatter)
+
+    app.logger.setLevel(logging.INFO)
+    app.logger.addHandler(handler)
+
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "fallback-secret-key")  # For session management
 CORS(app)
 def create_catalog_from_presentation(catalog_name, product_ids):
@@ -447,14 +462,187 @@ def templates():
 
 # Import PlaceholderMapping along with other models
 
-
 @app.route('/templates/upload', methods=['POST'])
 @login_required
 def upload_template():
     """
-    Handle PPTX file upload, analyze layouts/placeholders, generate preview images,
-    and create a TemplateConfig instance.
+    Handles PPTX file upload, analyzes layouts/placeholders, generates preview images,
+    and creates a TemplateConfig instance.
+
+    This endpoint accepts a `.pptx` PowerPoint template, extracts its layouts and placeholders,
+    generates preview images for each layout, and saves a corresponding JSON config.
+
+    It auto-maps:
+      - Placeholders like 'Picture1', 'Picture2', etc. to 'product.images[0]', 'product.images[1]', ...
+      - Placeholders like 'Picture1.2', 'Picture2.4', etc. to 'product.images'
+      
+    Returns:
+        flask.Response: JSON with template info and layout details on success,
+                        or an error message and status code on failure.
+
+    Request:
+        POST with form-data containing a file field named 'template'.
+
+    Example Response:
+        {
+            "template_name": "MyTemplate",
+            "layouts": [
+                {
+                    "name": "Title Slide",
+                    "product_count": 1,
+                    "mappings": [...],
+                    "placeholders": [...],
+                    "required_placeholders": [],
+                    "preview_url": "/static/temp_layouts/MyTemplate_layout_0.png"
+                },
+                ...
+            ]
+        }
     """
+
+    import re
+
+    def save_uploaded_file(file, template_name, template_dir):
+        os.makedirs(template_dir, exist_ok=True)
+        target_pptx_path = os.path.join(template_dir, f"{template_name}.pptx")
+        file.save(target_pptx_path)
+        return target_pptx_path
+
+    def extract_placeholders(layout):
+        results = []
+        for ph_idx, ph in enumerate(layout.placeholders):
+            results.append(PlaceholderInfo(
+                index=ph_idx,
+                ph_idx=ph.placeholder_format.idx,
+                type=str(ph.placeholder_format.type),
+                name=ph.name or f'placeholder_{ph.placeholder_format.idx}',
+                shape_type=type(ph).__name__
+            ).model_dump())
+        return results
+
+    def generate_preview_image(prs, layout, template_name, idx, temp_dir):
+        img_path = os.path.join(temp_dir, f"{template_name}_layout_{idx}.png")
+        slide = prs.slides.add_slide(layout)
+        try:
+            slide_width = prs.slide_width.inches
+            slide_height = prs.slide_height.inches
+            width_px = int(slide_width * 96)
+            height_px = int(slide_height * 96)
+            img = Image.new('RGB', (width_px, height_px), color='white')
+            draw = ImageDraw.Draw(img)
+            for shape in slide.shapes:
+                if shape.has_text_frame:
+                    left = int(shape.left.inches * 96)
+                    top = int(shape.top.inches * 96)
+                    width = int(shape.width.inches * 96)
+                    height = int(shape.height.inches * 96)
+                    draw.rectangle([left, top, left+width, top+height], outline='blue', width=2)
+                    draw.text((left+5, top+5), shape.name or 'Text', fill='blue')
+                elif shape.shape_type == 13:  # Picture placeholder
+                    left = int(shape.left.inches * 96)
+                    top = int(shape.top.inches * 96)
+                    width = int(shape.width.inches * 96)
+                    height = int(shape.height.inches * 96)
+                    draw.rectangle([left, top, left+width, top+height], outline='green', width=2)
+                    draw.text((left+5, top+5), 'Image', fill='green')
+            img.save(img_path, 'PNG', quality=100)
+        except Exception as e:
+            current_app.logger.error(f"Error creating layout preview: {str(e)}")
+            img = Image.new('RGB', (800, 600), color='lightgray')
+            draw = ImageDraw.Draw(img)
+            draw.text((50, 50), f"Layout {idx+1}", fill='black')
+            img.save(img_path, 'PNG')
+        return f"/static/temp_layouts/{template_name}_layout_{idx}.png"
+
+    def infer_layout_mappings(placeholders):
+        """
+        Infers product count and mappings for a layout, based on placeholder names.
+        Returns (inferred_product_count, inferred_mappings)
+        """
+        # Common mappings
+        common_mappings = {
+            "Title": {"data_source": "presentation_title", "applies": False},
+            "name": {"data_source": "product.name", "applies": True},
+            "Picture": {"data_source": "product.images[0]", "applies": True},
+            "attributes": {"data_source": "product.attributes", "applies": True},
+            "Table": {"data_source": "product.get_pricing_table_data()", "applies": True},
+            "link": {"data_source": "product.URL", "applies": True},
+        }
+        # Automated Picture\d+\.\d+ mapping
+        regex_picture_multi = re.compile(r"Picture\d+\.\d+")
+
+        inferred_product_count = 0
+        inferred_mappings = []
+        processed_base_names = set()
+        has_picture_multi = False
+
+        for ph_info in placeholders:
+            placeholder_name = ph_info['name']
+            # PictureX.Y pattern (e.g., Picture1.2)
+            if regex_picture_multi.fullmatch(placeholder_name):
+                has_picture_multi = True
+            # PictureX pattern (e.g., Picture1)
+            match_pic_index = re.match(r"Picture(\d+)$", placeholder_name)
+            if match_pic_index:
+                base_name = "Picture"
+                index = int(match_pic_index.group(1))
+                inferred_product_count = max(inferred_product_count, index)
+                if base_name in common_mappings and base_name not in processed_base_names:
+                    mapping_info = common_mappings[base_name]
+                    inferred_mappings.append(PlaceholderMapping(
+                        placeholder_name_pattern=f"{base_name}\\d+",
+                        data_source=mapping_info["data_source"],
+                        mapping_type='expression',
+                        applies_to_product_index=mapping_info["applies"],
+                        is_required=False
+                    ).model_dump())
+                    processed_base_names.add(base_name)
+            # Standard indexed pattern (e.g., name1)
+            match = re.match(r"([a-zA-Z_]+)(\d+)$", placeholder_name)
+            if match and not match_pic_index:
+                base_name = match.group(1)
+                index = int(match.group(2))
+                inferred_product_count = max(inferred_product_count, index)
+                if base_name in common_mappings and base_name not in processed_base_names:
+                    mapping_info = common_mappings[base_name]
+                    inferred_mappings.append(PlaceholderMapping(
+                        placeholder_name_pattern=f"{base_name}\\d+",
+                        data_source=mapping_info["data_source"],
+                        mapping_type='expression',
+                        applies_to_product_index=mapping_info["applies"],
+                        is_required=False
+                    ).model_dump())
+                    processed_base_names.add(base_name)
+            # Non-indexed (e.g., Title)
+            elif placeholder_name in common_mappings and placeholder_name not in processed_base_names:
+                mapping_info = common_mappings[placeholder_name]
+                if not mapping_info["applies"]:
+                    inferred_mappings.append(PlaceholderMapping(
+                        placeholder_name_pattern=placeholder_name,
+                        data_source=mapping_info["data_source"],
+                        mapping_type='expression',
+                        applies_to_product_index=mapping_info["applies"],
+                        is_required=False
+                    ).model_dump())
+                    processed_base_names.add(placeholder_name)
+        # Automated Picture\d+\.\d+ mapping
+        if has_picture_multi:
+            inferred_mappings.append(PlaceholderMapping(
+                placeholder_name_pattern="Picture\\d+\\.\\d+",
+                data_source="product.images",
+                mapping_type='expression',
+                applies_to_product_index=True,
+                is_required=False
+            ).model_dump())
+        if inferred_product_count == 0 and len(placeholders) > 0:
+            has_product_mapping = any(
+                m['applies_to_product_index'] for m in inferred_mappings
+            )
+            if has_product_mapping:
+                inferred_product_count = 1
+        return inferred_product_count, inferred_mappings
+
+    # --- Main logic starts here ---
     if 'template' not in request.files:
         return jsonify({'error': 'No file uploaded'}), 400
 
@@ -465,147 +653,26 @@ def upload_template():
     try:
         template_name = os.path.splitext(file.filename)[0]
         template_dir = os.path.join(current_app.root_path, "templates_data")
-        os.makedirs(template_dir, exist_ok=True)
-        target_pptx_path = os.path.join(template_dir, f"{template_name}.pptx")
-        file.save(target_pptx_path)
-
+        target_pptx_path = save_uploaded_file(file, template_name, template_dir)
         prs = Presentation(target_pptx_path)
         temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
         os.makedirs(temp_dir, exist_ok=True)
 
         layouts = []
         for idx, layout in enumerate(prs.slide_layouts):
-            placeholders = []
-            for ph_idx, ph in enumerate(layout.placeholders):
-                placeholders.append(PlaceholderInfo(
-                    index=ph_idx,
-                    ph_idx=ph.placeholder_format.idx,
-                    type=str(ph.placeholder_format.type),
-                    name=ph.name or f'placeholder_{ph.placeholder_format.idx}',
-                    shape_type=type(ph).__name__
-                ).model_dump())
-            # Generate preview image
-                # Ensure temp directory exists
-                os.makedirs(temp_dir, exist_ok=True)
-                
-                img_path = os.path.join(temp_dir, f"{template_name}_layout_{idx}.png")
-                slide = prs.slides.add_slide(layout)
-                
-                try:
-                    # Get slide dimensions (in inches)
-                    slide_width = prs.slide_width.inches
-                    slide_height = prs.slide_height.inches
-                    
-                    # Convert to pixels (assuming 96 DPI)
-                    width_px = int(slide_width * 96)
-                    height_px = int(slide_height * 96)
-                    img = Image.new('RGB', (width_px, height_px), color='white')
-                    draw = ImageDraw.Draw(img)
-                    
-                    # Draw placeholder representations
-                    for shape in slide.shapes:
-                        if shape.has_text_frame:
-                            # Draw text placeholder
-                            left = int(shape.left.inches * 96)
-                            top = int(shape.top.inches * 96)
-                            width = int(shape.width.inches * 96)
-                            height = int(shape.height.inches * 96)
-                            draw.rectangle([left, top, left+width, top+height], 
-                                         outline='blue', width=2)
-                            draw.text((left+5, top+5), shape.name or 'Text', fill='blue')
-                        elif shape.shape_type == 13:  # Picture placeholder
-                            # Draw image placeholder
-                            left = int(shape.left.inches * 96)
-                            top = int(shape.top.inches * 96)
-                            width = int(shape.width.inches * 96)
-                            height = int(shape.height.inches * 96)
-                            draw.rectangle([left, top, left+width, top+height],
-                                         outline='green', width=2)
-                            draw.text((left+5, top+5), 'Image', fill='green')
-                    
-                    # Save the preview image
-                    img.save(img_path, 'PNG', quality=100)
-                    print(f"Created layout preview at: {img_path}")
-                    
-                except Exception as e:
-                    print(f"Error creating layout preview: {str(e)}")
-                    # Create a simple fallback image
-                    img = Image.new('RGB', (800, 600), color='lightgray')
-                    draw = ImageDraw.Draw(img)
-                    draw.text((50, 50), f"Layout {idx+1}", fill='black')
-                    img.save(img_path, 'PNG')
-            
-            preview_url = f"/static/temp_layouts/{template_name}_layout_{idx}.png"
-
-            # --- Dynamic Product Count & Mapping Inference ---
-            inferred_product_count = 0
-            inferred_mappings = []
-            processed_base_names = set() # To avoid duplicate base mappings
-
-            # Infer mappings based on common patterns
-            common_mappings = {
-                "Title": {"data_source": "presentation_title", "applies": False},
-                "name": {"data_source": "product.name", "applies": True},
-                "Picture": {"data_source": "product.images[0]", "applies": True},
-                "attributes": {"data_source": "product.attributes", "applies": True},
-                "Table": {"data_source": "product.get_pricing_table_data()", "applies": True},
-                "link": {"data_source": "product.URL", "applies": True},
-                # Add more common patterns here if needed
-            }
-
-            for ph_info in placeholders:
-                placeholder_name = ph_info['name']
-                # Check for indexed patterns (e.g., name1, Picture2)
-                match = re.match(r"([a-zA-Z_]+)(\d+)$", placeholder_name)
-                if match:
-                    base_name = match.group(1)
-                    index = int(match.group(2))
-                    inferred_product_count = max(inferred_product_count, index)
-
-                    if base_name in common_mappings and base_name not in processed_base_names:
-                        mapping_info = common_mappings[base_name]
-                        inferred_mappings.append(PlaceholderMapping(
-                            placeholder_name_pattern=f"{base_name}\\d+", # Use regex pattern
-                            data_source=mapping_info["data_source"],
-                            mapping_type='expression',
-                            applies_to_product_index=mapping_info["applies"],
-                            is_required=False # Default to not required
-                        ).model_dump())
-                        processed_base_names.add(base_name)
-                # Check for non-indexed patterns (e.g., Title)
-                elif placeholder_name in common_mappings and placeholder_name not in processed_base_names:
-                     mapping_info = common_mappings[placeholder_name]
-                     # Only add if it doesn't apply per product index (avoids adding 'name' if 'name1' exists)
-                     if not mapping_info["applies"]:
-                         inferred_mappings.append(PlaceholderMapping(
-                             placeholder_name_pattern=placeholder_name, # Exact name
-                             data_source=mapping_info["data_source"],
-                             mapping_type='expression',
-                             applies_to_product_index=mapping_info["applies"],
-                             is_required=False
-                         ).model_dump())
-                         processed_base_names.add(placeholder_name)
-
-            # If no indexed placeholders were found, but there are placeholders, assume count is 1
-            if inferred_product_count == 0 and len(placeholders) > 0:
-                 # Check if any non-indexed, product-related mappings were added
-                 has_product_mapping = any(
-                     m['applies_to_product_index'] for m in inferred_mappings
-                 )
-                 if has_product_mapping:
-                     inferred_product_count = 1 # Assume 1 product if relevant placeholders exist but aren't indexed
-
+            placeholders = extract_placeholders(layout)
+            preview_url = generate_preview_image(prs, layout, template_name, idx, temp_dir)
+            inferred_product_count, inferred_mappings = infer_layout_mappings(placeholders)
             layouts.append(LayoutConfig(
                 name=layout.name or f'layout_{len(layouts)+1}',
-                product_count=inferred_product_count, # Use inferred count
-                mappings=inferred_mappings, # Use inferred mappings
-                placeholders=placeholders, # Keep original placeholder list
-                required_placeholders=[], # Keep empty for now
+                product_count=inferred_product_count,
+                mappings=inferred_mappings,
+                placeholders=placeholders,
+                required_placeholders=[],
                 preview_url=preview_url
             ).model_dump())
-            # --- End Dynamic Inference ---
 
-        # Create TemplateConfig and save as JSON
+        # Save template config as JSON
         config = TemplateConfig(
             template_name=template_name,
             file_path=target_pptx_path,
@@ -622,7 +689,9 @@ def upload_template():
         })
 
     except Exception as e:
+        current_app.logger.error(f"Error processing template: {str(e)}",exc_info=True)
         return jsonify({'error': f'Error processing PPT: {str(e)}'}), 500
+    
 
 def cleanup_temp_files(template_name):
     """

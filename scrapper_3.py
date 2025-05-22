@@ -1,3 +1,4 @@
+
 import re
 import time
 import logging
@@ -82,6 +83,22 @@ def setup_driver():
     )
     return driver
 
+from selenium.common.exceptions import NoSuchElementException
+
+def dismiss_cookie_banner(driver):
+    try:
+        # The actual selector may need to be changed based on the site's HTML
+        # Example for asicentral/cc-message cookieconsent banner
+        accept_btn = driver.find_element(By.CSS_SELECTOR, ".cc-btn.cc-allow, .cc-btn, .cc-dismiss, .cc-allow")
+        accept_btn.click()
+        time.sleep(1)
+        logger.info("Dismissed cookie consent banner.")
+    except NoSuchElementException:
+        pass  # No banner found, nothing to do
+    except Exception as e:
+        logger.warning(f"Could not dismiss cookie banner: {e}")
+
+
 from supabase_handler import SupabaseHandler
 
 def save_to_supabase(data):
@@ -133,7 +150,7 @@ def extract_product_details(page_source, category, site_product_details):
     """
     logger.info(f"Extracting product details for category: {category}")
     soup = BeautifulSoup(page_source, 'html.parser')
-    product_tiles = soup.find_all("div", class_="col4 prodPannel")
+    product_tiles = soup.select("div.productTile.alignCenter")
 
     for tile in product_tiles:
         product_id_tag = tile.find("input", {"id": lambda x: x and "productId" in x})
@@ -219,7 +236,7 @@ def scrape_single_site(url, driver):
     """
     logger.info(f"Starting to scrape: {url}")
     driver.get(url)
-
+	# Usage after loading any pagedriver.get(url)
     page_number = 1
     category = get_category_name(url)
     site_product_details = {}
@@ -227,9 +244,9 @@ def scrape_single_site(url, driver):
     while True:
         logger.info(f"Scraping page {page_number} of category '{category}'")
         page_source = driver.page_source
-        
         extract_product_details(page_source, category, site_product_details)
-
+        #Call this Before trying click "Next"
+        dismiss_cookie_banner(driver)
         # Check if there's a next page
         try:
             next_button = driver.find_element(By.ID, "ctl03_ctl00_records_EspPager1_ibNextPage")

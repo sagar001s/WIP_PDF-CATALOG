@@ -1,6 +1,6 @@
 {
     "template_name": "Catalog Template",
-    "file_path": "C:\\Users\\Nikhil\\Documents\\power_automate\\templates_data\\Catalog Template.pptx",
+    "file_path": "/home/ubuntu/power-automate/ppt-generator/templates_data/Catalog Template.pptx",
     "description": "Auto-generated configuration for Catalog Template",
     "layouts": [
         {
@@ -17,6 +17,13 @@
                 {
                     "placeholder_name_pattern": "attributes\\d+",
                     "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+\\.\\d+",
+                    "data_source": "product.images",
                     "mapping_type": "expression",
                     "applies_to_product_index": true,
                     "is_required": false
@@ -90,6 +97,13 @@
                 {
                     "placeholder_name_pattern": "attributes\\d+",
                     "data_source": "product.attributes",
+                    "mapping_type": "expression",
+                    "applies_to_product_index": true,
+                    "is_required": false
+                },
+                {
+                    "placeholder_name_pattern": "Picture\\d+\\.\\d+",
+                    "data_source": "product.images",
                     "mapping_type": "expression",
                     "applies_to_product_index": true,
                     "is_required": false
