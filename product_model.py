@@ -114,7 +114,11 @@ class ProductModel:
             "colors": [c.get("Name") for c in attrs.get("Colors", {}).get("Values", []) if c.get("Name")],
             "sizes": [s.get("Name") for s in attrs.get("Sizes", {}).get("Values", []) if s.get("Name")],
             "materials": [m.get("Name") for m in attrs.get("Materials", {}).get("Values", []) if m.get("Name")],
-            "imprint methods": [im.get("Name") for im in api_data.get("Imprinting", {}).get("Methods",{}).get("Values", []) if im.get("Name")],
+            "imprint methods": [
+            im.get("Name")
+            for im in api_data.get("Imprinting", {}).get("Methods", {}).get("Values", [])
+            if im.get("Name") and not re.search(r"unimprinted", im.get("Name"), re.IGNORECASE)
+            ],
         }
 
     @staticmethod
@@ -199,7 +203,7 @@ class ProductModel:
 
 def main():
     # Example usage
-    product_id = "4475122"
+    product_id = "553196413"
     product = ProductModel.from_api_data(fetch_product_data(product_id))
     if product:
         print(product.attributes)
