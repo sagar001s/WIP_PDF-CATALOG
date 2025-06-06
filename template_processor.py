@@ -396,9 +396,13 @@ class TemplateProcessor:
                             if base_name == 'link' and isinstance(value, str) and value.startswith('http'):
                                 p = shape.text_frame.paragraphs[0]; p.clear(); run = p.add_run(); run.text = value; hlink = run.hyperlink; hlink.address = value
                                 logger.debug(f"  Populated hyperlink for '{ph_name}' (ph_idx={ph_idx})")
+                            elif base_name == 'woo_link' and isinstance(value, str) and value.startswith('http'):
+                                p = shape.text_frame.paragraphs[0]; p.clear(); run = p.add_run(); run.text = "Link"; hlink = run.hyperlink; hlink.address = value
+                                logger.debug(f"  Populated WooCommerce link for '{ph_name}' (ph_idx={ph_idx})")
                             else:
                                 shape.text_frame.text = str(value) if value is not None else ""
                                 logger.debug(f"  Populated text for '{ph_name}' (ph_idx={ph_idx})")
+                            
 
                     elif ph_type_actual == PP_PLACEHOLDER_TYPE.PICTURE and value:
                         if isinstance(value, str) and value.startswith("http"):

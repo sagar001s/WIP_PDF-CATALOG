@@ -1,4 +1,3 @@
-
 import re
 import time
 import logging
@@ -84,17 +83,20 @@ def setup_driver():
     return driver
 
 from selenium.common.exceptions import NoSuchElementException
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 def dismiss_cookie_banner(driver):
     try:
-        # The actual selector may need to be changed based on the site's HTML
-        # Example for asicentral/cc-message cookieconsent banner
-        accept_btn = driver.find_element(By.CSS_SELECTOR, ".cc-btn.cc-allow, .cc-btn, .cc-dismiss, .cc-allow")
-        accept_btn.click()
-        time.sleep(1)
-        logger.info("Dismissed cookie consent banner.")
-    except NoSuchElementException:
-        pass  # No banner found, nothing to do
+        # Execute JavaScript to remove the cookie banner
+        driver.execute_script("""
+            var element = document.getElementById('cookieconsent:desc');
+            if (element) {
+                element.parentNode.removeChild(element);
+            }
+        """)
+        time.sleep(2)
+        logger.info("Dismissed cookie consent banner using JavaScript.")
     except Exception as e:
         logger.warning(f"Could not dismiss cookie banner: {e}")
 
@@ -150,61 +152,90 @@ def extract_product_details(page_source, category, site_product_details):
     """
     logger.info(f"Extracting product details for category: {category}")
     soup = BeautifulSoup(page_source, 'html.parser')
-    product_tiles = soup.select("div.productTile.alignCenter")
+
+    # Find the div with class="prodTileWrap"
+    prod_tile_wrap = soup.find("div", class_="prodTileWrap")
+    if not prod_tile_wrap:
+        logger.warning(f"No product tiles found for category: {category}")
+        return
+
+    # Extract all product tiles: divs with class "col4 prodPannel"
+    product_tiles = [child for child in prod_tile_wrap.find_all(recursive=False) if child.name == "div"]
+    if not product_tiles:
+        logger.warning(f"No product tiles found in the product tile wrapper for category: {category}")
+        return
+    else:
+        logger.info(f"Found {len(product_tiles)} product tiles in category: {category}")
 
     for tile in product_tiles:
+        # Product ID
         product_id_tag = tile.find("input", {"id": lambda x: x and "productId" in x})
+        product_id = product_id_tag.get("value") if product_id_tag else None
+
+        # Product Name
         name_tag = tile.find("span", {"id": lambda x: x and "lblTVProdName" in x})
+        product_name = name_tag.text.strip() if name_tag else "Unknown"
+
+        # Product Description
+        descr_tag = tile.find("div", class_="prodDescr")
+        product_descr = descr_tag.text.strip() if descr_tag else ""
+
+        # Product Number (SKU)
+        prod_no_tag = tile.find("span", {"id": lambda x: x and "litProdNo" in x})
+        product_number = prod_no_tag.text.strip() if prod_no_tag else ""
+
+        # Product Price
         price_tag = tile.find("span", {"id": lambda x: x and "lblPrice" in x})
-        image_tag = (
-            tile.find("img", {"id": lambda x: x and "imgProduct" in x}) or
-            tile.find("img", {"class": lambda x: x and ("prodImg" in x or "p_Img_Title" in x)})
-        )
+        product_price = price_tag.text.strip() if price_tag else "N/A"
 
-        if product_id_tag and name_tag and price_tag and image_tag:
-            raw_id = product_id_tag.get("value")
-            product_name = name_tag.text.strip() if name_tag else "Unknown"
-            product_price = price_tag.text.strip() if price_tag else "N/A"
+        # Product Image URLs
+        image_tag = tile.find("img", {"id": lambda x: x and "imgProduct" in x})
+        image_urls = []
+        if image_tag:
+            # Prefer data-original, fallback to data-fail, then src
+            for attr in ["data-original", "data-fail", "src"]:
+                url = image_tag.get(attr)
+                if url and url not in image_urls:
+                    image_urls.append(url)
 
-            # Attempt data-original first, then data-fail
-            product_image_url = [
-                image_tag.get("data-original"),
-                image_tag.get("data-fail")
-            ]
+        # Product URL (constructed)
+        product_url = (
+            "https://espweb.asicentral.com/Default.aspx?appCode=WESP"
+            "&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults"
+            "&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic"
+            f"&PCUrl=1&productID={product_id}&autoLaunchVS=0&tab=TopSellerlist"
+        ) if product_id else ""
 
-            # Filter out None values
-            product_image_url = [x for x in product_image_url if x]
+        universal_id = product_id if product_id else product_name
 
-            product_url = (
-                "https://espweb.asicentral.com/Default.aspx?appCode=WESP"
-                "&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults"
-                "&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic"
-                f"&PCUrl=1&productID={raw_id}&autoLaunchVS=0&tab=TopSellerlist"
-            )
-
-            universal_id = extract_universal_id(product_url)
-
-            if universal_id not in site_product_details:
-                site_product_details[universal_id] = {
-                    "image_url": product_image_url,
-                    "name": product_name,
-                    "price": product_price,
-                    "stores": [category],
-                    "URL": product_url
-                }
-            else:
-                existing_product = site_product_details[universal_id]
-                if existing_product["name"] != product_name:
-                    existing_product["name"] = product_name
-                if existing_product["price"] != product_price:
-                    existing_product["price"] = product_price
-                if category not in existing_product["stores"]:
-                    existing_product["stores"].append(category)
-                for img in product_image_url:
-                    if img and img not in existing_product["image_url"]:
-                        existing_product["image_url"].append(img)
-                if existing_product.get("URL") != product_url:
-                    existing_product["URL"] = product_url
+        # Store the extracted data
+        if universal_id not in site_product_details:
+            site_product_details[universal_id] = {
+                "image_url": image_urls,
+                "name": product_name,
+                "description": product_descr,
+                "number": product_number,
+                "price": product_price,
+                "stores": [category],
+                "URL": product_url
+            }
+        else:
+            existing_product = site_product_details[universal_id]
+            if existing_product["name"] != product_name:
+                existing_product["name"] = product_name
+            if existing_product.get("description", "") != product_descr:
+                existing_product["description"] = product_descr
+            if existing_product.get("number", "") != product_number:
+                existing_product["number"] = product_number
+            if existing_product["price"] != product_price:
+                existing_product["price"] = product_price
+            if category not in existing_product["stores"]:
+                existing_product["stores"].append(category)
+            for img in image_urls:
+                if img and img not in existing_product["image_url"]:
+                    existing_product["image_url"].append(img)
+            if existing_product.get("URL") != product_url:
+                existing_product["URL"] = product_url
 
 def read_urls():
     """
@@ -236,7 +267,33 @@ def scrape_single_site(url, driver):
     """
     logger.info(f"Starting to scrape: {url}")
     driver.get(url)
-	# Usage after loading any pagedriver.get(url)
+    time.sleep(2)
+    # Set items per page to 80 using JavaScript
+    try:
+        items_per_page_dropdown_id = "ctl03_ctl00_records_CmbNumberPerPage"
+        target = "ctl03$ctl00$records$CmbNumberPerPage"
+        argument = ""
+        driver.execute_script(f"""
+            var selectElement = document.getElementById('{items_per_page_dropdown_id}');
+            if (selectElement) {{
+                selectElement.value = '80';
+                var event = new Event('change', {{
+                    bubbles: true,
+                    cancelable: true
+                }});
+                selectElement.dispatchEvent(event);
+                setTimeout(function() {{
+                    __doPostBack('{target}', '{argument}');
+                }}, 0);
+            }} else {{
+                console.warn("Could not find items per page dropdown.");
+            }}
+        """)
+        time.sleep(5)  # Wait for the page to reload
+    except Exception as e:
+        logger.warning(f"Could not set items per page: {{e}}")
+
+    # Usage after loading any pagedriver.get(url)
     page_number = 1
     category = get_category_name(url)
     site_product_details = {}
@@ -249,16 +306,17 @@ def scrape_single_site(url, driver):
         dismiss_cookie_banner(driver)
         # Check if there's a next page
         try:
-            next_button = driver.find_element(By.ID, "ctl03_ctl00_records_EspPager1_ibNextPage")
-            if next_button.is_displayed():
+            # Use a more robust selector for the Next button
+            next_button = driver.find_element(By.XPATH, "//a[text()='>' and not(contains(@class, 'aspNetDisabled'))]")
+            if next_button.is_displayed() and next_button.is_enabled():
                 next_button.click()
                 time.sleep(2)  # let next page load
                 page_number += 1
             else:
                 logger.info(f"No more pages at page {page_number}")
                 break
-        except Exception:
-            logger.info(f"No more pages to scrape for {url}")
+        except Exception as e:
+            logger.info(f"No more pages to scrape for {url}: {e}")
             break
 
     return site_product_details
@@ -283,7 +341,7 @@ def merge_into_global_dict(site_dict, global_dict):
                 for img_url in details["image_url"]:
                     if img_url and img_url not in existing["image_url"]:
                         existing["image_url"].append(img_url)
-            if "URL" in details and existing.get("URL") != details["URL"]:
+            if existing["URL"] in details and existing.get("URL") != details["URL"]:
                 existing["URL"] = details["URL"]
 
 def run_scraper():
@@ -300,7 +358,6 @@ def run_scraper():
     try:
         # Attempt to ensure we have valid Graph auth. This will load from token_cache.json
 
-
         urls = read_urls()
         SCRAPE_STATUS["total"] = len(urls)
         logger.info(f"Found {len(urls)} URLs to process.")
@@ -311,8 +368,9 @@ def run_scraper():
 
         # Scrape each URL in turn
         for index, url in enumerate(urls, start=1):
+            category = get_category_name(url)
             logger.info(f"Scraping URL {index}/{len(urls)}: {url}")
-            SCRAPE_STATUS["message"] = f"Scraping {index}/{len(urls)}: {get_category_name(url)}"
+            SCRAPE_STATUS["message"] = f"Scraping {category} ({index}/{len(urls)})"
 
             site_product_details = scrape_single_site(url, driver)
             num_products_extracted = len(site_product_details)
@@ -323,7 +381,7 @@ def run_scraper():
             merge_into_global_dict(site_product_details, all_product_details)
 
             SCRAPE_STATUS["progress"] = index
-            SCRAPE_STATUS["message"] = f"Scraped {num_products_extracted} products (URL {index}/{len(urls)})"
+            SCRAPE_STATUS["message"] = f"Scraped {num_products_extracted} products from {category} (URL {index}/{len(urls)})"
 
         SCRAPE_STATUS["message"] = f"Scraped {total_products} products. Saving to Supabase..."
         SCRAPE_STATUS["status"] = "done"
