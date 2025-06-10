@@ -178,18 +178,7 @@ def callback():
             return redirect(url_for('index'))
     flash('Authentication failed!', 'error')
     return redirect(url_for('login'))
-'''
-@app.route('/callback')
-def callback():
-    code = request.args.get('code')
-    if code:
-        if auth.get_token_from_code(code):
-            session['authenticated'] = True
-            flash('Successfully authenticated!', 'success')
-            auth.save_token_cache()
-            return redirect(url_for('index'))
-    flash('Authentication failed!', 'error')
-    return redirect(url_for('login'))'''
+
 @app.route('/generate', methods=['POST'])
 def generate_presentation():
     # Define available_templates early so it's in scope for error rendering
@@ -325,7 +314,14 @@ def generate_presentation():
         except Exception as proc_e:
              current_app.logger.error(f"Error during direct processing or SharePoint interaction: {proc_e}", exc_info=True)
              flash(f'Error processing template or updating SharePoint: {proc_e}', 'error')
-             return redirect(url_for('index'))
+             return render_template('index.html',
+                                   product_urls=session.get('last_product_urls', ''),
+                                   shared_link=session.get('last_shared_link', ''),
+                                   presentation_title=session.get('last_presentation_title', ''),
+                                   available_templates=available_templates,
+                                   selected_template=session.get('last_selected_template', ''),
+                                   selected_layout=session.get('last_selected_layout', ''),
+                                   add_to_catalog=session.get('last_add_to_catalog', False))
 
         # --- Handle Result ---
         if success:
@@ -339,11 +335,14 @@ def generate_presentation():
 
             if add_to_catalog and catalog_products:
                 # Create new catalog with these products
-                catalog_created = create_catalog_from_products(presentation_title, catalog_products)
-                if catalog_created:
-                    flash('Presentation updated and catalog created successfully!', 'success')
-                else:
-                    flash('Presentation updated, but catalog creation failed', 'error')
+                try:
+                    catalog_created = create_catalog_from_products(presentation_title, catalog_products)
+                    if catalog_created:
+                        flash('Presentation updated and catalog created successfully!', 'success')
+                    else:
+                        flash('Presentation updated, but catalog creation failed', 'error')
+                except Exception as e:
+                    flash(f'Error creating catalog: {str(e)}', 'error')
             else:
                 flash('Presentation updated successfully!', 'success')
             return redirect(url_for('index'))
@@ -567,6 +566,7 @@ def upload_template():
             "attributes": {"data_source": "product.attributes", "applies": True},
             "Table": {"data_source": "product.get_pricing_table_data()", "applies": True},
             "link": {"data_source": "product.URL", "applies": True},
+            "woo_link": {"data_source": "product.woo_link", "applies": True},
         }
         # Automated Picture\d+\.\d+ mapping
         regex_picture_multi = re.compile(r"Picture\d+\.\d+")
@@ -696,38 +696,47 @@ def upload_template():
 def cleanup_temp_files(template_name):
     """
     Remove temporary layout preview images for a specific template.
-    
+
     Args:
         template_name (str): The name of the template whose preview images should be deleted
-        
+
     Returns:
         tuple: (deleted_count, error_count) - Number of files deleted and errors encountered
     """
-    if not template_name:
-        current_app.logger.warning("No template name provided for cleanup")
-        return 0, 0
-        
-    temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
-    deleted_count = 0
-    error_count = 0
-    
-    if not os.path.exists(temp_dir):
-        current_app.logger.warning(f"Temp directory does not exist: {temp_dir}")
-        return 0, 0
-        
-    for filename in os.listdir(temp_dir):
-        if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
-            file_path = os.path.join(temp_dir, filename)
-            try:
-                os.remove(file_path)
-                deleted_count += 1
-                current_app.logger.info(f"Deleted preview image: {filename}")
-            except Exception as e:
-                error_count += 1
-                current_app.logger.error(f"Error deleting preview image {filename}: {str(e)}")
-                
-    current_app.logger.info(f"Cleanup for template '{template_name}': {deleted_count} files deleted, {error_count} errors")
-    return deleted_count, error_count
+    try:
+        if not template_name:
+            current_app.logger.warning("No template name provided for cleanup")
+            return 0, 0
+
+        temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
+        deleted_count = 0
+        error_count = 0
+
+        if not os.path.exists(temp_dir):
+            current_app.logger.warning(f"Temp directory does not exist: {temp_dir}")
+            return 0, 0
+
+        # Log available files for debug
+        current_app.logger.debug(f"Scanning directory: {temp_dir}")
+        for filename in os.listdir(temp_dir):
+            current_app.logger.debug(f"Evaluating file: {filename}")
+            if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
+                file_path = os.path.join(temp_dir, filename)
+                try:
+                    os.remove(file_path)
+                    deleted_count += 1
+                    current_app.logger.info(f"Deleted preview image: {filename}")
+                except Exception as e:
+                    error_count += 1
+                    current_app.logger.error(f"Error deleting preview image {filename}: {str(e)}")
+
+        current_app.logger.info(f"Cleanup complete for '{template_name}': {deleted_count} deleted, {error_count} failed")
+        return deleted_count, error_count
+
+    except Exception as e:
+        current_app.logger.error(f"Unexpected error in cleanup_temp_files(): {str(e)}")
+        return 0, 1  # Always return a tuple!
+
 
 @app.route('/templates/save', methods=['POST'])
 @login_required
@@ -1172,17 +1181,40 @@ def show_deleted_products():
 
 
 def cleanup_temp_files(template_name):
-    """Remove temporary layout preview images."""
+    """
+    Remove temporary layout preview images for a specific template.
+    
+    Args:
+        template_name (str): The name of the template whose preview images should be deleted
+        
+    Returns:
+        tuple: (deleted_count, error_count) - Number of files deleted and errors encountered
+    """
+    if not template_name:
+        current_app.logger.warning("No template name provided for cleanup")
+        return 0, 0
+        
     temp_dir = os.path.join(current_app.root_path, "static", "temp_layouts")
-    if os.path.exists(temp_dir):
-        for filename in os.listdir(temp_dir):
-            if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
-                file_path = os.path.join(temp_dir, filename)
-                try:
-                    os.remove(file_path)
-                    print(f"Deleted temporary file: {filename}")
-                except Exception as e:
-                    print(f"Error deleting temporary file {filename}: {str(e)}")
+    deleted_count = 0
+    error_count = 0
+    
+    if not os.path.exists(temp_dir):
+        current_app.logger.warning(f"Temp directory does not exist: {temp_dir}")
+        return 0, 0
+        
+    for filename in os.listdir(temp_dir):
+        if filename.startswith(f"{template_name}_layout_") and filename.endswith(".png"):
+            file_path = os.path.join(temp_dir, filename)
+            try:
+                os.remove(file_path)
+                deleted_count += 1
+                current_app.logger.info(f"Deleted preview image: {filename}")
+            except Exception as e:
+                error_count += 1
+                current_app.logger.error(f"Error deleting preview image {filename}: {str(e)}")
+                
+    current_app.logger.info(f"Cleanup for template '{template_name}': {deleted_count} files deleted, {error_count} errors")
+    return deleted_count, error_count
 
     
 @app.route('/templates/delete/<template_name>', methods=['DELETE'])
@@ -1263,3 +1295,20 @@ def download_generated_file(filename):
         flash("An unexpected error occurred while trying to download the file.", "error")
         return redirect(url_for('index'))
 
+# --- New API Route to Get PPTX File Name from Shared Link ---
+@app.route('/api/get-ppt-filename', methods=['POST'])
+def get_ppt_filename():
+    if not session.get('authenticated'):
+        return jsonify({'error': 'User not authenticated'}), 401
+
+    data = request.get_json()
+    shared_link = data.get('shared_link')
+    if not shared_link:
+        return jsonify({'error': 'Missing shared_link'}), 400
+
+    # Assume you have a handler object, or instantiate it as needed
+    file_name = ppt_handler.get_ppt_filename_from_share_link(shared_link)
+    if file_name:
+        return jsonify({'name': file_name})
+    else:
+        return jsonify({'error': 'Could not retrieve file name'}), 500

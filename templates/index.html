@@ -4,7 +4,7 @@
 <div class="main-content" style="max-width: 800px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
     <h1>PowerPoint Generator</h1>
 
-    <form action="{{ url_for('generate_presentation') }}" method="post">
+    <form action="{{ url_for('generate_presentation') }}" method="post" id="generateForm">
         <div class="form-group">
             <label for="shared_link">SharePoint Shared Link:</label>
             <input type="url" id="shared_link" name="shared_link" required 
@@ -53,8 +53,16 @@
             </label>
         </div>
         
-        <button type="submit">Generate Presentation</button>
+        <button type="submit" id="generateForm">Generate Presentation</button>
     </form>
+
+    <!-- Loading Spinner Modal -->
+    <div id="loadingModal" class="modal" style="display: none; position: fixed; z-index: 1050; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
+            <div class="spinner" style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
+            <p style="font-size: 18px;">Generating presentation...</p>
+        </div>
+    </div>
 
     <!-- Modal for locked file download -->
     {% if locked_download_filename %}
@@ -141,37 +149,71 @@
         }
     });
 
-    // Modified JavaScript to Extract File Name and Remove .ppt Extension
-    function extractFileName() {
-        let url = document.getElementById("shared_link").value;
-        let fileNameInput = document.getElementById("presentation_title");
-        let fileName = "";
+    // Function to extract file name from SharePoint link
+ async function extractFileName() {
+    let url = document.getElementById("shared_link").value;
+    let fileNameInput = document.getElementById("presentation_title");
+    let fileName = "";
 
-        if (url) {
-            try {
-                let urlObj = new URL(url);
-                let params = new URLSearchParams(urlObj.search);
+    // Try to extract from URL query parameters (works for old-style links)
+    try {
+        let urlObj = new URL(url);
+        let params = new URLSearchParams(urlObj.search);
 
-                if (params.has('file')) {
-                    fileName = params.get('file');
-                    fileName = decodeURIComponent(fileName.replace(/\+/g, ' '));
-
-                    // Remove .ppt or .pptx extension if present
-                    fileName = fileName.replace(/\.(ppt|pptx)$/i, '');
-
-                    // Only set the value if the input is empty
-                    if (!fileNameInput.value) {
-                        fileNameInput.value = fileName;
-                    }
-                }
-            } catch (error) {
-                console.error("Invalid URL format", error);
-                fileNameInput.value = "";
+        if (params.has('file')) {
+            fileName = params.get('file');
+            fileName = decodeURIComponent(fileName.replace(/\+/g, ' '));
+            fileName = fileName.replace(/\.(ppt|pptx)$/i, '');
+            if (!fileNameInput.value) {
+                fileNameInput.value = fileName;
             }
-        } else {
-            fileNameInput.value = "";
+            return;
+        }
+
+        // Also check if the filename is at the end of the URL path (some links)
+        let lastSegment = urlObj.pathname.split('/').pop();
+        if (lastSegment && lastSegment.match(/\.(pptx|ppt)$/i)) {
+            fileName = decodeURIComponent(lastSegment.replace(/\.(ppt|pptx)$/i, ''));
+            if (!fileNameInput.value) {
+                fileNameInput.value = fileName;
+            }
+            return;
+        }
+    } catch (error) {
+        // Not a valid URL, or not extractable locally
+    }
+
+    // If the above didn't work (SharePoint, Teams, OneDrive links), call backend!
+    if (url && !fileNameInput.value) {
+        try {
+            let resp = await fetch('/api/get-ppt-filename', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({shared_link: url})
+            });
+            if (resp.ok) {
+                let data = await resp.json();
+                if (data.name && !fileNameInput.value) {
+                    let name = data.name.replace(/\.(ppt|pptx)$/i, '');
+                    fileNameInput.value = name;
+                }
+            }
+        } catch (e) {
+            console.error("Failed to resolve file name from backend:", e);
         }
     }
+}
+   
+    // Handle form submission to show loading modal
+    document.getElementById('generateForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Prevent default form submission
+        document.getElementById('loadingModal').style.display = 'block';
+        
+        // Submit the form after showing the modal
+        setTimeout(() => {
+            this.submit();
+        }, 100);
+    });
 </script>
 
 <style>
@@ -319,6 +361,12 @@
         display: flex;
         flex-direction: row;
         gap:15px;
+    }
+
+    /* Spinner Animation */
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
     }
 
 </style>

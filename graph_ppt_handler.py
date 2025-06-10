@@ -431,6 +431,21 @@ class GraphPowerPointHandler:
             logger.error(f"Error sending cancel request for upload session: {e}")
         except Exception as e:
             logger.exception(f"Unexpected error cancelling upload session: {e}")
+# file metadata 
+    def get_ppt_filename_from_share_link(self, sharing_url: str) -> Optional[str]:
+        """
+        Returns the PowerPoint file name for a given SharePoint/OneDrive/Teams sharing URL.
+        """
+        try:
+            # Encode the sharing URL as required by Graph API
+            encoded_url = self.encode_sharing_url(sharing_url)
+            share_api_url = f"{self.base_url}/shares/{encoded_url}/driveItem"
+            response = self._make_request("GET", share_api_url)
+            drive_item = response.json()
+            return drive_item.get('name')  # This is the file's real name (e.g., 'MyDeck.pptx')
+        except Exception as e:
+            logger.error(f"Error getting file name from share link: {e}")
+            return None
 
 
     def append_product_data_to_ppt(self,
