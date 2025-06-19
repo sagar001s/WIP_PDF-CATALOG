@@ -16,7 +16,7 @@ from pptx.enum.shapes import PP_PLACEHOLDER_TYPE
 from product_model import ProductModel
 # Import fetch_product_data from Base
 from Base import fetch_product_data
-from ppt_utils import fix_image_url, create_catalog_product_data # Keep fix_image_url, import create_catalog_product_data
+from ppt_utils import fix_image_url, create_catalog_product_data, get_best_quality_url # Keep fix_image_url, import create_catalog_product_data
 # Table function will be moved into this class
 from template_analyzer import analyze_template_layouts # Use the analyzer
 
@@ -403,21 +403,37 @@ class TemplateProcessor:
                                 shape.text_frame.text = str(value) if value is not None else ""
                                 logger.debug(f"  Populated text for '{ph_name}' (ph_idx={ph_idx})")
                             
-
                     elif ph_type_actual == PP_PLACEHOLDER_TYPE.PICTURE and value:
                         if isinstance(value, str) and value.startswith("http"):
-                            fixed_url = value
-                            if fixed_url:
-                                try:
-                                    response = requests.get(fixed_url); response.raise_for_status()
-                                    image_stream = BytesIO(response.content)
-                                    shape.insert_picture(image_stream)
-                                    logger.debug(f"  Inserted image for '{ph_name}' (ph_idx={ph_idx}) from {fixed_url}")
-                                except requests.exceptions.RequestException as img_req_e: logger.warning(f"  Network error downloading image '{fixed_url}' for '{ph_name}': {img_req_e}")
-                                except Exception as img_ins_e: logger.warning(f"  Failed to insert image from '{fixed_url}' for '{ph_name}': {img_ins_e}")
-                            else: logger.warning(f"  Could not fix image URL '{value}' for '{ph_name}'")
-                        elif value: logger.warning(f"  Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
-                        else: logger.debug(f"  No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+                            try:
+                                fixed_url = get_best_quality_url(value)
+                                response = requests.get(fixed_url)
+                                response.raise_for_status()
+                                image_stream = BytesIO(response.content)
+
+                                # Store dimensions of the original placeholder
+                                left = shape.left
+                                top = shape.top
+                                width = shape.width
+                                height = shape.height
+
+                                # Remove the original placeholder shape
+                                sp = shape._element
+                                sp.getparent().remove(sp)
+
+                                # Insert image with same dimensions
+                                slide.shapes.add_picture(image_stream, left, top, width=width, height=height)
+                                logger.debug(f"  Inserted image from {fixed_url} for '{ph_name}' without cropping")
+
+                            except requests.exceptions.RequestException as img_req_e:
+                                logger.warning(f"  Network error downloading image for '{ph_name}': {img_req_e}")
+                            except Exception as img_ins_e:
+                                logger.warning(f"  Failed to insert image for '{ph_name}': {img_ins_e}")
+                        elif value:
+                            logger.warning(f"  Invalid image source '{value}' (type: {type(value)}) for '{ph_name}'")
+                        else:
+                            logger.debug(f"  No valid value for PICTURE placeholder '{ph_name}'. Value: {value}")
+
 
                     elif ph_type_actual == PP_PLACEHOLDER_TYPE.TABLE and value:
                         logger.debug(f"  Processing TABLE placeholder '{ph_name}' (ph_idx={ph_idx}). Value type: {type(value)}")

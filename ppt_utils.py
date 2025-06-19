@@ -246,3 +246,33 @@ def validate_template_mappings(grouped_placeholders: Dict, user_mappings: Dict) 
                 errors.append(f"Type mismatch for {ph['name']}: expected {expected_type} but found {actual_type}")
     
     return errors
+
+
+#Image quality function
+def get_best_quality_url(base_url: str) -> str:
+    """
+    Tries to construct and test variants of the image URL to prioritize higher quality.
+    Uses GET with stream=True to validate presence of image without downloading it all.
+    """
+    from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
+
+    parsed = urlparse(base_url)
+    query = parse_qs(parsed.query)
+
+    # Remove existing size param (if any)
+    query.pop("size", None)
+    base_query = urlencode(query, doseq=True)
+    clean_url = urlunparse(parsed._replace(query=base_query))
+
+    # Try in order of preference
+    for quality in ["large", "medium"]:
+        candidate_url = f"{clean_url}&size={quality}" if base_query else f"{clean_url}?size={quality}"
+        try:
+            resp = requests.get(candidate_url, stream=True, timeout=5)
+            if resp.status_code == 200:
+                resp.close()
+                return candidate_url
+        except requests.RequestException:
+            continue  # Try next
+
+    return base_url  # Fall back

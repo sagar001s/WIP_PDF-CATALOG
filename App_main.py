@@ -345,7 +345,7 @@ def generate_presentation():
                     flash(f'Error creating catalog: {str(e)}', 'error')
             else:
                 flash('Presentation updated successfully!', 'success')
-            return redirect(url_for('index'))
+            return redirect(url_for('index'))  # Add redirect here - Ensures redirect to index page even if catalog creation fails
         # --- Handle Lock Scenario ---
         elif not success and status_msg == "locked" and local_save_path:
             # Extract just the filename for the download link
