@@ -170,12 +170,14 @@ def login():
 def callback():
     code = request.args.get('code')
     if code:
-        print("Authorization code received:", code)
         if auth.get_token_from_code(code):
+            session.clear()  # Clear session before setting new user info
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
+            # Load the token cache only after successful login
+            auth.load_token_cache()
             auth.save_token_cache()
-            # NEW: Store the user's display name in the session
+            # Always set the user's display name after login
             user_info = auth.get_user_info()
             session['user_name'] = user_info.get('displayName', 'Unknown')
             return redirect(url_for('index'))

@@ -35,8 +35,6 @@ class GraphAuthenticator:
             token_cache=msal.SerializableTokenCache()
         )
         
-        # Load cached tokens if available
-        self.load_token_cache()
 
     def is_token_expired(self) -> bool:
         """Check if the current token is expired or about to expire."""
@@ -263,8 +261,8 @@ class GraphAuthenticator:
             )
             
             if 'access_token' in result:
-                # Save token for future use
-                self.save_token(result)
+                # Save the MSAL token cache for future use
+                self.save_token_cache()
                 return True
             return False
             
@@ -286,51 +284,18 @@ class GraphAuthenticator:
         """
         access_token = self.access_token  # Use attribute, not method
         if not access_token:
+            print("[DEBUG] No access token available in get_user_info()")
             return {"displayName": "Unknown"}
         try:
             response = requests.get(
                 "https://graph.microsoft.com/v1.0/me",
                 headers={"Authorization": f"Bearer {access_token}"}
             )
+            print(f"[DEBUG] Graph /me response: {response.status_code} {response.text}")
             if response.status_code == 200:
                 return response.json()
             else:
                 return {"displayName": "Unknown"}
-        except Exception:
+        except Exception as e:
+            print(f"[DEBUG] Exception in get_user_info: {e}")
             return {"displayName": "Unknown"}
-
-def main():
-    # Load credentials from environment variables
-    load_dotenv()
-    
-    # Initialize authenticator
-    auth = GraphAuthenticator()
-
-    # Authenticate
-    if not auth.authenticate(force_refresh=True):
-        print("Authentication failed")
-        exit(1)
-
-    # List shared items
-    shared_items = auth.list_shared_items()
-    if not shared_items:
-        print("No shared items found")
-        exit(1)
-
-    # Display folders and get user selection
-    shared_folders = auth.display_shared_folders(shared_items)
-    if shared_folders:
-        try:
-            folder_choice = int(input("\nEnter the number of the folder you want to open: ")) - 1
-            if 0 <= folder_choice < len(shared_folders):
-                chosen_folder = shared_folders[folder_choice]
-                folder_web_url = chosen_folder["webUrl"]
-                print(f"\nOpening shared folder: {folder_web_url}")
-                webbrowser.open(folder_web_url)
-            else:
-                print("Invalid folder number")
-        except ValueError:
-            print("Please enter a valid number")
-
-if __name__ == "__main__":
-    main()

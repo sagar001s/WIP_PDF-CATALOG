@@ -125,16 +125,9 @@ class GraphPowerPointHandler:
                 is_server_error = response.status_code >= 500
 
                 if is_auth_error:
-                    logger.warning(f"Auth error detected (Status {response.status_code}). Attempting token refresh...")
-                    if not self.auth.ensure_valid_token():
-                        logger.error("Auth refresh failed.")
-                        raise e # Re-raise original error if refresh fails
-                    logger.info("Auth refresh successful. Retrying request...")
-                    headers = self.auth.headers.copy() # Update headers with new token
-                    if 'headers' in kwargs: # Re-apply original kwargs headers if any
-                        original_headers = kwargs.get('headers', {})
-                        headers.update(original_headers)
-                    continue # Retry the request
+                    logger.warning(f"Auth error detected (Status {response.status_code}). User needs to re-authenticate via web flow.")
+                    # Instead of trying to refresh, raise an error so the Flask route can redirect to /login
+                    raise PermissionError("Authentication required. Please log in via the web app.")
 
                 elif (is_throttled or is_server_error) and attempt < DEFAULT_MAX_RETRIES - 1:
                     retry_after = int(response.headers.get("Retry-After", DEFAULT_RETRY_DELAY))
@@ -166,16 +159,16 @@ class GraphPowerPointHandler:
         Ensures the handler has a valid, non-expired authentication token.
 
         Returns:
-            bool: True if authentication is valid or refreshed successfully, False otherwise.
+            bool: True if authentication is valid, False otherwise.
         """
         logger.info("Checking authentication status...")
         if not self.auth.headers:
-            logger.info("No auth headers found, attempting initial authentication...")
-            return self.auth.authenticate()
+            logger.info("No auth headers found, user not authenticated.")
+            return False
         elif self.auth.is_token_expired():
-            logger.info("Token is expired, attempting refresh...")
-            return self.auth.ensure_valid_token()
-        logger.debug("Authentication is valid.") # Changed to debug
+            logger.info("Token is expired, user needs to re-authenticate.")
+            return False
+        logger.debug("Authentication is valid.")
         return True
 
     def encode_sharing_url(self, sharing_url: str) -> str:

@@ -49,19 +49,6 @@ category_url_mapping = {
     "Create Your Own Kit": "y-not-createyourownkit"
 }
 
-##############################################################################
-# 1. Create a global GraphAuthenticator + GraphPowerPointHandler
-#    that loads the same token_cache.json used by App_main.py.
-##############################################################################
-# Ensure authentication loads from token_cache.json
-# Ensure authentication loads from token_cache.json
-auth = GraphAuthenticator()
-if not auth.ensure_valid_token():
-    logger.info("Authentication failed.Run App_Main.py to authenticate")
-    exit(1)
-
-ppt_handler = GraphPowerPointHandler(auth)
-
 def get_category_name(url):
     """Map URL to category name based on the slug found in the URL."""
     for category, identifier in category_url_mapping.items():
@@ -344,10 +331,10 @@ def merge_into_global_dict(site_dict, global_dict):
             if existing["URL"] in details and existing.get("URL") != details["URL"]:
                 existing["URL"] = details["URL"]
 
-def run_scraper():
+def run_scraper(ppt_handler=None):
     """
     Main scraping logic in a function so we can call it from a background thread
-    or directly. Reuses global 'auth' and 'ppt_handler' to use the same token cache.
+    or directly. Accepts ppt_handler as a parameter for OneDrive upload.
     """
     global SCRAPE_STATUS, all_product_details
     SCRAPE_STATUS["status"] = "running"
@@ -404,12 +391,14 @@ def run_scraper():
 
         # If ONEDRIVE_BACKUP_FOLDER is set, upload to OneDrive
         onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
-        if onedrive_folder_link:
+        if onedrive_folder_link and ppt_handler:
             success = ppt_handler.upload_file_to_onedrive(backup_file, onedrive_folder_link)
             if success:
                 logger.info(f"Uploaded {backup_file} to OneDrive")
             else:
                 logger.warning("Failed to upload backup file to OneDrive")
+        elif onedrive_folder_link:
+            logger.warning("ppt_handler not provided, cannot upload to OneDrive.")
 
     except Exception as e:
         logger.error(f"Error in run_scraper: {str(e)}")
