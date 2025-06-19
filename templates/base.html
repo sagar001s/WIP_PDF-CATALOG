@@ -208,6 +208,11 @@
         <a href="{{ url_for('templates') }}" class="{{ 'active' if request.endpoint == 'templates' else '' }}">Templates</a>
         <a href="{{ url_for('logout') }}" class="{{ 'active' if request.endpoint == 'logout' else '' }}">Logout</a>
       </div>
+      {% if user_name %}
+      <div style="margin-left:auto; font-weight:600; color:#0066CC; font-size:15px;">
+        <i class="fa fa-user-circle" style="margin-right:6px;"></i>{{ user_name }}
+      </div>
+      {% endif %}
     </div>
   </div>
 
