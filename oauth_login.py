@@ -261,8 +261,10 @@ class GraphAuthenticator:
             )
             
             if 'access_token' in result:
-                # Save the MSAL token cache for future use
-                self.save_token_cache()
+                self.access_token = result['access_token']
+                self.headers = {"Authorization": f"Bearer {self.access_token}"}
+                self.token_expires_at = time.time() + result.get("expires_in", 3600)
+                # Save the MSAL token cache for future use (session-based in Flask)
                 return True
             return False
             
@@ -299,3 +301,13 @@ class GraphAuthenticator:
         except Exception as e:
             print(f"[DEBUG] Exception in get_user_info: {e}")
             return {"displayName": "Unknown"}
+
+    def save_token_cache_to_session(self, session):
+        """Save the MSAL token cache to the Flask session (per user)."""
+        if hasattr(self.app.token_cache, 'serialize'):
+            session['token_cache'] = self.app.token_cache.serialize()
+
+    def load_token_cache_from_session(self, session):
+        """Load the MSAL token cache from the Flask session (per user)."""
+        if 'token_cache' in session and hasattr(self.app.token_cache, 'deserialize'):
+            self.app.token_cache.deserialize(session['token_cache'])

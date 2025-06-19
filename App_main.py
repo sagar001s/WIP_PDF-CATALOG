@@ -13,6 +13,7 @@ from io import BytesIO # Needed for in-memory file handling
 from typing import List # Import List for type annotations
 import requests # Needed for downloading images
 import re # Needed for regex in dynamic mapping inference
+from flask_session import Session
 
 # Existing imports from your code
 from Main_app import extract_product_ids
@@ -37,6 +38,12 @@ import sys
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable caching for dev
+# --- Flask-Session server-side session config ---
+app.config['SESSION_TYPE'] = 'filesystem'
+app.config['SESSION_FILE_DIR'] = './flask_session_dir'
+app.config['SESSION_PERMANENT'] = False
+Session(app)
+
 if not app.debug:
     # Clear any existing handlers
     for handler in logging.root.handlers[:]:
@@ -108,7 +115,7 @@ def create_catalog_from_presentation(catalog_name, product_ids):
         current_app.logger.error(f"Error creating catalog: {str(e)}")
         return False
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="https://ppt-generator.y-not.com/callback")
+auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
@@ -174,9 +181,10 @@ def callback():
             session.clear()  # Clear session before setting new user info
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
-            # Load the token cache only after successful login
-            auth.load_token_cache()
-            auth.save_token_cache()
+            # Save the token cache to the session (per user)
+            auth.save_token_cache_to_session(session)
+            # Immediately reload the token cache from the session for this user
+            auth.load_token_cache_from_session(session)
             # Always set the user's display name after login
             user_info = auth.get_user_info()
             session['user_name'] = user_info.get('displayName', 'Unknown')
@@ -244,6 +252,8 @@ def generate_presentation():
                                 presentation_title=presentation_title, 
                                 product_urls=product_urls)
 
+        # Always load the token cache from the session before using ppt_handler/auth
+        auth.load_token_cache_from_session(session)
         if not ppt_handler.ensure_authenticated():
             flash('Authentication failed!', 'error')
             return render_template('index.html', shared_link=shared_link, 
@@ -960,21 +970,21 @@ def products_history():
     """
     Lists all timestamped all_products_YYYYMMDD_HHMM.json files
     so users can pick which version to view.
-    Returns a JSON response with {"history_files": [...]}
+    Returns a JSON response with {"history_files": [...]} 
     """
+    auth.load_token_cache_from_session(session)
     onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
     # Grab files that match the pattern all_products_YYYYmmdd_HHMM.json
     history_files = ppt_handler.List_files_in_onedrive(onedrive_folder_link)
-
     return jsonify({"history_files": history_files})
 
 # NEW: Route to load a specific history file for preview or full load
 @app.route('/products/load-history', methods=['GET'])
 @login_required
 def load_history_file():
+    auth.load_token_cache_from_session(session)
     file_name = request.args.get('file')
     onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
-
     data = ppt_handler.get_file_content_from_onedrive(onedrive_folder_link,file_name)
 
     # Return full data as JSON
@@ -1186,6 +1196,7 @@ def show_deleted_products():
     # Upload to OneDrive if needed
     onedrive_folder_link = os.getenv("ONEDRIVE_DELETED_FOLDER")
     if onedrive_folder_link:
+        auth.load_token_cache_from_session(session)
         ppt_handler.upload_file_to_onedrive(deleted_report_path, onedrive_folder_link)
 
     # Return the structured JSON response
@@ -1320,8 +1331,13 @@ def get_ppt_filename():
         return jsonify({'error': 'Missing shared_link'}), 400
 
     # Assume you have a handler object, or instantiate it as needed
+    auth.load_token_cache_from_session(session)
     file_name = ppt_handler.get_ppt_filename_from_share_link(shared_link)
     if file_name:
         return jsonify({'name': file_name})
     else:
         return jsonify({'error': 'Could not retrieve file name'}), 500
+# --- Main Application Entry Point ---
+if __name__ == '__main__':
+    # Run the Flask app
+    app.run(debug=True, host='localhost', port=5000)
