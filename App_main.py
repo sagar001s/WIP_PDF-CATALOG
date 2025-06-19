@@ -175,9 +175,20 @@ def callback():
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
             auth.save_token_cache()
+            # NEW: Store the user's display name in the session
+            user_info = auth.get_user_info()
+            session['user_name'] = user_info.get('displayName', 'Unknown')
             return redirect(url_for('index'))
     flash('Authentication failed!', 'error')
     return redirect(url_for('login'))
+
+# Add a context processor to inject user_name into all templates
+def get_user_name():
+    return session.get('user_name', None)
+
+@app.context_processor
+def inject_user_name():
+    return dict(user_name=get_user_name())
 
 @app.route('/generate', methods=['POST'])
 def generate_presentation():

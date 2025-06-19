@@ -279,6 +279,26 @@ class GraphAuthenticator:
         with open('token_cache.json', 'w') as f:
             json.dump(token_response, f)
 
+    def get_user_info(self):
+        """
+        Fetches the current user's profile info from Microsoft Graph.
+        Returns a dict with at least 'displayName' (or 'Unknown' if not available).
+        """
+        access_token = self.access_token  # Use attribute, not method
+        if not access_token:
+            return {"displayName": "Unknown"}
+        try:
+            response = requests.get(
+                "https://graph.microsoft.com/v1.0/me",
+                headers={"Authorization": f"Bearer {access_token}"}
+            )
+            if response.status_code == 200:
+                return response.json()
+            else:
+                return {"displayName": "Unknown"}
+        except Exception:
+            return {"displayName": "Unknown"}
+
 def main():
     # Load credentials from environment variables
     load_dotenv()
