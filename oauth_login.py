@@ -54,7 +54,6 @@ class GraphAuthenticator:
                     self.access_token = result["access_token"]
                     self.headers = {"Authorization": f"Bearer {self.access_token}"}
                     self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                    self.save_token_cache()
                     print("Token refreshed successfully")  # Debug print
                     return True
                 else:
@@ -114,7 +113,6 @@ class GraphAuthenticator:
                 self.access_token = result["access_token"]
                 self.headers = {"Authorization": f"Bearer {self.access_token}"}
                 self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                self.save_token_cache()
                 return True
             else:
                 print(f"Failed to get access token: {result.get('error_description', 'Unknown error')}")
@@ -156,45 +154,6 @@ class GraphAuthenticator:
                     response.raise_for_status()
                     return response
             raise
-
-    def save_token_cache(self, cache_file: str = "token_cache.json") -> None:
-        """Save token cache to file."""
-        if hasattr(self.app.token_cache, '_cache'):
-            cache_data = {
-                'token_cache': self.app.token_cache._cache
-            }
-            with open(cache_file, 'w') as f:
-                json.dump(cache_data, f)
-
-    def load_token_cache(self, cache_file: str = "token_cache.json") -> bool:
-        """Load token cache from file."""
-        print("Attempting to load token cache...")  # Debug print
-        if os.path.exists(cache_file):
-            try:
-                with open(cache_file, 'r') as f:
-                    cache_data = json.load(f)
-                    self.app.token_cache._cache = cache_data.get('token_cache', {})
-                    
-                    # Try to get a valid token from cache
-                    accounts = self.app.get_accounts()
-                    if accounts:
-                        result = self.app.acquire_token_silent(self.scopes, account=accounts[0])
-                        if result and "access_token" in result:
-                            self.access_token = result["access_token"]
-                            self.headers = {"Authorization": f"Bearer {self.access_token}"}
-                            self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                            print("Successfully loaded token from cache")  # Debug print
-                            return True
-                        else:
-                            print("No valid token found in cache")  # Debug print
-                    else:
-                        print("No accounts found in cache")  # Debug print
-                return True
-            except Exception as e:
-                print(f"Failed to load token cache: {e}")  # Debug print
-        else:
-            print(f"Cache file {cache_file} not found")  # Debug print
-        return False
 
     def get_auth_url(self) -> str:
         """Generate the authorization URL."""

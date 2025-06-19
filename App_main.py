@@ -115,7 +115,7 @@ def create_catalog_from_presentation(catalog_name, product_ids):
         current_app.logger.error(f"Error creating catalog: {str(e)}")
         return False
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="http://localhost:5000/callback")
+auth = GraphAuthenticator(redirect_uri="https://ppt-generator.y-not.com/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(f):
@@ -1337,7 +1337,3 @@ def get_ppt_filename():
         return jsonify({'name': file_name})
     else:
         return jsonify({'error': 'Could not retrieve file name'}), 500
-# --- Main Application Entry Point ---
-if __name__ == '__main__':
-    # Run the Flask app
-    app.run(debug=True, host='localhost', port=5000)

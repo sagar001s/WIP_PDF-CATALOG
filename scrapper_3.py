@@ -343,8 +343,6 @@ def run_scraper(ppt_handler=None):
 
     driver = setup_driver()
     try:
-        # Attempt to ensure we have valid Graph auth. This will load from token_cache.json
-
         urls = read_urls()
         SCRAPE_STATUS["total"] = len(urls)
         logger.info(f"Found {len(urls)} URLs to process.")

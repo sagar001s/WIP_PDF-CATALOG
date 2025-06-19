@@ -67,3 +67,6 @@ locustfile.py
 *.zip
 chromedriver-linux64/
 google-chrome-stable_current_amd64.deb.1
+
+# Flask-Session server-side session files
+flask_session_dir/
