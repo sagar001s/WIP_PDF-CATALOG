@@ -37,12 +37,21 @@ import logging
 import sys
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
-app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0  # Disable caching for dev
-# --- Flask-Session server-side session config ---
+# Flask-Session setup
 app.config['SESSION_TYPE'] = 'filesystem'
 app.config['SESSION_FILE_DIR'] = './flask_session_dir'
 app.config['SESSION_PERMANENT'] = False
+os.makedirs(app.config['SESSION_FILE_DIR'], exist_ok=True)
 Session(app)
+@app.before_request
+def load_token_for_every_request():
+    """
+    Loads the token cache from the Flask session before every request
+    to ensure the GraphAuthenticator has access to the latest token.
+    """
+    if session.get('authenticated'):
+        auth.load_token_cache_from_session(session)
+
 
 if not app.debug:
     # Clear any existing handlers
@@ -177,7 +186,7 @@ def login():
 def callback():
     code = request.args.get('code')
     if code:
-        if auth.get_token_from_code(code):
+        if auth.exchange_code_for_token(code, session):  # Correct method here
             session.clear()  # Clear session before setting new user info
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
@@ -254,7 +263,7 @@ def generate_presentation():
 
         # Always load the token cache from the session before using ppt_handler/auth
         auth.load_token_cache_from_session(session)
-        if not ppt_handler.ensure_authenticated():
+        if not ppt_handler.ensure_authenticated(session):
             flash('Authentication failed!', 'error')
             return render_template('index.html', shared_link=shared_link, 
                                 presentation_title=presentation_title, 
@@ -436,6 +445,7 @@ def create_catalog_from_products(catalog_name, products):
 @app.route('/logout')
 def logout():
     session.clear()
+    session.pop('token_cache', None)  # Remove token from session
     return redirect(url_for('login'))
 
 

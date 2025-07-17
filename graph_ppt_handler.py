@@ -154,22 +154,104 @@ class GraphPowerPointHandler:
         raise RequestException("Request failed after all retries.")
 
 
-    def ensure_authenticated(self) -> bool:
+    def is_token_expired(self) -> bool:
+        """Check if the current token is expired or about to expire."""
+        return not self.auth.token_expires_at or time.time() + 300 > self.auth.token_expires_at
+
+    def ensure_authenticated(self, session=None) -> bool:
         """
         Ensures the handler has a valid, non-expired authentication token.
+        Optionally takes a session object for token persistence.
+
+        Args:
+            session (flask.session, optional): Flask session object for token persistence
 
         Returns:
-            bool: True if authentication is valid, False otherwise.
+            bool: True if authentication is valid, False otherwise
         """
         logger.info("Checking authentication status...")
-        if not self.auth.headers:
-            logger.info("No auth headers found, user not authenticated.")
+
+        if session:
+            self.auth.load_token_cache_from_session(session)
+
+        if self.auth.access_token and not self.is_token_expired():
+            return True
+
+        accounts = self.auth.app.get_accounts()
+        if accounts:
+            result = self.auth.app.acquire_token_silent(self.auth.scopes, account=accounts[0])
+            if result and "access_token" in result:
+                self.auth.access_token = result["access_token"]
+                self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
+                self.auth.token_expires_at = time.time() + result.get("expires_in", 3600)
+                if session:
+                    self.auth.save_token_cache_to_session(session)
+                return True
+
+        logger.info("Authentication token is missing or expired.")
+        return False
+
+    def get_auth_url(self) -> str:
+        """
+        Generate the Microsoft login URL for user authorization.
+
+        Returns:
+            str: Authorization URL.
+        """
+        return (
+            f"https://login.microsoftonline.com/{self.auth.tenant_id}/oauth2/v2.0/authorize?"
+            f"client_id={self.auth.client_id}&response_type=code&redirect_uri={self.auth.redirect_uri}"
+            f"&scope={' '.join(self.auth.scopes)}&response_mode=query"
+        )
+
+    def exchange_code_for_token(self, auth_code: str, session) -> bool:
+        """
+        Exchange an authorization code for an access token.
+
+        Args:
+            auth_code (str): Code received from Microsoft login redirect.
+            session (flask.session): Flask session object to persist token.
+
+        Returns:
+            bool: True if token acquired, else False.
+        """
+        try:
+            result = self.auth.app.acquire_token_by_authorization_code(
+                auth_code,
+                scopes=self.auth.scopes,
+                redirect_uri=self.auth.redirect_uri
+            )
+            if 'access_token' in result:
+                self.auth.access_token = result['access_token']
+                self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
+                self.auth.token_expires_at = time.time() + result.get("expires_in", 3600)
+                self.auth.save_token_cache_to_session(session)
+                return True
             return False
-        elif self.auth.is_token_expired():
-            logger.info("Token is expired, user needs to re-authenticate.")
+        except Exception as e:
+            logger.error(f"Error acquiring token: {str(e)}")
             return False
-        logger.debug("Authentication is valid.")
-        return True
+
+    def get_user_info(self) -> Dict:
+        """
+        Fetch the authenticated user's profile from Graph.
+
+        Returns:
+            Dict: User profile or fallback.
+        """
+        if not self.auth.access_token:
+            return {"displayName": "Unknown"}
+
+        try:
+            response = requests.get(
+                "https://graph.microsoft.com/v1.0/me",
+                headers={"Authorization": f"Bearer {self.auth.access_token}"}
+            )
+            if response.status_code == 200:
+                return response.json()
+            return {"displayName": "Unknown"}
+        except:
+            return {"displayName": "Unknown"}
 
     def encode_sharing_url(self, sharing_url: str) -> str:
         """
