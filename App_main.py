@@ -460,6 +460,15 @@ def logout():
     user_id = session.get('user_id')
     if user_id:
         session.pop(f'token_cache_{user_id}', None)
+        # Get session ID and delete the session file
+        session_id = request.cookies.get(app.session_cookie_name)
+        if session_id:
+            session_file = os.path.join(app.config['SESSION_FILE_DIR'], session_id)
+            try:
+                if os.path.exists(session_file):
+                    os.remove(session_file)
+            except Exception as e:
+                current_app.logger.error(f"Error deleting session file: {str(e)}")
     session.clear()
     return redirect(url_for('login'))
 
