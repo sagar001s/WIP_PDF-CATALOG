@@ -179,10 +179,16 @@ def index():
 
 @app.route('/login')
 def login():
-    if not session.get('authenticated'):
-        auth_url = auth.get_auth_url()
-        return render_template('login.html', auth_url=auth_url)
-    return redirect(url_for('index'))
+    user_id = session.get('user_id')
+    
+    # Check if session says authenticated, but also validate token
+    if session.get('authenticated') and user_id and auth.ensure_valid_token(session, user_id):
+        return redirect(url_for('index'))
+    
+    # Else: not authenticated or invalid token — show login prompt
+    auth_url = auth.get_auth_url()
+    return render_template('login.html', auth_url=auth_url)
+
 
 @app.route('/callback')
 def callback():
