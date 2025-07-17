@@ -48,11 +48,25 @@ def load_token_for_every_request():
     """
     Loads the token cache from the Flask session before every request
     to ensure the GraphAuthenticator has access to the latest token.
+    Also validates that session user matches token user.
     """
-    if session.get('authenticated'):
-        user_id = session.get('user_id')
-        if user_id:
-            auth.load_token_cache_from_session(session, user_id)
+    if session.get('authenticated') and 'user_id' in session:
+        user_id = session['user_id']
+        current_app.logger.debug(f"[Session Init] Authenticated session for user_id: {user_id}")
+        
+        # Load token cache and validate token user
+        auth.load_token_cache_from_session(session, user_id)
+        token_user = auth.get_user_info()
+
+        if token_user.get('id') != user_id:
+            current_app.logger.warning("Session user ID does not match token user ID. Clearing session for safety.")
+            session.clear()
+            return redirect(url_for('login'))
+
+        current_app.logger.debug(f"[Token Load] Token cache loaded for user {user_id}")
+        current_app.logger.debug(f"[Token Info] Auth token content: {session.get(f'token_cache_{user_id}')}")
+    else:
+        current_app.logger.debug("[Session Init] No authenticated session found.")
 
 
 if not app.debug:
@@ -129,11 +143,29 @@ def create_catalog_from_presentation(catalog_name, product_ids):
 auth = GraphAuthenticator(redirect_uri="https://ppt-generator.y-not.com/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
-def login_required(f):
+def login_required(
+    f: Callable[..., Any],
+    session_key: str = 'authenticated',
+    redirect_url: str = 'login',
+    message: str = 'Please log in to access this page.'
+) -> Callable[..., Any]:
+    """
+    Decorator to ensure user is authenticated before accessing route.
+
+    Args:
+        f (Callable): The view function to decorate.
+        session_key (str): Session key to check for authentication. Defaults to 'authenticated'.
+        redirect_url (str): URL to redirect to if not authenticated. Defaults to 'login'.
+        message (str): Flash message to display. Defaults to 'Please log in to access this page.'.
+
+    Returns:
+        Callable: The decorated function.
+    """
     @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if not session.get('authenticated'):
-            return redirect(url_for('login'))
+    def decorated_function(*args: Any, **kwargs: Any) -> Any:
+        if not session.get(session_key):
+            flash(message)
+            return redirect(url_for(redirect_url))
         return f(*args, **kwargs)
     return decorated_function
 
@@ -193,24 +225,33 @@ def login():
 @app.route('/callback')
 def callback():
     code = request.args.get('code')
-    if code:
-        # First get user info to obtain user_id
-        user_info = auth.get_user_info()
-        user_id = user_info.get('id', user_info.get('userPrincipalName'))
-        
-        if auth.exchange_code_for_token(code, session, user_id):  # Pass user_id
-            session.clear()  # Clear session before setting new user info
-            session['authenticated'] = True
-            flash('Successfully authenticated!', 'success')
-            session['user_id'] = user_id
-            session['user_name'] = user_info.get('displayName', 'Unknown')
-            # Save the token cache to the session (per user)
-            auth.save_token_cache_to_session(session, user_id)
-            # Immediately reload the token cache from the session for this user
-            auth.load_token_cache_from_session(session, user_id)
-            return redirect(url_for('index'))
-    flash('Authentication failed!', 'error')
-    return redirect(url_for('login'))
+    if not code:
+        flash('Missing authorization code.', 'error')
+        return redirect(url_for('login'))
+    # Clear session to avoid stale data
+    session.clear()
+
+    # Step 1: Exchange code for token
+    token_result = auth.exchange_code_for_token(code)
+    if not token_result:
+        flash('Token exchange failed.', 'error')
+        return redirect(url_for('login'))
+
+    # Step 2: Fetch user info
+    user_info = auth.get_user_info()
+    user_id = user_info.get('id') or user_info.get('userPrincipalName') or 'unknown_user'
+    user_name = user_info.get('displayName') or user_info.get('userPrincipalName') or 'Unknown'
+
+    # Step 3: Store session + token
+    session.clear()
+    session['authenticated'] = True
+    session['user_id'] = user_id
+    session['user_name'] = user_name
+    auth.save_token_cache_to_session(session, user_id)
+
+    print(f"[DEBUG] Login complete for user {user_id} ({user_name})")
+    return redirect(url_for('index'))
+
 
 # Add a context processor to inject user_name into all templates
 def get_user_name():
@@ -367,6 +408,17 @@ def generate_presentation():
                                    selected_template=session.get('last_selected_template', ''),
                                    selected_layout=session.get('last_selected_layout', ''),
                                    add_to_catalog=session.get('last_add_to_catalog', False))
+        except Exception as e:
+            current_app.logger.error(f"Unexpected error during presentation generation: {e}", exc_info=True)
+            flash(f'Unexpected error generating presentation: {e}', 'error')
+            return render_template('index.html',
+                                   product_urls=session.get('last_product_urls', ''),
+                                   shared_link=session.get('last_shared_link', ''),
+                                   presentation_title=session.get('last_presentation_title', ''),
+                                   available_templates=available_templates,
+                                   selected_template=session.get('last_selected_template', ''),
+                                   selected_layout=session.get('last_selected_layout', ''),
+                                   add_to_catalog=session.get('last_add_to_catalog', False))
 
         # --- Handle Result ---
         if success:
@@ -461,14 +513,14 @@ def logout():
     if user_id:
         session.pop(f'token_cache_{user_id}', None)
         # Get session ID and delete the session file
-        session_id = request.cookies.get(app.session_cookie_name)
-        if session_id:
-            session_file = os.path.join(app.config['SESSION_FILE_DIR'], session_id)
-            try:
-                if os.path.exists(session_file):
-                    os.remove(session_file)
-            except Exception as e:
-                current_app.logger.error(f"Error deleting session file: {str(e)}")
+    session_id = request.cookies.get(app.config['SESSION_COOKIE_NAME'])
+    if session_id:
+        session_file = os.path.join(app.config['SESSION_FILE_DIR'], session_id)
+        try:
+            if os.path.exists(session_file):
+                os.remove(session_file)
+        except Exception as e:
+            current_app.logger.error(f"Error deleting session file: {str(e)}")
     session.clear()
     return redirect(url_for('login'))
 

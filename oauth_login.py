@@ -86,17 +86,12 @@ class GraphAuthenticator:
             f"&scope={' '.join(self.scopes)}&response_mode=query"
         )
 
-    def exchange_code_for_token(self, auth_code: str, session, user_id: str) -> bool:
+    def exchange_code_for_token(self, auth_code: str) -> Optional[Dict]:
         """
-        Exchange an authorization code for an access token.
-
-        Args:
-            auth_code (str): Code received from Microsoft login redirect.
-            session (flask.session): Flask session object to persist token.
-            user_id (str): Unique identifier for the user.
+        Exchange authorization code for token. Does NOT save to session.
 
         Returns:
-            bool: True if token acquired, else False.
+            dict: Token response if successful, else None
         """
         try:
             result = self.app.acquire_token_by_authorization_code(
@@ -108,12 +103,10 @@ class GraphAuthenticator:
                 self.access_token = result['access_token']
                 self.headers = {"Authorization": f"Bearer {self.access_token}"}
                 self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                self.save_token_cache_to_session(session, user_id)
-                return True
-            return False
+                return result
+            return None
         except Exception as e:
-            print(f"Error acquiring token: {str(e)}")
-            return False
+            return None
 
     def make_request(self, url: str, method: str = "GET", **kwargs) -> Optional[requests.Response]:
         """
@@ -146,7 +139,7 @@ class GraphAuthenticator:
             Dict: User profile or fallback.
         """
         if not self.access_token:
-            return {"displayName": "Unknown"}
+            return {}
 
         try:
             response = requests.get(
@@ -154,10 +147,14 @@ class GraphAuthenticator:
                 headers={"Authorization": f"Bearer {self.access_token}"}
             )
             if response.status_code == 200:
-                return response.json()
-            return {"displayName": "Unknown"}
-        except:
-            return {"displayName": "Unknown"}
+                user_info = response.json()
+                return user_info
+            return {}
+        except Exception as e:
+            return {}
+        except Exception as e:
+            return {}
+
 
     def save_token_cache_to_session(self, session, user_id: str):
         """Save token cache to Flask session with user-specific key.
