@@ -50,7 +50,9 @@ def load_token_for_every_request():
     to ensure the GraphAuthenticator has access to the latest token.
     """
     if session.get('authenticated'):
-        auth.load_token_cache_from_session(session)
+        user_id = session.get('user_id')
+        if user_id:
+            auth.load_token_cache_from_session(session, user_id)
 
 
 if not app.debug:
@@ -186,17 +188,20 @@ def login():
 def callback():
     code = request.args.get('code')
     if code:
-        if auth.exchange_code_for_token(code, session):  # Correct method here
+        # First get user info to obtain user_id
+        user_info = auth.get_user_info()
+        user_id = user_info.get('id', user_info.get('userPrincipalName'))
+        
+        if auth.exchange_code_for_token(code, session, user_id):  # Pass user_id
             session.clear()  # Clear session before setting new user info
             session['authenticated'] = True
             flash('Successfully authenticated!', 'success')
-            # Save the token cache to the session (per user)
-            auth.save_token_cache_to_session(session)
-            # Immediately reload the token cache from the session for this user
-            auth.load_token_cache_from_session(session)
-            # Always set the user's display name after login
-            user_info = auth.get_user_info()
+            session['user_id'] = user_id
             session['user_name'] = user_info.get('displayName', 'Unknown')
+            # Save the token cache to the session (per user)
+            auth.save_token_cache_to_session(session, user_id)
+            # Immediately reload the token cache from the session for this user
+            auth.load_token_cache_from_session(session, user_id)
             return redirect(url_for('index'))
     flash('Authentication failed!', 'error')
     return redirect(url_for('login'))
@@ -262,7 +267,9 @@ def generate_presentation():
                                 product_urls=product_urls)
 
         # Always load the token cache from the session before using ppt_handler/auth
-        auth.load_token_cache_from_session(session)
+        user_id = session.get('user_id')
+        if user_id:
+            auth.load_token_cache_from_session(session, user_id)
         if not ppt_handler.ensure_authenticated(session):
             flash('Authentication failed!', 'error')
             return render_template('index.html', shared_link=shared_link, 
@@ -444,8 +451,10 @@ def create_catalog_from_products(catalog_name, products):
     
 @app.route('/logout')
 def logout():
+    user_id = session.get('user_id')
+    if user_id:
+        session.pop(f'token_cache_{user_id}', None)
     session.clear()
-    session.pop('token_cache', None)  # Remove token from session
     return redirect(url_for('login'))
 
 
@@ -982,7 +991,9 @@ def products_history():
     so users can pick which version to view.
     Returns a JSON response with {"history_files": [...]} 
     """
-    auth.load_token_cache_from_session(session)
+    user_id = session.get('user_id')
+    if user_id:
+        auth.load_token_cache_from_session(session, user_id)
     onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
     # Grab files that match the pattern all_products_YYYYmmdd_HHMM.json
     history_files = ppt_handler.List_files_in_onedrive(onedrive_folder_link)
@@ -992,7 +1003,9 @@ def products_history():
 @app.route('/products/load-history', methods=['GET'])
 @login_required
 def load_history_file():
-    auth.load_token_cache_from_session(session)
+    user_id = session.get('user_id')
+    if user_id:
+        auth.load_token_cache_from_session(session, user_id)
     file_name = request.args.get('file')
     onedrive_folder_link = os.getenv("ONEDRIVE_BACKUP_FOLDER")
     data = ppt_handler.get_file_content_from_onedrive(onedrive_folder_link,file_name)
@@ -1206,7 +1219,7 @@ def show_deleted_products():
     # Upload to OneDrive if needed
     onedrive_folder_link = os.getenv("ONEDRIVE_DELETED_FOLDER")
     if onedrive_folder_link:
-        auth.load_token_cache_from_session(session)
+        auth.load_token_cache_from_session(session, user_id=session.get('user_id'))
         ppt_handler.upload_file_to_onedrive(deleted_report_path, onedrive_folder_link)
 
     # Return the structured JSON response
@@ -1341,7 +1354,7 @@ def get_ppt_filename():
         return jsonify({'error': 'Missing shared_link'}), 400
 
     # Assume you have a handler object, or instantiate it as needed
-    auth.load_token_cache_from_session(session)
+    auth.load_token_cache_from_session(session, user_id=session.get('user_id'))
     file_name = ppt_handler.get_ppt_filename_from_share_link(shared_link)
     if file_name:
         return jsonify({'name': file_name})

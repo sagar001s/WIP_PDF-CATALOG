@@ -172,7 +172,7 @@ class GraphPowerPointHandler:
         logger.info("Checking authentication status...")
 
         if session:
-            self.auth.load_token_cache_from_session(session)
+            self.auth.load_token_cache_from_session(session, user_id=session.get('user_id'))
 
         if self.auth.access_token and not self.is_token_expired():
             return True
@@ -185,7 +185,7 @@ class GraphPowerPointHandler:
                 self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
                 self.auth.token_expires_at = time.time() + result.get("expires_in", 3600)
                 if session:
-                    self.auth.save_token_cache_to_session(session)
+                    self.auth.save_token_cache_to_session(session, user_id=session.get('user_id'))
                 return True
 
         logger.info("Authentication token is missing or expired.")
@@ -204,13 +204,14 @@ class GraphPowerPointHandler:
             f"&scope={' '.join(self.auth.scopes)}&response_mode=query"
         )
 
-    def exchange_code_for_token(self, auth_code: str, session) -> bool:
+    def exchange_code_for_token(self, auth_code: str, session, user_id: str = None) -> bool:
         """
         Exchange an authorization code for an access token.
 
         Args:
             auth_code (str): Code received from Microsoft login redirect.
             session (flask.session): Flask session object to persist token.
+            user_id (str, optional): User identifier for token caching.
 
         Returns:
             bool: True if token acquired, else False.
@@ -219,13 +220,14 @@ class GraphPowerPointHandler:
             result = self.auth.app.acquire_token_by_authorization_code(
                 auth_code,
                 scopes=self.auth.scopes,
-                redirect_uri=self.auth.redirect_uri
+                redirect_uri=self.auth.redirect_uri,
+                claims={"sub": user_id} if user_id else None
             )
             if 'access_token' in result:
                 self.auth.access_token = result['access_token']
                 self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
                 self.auth.token_expires_at = time.time() + result.get("expires_in", 3600)
-                self.auth.save_token_cache_to_session(session)
+                self.auth.save_token_cache_to_session(session, user_id=user_id)
                 return True
             return False
         except Exception as e:

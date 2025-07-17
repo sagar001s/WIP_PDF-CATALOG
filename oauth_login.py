@@ -45,17 +45,18 @@ class GraphAuthenticator:
         """Check if the current token is expired or about to expire."""
         return not self.token_expires_at or time.time() + 300 > self.token_expires_at
 
-    def ensure_valid_token(self, session) -> bool:
+    def ensure_valid_token(self, session, user_id: str) -> bool:
         """
         Ensure we have a valid token by attempting silent token acquisition.
 
         Args:
             session (flask.session): Flask session object (per-user).
+            user_id (str): Unique identifier for the user.
 
         Returns:
             bool: True if valid token is loaded, False otherwise.
         """
-        self.load_token_cache_from_session(session)
+        self.load_token_cache_from_session(session, user_id)
 
         if self.access_token and not self.is_token_expired():
             return True
@@ -67,7 +68,7 @@ class GraphAuthenticator:
                 self.access_token = result["access_token"]
                 self.headers = {"Authorization": f"Bearer {self.access_token}"}
                 self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                self.save_token_cache_to_session(session)
+                self.save_token_cache_to_session(session, user_id)
                 return True
 
         return False
@@ -85,13 +86,14 @@ class GraphAuthenticator:
             f"&scope={' '.join(self.scopes)}&response_mode=query"
         )
 
-    def exchange_code_for_token(self, auth_code: str, session) -> bool:
+    def exchange_code_for_token(self, auth_code: str, session, user_id: str) -> bool:
         """
         Exchange an authorization code for an access token.
 
         Args:
             auth_code (str): Code received from Microsoft login redirect.
             session (flask.session): Flask session object to persist token.
+            user_id (str): Unique identifier for the user.
 
         Returns:
             bool: True if token acquired, else False.
@@ -106,7 +108,7 @@ class GraphAuthenticator:
                 self.access_token = result['access_token']
                 self.headers = {"Authorization": f"Bearer {self.access_token}"}
                 self.token_expires_at = time.time() + result.get("expires_in", 3600)
-                self.save_token_cache_to_session(session)
+                self.save_token_cache_to_session(session, user_id)
                 return True
             return False
         except Exception as e:
@@ -157,12 +159,23 @@ class GraphAuthenticator:
         except:
             return {"displayName": "Unknown"}
 
-    def save_token_cache_to_session(self, session):
-        """Save token cache to Flask session."""
+    def save_token_cache_to_session(self, session, user_id: str):
+        """Save token cache to Flask session with user-specific key.
+        
+        Args:
+            session: Flask session object
+            user_id (str): Unique identifier for the user
+        """
         if hasattr(self.app.token_cache, 'serialize'):
-            session['token_cache'] = self.app.token_cache.serialize()
+            session[f'token_cache_{user_id}'] = self.app.token_cache.serialize()
 
-    def load_token_cache_from_session(self, session):
-        """Load token cache from Flask session."""
-        if 'token_cache' in session and hasattr(self.app.token_cache, 'deserialize'):
-            self.app.token_cache.deserialize(session['token_cache'])
+    def load_token_cache_from_session(self, session, user_id: str):
+        """Load token cache from Flask session using user-specific key.
+        
+        Args:
+            session: Flask session object
+            user_id (str): Unique identifier for the user
+        """
+        cache_key = f'token_cache_{user_id}'
+        if cache_key in session and hasattr(self.app.token_cache, 'deserialize'):
+            self.app.token_cache.deserialize(session[cache_key])
