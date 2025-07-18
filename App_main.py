@@ -37,11 +37,18 @@ import logging
 import sys
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
-# Flask-Session setup
-app.config['SESSION_TYPE'] = 'filesystem'
-app.config['SESSION_FILE_DIR'] = './flask_session_dir'
+# Flask-Session setup with Redis
+app.config['SESSION_TYPE'] = 'redis'
 app.config['SESSION_PERMANENT'] = False
-os.makedirs(app.config['SESSION_FILE_DIR'], exist_ok=True)
+app.config['SESSION_USE_SIGNER'] = True
+app.config['SESSION_KEY_PREFIX'] = 'session:'
+app.config['SESSION_REDIS'] = {
+    'host': 'localhost',
+    'port': 6379,
+    'db': 0,
+    'password': None,
+    'prefix': 'session:'
+}
 Session(app)
 @app.before_request
 def load_token_for_every_request():
