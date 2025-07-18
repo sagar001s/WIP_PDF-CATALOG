@@ -14,7 +14,7 @@ from typing import List,Callable,Any # Import List for type annotations
 import requests # Needed for downloading images
 import re # Needed for regex in dynamic mapping inference
 from flask_session import Session
-
+import redis
 # Existing imports from your code
 from Main_app import extract_product_ids
 # Import necessary functions from utils and base
@@ -41,14 +41,18 @@ app = Flask(__name__, static_url_path='/static', static_folder='static')
 app.config['SESSION_TYPE'] = 'redis'
 app.config['SESSION_PERMANENT'] = False
 app.config['SESSION_USE_SIGNER'] = True
-app.config['SESSION_KEY_PREFIX'] = 'session:'
-app.config['SESSION_REDIS'] = {
-    'host': 'localhost',
-    'port': 6379,
-    'db': 0,
-    'password': None,
-    'prefix': 'session:'
-}
+app.config['SESSION_KEY_PREFIX'] = 'user_session:'
+app.config['SESSION_COOKIE_NAME'] = 'ppt_generator_session'
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['SESSION_REDIS'] = redis.Redis(
+    host='localhost',
+    port=6379,
+    db=0,
+    password=None,
+    prefix='user_session:'
+)
 Session(app)
 @app.before_request
 def load_token_for_every_request():
@@ -57,6 +61,10 @@ def load_token_for_every_request():
     to ensure the GraphAuthenticator has access to the latest token.
     Also validates that session user matches token user.
     """
+    # Skip for login and static routes
+    if request.endpoint in ['login', 'static']:
+        return
+        
     if session.get('authenticated') and 'user_id' in session:
         user_id = session['user_id']
         # Load token cache and validate token user
@@ -211,13 +219,11 @@ def index():
 
 @app.route('/login')
 def login():
-    user_id = session.get('user_id')
-    
-    # Check if session says authenticated, but also validate token
-    if session.get('authenticated') and user_id and auth.ensure_valid_token(session, user_id):
+    # Skip authentication check if already logged in via session
+    if session.get('authenticated'):
         return redirect(url_for('index'))
     
-    # Else: not authenticated or invalid token — show login prompt
+    # Show login prompt
     auth_url = auth.get_auth_url()
     return render_template('login.html', auth_url=auth_url)
 
@@ -512,16 +518,10 @@ def logout():
     user_id = session.get('user_id')
     if user_id:
         session.pop(f'token_cache_{user_id}', None)
-        # Get session ID and delete the session file
-    session_id = request.cookies.get(app.config['SESSION_COOKIE_NAME'])
-    if session_id:
-        session_file = os.path.join(app.config['SESSION_FILE_DIR'], session_id)
-        try:
-            if os.path.exists(session_file):
-                os.remove(session_file)
-        except Exception as e:
-            current_app.logger.error(f"Error deleting session file: {str(e)}")
+    # Redis session cleanup
     session.clear()
+    #Logout successful, redirect to login
+    flash('You have been logged out successfully.', 'success')
     return redirect(url_for('login'))
 
 
