@@ -10,7 +10,7 @@ from flask_cors import CORS
 from datetime import datetime
 import threading # Needed for threading
 from io import BytesIO # Needed for in-memory file handling
-from typing import List # Import List for type annotations
+from typing import List,Callable,Any # Import List for type annotations
 import requests # Needed for downloading images
 import re # Needed for regex in dynamic mapping inference
 from flask_session import Session
@@ -52,22 +52,15 @@ def load_token_for_every_request():
     """
     if session.get('authenticated') and 'user_id' in session:
         user_id = session['user_id']
-        current_app.logger.debug(f"[Session Init] Authenticated session for user_id: {user_id}")
-        
         # Load token cache and validate token user
         auth.load_token_cache_from_session(session, user_id)
         token_user = auth.get_user_info()
-
         if token_user.get('id') != user_id:
-            current_app.logger.warning("Session user ID does not match token user ID. Clearing session for safety.")
+            flash('Session user does not match token user. Please log in again.', 'error')
             session.clear()
             return redirect(url_for('login'))
 
-        current_app.logger.debug(f"[Token Load] Token cache loaded for user {user_id}")
-        current_app.logger.debug(f"[Token Info] Auth token content: {session.get(f'token_cache_{user_id}')}")
-    else:
-        current_app.logger.debug("[Session Init] No authenticated session found.")
-
+   
 
 if not app.debug:
     # Clear any existing handlers
