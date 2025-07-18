@@ -1,7 +1,7 @@
 import json
 import os
 # Added send_file, BytesIO, requests, Inches
-from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file
+from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file, g
 from pptx import Presentation # Moved import here and aliased
 from pptx.util import Inches # Needed for image handling potentially
 from functools import wraps
@@ -42,38 +42,45 @@ app.config['SESSION_TYPE'] = 'redis'
 app.config['SESSION_PERMANENT'] = False
 app.config['SESSION_USE_SIGNER'] = True
 app.config['SESSION_KEY_PREFIX'] = 'user_session:'
-app.config['SESSION_COOKIE_NAME'] = 'ppt_generator_session'
-app.config['SESSION_COOKIE_HTTPONLY'] = True
-app.config['SESSION_COOKIE_SECURE'] = True
-app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_REDIS'] = redis.Redis(
     host='localhost',
     port=6379,
     db=0,
-    password=None,
-    prefix='user_session:'
+    password=None
 )
 Session(app)
 @app.before_request
 def load_token_for_every_request():
     """
-    Loads the token cache from the Flask session before every request
-    to ensure the GraphAuthenticator has access to the latest token.
-    Also validates that session user matches token user.
+    Loads the token cache from the Flask session when needed.
+    Only validates session/token mismatch when authentication is required.
     """
     # Skip for login and static routes
     if request.endpoint in ['login', 'static']:
         return
         
-    if session.get('authenticated') and 'user_id' in session:
-        user_id = session['user_id']
-        # Load token cache and validate token user
-        auth.load_token_cache_from_session(session, user_id)
-        token_user = auth.get_user_info()
-        if token_user.get('id') != user_id:
-            flash('Session user does not match token user. Please log in again.', 'error')
-            session.clear()
-            return redirect(url_for('login'))
+    # Only proceed if session indicates authentication is needed
+    if not session.get('authenticated') or 'user_id' not in session:
+        return
+        
+    user_id = session['user_id']
+    try:
+        # Load token cache only once per request
+        if not hasattr(g, 'token_loaded'):
+            auth.load_token_cache_from_session(session, user_id)
+            g.token_loaded = True
+            
+        # Only validate user match if token was refreshed
+        if hasattr(auth, 'token_was_refreshed') and auth.token_was_refreshed:
+            token_user = auth.get_user_info()
+            if token_user.get('id') != user_id:
+                flash('Session user does not match token user. Please log in again.', 'error')
+                session.clear()
+                return redirect(url_for('login'))
+    except Exception as e:
+        current_app.logger.error(f"Token validation error: {str(e)}")
+        session.clear()
+        return redirect(url_for('login'))
 
    
 
