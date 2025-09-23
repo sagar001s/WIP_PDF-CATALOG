@@ -5,7 +5,7 @@
     "layouts": [
         {
             "name": "Google 4 products ",
-            "product_count": 4,
+            "product_count": 3,
             "mappings": [
                 {
                     "placeholder_name_pattern": "name\\d+",

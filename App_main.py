@@ -184,6 +184,11 @@ def login_required(
         return f(*args, **kwargs)
     return decorated_function
 
+
+@app.route('/images/<path:filename>', methods=['GET'])
+def serve_image(filename):
+    return send_from_directory('images', filename)
+
 @app.route('/', methods=['GET', 'POST'])
 @login_required
 def index():
@@ -204,7 +209,7 @@ def index():
     
     # Get available template configuration names
     template_dir = os.path.join(current_app.root_path, "templates_data")
-    available_templates = []
+    available_templates =[] 
     if os.path.exists(template_dir):
         # List .json files and remove the extension
         available_templates = sorted([
@@ -230,7 +235,7 @@ def login():
     if session.get('authenticated'):
         return redirect(url_for('index'))
     
-    # Show login prompt
+    # Show login prompt¨
     auth_url = auth.get_auth_url()
     return render_template('login.html', auth_url=auth_url)
 
