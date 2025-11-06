@@ -22,10 +22,7 @@
             <div class="form-group">
                 <label for="template_name">Select Template:</label>
                 <select id="template_name" name="template_name" class="form-control" required>
-                    <option value="" disabled selected>-- Select a Template --</option>
-                    {% for template in available_templates %}
-                        <option value="{{ template }}">{{ template }}</option>
-                    {% endfor %}
+                    <!-- Template options will be populated by JavaScript -->
                 </select>
             </div>
 
@@ -110,9 +107,34 @@
 <!-- JavaScript for Dropdowns and Generation -->
 <script>
     const templateSelect = document.getElementById('template_name');
-    const layoutSelect = document.getElementById('layout_name');
+    let templates ={};
+    async function loadTemplates() {
+    try {
+      const res = await fetch("/api/templates");
+      if (!res.ok) throw new Error(`Server error ${res.status}`);
+      const data = await res.json();
 
-    templateSelect.addEventListener('change', async function() {
+      templates = data.templates || {};
+      templateSelect.innerHTML = '<option value="">-- Select a Template --</option>';
+
+
+      Object.keys(templates).forEach((templateName) => {
+        const opt = document.createElement("option");
+        opt.value = templateName;
+        opt.textContent = templateName;
+        templateSelect.appendChild(opt);
+      });
+
+      // Update layouts dynamically
+      templateSelect.addEventListener("change", () => updateLayouts(templates));
+    } catch (err) {
+      console.error("Error loading templates:", err);
+      templateSelect.innerHTML = '<option value="">Failed to load templates</option>';
+    }
+  }
+    loadTemplates();
+    const layoutSelect = document.getElementById('layout_name');
+    templateSelect.addEventListener('change',function () {
         const selectedTemplate = this.value;
         layoutSelect.innerHTML = '<option value="" disabled selected>Loading layouts...</option>'; // Show loading
         layoutSelect.disabled = true;
@@ -121,14 +143,8 @@
             layoutSelect.innerHTML = '<option value="" disabled selected>-- Select Template First --</option>';
             return;
         }
-
         try {
-            // Fetch layouts for the selected template
-            const response = await fetch(`/templates/layouts?name=${encodeURIComponent(selectedTemplate)}`);
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const layouts = await response.json();
+            const layouts = templates[selectedTemplate]?.layouts || [];
 
             layoutSelect.innerHTML = '<option value="" disabled selected>-- Select a Layout --</option>'; // Reset
             if (layouts && layouts.length > 0) {
