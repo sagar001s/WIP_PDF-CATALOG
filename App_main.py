@@ -207,26 +207,54 @@ def index():
     selected_layout = session.get('last_selected_layout', '')
     add_to_catalog = session.get('last_add_to_catalog', False)
     
-    # Get available template configuration names
-    template_dir = os.path.join(current_app.root_path, "templates_data")
-    available_templates =[] 
-    if os.path.exists(template_dir):
-        # List .json files and remove the extension
-        available_templates = sorted([
-            f.replace('.json', '') 
-            for f in os.listdir(template_dir) 
-            if f.endswith('.json') and os.path.exists(os.path.join(template_dir, f.replace('.json', '.pptx')))
-        ])
                                
     # Pass templates to the template context
     return render_template('index.html', 
                            product_urls=product_urls,
                            shared_link=shared_link,
                            presentation_title=presentation_title,
-                           available_templates=available_templates,
                            selected_template=selected_template,
                            selected_layout=selected_layout,
                            add_to_catalog=add_to_catalog)
+
+@app.route("/api/templates", methods=["GET"])
+def api_templates():
+    """
+    Public endpoint to fetch template and layout info for dropdowns.
+    """
+    try:
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        templates_data = {}
+
+        if not os.path.exists(template_dir):
+            return jsonify({"status": "error", "message": "templates_data folder not found"}), 404
+
+        for file_name in os.listdir(template_dir):
+            if file_name.endswith(".json"):
+                template_name = file_name.replace(".json", "")
+                json_path = os.path.join(template_dir, file_name)
+                try:
+                    with open(json_path, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    # Extract layout names cleanly
+                    layouts = [layout.get("name") for layout in data.get("layouts", []) if isinstance(layout, dict)]
+                    templates_data[template_name] = {
+                        "layouts": layouts
+                    }
+                except Exception as e:
+                    current_app.logger.error(f"Error reading template {file_name}: {e}")
+                    templates_data[template_name] = {"name": template_name, "layouts": []}
+
+        return jsonify({
+            "templates": templates_data,
+            "count": len(templates_data),
+            "status": "success"
+        }), 200
+
+    except Exception as e:
+        current_app.logger.error(f"/api/templates failed: {e}", exc_info=True)
+        return jsonify({"status": "error", "message": str(e)}), 500
+
 
 
 @app.route('/login')
@@ -919,45 +947,6 @@ def load_template():
 
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-
-@app.route('/templates/layouts')
-@login_required
-def get_template_layouts():
-    """
-    Returns a list of layout names for a given template.
-    """
-    template_name = request.args.get('name')
-    if not template_name:
-        return jsonify({'error': 'Template name required'}), 400
-
-    template_dir = os.path.join(current_app.root_path, "templates_data")
-    config_path = os.path.join(template_dir, f"{template_name}.json")
-
-    if not os.path.exists(config_path):
-        return jsonify({'error': 'Template configuration not found'}), 404
-
-    try:
-        with open(config_path, 'r', encoding='utf-8') as f:
-            config_data = json.load(f)
-        
-        # Basic validation of loaded data
-        if not isinstance(config_data, dict) or 'layouts' not in config_data or not isinstance(config_data['layouts'], list):
-             raise ValueError("Invalid config format: missing or invalid 'layouts' list.")
-
-        layout_names = [layout.get('name') for layout in config_data['layouts'] if isinstance(layout, dict) and layout.get('name')]
-        
-        return jsonify(layout_names)
-
-    except json.JSONDecodeError:
-        current_app.logger.error(f"Error decoding JSON for template: {template_name}")
-        return jsonify({'error': 'Invalid template configuration file format.'}), 500
-    except ValueError as e:
-         current_app.logger.error(f"Invalid config data for template {template_name}: {e}")
-         return jsonify({'error': str(e)}), 500
-    except Exception as e:
-        current_app.logger.error(f"Error loading layouts for template {template_name}: {e}", exc_info=True)
-        return jsonify({'error': 'Failed to load template layouts.'}), 500
-
 
 # --- Sync & Product Routes ---
 
