@@ -1,5 +1,4 @@
-import json
-import os
+import json,os,sys,logging
 # Added send_file, BytesIO, requests, Inches
 from flask import Flask, render_template, redirect, request, url_for, session, flash, send_from_directory, jsonify, current_app, send_file, g
 from pptx import Presentation # Moved import here and aliased
@@ -33,14 +32,25 @@ from fetch_deleted_products import fetch_deleted_products, save_deleted_products
 # Import TemplateProcessor and models
 from template_processor import TemplateProcessor
 from product_model import ProductModel # Import ProductModel
-import logging
-import sys
+import requests
+from dotenv import load_dotenv
+import jwt
+from jwt.algorithms import RSAAlgorithm
+
+
+load_dotenv()
+
+TENANT_ID = os.getenv("AZURE_TENANT_ID")
+CLIENT_ID = os.getenv("AZURE_CLIENT_ID")
 
 app = Flask(__name__, static_url_path='/static', static_folder='static')
 # Flask-Session setup with Redis
 app.config['SESSION_TYPE'] = 'redis'
 app.config['SESSION_PERMANENT'] = False
 app.config['SESSION_USE_SIGNER'] = True
+app.config['SESSION_COOKIE_SECURE'] = True  # for HTTPS
+app.config['SESSION_COOKIE_HTTPONLY'] = True # Prevent XSS
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax' #Safe login flow
 app.config['SESSION_KEY_PREFIX'] = 'user_session:'
 app.config['SESSION_REDIS'] = redis.Redis(
     host='localhost',
@@ -49,6 +59,86 @@ app.config['SESSION_REDIS'] = redis.Redis(
     password=None
 )
 Session(app)
+
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "fallback-secret-key")
+
+if not app.debug:
+    for handler in logging.root.handlers[:]:
+        logging.root.removeHandler(handler)
+
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setLevel(logging.INFO)
+    formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
+    handler.setFormatter(formatter)
+
+    app.logger.setLevel(logging.INFO)
+    app.logger.addHandler(handler)
+
+def get_jwks_for_token(issuer_url):
+    # Automatically detect v1 or v2
+    if "sts.windows.net" in issuer_url:
+        return requests.get(issuer_url.replace("https://sts.windows.net", "https://login.windows.net").rstrip("/") + "/discovery/keys").json()
+    else:
+        tid = issuer_url.split("/")[-2]
+        return requests.get(f"https://login.microsoftonline.com/{tid}/discovery/v2.0/keys").json()
+
+def verify_microsoft_bearer(token: str):
+    """
+    Verify Microsoft Azure AD Bearer token (v1 or v2) dynamically using JWKS discovery.
+    """
+    try:
+        unverified_header = jwt.get_unverified_header(token)
+        unverified_claims = jwt.decode(token, options={"verify_signature": False})
+
+        issuer = unverified_claims.get("iss")
+        if not issuer:
+            return {"error": "Missing issuer (iss) claim"}
+
+        # Get correct JWKS dynamically
+        jwks_url = ""
+        if "sts.windows.net" in issuer:  # v1
+            tenant_id = issuer.split("/")[-2]
+            jwks_url = f"https://login.windows.net/{tenant_id}/discovery/keys"
+        elif "login.microsoftonline.com" in issuer:  # v2
+            tenant_id = issuer.split("/")[-2]
+            jwks_url = f"https://login.microsoftonline.com/{tenant_id}/discovery/v2.0/keys"
+        else:
+            return {"error": f"Unrecognized issuer: {issuer}"}
+
+        jwks_data = requests.get(jwks_url).json()
+        kid = unverified_header.get("kid")
+        key_data = next((k for k in jwks_data["keys"] if k["kid"] == kid), None)
+        if not key_data:
+            return {"error": "Matching JWKS key not found"}
+
+        public_key = RSAAlgorithm.from_jwk(json.dumps(key_data))
+
+        valid_audiences = [
+        CLIENT_ID,
+        f"api://{CLIENT_ID}",
+        "00000003-0000-0000-c000-000000000000",  # Microsoft Graph
+        "https://graph.microsoft.com"
+        ]
+
+
+        payload = jwt.decode(
+            token,
+            public_key,
+            algorithms=["RS256"],
+            audience=valid_audiences,
+            options={"verify_iss": False}
+        )
+
+        return {"version": "v2.0", "claims": payload}
+
+    except jwt.ExpiredSignatureError:
+        return {"error": "Token expired"}
+    except jwt.InvalidAudienceError:
+        return {"error": "Invalid audience"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.before_request
 def load_token_for_every_request():
     """
@@ -155,7 +245,7 @@ def create_catalog_from_presentation(catalog_name, product_ids):
         current_app.logger.error(f"Error creating catalog: {str(e)}")
         return False
 # Initialize authentication and handler
-auth = GraphAuthenticator(redirect_uri="https://ppt-generator.y-not.com/callback")
+auth = GraphAuthenticator(redirect_uri="http://localhost:5050/callback")
 ppt_handler = GraphPowerPointHandler(auth)
 
 def login_required(
@@ -165,23 +255,32 @@ def login_required(
     message: str = 'Please log in to access this page.'
 ) -> Callable[..., Any]:
     """
-    Decorator to ensure user is authenticated before accessing route.
-
-    Args:
-        f (Callable): The view function to decorate.
-        session_key (str): Session key to check for authentication. Defaults to 'authenticated'.
-        redirect_url (str): URL to redirect to if not authenticated. Defaults to 'login'.
-        message (str): Flash message to display. Defaults to 'Please log in to access this page.'.
-
-    Returns:
-        Callable: The decorated function.
+    Decorator to ensure authentication via either:
+      - Flask session (for web users)
+      - Microsoft Bearer token (for API clients)
     """
     @wraps(f)
     def decorated_function(*args: Any, **kwargs: Any) -> Any:
-        if not session.get(session_key):
+        # CASE 1: Web session user
+        if session.get(session_key):
+            return f(*args, **kwargs)
+
+        # CASE 2: Bearer token authentication
+        auth_header = request.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            token = auth_header.split(" ", 1)[1].strip()
+            payload = verify_microsoft_bearer(token)
+            if payload:
+                request.user = payload  # attach token claims to request context
+                return f(*args, **kwargs)
+
+        # CASE 3: Unauthorized
+        if request.path.startswith("/api/"):
+            return jsonify({"error": "Unauthorized"}), 401
+        else:
             flash(message)
             return redirect(url_for(redirect_url))
-        return f(*args, **kwargs)
+
     return decorated_function
 
 
@@ -216,46 +315,6 @@ def index():
                            selected_template=selected_template,
                            selected_layout=selected_layout,
                            add_to_catalog=add_to_catalog)
-
-@app.route("/api/templates", methods=["GET"])
-def api_templates():
-    """
-    Public endpoint to fetch template and layout info for dropdowns.
-    """
-    try:
-        template_dir = os.path.join(current_app.root_path, "templates_data")
-        templates_data = {}
-
-        if not os.path.exists(template_dir):
-            return jsonify({"status": "error", "message": "templates_data folder not found"}), 404
-
-        for file_name in os.listdir(template_dir):
-            if file_name.endswith(".json"):
-                template_name = file_name.replace(".json", "")
-                json_path = os.path.join(template_dir, file_name)
-                try:
-                    with open(json_path, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                    # Extract layout names cleanly
-                    layouts = [layout.get("name") for layout in data.get("layouts", []) if isinstance(layout, dict)]
-                    templates_data[template_name] = {
-                        "layouts": layouts
-                    }
-                except Exception as e:
-                    current_app.logger.error(f"Error reading template {file_name}: {e}")
-                    templates_data[template_name] = {"name": template_name, "layouts": []}
-
-        return jsonify({
-            "templates": templates_data,
-            "count": len(templates_data),
-            "status": "success"
-        }), 200
-
-    except Exception as e:
-        current_app.logger.error(f"/api/templates failed: {e}", exc_info=True)
-        return jsonify({"status": "error", "message": str(e)}), 500
-
-
 
 @app.route('/login')
 def login():
@@ -307,222 +366,131 @@ def get_user_name():
 def inject_user_name():
     return dict(user_name=get_user_name())
 
-@app.route('/generate', methods=['POST'])
-def generate_presentation():
-    # Define available_templates early so it's in scope for error rendering
-    template_dir = os.path.join(current_app.root_path, "templates_data")
-    available_templates = []
-    if os.path.exists(template_dir):
-        available_templates = sorted([
-            f.replace('.json', '')
-            for f in os.listdir(template_dir)
-            if f.endswith('.json') and os.path.exists(os.path.join(template_dir, f.replace('.json', '.pptx')))
-        ])
-
+@app.route("/api/generate", methods=["POST"])
+@login_required 
+def api_generate_presentation():
+    """
+    JSON-based API for PowerPoint generation using product IDs.
+    """
     try:
-        # Get form data
-        shared_link = request.form.get('shared_link', '').strip()
-        presentation_title = request.form.get('presentation_title', '').strip()
-        product_urls = request.form.get('product_urls', '').strip()
-        template_name = request.form.get('template_name', '')
-        layout_name = request.form.get('layout_name', '') # <-- Get selected layout name
-        add_to_catalog = request.form.get('add_to_catalog') == 'on'  # Checkbox value
-        
-        # Save form data to session for error recovery
-        session['last_product_urls'] = product_urls
-        session['last_shared_link'] = shared_link
-        session['last_presentation_title'] = presentation_title
-        session['last_selected_template'] = template_name
-        session['last_selected_layout'] = layout_name
-        session['last_add_to_catalog'] = add_to_catalog
+        # --- STEP 1: Parse request JSON safely ---
+        data = request.get_json(force=True)
+        if not data:
+            return jsonify({
+                "status": "error",
+                "message": "Invalid or empty JSON body. Use Content-Type: application/json."
+            }), 400
 
-        if not shared_link or not presentation_title or not product_urls or not template_name or not layout_name: # Added layout_name check
-            flash('Please provide shared link, title, product URLs, select a template, and select a layout', 'error')
-            # Re-render with existing values if possible
-            # available_templates is already defined above
-            # We don't easily know the layouts for the previously selected template here, so layout dropdown won't be repopulated on error
-            return render_template('index.html', shared_link=shared_link,
-                                presentation_title=presentation_title,
-                                product_urls=product_urls,
-                                available_templates=available_templates,
-                                selected_template=template_name) # Pass back selected template
+        # --- STEP 2: Extract fields ---
+        shared_link = (data.get("shared_link") or "").strip()
+        presentation_title = (data.get("presentation_title") or "").strip()
+        template_name = (data.get("template_name") or "").strip()
+        layout_name = (data.get("layout_name") or "").strip()
+        product_ids = data.get("product_ids") or []
+        add_to_catalog = bool(data.get("add_to_catalog", False))
 
-        # Get template path if specified
-        template_path = None
-        if template_name:
-            template_dir = os.path.join(current_app.root_path, "templates_data")
-            template_path = os.path.join(template_dir, f"{template_name}.json")
+        # --- STEP 3: Validate required inputs ---
+        missing = [k for k, v in {
+            "shared_link": shared_link,
+            "presentation_title": presentation_title,
+            "template_name": template_name,
+            "layout_name": layout_name,
+            "product_ids": product_ids
+        }.items() if not v]
+        if missing:
+            return jsonify({
+                "status": "error",
+                "message": f"Missing required fields: {', '.join(missing)}"
+            }), 400
 
-        if not shared_link or not presentation_title or not product_urls:
-            flash('Please provide shared link, title, and product URLs', 'error')
-            return render_template('index.html', shared_link=shared_link, 
-                                presentation_title=presentation_title, 
-                                product_urls=product_urls)
+        # --- STEP 4: Load template configuration ---
+        config_path = os.path.join(current_app.root_path, "templates_data", f"{template_name}.json")
+        if not os.path.exists(config_path):
+            return jsonify({
+                "status": "error",
+                "message": f"Template configuration '{template_name}.json' not found."
+            }), 404
 
-        # Always load the token cache from the session before using ppt_handler/auth
-        user_id = session.get('user_id')
+        with open(config_path, "r", encoding="utf-8") as f:
+            template_config_dict = json.load(f)
+
+        # --- STEP 5: Ensure authentication ---
+        user_id = session.get("user_id")
         if user_id:
             auth.load_token_cache_from_session(session, user_id)
         if not ppt_handler.ensure_authenticated(session):
-            flash('Authentication failed!', 'error')
-            return render_template('index.html', shared_link=shared_link, 
-                                presentation_title=presentation_title, 
-                                product_urls=product_urls)
+            return jsonify({
+                "status": "error",
+                "message": "Authentication failed. Please log in again."
+            }), 401
 
-        # Extract product IDs
-        product_ids = extract_product_ids(product_urls)
-        if not product_ids:
-            flash('No valid product IDs found in URLs', 'error')
-            return render_template('index.html', shared_link=shared_link, 
-                                presentation_title=presentation_title, 
-                                product_urls=product_urls)
-
-        # --- New Workflow: Process Directly on Target ---
-        try:
-            # 1. Load Template Configuration
-            config_path = os.path.join(current_app.root_path, "templates_data", f"{template_name}.json")
-            if not os.path.exists(config_path):
-                 flash(f"Template configuration '{template_name}.json' not found.", 'error')
-                 return render_template('index.html', shared_link=shared_link,
-                                presentation_title=presentation_title,
-                                product_urls=product_urls)
+        # --- STEP 6: Fetch and parse product data ---
+        fetched_products = []
+        for pid in product_ids:
             try:
-                # Load the raw config dictionary
-                with open(config_path, 'r', encoding='utf-8') as f:
-                    template_config_dict = json.load(f)
-                # We pass the dictionary to the handler, which passes it to the processor
-                # The processor itself can validate/parse using Pydantic if needed within its methods
+                product_api_data = fetch_product_data(pid)
+                if not product_api_data:
+                    current_app.logger.warning(f"No data returned for product ID: {pid}")
+                    continue
+                product = ProductModel.from_api_data(product_api_data)
+                fetched_products.append(product)
+            except ValueError as ve:
+                current_app.logger.warning(f"Validation error for {pid}: {ve}")
             except Exception as e:
-                 flash(f"Error loading template configuration '{template_name}.json': {e}", 'error')
-                 return render_template('index.html', shared_link=shared_link,
-                                presentation_title=presentation_title,
-                                product_urls=product_urls)
+                current_app.logger.warning(f"Error fetching/parsing {pid}: {e}")
 
-            # 2. Fetch and Parse Product Data directly from API
-            fetched_products: List[ProductModel] = []
-            print(f"Fetching and parsing data for {len(product_ids)} product IDs...")
-            for pid in product_ids:
-                try:
-                    # Fetch data using the function from Base.py
-                    product_api_data = fetch_product_data(pid)
+        if not fetched_products:
+            return jsonify({
+                "status": "error",
+                "message": "No valid product data found for provided IDs."
+            }), 400
 
-                    if not product_api_data:
-                        print(f"Warning: No data returned from API for product ID {pid}. Skipping.")
-                        current_app.logger.warning(f"No API data found for {pid}")
-                        continue # Skip to next product ID
+        # --- STEP 7: Generate PPT and upload ---
+        success, status_msg, local_save_path, catalog_products = ppt_handler.append_product_data_to_ppt(
+            sharing_url=shared_link,
+            template_config=template_config_dict,
+            product_data=fetched_products,
+            presentation_title=presentation_title,
+            selected_layout_name=layout_name
+        )
 
-                    # Parse the fetched API data using the classmethod
-                    # The from_api_data method already handles checking for 'Id'
-                    product = ProductModel.from_api_data(product_api_data)
-                    fetched_products.append(product)
-                    print(f"Successfully fetched and parsed product {pid}")
+        if not success:
+            if status_msg == "locked" and local_save_path:
+                locked_filename = os.path.basename(local_save_path)
+                return jsonify({
+                    "status": "locked",
+                    "message": "The target file is locked on SharePoint. Manual upload required.",
+                    "locked_download_filename": locked_filename
+                }), 423
+            return jsonify({
+                "status": "error",
+                "message": status_msg or "Failed to update presentation."
+            }), 500
 
-                except ValueError as ve: # Catch validation errors from from_api_data
-                    print(f"Warning: Failed to parse product model for {pid} due to validation error: {ve}")
-                    current_app.logger.warning(f"Product parsing failed for {pid}: {ve}")
-                except Exception as e: # Catch other API fetch or parsing errors
-                    print(f"Warning: Error fetching or parsing data for product {pid}: {e}")
-                    current_app.logger.warning(f"Error fetching/parsing product {pid}: {e}")
+        # --- STEP 8: Create catalog (optional) ---
+        catalog_created = False
+        if add_to_catalog and catalog_products:
+            try:
+                catalog_created = create_catalog_from_products(presentation_title, catalog_products)
+            except Exception as e:
+                current_app.logger.error(f"Error creating catalog: {e}")
 
-            print(f"Successfully fetched data for {len(fetched_products)} products.")
-
-            if not fetched_products:
-                 flash("No valid product data could be fetched or parsed for the provided IDs.", 'error')
-                 return render_template('index.html', shared_link=shared_link,
-                                presentation_title=presentation_title,
-                                product_urls=product_urls)
-
-            # 3. Call Graph Handler to Download, Process Directly, and Upload
-            # Pass the raw config dict and list of ProductModel objects
-            # NOTE: append_product_data_to_ppt now returns (bool, Optional[str], Optional[str], Optional[List[Dict]])
-            # success, status_msg, local_save_path, catalog_products
-            success, status_msg, local_save_path, catalog_products = ppt_handler.append_product_data_to_ppt(
-                sharing_url=shared_link,
-                template_config=template_config_dict, # Pass the loaded config dict
-                product_data=fetched_products,
-                presentation_title=presentation_title,
-                selected_layout_name=layout_name # <-- Pass selected layout name
-            )
-        except Exception as proc_e:
-             current_app.logger.error(f"Error during direct processing or SharePoint interaction: {proc_e}", exc_info=True)
-             flash(f'Error processing template or updating SharePoint: {proc_e}', 'error')
-             return render_template('index.html',
-                                   product_urls=session.get('last_product_urls', ''),
-                                   shared_link=session.get('last_shared_link', ''),
-                                   presentation_title=session.get('last_presentation_title', ''),
-                                   available_templates=available_templates,
-                                   selected_template=session.get('last_selected_template', ''),
-                                   selected_layout=session.get('last_selected_layout', ''),
-                                   add_to_catalog=session.get('last_add_to_catalog', False))
-        except Exception as e:
-            current_app.logger.error(f"Unexpected error during presentation generation: {e}", exc_info=True)
-            flash(f'Unexpected error generating presentation: {e}', 'error')
-            return render_template('index.html',
-                                   product_urls=session.get('last_product_urls', ''),
-                                   shared_link=session.get('last_shared_link', ''),
-                                   presentation_title=session.get('last_presentation_title', ''),
-                                   available_templates=available_templates,
-                                   selected_template=session.get('last_selected_template', ''),
-                                   selected_layout=session.get('last_selected_layout', ''),
-                                   add_to_catalog=session.get('last_add_to_catalog', False))
-
-        # --- Handle Result ---
-        if success:
-            # Clear last saved state on success
-            session.pop('last_product_urls', None)
-            session.pop('last_shared_link', None)
-            session.pop('last_presentation_title', None)
-            session.pop('last_selected_template', None)
-            session.pop('last_selected_layout', None)
-            session.pop('last_add_to_catalog', None)
-
-            if add_to_catalog and catalog_products:
-                # Create new catalog with these products
-                try:
-                    catalog_created = create_catalog_from_products(presentation_title, catalog_products)
-                    if catalog_created:
-                        flash('Presentation updated and catalog created successfully!', 'success')
-                    else:
-                        flash('Presentation updated, but catalog creation failed', 'error')
-                except Exception as e:
-                    flash(f'Error creating catalog: {str(e)}', 'error')
-            else:
-                flash('Presentation updated successfully!', 'success')
-            return redirect(url_for('index'))  # Add redirect here - Ensures redirect to index page even if catalog creation fails
-        # --- Handle Lock Scenario ---
-        elif not success and status_msg == "locked" and local_save_path:
-            # Extract just the filename for the download link
-            locked_filename = os.path.basename(local_save_path)
-            flash(f'Presentation generated but upload failed: File is locked. Please close the file on OneDrive/SharePoint and download the generated version below to upload manually.', 'error')
-            # Re-render index, passing the filename for the download link
-            # We still use the session data to repopulate the form
-            return render_template('index.html',
-                                   product_urls=session.get('last_product_urls', ''),
-                                   shared_link=session.get('last_shared_link', ''),
-                                   presentation_title=session.get('last_presentation_title', ''),
-                                   available_templates=available_templates, # Need to fetch these again
-                                   selected_template=session.get('last_selected_template', ''),
-                                   selected_layout=session.get('last_selected_layout', ''),
-                                   add_to_catalog=session.get('last_add_to_catalog', False),
-                                   locked_download_filename=locked_filename) # Pass filename for download link
-        # --- Handle Other Failures ---
-        else:
-            flash(status_msg or 'Failed to update presentation', 'error')
-            # Re-render using session data
-            return render_template('index.html',
-                                   product_urls=session.get('last_product_urls', ''),
-                                   shared_link=session.get('last_shared_link', ''),
-                                   presentation_title=session.get('last_presentation_title', ''),
-                                   available_templates=available_templates, # Need to fetch these again
-                                   selected_template=session.get('last_selected_template', ''),
-                                   selected_layout=session.get('last_selected_layout', ''),
-                                   add_to_catalog=session.get('last_add_to_catalog', False))
+        # --- STEP 9: Return success JSON ---
+        return jsonify({
+            "status": "success",
+            "message": f"Presentation generated successfully with {len(fetched_products)} products.",
+            "file_path": local_save_path,
+            "catalog_created": catalog_created
+        }), 200
 
     except Exception as e:
-        flash(f'Error generating presentation: {str(e)}', 'error')
-        return render_template('index.html', shared_link=shared_link, 
-                            presentation_title=presentation_title, 
-                            product_urls=product_urls)
+        current_app.logger.error(f"/api/generate failed: {e}", exc_info=True)
+        return jsonify({
+            "status": "error",
+            "message": f"Unexpected server error: {str(e)}"
+        }), 500
+
+
 def create_catalog_from_products(catalog_name, products):
     """Create a new catalog from product data"""
     try:
@@ -552,6 +520,45 @@ def create_catalog_from_products(catalog_name, products):
     except Exception as e:
         current_app.logger.error(f"Error creating catalog: {str(e)}")
         return False
+    
+@app.route("/api/templates", methods=["GET"])
+@login_required
+def api_templates():
+    """
+    Public endpoint to fetch template and layout info for dropdowns.
+    """
+    try:
+        template_dir = os.path.join(current_app.root_path, "templates_data")
+        templates_data = {}
+
+        if not os.path.exists(template_dir):
+            return jsonify({"status": "error", "message": "templates_data folder not found"}), 404
+
+        for file_name in os.listdir(template_dir):
+            if file_name.endswith(".json"):
+                template_name = file_name.replace(".json", "")
+                json_path = os.path.join(template_dir, file_name)
+                try:
+                    with open(json_path, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    # Extract layout names cleanly
+                    layouts = [layout.get("name") for layout in data.get("layouts", []) if isinstance(layout, dict)]
+                    templates_data[template_name] = {
+                        "layouts": layouts
+                    }
+                except Exception as e:
+                    current_app.logger.error(f"Error reading template {file_name}: {e}")
+                    templates_data[template_name] = {"name": template_name, "layouts": []}
+
+        return jsonify({
+            "templates": templates_data,
+            "count": len(templates_data),
+            "status": "success"
+        }), 200
+
+    except Exception as e:
+        current_app.logger.error(f"/api/templates failed: {e}", exc_info=True)
+        return jsonify({"status": "error", "message": str(e)}), 500
     
 @app.route('/logout')
 def logout():
@@ -1413,7 +1420,8 @@ def download_generated_file(filename):
 # --- New API Route to Get PPTX File Name from Shared Link ---
 @app.route('/api/get-ppt-filename', methods=['POST'])
 def get_ppt_filename():
-    if not session.get('authenticated'):
+    auth_header = request.headers.get("Authorization", "")
+    if not session.get('authenticated') and not auth_header.startswith("Bearer "):
         return jsonify({'error': 'User not authenticated'}), 401
 
     data = request.get_json()

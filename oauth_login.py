@@ -103,6 +103,7 @@ class GraphAuthenticator:
                 self.access_token = result['access_token']
                 self.headers = {"Authorization": f"Bearer {self.access_token}"}
                 self.token_expires_at = time.time() + result.get("expires_in", 3600)
+                print("Token acquisition successful.",result)
                 return result
             return None
         except Exception as e:

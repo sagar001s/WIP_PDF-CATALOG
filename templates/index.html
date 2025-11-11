@@ -4,7 +4,7 @@
 <div class="main-content" style="max-width: 800px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
     <h1>PowerPoint Generator</h1>
 
-    <form action="{{ url_for('generate_presentation') }}" method="post" id="generateForm">
+    <form action="{{ url_for('api_generate_presentation') }}" method="post" id="generateForm">
         <div class="form-group">
             <label for="shared_link">SharePoint Shared Link:</label>
             <input type="url" id="shared_link" name="shared_link" required 
@@ -35,12 +35,23 @@
             </div>
         </div>
         <div class="form-group">
-            <label for="product_urls">Product URLs:</label>
-            <textarea id="product_urls" name="product_urls" rows="5" required 
-                      placeholder="Paste product URLs here, one per line">{{ product_urls or '' }}</textarea>
+            <label for="product_urls" class="form-label">
+                Product URLs:
+            </label>
+        <textarea
+            id="product_urls"
+            name="product_urls"
+            class="form-control"
+            rows="5"
+            placeholder="Enter one or more product URLs, separated by new lines"
+            required
+        ></textarea>
+        <small class="form-text text-muted">
+            Paste product links here — one per line.
+        </small>
         </div>
 
-        <!-- New checkbox for catalog creation -->
+            <!-- New checkbox for catalog creation -->
         <div class="form-group catalog-option">
             <label class="checkbox-container tooltip">
                 <input type="checkbox" id="add_to_catalog" name="add_to_catalog">
@@ -231,6 +242,77 @@
         }, 100);
     });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("generateForm");
+  const resultDiv = document.getElementById("result") || createResultDiv();
+  const loadingModal = document.getElementById("loadingModal");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    resultDiv.innerHTML = "";
+
+    const shared_link = document.getElementById("shared_link").value.trim();
+    const presentation_title = document.getElementById("presentation_title").value.trim();
+    const template_name = document.getElementById("template_name").value.trim();
+    const layout_name = document.getElementById("layout_name").value.trim();
+    const add_to_catalog = document.getElementById("add_to_catalog")?.checked || false;
+
+    // ✅ Get product IDs from textarea (comma or newline separated)
+    const product_ids = document.getElementById("product_urls").value
+      .split(/[\n,]+/)
+      .map(x => x.trim())
+      .filter(Boolean);
+
+    if (!shared_link || !presentation_title || !template_name || !layout_name || product_ids.length === 0) {
+      resultDiv.innerHTML = `<p style="color:red;">⚠️ Please fill in all required fields before generating.</p>`;
+      return;
+    }
+
+    const payload = {
+      shared_link,
+      presentation_title,
+      template_name,
+      layout_name,
+      product_ids,
+      add_to_catalog
+    };
+
+    if (loadingModal) loadingModal.style.display = "block";
+
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (loadingModal) loadingModal.style.display = "none";
+
+      if (response.ok && data.status === "success") {
+        resultDiv.innerHTML = `<p style="color:green;">✅ ${data.message}</p>`;
+      } else {
+        resultDiv.innerHTML = `<p style="color:red;">❌ ${data.message}</p>`;
+      }
+    } catch (err) {
+      if (loadingModal) loadingModal.style.display = "none";
+      console.error("API error:", err);
+      resultDiv.innerHTML = `<p style="color:red;">Network error: ${err.message}</p>`;
+    }
+  });
+
+  function createResultDiv() {
+    const div = document.createElement("div");
+    div.id = "result";
+    div.style.marginTop = "1em";
+    form.parentNode.insertBefore(div, form.nextSibling);
+    return div;
+  }
+});
+</script>
+
+
 
 <style>
     /* Checkbox styling */
