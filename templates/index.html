@@ -4,7 +4,7 @@
 <div class="main-content" style="max-width: 800px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
     <h1>PowerPoint Generator</h1>
 
-    <form action="{{ url_for('api_generate_presentation') }}" method="post" id="generateForm">
+    <form action="{{ url_for('generate_presentation') }}" method="post" id="generateForm">
         <div class="form-group">
             <label for="shared_link">SharePoint Shared Link:</label>
             <input type="url" id="shared_link" name="shared_link" required 

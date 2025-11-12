@@ -1,8 +1,7 @@
 import msal
 import requests
-import webbrowser
 from typing import Optional, List, Dict
-import json
+import json,logging
 import os
 import time
 from dotenv import load_dotenv
@@ -40,6 +39,7 @@ class GraphAuthenticator:
             client_credential=self.client_secret,
             token_cache=msal.SerializableTokenCache()
         )
+
 
     def is_token_expired(self) -> bool:
         """Check if the current token is expired or about to expire."""
@@ -177,3 +177,48 @@ class GraphAuthenticator:
         cache_key = f'token_cache_{user_id}'
         if cache_key in session and hasattr(self.app.token_cache, 'deserialize'):
             self.app.token_cache.deserialize(session[cache_key])
+            
+    def validate_bearer_token(self, auth_header: str) -> dict:
+        """
+        Validates a Microsoft Graph bearer token by calling the /me endpoint.
+        Returns user info if valid, or an error if invalid.
+        """
+        if not auth_header or not auth_header.startswith("Bearer "):
+            return {
+                "success": False,
+                "error": "Missing or invalid Authorization header format",
+                "status_code": 400
+            }
+
+        token = auth_header.split(" ", 1)[1]
+
+        try:
+                # Verify token by calling Microsoft Graph /me endpoint
+                response = requests.get(
+                    "https://graph.microsoft.com/v1.0/me",
+                    headers={"Authorization": f"Bearer {token}"}
+                )
+
+                if response.status_code == 200:
+                    user_info = response.json()
+                    return {
+                        "success": True,
+                        "user_id": user_info.get("id"),
+                        "user_principal": user_info.get("userPrincipalName"),
+                        "user_name": user_info.get("displayName"),
+                        "claims": user_info,
+                        "version": "v1.0"
+                    }
+                else:
+                    return {
+                        "success": False,
+                        "error": f"Graph API returned {response.status_code}: {response.text}",
+                        "status_code": response.status_code
+                    }
+
+        except Exception as e:
+            return {
+                "success": False,
+                "error": f"Unexpected error during token validation: {str(e)}",
+                "status_code": 500
+            }
