@@ -7,7 +7,7 @@ import time
 from dotenv import load_dotenv
 
 class GraphAuthenticator:
-    def __init__(self, tenant_id: str = None, client_id: str = None, client_secret: str = None, redirect_uri: str = "http://localhost:5000/callback"):
+    def __init__(self, tenant_id: str = None, client_id: str = None, client_secret: str = None, redirect_uri: str = "http://localhost:5050/callback"):
         """
         Initialize the GraphAuthenticator with Azure AD credentials.
 
@@ -24,6 +24,7 @@ class GraphAuthenticator:
         self.redirect_uri = redirect_uri
         self.authority = f"https://login.microsoftonline.com/{self.tenant_id}"
         self.scopes = [
+            "User.Read",
             "Files.Read.All",
             "Files.ReadWrite.All",
             "Sites.Read.All",
@@ -109,7 +110,7 @@ class GraphAuthenticator:
         except Exception as e:
             return None
 
-    def make_request(self, url: str, method: str = "GET", **kwargs) -> Optional[requests.Response]:
+    def make_request(self, url: str, method: str = "GET", **kwargs):
         """
         Make an authenticated request to Microsoft Graph API.
 
@@ -131,6 +132,47 @@ class GraphAuthenticator:
             return None
 
         return response
+    
+    def ensure_app_token(self) -> str:
+        """
+        APP MODE: Generates or refreshes a Microsoft Graph App-Only token.
+        Uses client_credentials flow.
+        """
+        tenant_id = os.getenv("AZURE_TENANT_ID", self.tenant_id)
+        client_id = os.getenv("AZURE_CLIENT_ID", self.client_id)
+        client_secret = os.getenv("AZURE_CLIENT_SECRET", self.client_secret)
+
+        token_url = f"https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token"
+
+        data = {
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "scope": "https://graph.microsoft.com/.default",
+            "grant_type": "client_credentials",
+        }
+
+        # Reuse app token if still valid
+        if self.access_token and not self.is_token_expired():
+            # Make sure headers are set
+            self.headers = {"Authorization": f"Bearer {self.access_token}"}
+            return self.access_token
+
+        resp = requests.post(token_url, data=data)
+
+        if resp.status_code != 200:
+            raise Exception(f"App token fetch failed: {resp.text}")
+
+        token_data = resp.json()
+        access_token = token_data["access_token"]
+        expires_in = token_data.get("expires_in", 3600)
+
+        # Save token
+        self.access_token = access_token
+        self.token_expires_at = time.time() + expires_in
+        self.headers = {"Authorization": f"Bearer {access_token}"}
+
+        return access_token
+
 
     def get_user_info(self) -> Dict:
         """
@@ -221,4 +263,4 @@ class GraphAuthenticator:
                 "success": False,
                 "error": f"Unexpected error during token validation: {str(e)}",
                 "status_code": 500
-            }
+            } 

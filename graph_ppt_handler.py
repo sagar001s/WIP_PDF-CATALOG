@@ -78,11 +78,13 @@ class GraphPowerPointHandler:
                                                  If None, a new one is created.
         """
         load_dotenv()
+
         self.auth = auth or GraphAuthenticator()
+        self.logger = logging.getLogger(__name__)
         self.base_url = "https://graph.microsoft.com/v1.0"
         logger.info("GraphPowerPointHandler initialized.")
 
-    def _make_request(self, method: str, url: str, **kwargs) -> requests.Response:
+    def _make_request(self, method: str, url: str, use_app: bool = False, **kwargs) -> requests.Response:
         """
         Internal helper to make authenticated Graph API requests with retry logic
         for authentication failures.
@@ -90,105 +92,192 @@ class GraphPowerPointHandler:
         Args:
             method (str): HTTP method (GET, POST, PUT, DELETE, etc.).
             url (str): The full URL for the API endpoint.
-            **kwargs: Additional arguments passed to requests (headers, data, json, etc.).
+            use_app (bool): True = use client_credentials token (API mode)
+                            False = assume user token already set in self.auth.headers
+            **kwargs: Additional arguments passed to requests.
 
         Returns:
-            requests.Response: The response object from the requests library.
+            requests.Response: The response object.
 
         Raises:
-            requests.exceptions.RequestException: If the request fails after retries.
+            RequestException: If the request fails after retries.
         """
+
+        # ------------------------------
+        # 1. ENSURE AUTH (ONLY IN APP MODE)
+        # ------------------------------
+        if use_app:
+            self.logger.info("Using APP MODE (client credentials) for this request...")
+            try:
+                self.auth.ensure_app_token()
+            except Exception as e:
+                raise RequestException(f"Failed to acquire app token: {e}")
+
+        # In USER MODE, we assume self.auth.headers/self.auth.access_token
+        # were already prepared by the web login flow.
+
+        # --------------------------
+        # 2. BUILD AUTH HEADERS
+        # --------------------------
+        if not self.auth.headers:
+            raise RequestException("Authentication headers not available (token missing).")
+
         headers = self.auth.headers.copy()
-        if 'headers' in kwargs:
-            headers.update(kwargs.pop('headers'))
 
+        # Merge user-supplied headers
+        if "headers" in kwargs:
+            headers.update(kwargs.pop("headers"))
+
+        # ------------------------------
+        # 3. RETRY LOOP
+        # ------------------------------
         for attempt in range(DEFAULT_MAX_RETRIES):
-            if not self.ensure_authenticated():
-                raise RequestException("Authentication failed and could not be refreshed.")
-
             try:
                 logger.debug(f"Making Graph API request: {method} {url}")
+
                 response = requests.request(method, url, headers=headers, **kwargs)
-                response.raise_for_status() # Raise HTTPError for bad responses (4xx or 5xx)
-                logger.debug(f"Graph API request successful: {method} {url} (Status: {response.status_code})")
+
+                # Raise if 4xx / 5xx
+                response.raise_for_status()
+
+                logger.debug(
+                    f"Graph API request successful: {method} {url} "
+                    f"(Status: {response.status_code})"
+                )
                 return response
+
             except HTTPError as e:
                 response = e.response
-                if response is None: # Should not happen with HTTPError but safety check
-                     logger.error("HTTPError occurred but response object is None.")
-                     raise e
 
-                # Check for common transient or auth errors
+                if response is None:
+                    logger.error("HTTPError occurred but response object is None.")
+                    raise e
+
                 error_text = response.text.lower() if response.text else ""
-                is_auth_error = "InvalidAuthenticationToken" in response.text or "token is invalid" in error_text or response.status_code == 401
+                is_auth_error = (
+                    "invalidauthenticationtoken" in error_text
+                    or "token is invalid" in error_text
+                    or response.status_code == 401
+                )
                 is_throttled = response.status_code == 429
                 is_server_error = response.status_code >= 500
 
+                # ------------------------
+                # AUTH ERRORS
+                # ------------------------
                 if is_auth_error:
-                    logger.warning(f"Auth error detected (Status {response.status_code}). User needs to re-authenticate via web flow.")
-                    # Instead of trying to refresh, raise an error so the Flask route can redirect to /login
-                    raise PermissionError("Authentication required. Please log in via the web app.")
+                    logger.warning(
+                        f"Auth error detected (status {response.status_code}). "
+                        f"Mode = {'APP' if use_app else 'USER'}."
+                    )
 
+                    # Retry AUTH ONLY in APP MODE
+                    if use_app:
+                        logger.warning("Retrying app token...")
+                        self.auth.ensure_app_token()
+                        headers = self.auth.headers.copy()
+                        continue  # retry request
+
+                    # USER MODE → tell caller to re-login
+                    raise PermissionError("Authentication required. Please log in via web app.")
+
+                # ------------------------
+                # THROTTLING / SERVER ERRORS
+                # ------------------------
                 elif (is_throttled or is_server_error) and attempt < DEFAULT_MAX_RETRIES - 1:
                     retry_after = int(response.headers.get("Retry-After", DEFAULT_RETRY_DELAY))
-                    logger.warning(f"Request failed (Status {response.status_code}). Retrying after {retry_after} seconds...")
+                    logger.warning(
+                        f"Request failed (status {response.status_code}). "
+                        f"Retrying after {retry_after} seconds..."
+                    )
                     time.sleep(retry_after)
-                    continue # Retry the request
+                    continue
+
                 else:
-                    # For other client errors or if retries exhausted
+                    # Complete failure
                     err_msg = extract_graph_error(response)
                     logger.error(f"Request failed permanently: {err_msg}")
-                    raise e # Re-raise the final error
+                    raise e
 
             except RequestException as e:
-                # Catch other network-related errors
-                logger.error(f"Network or request error on attempt {attempt + 1}: {e}")
+                logger.error(f"Network error on attempt {attempt+1}: {e}")
+
                 if attempt < DEFAULT_MAX_RETRIES - 1:
                     time.sleep(DEFAULT_RETRY_DELAY)
                     continue
-                else:
-                    raise e # Re-raise after final attempt
 
-        # Should not be reached if loop completes without returning/raising
-        logger.critical("Request failed after all retries - loop completed unexpectedly.")
+                raise e
+
+        logger.critical("Request failed after all retries.")
         raise RequestException("Request failed after all retries.")
+
 
 
     def is_token_expired(self) -> bool:
         """Check if the current token is expired or about to expire."""
         return not self.auth.token_expires_at or time.time() + 300 > self.auth.token_expires_at
 
-    def ensure_authenticated(self, session=None) -> bool:
+    def ensure_authenticated(self, session=None, user_id: str = None, use_app: bool = False) -> bool:
         """
-        Ensures the handler has a valid, non-expired authentication token.
-        Optionally takes a session object for token persistence.
+        Ensures authentication depending on mode:
 
-        Args:
-            session (flask.session, optional): Flask session object for token persistence
+        • use_app = True  → App login (client credentials) → Used by /api/generate
+        • use_app = False → User login (session-based token) → Used by /generate
 
         Returns:
-            bool: True if authentication is valid, False otherwise
+            bool: True if token is valid and headers set, False otherwise.
         """
-        logger.info("Checking authentication status...")
 
+        # --------------------------
+        # APP MODE (for /api/generate)
+        # --------------------------
+        if use_app:
+            self.logger.info("Using APP MODE (Client Credentials Token)...")
+            try:
+                token = self.auth.ensure_app_token()
+                if token:
+                    self.logger.info("App token acquired successfully.")
+                    # ensure headers are set
+                    if self.auth.access_token and not self.auth.headers:
+                        self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
+                    return True
+                self.logger.error("Failed to acquire app token.")
+                return False
+            except Exception as e:
+                self.logger.error(f"App token authentication failed: {e}")
+                return False
+
+        # --------------------------
+        # USER MODE (for /generate)
+        # --------------------------
         if session:
-            self.auth.load_token_cache_from_session(session, user_id=session.get('user_id'))
+            # allow old callers: ensure_authenticated(session) without user_id
+            if user_id is None:
+                user_id = session.get("user_id")
 
-        if self.auth.access_token and not self.is_token_expired():
-            return True
+            if not user_id:
+                self.logger.error("Session provided but no user_id found in session.")
+                return False
 
-        accounts = self.auth.app.get_accounts()
-        if accounts:
-            result = self.auth.app.acquire_token_silent(self.auth.scopes, account=accounts[0])
-            if result and "access_token" in result:
-                self.auth.access_token = result["access_token"]
-                self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
-                self.auth.token_expires_at = time.time() + result.get("expires_in", 3600)
-                if session:
-                    self.auth.save_token_cache_to_session(session, user_id=session.get('user_id'))
+            self.logger.info("Using USER MODE (Delegated User Token)...")
+            ok = self.auth.ensure_valid_token(session, user_id)
+
+            if ok:
+                self.logger.info("User token is valid.")
+
+                #  important: ensure headers exist even if token was reused
+                if self.auth.access_token:
+                    self.auth.headers = {"Authorization": f"Bearer {self.auth.access_token}"}
+
                 return True
+            else:
+                self.logger.error("User token missing or expired, refresh failed.")
+                return False
 
-        logger.info("Authentication token is missing or expired.")
+        # --------------------------
+        # No authentication context provided
+        # --------------------------
+        self.logger.error("No session or app mode flag provided to ensure_authenticated().")
         return False
 
     def get_auth_url(self) -> str:
@@ -272,7 +361,8 @@ class GraphPowerPointHandler:
         encoded = base64_string.replace('+', '-').replace('/', '_').rstrip('=')
         return f"u!{encoded}"
 
-    def _get_drive_item_details(self, encoded_url: str) -> Tuple[Optional[str], Optional[str]]:
+    def _get_drive_item_details(self, encoded_url: str, use_app: bool = False) -> Tuple[Optional[str], Optional[str]]:
+
         """
         Retrieves the driveId and itemId for a file/folder from its encoded sharing URL.
 
@@ -285,29 +375,34 @@ class GraphPowerPointHandler:
         """
         try:
             share_api_url = f"{self.base_url}/shares/{encoded_url}/driveItem"
-            logger.info(f"Getting drive item details from: {share_api_url}")
-            response = self._make_request("GET", share_api_url)
+            self.logger.info(f"Getting drive item details from: {share_api_url}")
+            response = self._make_request("GET", share_api_url, use_app=use_app)
+            
+            if response is None:
+                self.logger.error("Graph API returned None. Likely authentication failure.")
+                return None, None
+
             drive_item = response.json()
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
 
             if not drive_id or not item_id:
-                logger.error("Could not determine drive ID or item ID from response.")
-                logger.debug(f"Response JSON: {drive_item}")
+                self.logger.error("Could not determine drive ID or item ID from response.")
+                self.logger.debug(f"Response JSON: {drive_item}")
                 return None, None
 
-            logger.info(f"Found DriveID: {drive_id}, ItemID: {item_id}")
+            self.logger.info(f"Found DriveID: {drive_id}, ItemID: {item_id}")
             return drive_id, item_id
 
         except RequestException as e:
-            logger.error(f"Error getting drive item details: {e}")
+            self.logger.error(f"Error getting drive item details: {e}")
             return None, None
         except Exception as e:
-            logger.exception(f"Unexpected error getting drive item details: {e}") # Use exception for traceback
+            self.logger.exception(f"Unexpected error getting drive item details: {e}") # Use exception for traceback
             return None, None
 
-    def _get_file_content(self, drive_id: str, item_id: str) -> Optional[bytes]:
+    def _get_file_content(self, drive_id: str, item_id: str, use_app: bool = False) -> Optional[bytes]:
         """
         Downloads the content of a file from OneDrive/SharePoint.
 
@@ -321,7 +416,7 @@ class GraphPowerPointHandler:
         try:
             content_url = f"{self.base_url}/drives/{drive_id}/items/{item_id}/content"
             logger.info(f"Downloading file content from: {content_url}")
-            response = self._make_request("GET", content_url)
+            response = self._make_request("GET", content_url,use_app=use_app)
             logger.info("File content downloaded successfully.")
             return response.content
         except RequestException as e:
@@ -331,7 +426,7 @@ class GraphPowerPointHandler:
             logger.exception(f"Unexpected error downloading file content: {e}")
             return None
 
-    def _create_upload_session(self, drive_id: str, item_id: str) -> Optional[str]:
+    def _create_upload_session(self, drive_id: str, item_id: str, use_app: bool = False) -> Optional[str]:
         """
         Creates a Graph API upload session for resumable uploads.
 
@@ -351,7 +446,7 @@ class GraphPowerPointHandler:
                 }
             }
             logger.info(f"Creating upload session for item {item_id} in drive {drive_id}...")
-            response = self._make_request("POST", session_url, json=payload)
+            response = self._make_request("POST", session_url, json=payload,use_app=use_app)
             upload_info = response.json()
             upload_url = upload_info.get("uploadUrl")
 
@@ -370,7 +465,7 @@ class GraphPowerPointHandler:
             logger.exception(f"Unexpected error creating upload session: {e}")
             return None
 
-    def _upload_file_via_session(self, upload_url: str, file_bytes: bytes) -> Tuple[bool, Union[dict, str]]:
+    def _upload_file_via_session(self, upload_url: str,file_bytes: bytes) -> Tuple[bool, Union[dict, str]]:
         """
         Uploads file content using a Graph API resumable upload session.
 
@@ -509,7 +604,7 @@ class GraphPowerPointHandler:
         except Exception as e:
             logger.exception(f"Unexpected error cancelling upload session: {e}")
 # file metadata 
-    def get_ppt_filename_from_share_link(self, sharing_url: str) -> Optional[str]:
+    def get_ppt_filename_from_share_link(self, sharing_url: str, use_app=True) -> Optional[str]:
         """
         Returns the PowerPoint file name for a given SharePoint/OneDrive/Teams sharing URL.
         """
@@ -517,7 +612,7 @@ class GraphPowerPointHandler:
             # Encode the sharing URL as required by Graph API
             encoded_url = self.encode_sharing_url(sharing_url)
             share_api_url = f"{self.base_url}/shares/{encoded_url}/driveItem"
-            response = self._make_request("GET", share_api_url)
+            response = self._make_request("GET", share_api_url, use_app=use_app)
             drive_item = response.json()
             return drive_item.get('name')  # This is the file's real name (e.g., 'MyDeck.pptx')
         except Exception as e:
@@ -525,13 +620,16 @@ class GraphPowerPointHandler:
             return None
 
 
-    def append_product_data_to_ppt(self,
-                                   sharing_url: str,
-                                   template_config: dict,
-                                   product_data: List[ProductModel],
-                                   presentation_title: Optional[str] = None,
-                                   selected_layout_name: Optional[str] = None
-                                   ) -> Tuple[bool, Optional[str], Optional[str], Optional[List[Dict[str, Any]]]]:
+    def append_product_data_to_ppt(
+            self,
+            sharing_url,
+            template_config,
+            product_data,
+            presentation_title,
+            selected_layout_name,
+            use_app=False,
+            session=None
+        ):
         """
         Downloads a presentation via sharing URL, populates it using TemplateProcessor
         with a specific layout, and uploads the modified version using a resumable
@@ -563,12 +661,12 @@ class GraphPowerPointHandler:
         try:
             # 1. Get Drive/Item IDs from Sharing URL
             encoded_url = self.encode_sharing_url(sharing_url)
-            drive_id, item_id = self._get_drive_item_details(encoded_url)
+            drive_id, item_id = self._get_drive_item_details(encoded_url,use_app=use_app)
             if not drive_id or not item_id:
                 return False, "Failed to get drive/item details from sharing URL", None, None
 
             # 2. Download Original File Content
-            file_content = self._get_file_content(drive_id, item_id)
+            file_content = self._get_file_content(drive_id, item_id,use_app=use_app)
             if not file_content:
                 return False, "Failed to download original presentation content", None, None
 
@@ -615,7 +713,7 @@ class GraphPowerPointHandler:
 
             # 6. Upload Modified File via Resumable Session
             logger.info("Attempting to upload modified presentation via resumable session...")
-            upload_url = self._create_upload_session(drive_id, item_id)
+            upload_url = self._create_upload_session(drive_id, item_id,use_app=use_app)
             if not upload_url:
                 # Attempt to save locally if session creation fails (might indicate lock)
                 final_status_msg = "Failed to create upload session"

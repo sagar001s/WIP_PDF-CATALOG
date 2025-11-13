@@ -258,14 +258,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const layout_name = document.getElementById("layout_name").value.trim();
     const add_to_catalog = document.getElementById("add_to_catalog")?.checked || false;
 
-    // ✅ Get product IDs from textarea (comma or newline separated)
+    // Get product IDs from textarea (comma or newline separated)
     const product_ids = document.getElementById("product_urls").value
       .split(/[\n,]+/)
       .map(x => x.trim())
       .filter(Boolean);
 
     if (!shared_link || !presentation_title || !template_name || !layout_name || product_ids.length === 0) {
-      resultDiv.innerHTML = `<p style="color:red;">⚠️ Please fill in all required fields before generating.</p>`;
+      resultDiv.innerHTML = `<p style="color:red;"> Please fill in all required fields before generating.</p>`;
       return;
     }
 
@@ -291,9 +291,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (loadingModal) loadingModal.style.display = "none";
 
       if (response.ok && data.status === "success") {
-        resultDiv.innerHTML = `<p style="color:green;">✅ ${data.message}</p>`;
+        resultDiv.innerHTML = `<p style="color:green;"> ${data.message}</p>`;
       } else {
-        resultDiv.innerHTML = `<p style="color:red;">❌ ${data.message}</p>`;
+        resultDiv.innerHTML = `<p style="color:red;">${data.message}</p>`;
       }
     } catch (err) {
       if (loadingModal) loadingModal.style.display = "none";
