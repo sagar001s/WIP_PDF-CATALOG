@@ -233,6 +233,7 @@ class GraphPowerPointHandler:
         # --------------------------
         if use_app:
             self.logger.info("Using APP MODE (Client Credentials Token)...")
+            self.logger.debug(f"Current token expiry: {self.auth.token_expires_at}, now: {time.time()}",)
             try:
                 token = self.auth.ensure_app_token()
                 if token:
@@ -380,9 +381,18 @@ class GraphPowerPointHandler:
             
             if response is None:
                 self.logger.error("Graph API returned None. Likely authentication failure.")
+                self.logger.error(f"[DEBUG] Encoded URL: {encoded_url}")
+                self.logger.error(f"[DEBUG] API URL: {share_api_url}")
+                self.logger.error(f"[DEBUG] use_app: {use_app}")
+                return None, None
+
+            self.logger.info(f"[DEBUG] Response status: {response.status_code}")
+            if response.status_code != 200:
+                self.logger.error(f"[DEBUG] Graph API error response: {response.text}")
                 return None, None
 
             drive_item = response.json()
+            self.logger.info(f"[DEBUG] Full response: {drive_item}")
 
             item_id = drive_item.get('id')
             drive_id = drive_item.get('parentReference', {}).get('driveId')
@@ -604,7 +614,7 @@ class GraphPowerPointHandler:
         except Exception as e:
             logger.exception(f"Unexpected error cancelling upload session: {e}")
 # file metadata 
-    def get_ppt_filename_from_share_link(self, sharing_url: str, use_app=True) -> Optional[str]:
+    def get_ppt_filename_from_share_link(self, sharing_url: str, use_app=False) -> Optional[str]:
         """
         Returns the PowerPoint file name for a given SharePoint/OneDrive/Teams sharing URL.
         """

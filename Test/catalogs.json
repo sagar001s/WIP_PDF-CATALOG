@@ -623,251 +623,39 @@
     },
     "catalog_6": {
         "id": "catalog_6",
-        "name": "Womens Sports",
-        "description": "Created from presentation on 2025-05-28",
+        "name": "November Catalog",
+        "description": "Created via PMT API on 2025-11-18",
         "products": [
             {
-                "id": "555033115",
-                "name": "12oz Leak Proof Stainless Steel Mug",
-                "price": "$5.73 and up",
+                "id": "2328518",
+                "name": "Throw Picnic Blanket with Waterproof Shell",
+                "price": "$9.25",
                 "image_url": [
-                    "https://media.asicdn.com/images/jpgb/313182702.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182703.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182704.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182705.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182706.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182707.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182708.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182709.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182710.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182712.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182713.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182714.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182715.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182716.jpg",
-                    "https://media.asicdn.com/images/jpgb/313182717.jpg"
+                    "https://media.asicdn.com/images/jpgb/22127699.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117621.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117622.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117624.jpg",
+                    "https://media.asicdn.com/images/jpgb/28117627.jpg",
+                    "https://media.asicdn.com/images/jpgb/28119437.jpg"
                 ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555033115&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Made of double wall stainless steel with plastic lid. 12oz capacity. Features: Vacuum insulation, push-on with thumb-slide closure and rectangular handle. Bring your custom mug to work, school, work and more!",
-                "category": "Mugs & Steins-Insulated",
-                "created_at": "2025-05-28T00:29:31.601488"
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=2328518&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Picnic Blanket: Our Deluxe Throw blanket with durable, water proof nylon shell. Comfortably seats 2 to 3 people and easily folds into itself with attached carrying straps.  Unique double pocket design enables imprint on outer shell.  Ideal for corporate gifts, promotional giveaways, outdoor events, stadium and concerts. The inner fleece blanket is made from our exclusive LofTek 300 deluxe fleece. Shell all black.",
+                "category": "BLANKETS",
+                "created_at": "2025-11-18T22:23:17.622327"
             },
             {
-                "id": "555255682",
-                "name": "24 oz YETI\u00ae Rambler Stainless Steel Insulated Travel Mug",
-                "price": "$34.94 and up",
+                "id": "3235301",
+                "name": "Executive 3 Pen Stationary Set - Black",
+                "price": "$40.20 and up",
                 "image_url": [
-                    "https://media.asicdn.com/images/jpgb/331748639.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748631.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748632.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748633.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748637.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748641.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748642.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748643.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748644.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748645.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748646.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748647.jpg",
-                    "https://media.asicdn.com/images/jpgb/331748648.jpg"
+                    "https://media.asicdn.com/images/jpgb/4293801.jpg"
                 ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555255682&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "This 24 oz YETI\u00ae Rambler Stainless Steel Insulated Travel Mug is designed for those memorable moments in beer gardens, the comfort of home brews, and the camaraderie of hearty cheers. With its splash-resistant design, easy-grip handle, and dishwasher-safe construction, it's the ultimate mug for any occasion. Crafted from durable 18/8 stainless steel, this mug boasts double-wall vacuum insulation, ensuring your beverages stay cold or hot until the last sip. Cheers to unforgettable experiences, wherever they may take you.",
-                "category": "TRAVEL MUGS/CUPS",
-                "created_at": "2025-05-28T00:29:34.226423"
-            },
-            {
-                "id": "554539241",
-                "name": "Adidas Sustainable Performance Max Cap",
-                "price": "$12.75",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/306256447.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197505.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197506.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197507.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197508.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197509.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197510.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197511.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197512.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197513.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197514.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197515.jpg",
-                    "https://media.asicdn.com/images/jpgb/305197516.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554539241&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Adidas Sustainable Performance Max Cap ul)100% recycled polyester moisture-management performance fabric. Structured, six-panel, mid-profile. Pre-curved visor. Moisture-management sweatband. UV protection of 50+ UPF. Embroidered adidas logo on left side panel. Black snapback closure with adidas woven label, Navy has a Navy closure. This product meets the following Sustainable Style subcategory:Sustainable Materials: Contains 100% recycled polyester.",
-                "category": "Baseball Caps-Six Panel",
-                "created_at": "2025-05-28T00:29:35.668103"
-            },
-            {
-                "id": "550593511",
-                "name": "Bella+Canvas Unisex Made in USA Jersey Short Sleeve Tee",
-                "price": "QUR",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/22395651.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=550593511&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Blank. Bella+Canvas Unisex Made in USA Jersey Shortsleeve Tee. Side seamed. Retail fit. Unisex sizing. Shoulder taping. 100% combed  and ring-spun cotton, 30 single 4.2 oz. Ash 99/1% cotton/poly. Athletic Heather 90/10% cotton/poly. Heather colors - 52/48% cotton/poly.",
-                "category": "T-shirts-Unisex",
-                "created_at": "2025-05-28T00:29:37.095303"
-            },
-            {
-                "id": "555155073",
-                "name": "Canvas Duffle Bag for Travel Overnight Weekender",
-                "price": "$19.05 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/315690114.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690116.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690117.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690118.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690120.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690124.jpg",
-                    "https://media.asicdn.com/images/jpgb/315690128.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555155073&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "The Canvas Travel Duffel Bag is 21in long, nd can be extended to 23 inches with two side zippers.   Perfect for carrying on flights as carry-on luggage.\nThis duffel bag features a round stitched handle and a soft, adjustable, and detachable shoulder strap with three carrying options: hand-held, shoulder, or cross-body.   It also has four high-quality plastic cushions at the bottom for durability and resistance to dirt.\nSuitable for both men and women, the Canvas Travel Duffel Bag can be used as a weekender bag, overnight bag, short-term travel bag, toiletry kit, camping bag, business bag, gym tote, carry-on luggage, or simply as an emergency bag.",
-                "category": "DUFFEL BAGS",
-                "created_at": "2025-05-28T00:29:38.697317"
-            },
-            {
-                "id": "552077366",
-                "name": "Mini Tower of Signature Indulgence",
-                "price": "$19.87 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/33857243.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=552077366&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "This holiday gift includes 12 oz. of Yogurt and Milk Chocolate Covered Pretzels, Dark Chocolate Nonpareils and Bridge Mix. Dimensions: 3.65\"L x 3.65\"W x 6\"H. Product is bagged inside box to maintain freshness. Includes individual mailer box.",
-                "category": "Candy-Chocolate",
-                "created_at": "2025-05-28T00:29:40.321457"
-            },
-            {
-                "id": "553657673",
-                "name": "Nike Brasilia Medium Backpack",
-                "price": "$27.00 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/49359624.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359625.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359626.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359627.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359628.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359629.jpg",
-                    "https://media.asicdn.com/images/jpgb/49359630.jpg",
-                    "https://media.asicdn.com/images/jpgb/322038325.jpg",
-                    "https://media.asicdn.com/images/jpgb/322038326.jpg",
-                    "https://media.asicdn.com/images/jpgb/322038327.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=553657673&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Nike Brasilia Medium Backpack This versatile backpack is ideal for packing everything you need to get you through a busy training day or when you're away from your locker, gym or home. 100% recycled polyester dobby Back panel and shoulder straps are padded for comfortable carrying Multiple pockets provide organized small-item storage Zippered main compartment offers spacious and secure storage Plush-lined, zippered pocket for headphones or electronics Padded sleeve safely stores a laptop A water-resistant coating on bottom panel helps keep gear dry Contrast Swoosh design trademark Laptop sleeve fits most 15\" laptops Dimensions: 18\"h x 12\"w x 7\"d; Approx. 1,465 cubic inches Note: Bags not intended for use by children 12 and under.",
-                "category": "Backpacks-Laptop",
-                "created_at": "2025-05-28T00:29:42.298818"
-            },
-            {
-                "id": "554992684",
-                "name": "Nike Dri-FIT Perforated Performance Cap",
-                "price": "$15.60 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/312293930.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293931.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293932.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293933.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293934.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293935.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293936.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293937.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293938.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293939.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293940.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293941.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293942.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293943.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293944.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293945.jpg",
-                    "https://media.asicdn.com/images/jpgb/312293946.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=554992684&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Nike Dri-FIT Perforated Performance Cap Maximum breathability is achieved with Dri-FIT moisture management technology and perforated mid and back panels. A contrast underbill reduces sun glare. This cap has an unstructured, low-profile design with a hook and loop closure. The contrast Swoosh logo is embroidered on the bill and center back. Made of 100% Dri-FIT polyester. Please note: Although this cap is noted as M/L on the label and on the ordering grid, it is only offered in one size. It is One Size Fits All (OSFA).",
-                "category": "Baseball Caps-General",
-                "created_at": "2025-05-28T00:29:44.641112"
-            },
-            {
-                "id": "552692167",
-                "name": "Nike Team Duffel",
-                "price": "$21.60 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/300011828.jpg",
-                    "https://media.asicdn.com/images/jpgb/300011827.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=552692167&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "Nike Team Duffel Featuring an adjustable strap for a comfortable carrying experience, the Team Duffel offers spacious storage to hold training essentials. 100% polyester Durable exterior helps deflect the elements Zippered main compartment keeps gear stored securely Adjustable cross-body strap for comfortable carrying Dual handles can be closed for an easy carrying option Contrast welded Swoosh design trademark Dimensions: 10\"h x 18\"l x 9.5\"w; Approx. 1,684 cubic inches",
-                "category": "DUFFEL BAGS",
-                "created_at": "2025-05-28T00:29:46.013696"
-            },
-            {
-                "id": "555650237",
-                "name": "Origami Style Electronics Organizer",
-                "price": "$11.24 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/327764291.jpg",
-                    "https://media.asicdn.com/images/jpgb/327764279.jpg",
-                    "https://media.asicdn.com/images/jpgb/327764280.jpg",
-                    "https://media.asicdn.com/images/jpgb/327764281.jpg",
-                    "https://media.asicdn.com/images/jpgb/327764282.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555650237&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "The interior of this electronics organizer pouch in origami style, which allows you to open the bag 180 to take what you need. Double zippers opening for easy and quick access, this cord organizer bag is well made of water-resistant fabric. Great organizer for office use and traveling, and keep your important devices within reach. (electronics not included). It can serve as a travel checklist. Before you leave a place, just open the case and check if everything is there, preventing you from leaving things behind. Compact and space-saving size fits perfectly into a backpack, briefcase, handbag or laptop bag, suitable for traveling use and daily organization.\n",
-                "category": "Bags-General",
-                "created_at": "2025-05-28T00:29:47.466893"
-            },
-            {
-                "id": "555567332",
-                "name": "The North Face\u00ae Men's 1/4-Zip Fleece Pullover",
-                "price": "$63.29 and up",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/326367633.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367634.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367635.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367636.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367637.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367638.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367639.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367640.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367641.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367642.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367643.jpg",
-                    "https://media.asicdn.com/images/jpgb/326367644.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555567332&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "The Glacier Fleece is a versatile, lightweight microfleece perfect for daily wear in various conditions. Made from 100% recycled polyester, it offers stretch for enhanced mobility and comfort, with a brushed interior and micro-elastic binding at the cuffs and hem. Available in colorblocked or solid styles, this fleece acts as an insulating layer for cooler temperatures. It features a stand collar, set-in sleeves, and a reverse-coil center front zipper. The North Face logo is embroidered on the left chest, and its recycled content benefits both the environment and your wardrobe, providing comfort and sustainability.",
-                "category": "Jackets-Pullover",
-                "created_at": "2025-05-28T00:29:48.913454"
-            },
-            {
-                "id": "555162111",
-                "name": "Under Armour Undeniable Drawstring Backpack",
-                "price": "$16.25",
-                "image_url": [
-                    "https://media.asicdn.com/images/jpgb/315817368.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817369.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817370.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817372.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817373.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817376.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817377.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817379.jpg",
-                    "https://media.asicdn.com/images/jpgb/315817380.jpg",
-                    "https://media.asicdn.com/images/jpgb/320282004.jpg",
-                    "https://media.asicdn.com/images/jpgb/320282005.jpg",
-                    "https://media.asicdn.com/images/jpgb/320282006.jpg",
-                    "https://media.asicdn.com/images/jpgb/320282007.jpg"
-                ],
-                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=555162111&autoLaunchVS=0&tab=TopSellerlist",
-                "description": "100% Polyester; UA Storm technology delivers an element-battling, highly water-repellent finish; Fluorine-free water repellent treatment ;Tough, TPU-coated bottom panel extends up the front for added durability; Full-length, front insulated zippered pocket doubles as a water bottle sleeve or valuables pocket; Fleece-lined front valuables pocket; Adjustable cording straps can easily be tied for a custom length & fit; Molle webbing on front panel for additional attachment points; custom UA sternum clip; Product Size: 2.4\" W x 21.1\" H x 15.4\" L;",
-                "category": "Backpacks-Drawstring",
-                "created_at": "2025-05-28T00:29:50.378448"
+                "URL": "https://espweb.asicentral.com/Default.aspx?appCode=WESP&appVersion=4.1.0&page=ProductDetails&referrerPage=ProductResults&refPgId=128755&referrerModule=PRDRES&refModSufx=Generic&PCUrl=1&productID=3235301&autoLaunchVS=0&tab=TopSellerlist",
+                "description": "Executive three piece set includes one black ballpoint, roller ball, and pencil with gold accents. Pens and pencil feature solid brass caps and parts that provide it with a quality feel. Ballpoint pen and pencil utilize a twist-action mechanism, while roller ball is cap-action. The pencil and pens are placed within a beautifully designed curved wooden gift box. Pencil and pens are both refillable. Available in two colors.",
+                "category": "PEN & PENCIL SETS",
+                "created_at": "2025-11-18T22:23:17.818839"
             }
         ],
-        "created_at": "2025-05-28T00:29:59.027468"
+        "created_at": "2025-11-18T22:23:20.532066"
     }
 }

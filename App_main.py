@@ -37,6 +37,8 @@ from dotenv import load_dotenv
 import jwt
 from jwt.algorithms import RSAAlgorithm
 from pmt_main import pmt_api
+from shared_handlers import ppt_handler, auth
+
 
 
 load_dotenv()
@@ -1431,18 +1433,22 @@ def download_generated_file(filename):
 
 @app.route('/api/get-ppt-filename', methods=['POST'])
 def get_ppt_filename():
-    auth_header = request.headers.get("Authorization", "")
-    if not session.get('authenticated') and not auth_header.startswith("Bearer "):
-        return jsonify({'error': 'User not authenticated'}), 401
+    # Check session authentication first
+    if not session.get('authenticated') or not session.get('user_id'):
+        return jsonify({'error': 'User not authenticated. Please log in.'}), 401
 
     data = request.get_json()
     shared_link = data.get('shared_link')
     if not shared_link:
         return jsonify({'error': 'Missing shared_link'}), 400
 
-    # Assume you have a handler object, or instantiate it as needed
-    auth.load_token_cache_from_session(session, user_id=session.get('user_id'))
-    file_name = ppt_handler.get_ppt_filename_from_share_link(shared_link)
+    # Load user's token from session
+    user_id = session.get('user_id')
+    auth.load_token_cache_from_session(session, user_id=user_id)
+    if not auth.ensure_valid_token(session, user_id):
+        return jsonify({'error': 'Failed to obtain valid access token'}), 401
+    
+    file_name = ppt_handler.get_ppt_filename_from_share_link(shared_link, use_app=False)
     if file_name:
         return jsonify({'name': file_name})
     else:

@@ -11,25 +11,14 @@ import os, json
 from datetime import datetime
 from typing import List
 from dotenv import load_dotenv
+from shared_handlers import ppt_handler, auth
+from flask import request as flask_request
 
 load_dotenv()
-
-# -------------------------------------------------
-# BLUEPRINT SETUP
-# -------------------------------------------------
+site_url = os.getenv("SITE_URL")
 pmt_api = Blueprint("pmt_api", __name__)
 
-# -------------------------------------------------
-# GRAPH AUTH & PPT HANDLER
-# -------------------------------------------------
-site_url = os.getenv("SITE_URL", "http://localhost:5000")
 
-auth = GraphAuthenticator(redirect_uri=f"{site_url}/callback")
-ppt_handler = GraphPowerPointHandler(auth)
-
-# -------------------------------------------------
-# UTILITY – Catalog Creator
-# -------------------------------------------------
 def create_catalog_from_products(catalog_name, products):
     """Create or update catalog entries stored in Test/catalogs.json."""
     try:
@@ -60,13 +49,12 @@ def create_catalog_from_products(catalog_name, products):
         current_app.logger.error(f"Error saving catalog: {e}")
         return False
 
-# -------------------------------------------------
-# API – FETCH TEMPLATES
-# -------------------------------------------------
+
 @pmt_api.route("/api/templates", methods=["GET"])
 def api_templates():
     """Returns template list + layouts for PMT dropdown."""
     try:
+        
         template_dir = os.path.join(current_app.root_path, "templates_data")
         if not os.path.exists(template_dir):
             return jsonify({"templates": {}, "status": "error"}), 404
@@ -94,33 +82,47 @@ def api_templates():
             "message": str(e)
         }), 500
 
-# -------------------------------------------------
-# API – POWERPOINT GENERATION
-# -------------------------------------------------
+
 @pmt_api.route("/api/generate", methods=["POST"])
 def api_generate_ppt():
     """Generate PPT using PMT tool via JSON payload."""
     try:
-        data = request.get_json(force=True)
+        # Check if user is authenticated
+        if not session.get("authenticated") or not session.get("user_id"):
+            return jsonify({
+                "status": "error",
+                "message": "User not authenticated. Please log in."
+            }), 401
+        
+        # Load user's token from session
+        user_id = session.get('user_id')
+        auth.load_token_cache_from_session(session, user_id)
+        if not auth.ensure_valid_token(session, user_id):
+            return jsonify({
+                "status": "error",
+                "message": "Failed to obtain valid access token"
+            }), 401
+        
+        # Get JSON data
+        data = request.get_json()
+        if not data:
+            return jsonify({
+                "status": "error",
+                "message": "Request body must be JSON"
+            }), 400
 
-        shared_link = data.get("shared_link")
-        template_name = data.get("template_name")
-        layout_name = data.get("layout_name")
-        presentation_title = data.get("presentation_title", "Untitled Presentation")
+        shared_link = data.get("shared_link", "").strip()
+        template_name = data.get("template_name", "").strip()
+        layout_name = data.get("layout_name", "").strip()
+        presentation_title = data.get("presentation_title", "Untitled Presentation").strip()
         product_ids = data.get("product_ids", [])
 
-        # ---------------------------------------
-        # Validate required fields
-        # ---------------------------------------
         if not all([shared_link, template_name, layout_name, product_ids]):
             return jsonify({
                 "status": "error",
                 "message": "Missing required fields: shared_link, template_name, layout_name, product_ids"
             }), 400
 
-        # ---------------------------------------
-        # Load template config
-        # ---------------------------------------
         config_path = os.path.join(current_app.root_path, "templates_data", f"{template_name}.json")
         if not os.path.exists(config_path):
             return jsonify({"status": "error", "message": "Template not found"}), 404
@@ -128,9 +130,6 @@ def api_generate_ppt():
         with open(config_path, "r", encoding="utf-8") as f:
             template_config_dict = json.load(f)
 
-        # ---------------------------------------
-        # Fetch product data
-        # ---------------------------------------
         fetched_products: List[ProductModel] = []
 
         for pid in product_ids:
@@ -153,28 +152,32 @@ def api_generate_ppt():
             }), 400
 
       
-        # ---------------------------------------
-        # PROCESS PPT (DOWNLOAD → MODIFY → UPLOAD)
-        # ---------------------------------------
+        
         success, status_msg, local_save_path, catalog_products = ppt_handler.append_product_data_to_ppt(
             sharing_url=shared_link,
             template_config=template_config_dict,
             product_data=fetched_products,
             presentation_title=presentation_title,
             selected_layout_name=layout_name,
-            use_app=True
+            use_app=False
         )
 
         if not success:
-            return jsonify({
-                "status": "error",
-                "message": status_msg or "PPT generation failed",
-                "local_file": local_save_path  # Useful for debugging "locked file"
-            }), 500
+            # Check if this is a "locked" response (which is still a successful generation)
+            if status_msg == "locked" and local_save_path:
+                return jsonify({
+                    "status": "partial_success",
+                    "message": "Presentation generated and saved locally (SharePoint file is currently locked)",
+                    "local_file": local_save_path,
+                    "catalog_created": bool(catalog_products)
+                }), 200
+            else:
+                return jsonify({
+                    "status": "error",
+                    "message": status_msg or "PPT generation failed",
+                    "local_file": local_save_path  # Useful for debugging "locked file"
+                }), 500
 
-        
-        # OPTIONAL: Save Catalog Locally
-        # ---------------------------------------
         if catalog_products:
             create_catalog_from_products(presentation_title, catalog_products)
 
